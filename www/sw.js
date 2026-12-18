@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pesopulse-v1';
+const CACHE_NAME = 'budd-v2.0.0';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {

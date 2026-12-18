@@ -1,32 +1,30 @@
-PesoPulse v1.2.0 Update — Affected Files
+Budd v2.0.0 — Your budget buddy (Update Package)
 
-What changed:
-1. Direct Phone Backup Save (Android APK):
-   - Added @capacitor/filesystem (^6.0.0) and @capacitor/share (^6.0.0) to package.json.
-   - Tapping Settings -> Data & Backup -> Export JSON writes directly to:
-     Documents/PesoPulse/pesopulse-backup-YYYY-MM-DD.json
-     (Retries automatically with a timestamped name if a prior install owns the same filename.)
-   - Shows an in-app confirmation sheet displaying the saved path plus Save / Share, Copy JSON, and View JSON preview.
-   - Added Paste JSON Backup restore and widened the file picker accept filter so .json files stay selectable on Android.
-   - Updated scripts/patch-gradle.mjs to add Android 9-10 legacy storage permissions (ignored on Android 11+ scoped storage).
-2. Editable Transaction History:
-   - Tapping any transaction opens Details with Edit and Delete buttons (plus an edit icon in the header).
-   - Edit Amount, Date, Category, Wallet(s), Transfer Fee, Note (with type-ahead suggestions), and switch between Expense / Income / Transfer.
-   - Also supports editing Savings deposit/withdraw entries and keeps transfer fees and savings buckets linked accurately on edit and delete.
-   - Wallet balances, Unallocated Money, allocation graph, daily donut, and bars recalculate automatically with Undo support.
-
-How to apply to your GitHub Android repo (creditvan):
+How to update your GitHub repo (nymfhleet/creditvan):
 1. Extract this zip.
-2. Copy these files into your pesopulse-android repo folder (replace existing files):
-   - www/index.html
-   - package.json
-   - scripts/patch-gradle.mjs
-   - .github/workflows/build-apk.yml
-3. Push to GitHub:
+2. Copy ALL files/folders from this zip (except UPDATE-GUIDE.txt and desktop/) into:
+   C:\Users\nymfh\Downloads\pesopulse-android\
+   Choose "Replace" when asked.
+   Files updated:
+   - www/index.html, www/manifest.json, www/sw.js, www/icon-192.png, www/icon-512.png
+   - assets/icon-only.png, assets/icon-foreground.png, assets/icon-background.png
+   - assets/splash.png, assets/splash-dark.png, assets/budd_splash_mark.png
+   - package.json (version 2.0.0, versionCode 4)
+   - capacitor.config.json (keeps appId com.pesopulse.app + hostname pesopulse.app, sets appName Budd, CENTER_INSIDE splash)
+   - scripts/prepare-android.mjs
+   - scripts/patch-gradle.mjs (injects BuddUpdaterPlugin.java, registers in MainActivity, adds REQUEST_INSTALL_PACKAGES + FileProvider cache path, fixes stretched splash on Android 8-16)
+   - .github/workflows/build-apk.yml (publishes Budd-v2.0.0.apk directly to Releases)
+3. Push from cmd inside pesopulse-android:
+   git pull --rebase
    git add .
-   git commit -m "Update PesoPulse to v1.2.0 (phone JSON export + editable transactions)"
+   git commit -m "Update to Budd v2.0.0"
    git push
-4. Wait ~2-3 minutes for GitHub Actions to finish, then download PesoPulse-v1.2.0.apk from Releases.
+4. Wait ~2-3 minutes for GitHub Actions to finish, then grab Budd-v2.0.0.apk from Releases!
 
-For Windows .EXE builder:
-- Copy desktop/app/pesopulse.html into pesopulse-desktop/app/pesopulse.html, bump version in desktop package.json to 1.2.0, and run build-installer.bat.
+Data safety note:
+- appId stays "com.pesopulse.app" and internal storage keys stay "pesopulse_v2_*", so existing data upgrades automatically to schemaVersion 4.
+- Future in-app updates via Settings -> App Updates require the SAME signing keystore across builds (configure KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD in GitHub repo Secrets once).
+- If nymfhleet/creditvan stays Private, enter a read-only GitHub Personal Access Token (Contents: Read) under Settings -> App Updates -> GitHub Token.
+
+Windows .EXE builder:
+- Copy desktop/app/pesopulse.html, desktop/build/icon.png, and desktop/build/icon.ico into your pesopulse-desktop folder, bump version in desktop package.json to 2.0.0, and run build-installer.bat.

@@ -1,6 +1,6 @@
 {
   "appId": "com.pesopulse.app",
-  "appName": "PesoPulse",
+  "appName": "Budd",
   "webDir": "www",
   "server": {
     "androidScheme": "https",
@@ -12,10 +12,10 @@
   },
   "plugins": {
     "SplashScreen": {
-      "launchShowDuration": 500,
+      "launchShowDuration": 450,
       "launchAutoHide": true,
       "backgroundColor": "#090909",
-      "androidScaleType": "CENTER_CROP",
+      "androidScaleType": "CENTER_INSIDE",
       "showSpinner": false
     },
     "StatusBar": {
