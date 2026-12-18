@@ -1281,7 +1281,7 @@
   'use strict';
 
   const SCHEMA_VERSION = 3;
-  const APP_VERSION = '1.1.0';
+  const APP_VERSION = '1.2.0';
   const WS_KEY_ACTIVE = 'pesopulse_v2_active_ws';
   const WS_KEY_PERSONAL = 'pesopulse_v2_personal';
   const WS_KEY_DEMO = 'pesopulse_v2_demo';
@@ -2288,7 +2288,10 @@
     if (tx.type === 'expense') sub = `${cat ? cat.name : 'Expense'} · ${wallet ? wallet.name : ''}${datePart}`;
     else if (tx.type === 'income') sub = `Income · ${wallet ? wallet.name : ''}${datePart}`;
     else if (tx.type === 'savings') sub = `Savings · ${wallet ? wallet.name : ''}${datePart}`;
-    else sub = `${wallet ? wallet.name : ''} → ${toWallet ? toWallet.name : ''}${datePart}`;
+    else {
+      const tFee = getTransferFee(tx);
+      sub = `${wallet ? wallet.name : ''} → ${toWallet ? toWallet.name : ''}${tFee > 0 ? ` · Fee ${fmt(tFee)}` : ''}${datePart}`;
+    }
 
     return `
       <div class="tx-item" onclick="openTxDetailModal('${tx.id}')">
@@ -3006,11 +3009,11 @@
     pushUndo(action === 'add' ? `Added ${fmt(amt)} to ${s.name}` : `Withdrew ${fmt(amt)} from ${s.name}`);
     if (action === 'add') {
       s.amount += amt;
-      state.transactions.push({ id: uid('tx'), type: 'savings', amount: amt, categoryId: null, walletId: s.walletId, date: state.todayDate, note: `Saved to ${s.name}` });
+      state.transactions.push({ id: uid('tx'), type: 'savings', amount: amt, categoryId: null, walletId: s.walletId, savingsId: s.id, savingsAction: 'add', date: state.todayDate, note: `Saved to ${s.name}` });
     } else {
       const dec = Math.min(s.amount, amt);
       s.amount -= dec;
-      state.transactions.push({ id: uid('tx'), type: 'savings', amount: dec, categoryId: null, walletId: s.walletId, date: state.todayDate, note: `Withdrew from ${s.name}` });
+      state.transactions.push({ id: uid('tx'), type: 'savings', amount: dec, categoryId: null, walletId: s.walletId, savingsId: s.id, savingsAction: 'withdraw', date: state.todayDate, note: `Withdrew from ${s.name}` });
     }
     saveState();
     openSavingsManagerSheet();
@@ -3120,14 +3123,18 @@
 
       <div class="sec-label" style="margin:14px 2px 7px">Data & Backup (v${APP_VERSION})</div>
       <div class="card">
-        <div class="btn-row" style="margin-bottom:8px">
-          <button class="btn btn-secondary btn-full btn-sm" onclick="exportBackupJSON()">${ICONS.download} Export JSON</button>
+        <div class="btn-row" style="margin-bottom:6px">
+          <button class="btn btn-primary btn-full btn-sm" onclick="exportBackupJSON()">${ICONS.download} Export JSON</button>
           <button class="btn btn-secondary btn-full btn-sm" onclick="document.getElementById('import-json-input').click()">${ICONS.upload} Import JSON</button>
-          <input type="file" id="import-json-input" accept=".json" style="display:none" onchange="importBackupJSON(event)" />
+          <input type="file" id="import-json-input" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importBackupJSON(event)" />
+        </div>
+        <div style="font-size:10.5px;color:var(--text-muted);margin-bottom:9px;line-height:1.35">
+          On Android, exports save directly to <strong>Documents/PesoPulse/</strong> (plus Share / Copy options). On PC, exports save to <strong>Downloads</strong>.
         </div>
         <div class="btn-row" style="margin-bottom:8px">
+          <button class="btn btn-secondary btn-full btn-sm" onclick="openPasteImportModal()">Paste JSON Backup</button>
           <button class="btn btn-secondary btn-full btn-sm" onclick="switchWorkspace('${activeWorkspace === 'demo' ? 'personal' : 'demo'}')">
-            ${activeWorkspace === 'demo' ? 'Switch to My App' : 'Preview Demo Workspace'}
+            ${activeWorkspace === 'demo' ? 'Switch to My App' : 'Preview Demo'}
           </button>
         </div>
         <div class="btn-row" style="margin-bottom:0">
@@ -3820,7 +3827,7 @@
       const tw = state.wallets.find(x => x.id === toId);
       if (fw) fw.balance -= (totalAmt + fee);
       if (tw) tw.balance += totalAmt;
-      state.transactions.push({ id: uid('tx'), type: 'transfer', amount: totalAmt, categoryId: null, walletId: fromId, toWalletId: toId, date, note: fee > 0 ? `${note ? note + ' · ' : ''}Fee ${fmt(fee)}` : note });
+      state.transactions.push({ id: uid('tx'), type: 'transfer', amount: totalAmt, fee, categoryId: null, walletId: fromId, toWalletId: toId, date, note: note });
       saveState();
       closeSheet();
       renderAll();
@@ -3898,35 +3905,44 @@
     renderAll();
   };
 
-  /* --- Transaction Detail & Delete --- */
-  window.openTxDetailModal = (txId) => {
-    const tx = state.transactions.find(t => t.id === txId);
-    if (!tx) return;
-    const cat = state.categories.find(c => c.id === tx.categoryId);
-    const wal = tx.walletId === 'borrowed' ? { name: 'Borrowed Wallet' } : state.wallets.find(w => w.id === tx.walletId);
-    openSheet(`
-      <div class="sheet-handle"></div>
-      <div class="sheet-head">
-        <div class="sheet-title">Transaction Details</div>
-        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
-      </div>
-      <div class="card">
-        <div class="list-row"><span style="color:var(--text-muted)">Type</span><strong style="text-transform:capitalize">${tx.type}</strong></div>
-        <div class="list-row"><span style="color:var(--text-muted)">Amount</span><strong>${fmt(tx.amount)}</strong></div>
-        <div class="list-row"><span style="color:var(--text-muted)">Date</span><strong>${fmtDateFull(tx.date)}</strong></div>
-        ${cat ? `<div class="list-row"><span style="color:var(--text-muted)">Category</span><strong>${escHtml(cat.name)}</strong></div>` : ''}
-        ${wal ? `<div class="list-row"><span style="color:var(--text-muted)">Wallet</span><strong>${escHtml(wal.name)}</strong></div>` : ''}
-        ${tx.note ? `<div class="list-row"><span style="color:var(--text-muted)">Note</span><strong>${escHtml(tx.note)}</strong></div>` : ''}
-      </div>
-      <button class="btn btn-danger btn-full" onclick="deleteTransaction('${tx.id}')">${ICONS.trash} Delete Transaction</button>
-    `);
-  };
+  /* --- Transaction Helpers (fee parsing, savings linkage, reverse/apply accounting) --- */
+  function getTransferFee(tx) {
+    if (!tx || tx.type !== 'transfer') return 0;
+    if (typeof tx.fee === 'number' && Number.isFinite(tx.fee)) return Math.max(0, Math.round(tx.fee));
+    const m = String(tx.note || '').match(/(?:^|\s·\s)Fee\s+[^\d]*([\d,]+(?:\.\d{1,2})?)$/);
+    if (m) {
+      const n = parseFloat(m[1].replace(/,/g, ''));
+      if (Number.isFinite(n) && n > 0) return Math.round(n * 100);
+    }
+    return 0;
+  }
 
-  window.deleteTransaction = (txId) => {
-    const idx = state.transactions.findIndex(t => t.id === txId);
-    if (idx < 0) return;
-    const tx = state.transactions[idx];
-    pushUndo('Transaction deleted');
+  function stripLegacyFeeNote(note) {
+    return String(note || '').replace(/(?:^|\s·\s)Fee\s+[^\d]*[\d,]+(?:\.\d{1,2})?$/, '').trim();
+  }
+
+  function resolveSavingsLink(tx) {
+    if (!tx || tx.type !== 'savings') return { bucket: null, action: 'add' };
+    if (tx.savingsId) {
+      const bucket = (state.savingsItems || []).find(s => s.id === tx.savingsId) || null;
+      return { bucket, action: tx.savingsAction === 'withdraw' ? 'withdraw' : 'add' };
+    }
+    const note = String(tx.note || '');
+    if (note.startsWith('Saved to ')) {
+      const name = note.slice(9).trim();
+      const bucket = (state.savingsItems || []).find(s => s.name === name) || null;
+      return { bucket, action: 'add' };
+    }
+    if (note.startsWith('Withdrew from ')) {
+      const name = note.slice(14).trim();
+      const bucket = (state.savingsItems || []).find(s => s.name === name) || null;
+      return { bucket, action: 'withdraw' };
+    }
+    return { bucket: null, action: 'add' };
+  }
+
+  function reverseTxEffect(tx) {
+    if (!tx) return;
     if (tx.type === 'expense') {
       if (tx.walletId === 'borrowed') state.borrowedAvailable += tx.amount;
       else { const w = state.wallets.find(x => x.id === tx.walletId); if (w) w.balance += tx.amount; }
@@ -3934,12 +3950,320 @@
       const w = state.wallets.find(x => x.id === tx.walletId);
       if (w) w.balance -= tx.amount;
     } else if (tx.type === 'transfer') {
+      const fee = getTransferFee(tx);
       const fw = state.wallets.find(x => x.id === tx.walletId);
       const tw = state.wallets.find(x => x.id === tx.toWalletId);
-      if (fw) fw.balance += tx.amount;
+      if (fw) fw.balance += (tx.amount + fee);
       if (tw) tw.balance -= tx.amount;
+    } else if (tx.type === 'savings') {
+      const { bucket, action } = resolveSavingsLink(tx);
+      if (bucket) {
+        if (action === 'add') bucket.amount = Math.max(0, bucket.amount - tx.amount);
+        else bucket.amount += tx.amount;
+      }
     }
+  }
+
+  function applyTxEffect(tx) {
+    if (!tx) return;
+    if (tx.type === 'expense') {
+      if (tx.walletId === 'borrowed') state.borrowedAvailable = Math.max(0, state.borrowedAvailable - tx.amount);
+      else { const w = state.wallets.find(x => x.id === tx.walletId); if (w) w.balance -= tx.amount; }
+    } else if (tx.type === 'income') {
+      const w = state.wallets.find(x => x.id === tx.walletId);
+      if (w) w.balance += tx.amount;
+    } else if (tx.type === 'transfer') {
+      const fee = Math.max(0, tx.fee || 0);
+      const fw = state.wallets.find(x => x.id === tx.walletId);
+      const tw = state.wallets.find(x => x.id === tx.toWalletId);
+      if (fw) fw.balance -= (tx.amount + fee);
+      if (tw) tw.balance += tx.amount;
+    } else if (tx.type === 'savings') {
+      const { bucket, action } = resolveSavingsLink(tx);
+      if (bucket) {
+        if (action === 'add') bucket.amount += tx.amount;
+        else bucket.amount = Math.max(0, bucket.amount - tx.amount);
+      }
+    }
+  }
+
+  /* --- Transaction Detail, Edit & Delete --- */
+  let editTxState = null;
+
+  window.openTxDetailModal = (txId) => {
+    const tx = state.transactions.find(t => t.id === txId);
+    if (!tx) return;
+    const cat = state.categories.find(c => c.id === tx.categoryId);
+    const wal = tx.walletId === 'borrowed' ? { name: 'Borrowed Wallet' } : state.wallets.find(w => w.id === tx.walletId);
+    const toWal = state.wallets.find(w => w.id === tx.toWalletId);
+    const fee = getTransferFee(tx);
+    const savInfo = resolveSavingsLink(tx);
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title">Transaction Details</div>
+        <div style="display:flex;gap:6px">
+          <button class="icon-btn" onclick="openEditTxModal('${tx.id}')" title="Edit Transaction">${ICONS.edit}</button>
+          <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="list-row"><span style="color:var(--text-muted)">Type</span><strong style="text-transform:capitalize">${tx.type}</strong></div>
+        <div class="list-row"><span style="color:var(--text-muted)">Amount</span><strong>${fmt(tx.amount)}</strong></div>
+        ${fee > 0 ? `<div class="list-row"><span style="color:var(--text-muted)">Transfer Fee</span><strong>${fmt(fee)}</strong></div>` : ''}
+        <div class="list-row"><span style="color:var(--text-muted)">Date</span><strong>${fmtDateFull(tx.date)}</strong></div>
+        ${cat ? `<div class="list-row"><span style="color:var(--text-muted)">Category</span><strong>${escHtml(cat.name)}</strong></div>` : ''}
+        ${wal ? `<div class="list-row"><span style="color:var(--text-muted)">${tx.type === 'transfer' ? 'From Wallet' : 'Wallet'}</span><strong>${escHtml(wal.name)}</strong></div>` : ''}
+        ${tx.type === 'transfer' && toWal ? `<div class="list-row"><span style="color:var(--text-muted)">To Wallet</span><strong>${escHtml(toWal.name)}</strong></div>` : ''}
+        ${tx.type === 'savings' ? `<div class="list-row"><span style="color:var(--text-muted)">Action</span><strong>${savInfo.action === 'withdraw' ? 'Withdraw' : 'Deposit'}${savInfo.bucket ? ' · ' + escHtml(savInfo.bucket.name) : ''}</strong></div>` : ''}
+        ${tx.note ? `<div class="list-row"><span style="color:var(--text-muted)">Note</span><strong>${escHtml(tx.note)}</strong></div>` : ''}
+      </div>
+      <div class="btn-row" style="margin-bottom:0">
+        <button class="btn btn-primary btn-full" onclick="openEditTxModal('${tx.id}')">${ICONS.edit} Edit</button>
+        <button class="btn btn-danger btn-full" onclick="deleteTransaction('${tx.id}')">${ICONS.trash} Delete</button>
+      </div>
+    `);
+  };
+
+  window.openEditTxModal = (txId) => {
+    const tx = state.transactions.find(t => t.id === txId);
+    if (!tx) return;
+    const isLegacyTransfer = tx.type === 'transfer' && typeof tx.fee !== 'number';
+    const feeVal = getTransferFee(tx);
+    const savInfo = resolveSavingsLink(tx);
+    editTxState = {
+      id: tx.id,
+      origType: tx.type,
+      type: tx.type,
+      amountStr: centsToInput(tx.amount),
+      date: tx.date,
+      categoryId: tx.categoryId || state.categories[0]?.id || '',
+      walletId: tx.walletId || state.wallets[0]?.id || '',
+      toWalletId: tx.toWalletId || (state.wallets[1] || state.wallets[0])?.id || '',
+      feeStr: feeVal > 0 ? centsToInput(feeVal) : '',
+      note: isLegacyTransfer ? stripLegacyFeeNote(tx.note) : (tx.note || ''),
+      savingsId: savInfo.bucket ? savInfo.bucket.id : (tx.savingsId || ''),
+      savingsAction: savInfo.action || 'add'
+    };
+    renderEditTxModal();
+  };
+
+  window.setEditTxType = (nextType) => {
+    if (!editTxState) return;
+    editTxState.amountStr = document.getElementById('tx-amount')?.value ?? editTxState.amountStr;
+    editTxState.date = document.getElementById('tx-date')?.value || editTxState.date;
+    editTxState.note = document.getElementById('tx-note')?.value ?? editTxState.note;
+    if (document.getElementById('tx-fee')) editTxState.feeStr = document.getElementById('tx-fee').value;
+    editTxState.type = nextType;
+    if (nextType !== 'expense' && editTxState.walletId === 'borrowed') {
+      editTxState.walletId = state.wallets[0]?.id || '';
+    }
+    if (nextType === 'transfer' && (!editTxState.toWalletId || editTxState.toWalletId === editTxState.walletId)) {
+      const alt = state.wallets.find(w => w.id !== editTxState.walletId);
+      if (alt) editTxState.toWalletId = alt.id;
+    }
+    renderEditTxModal();
+  };
+
+  function renderEditTxModal() {
+    if (!editTxState) return;
+    const tx = state.transactions.find(t => t.id === editTxState.id);
+    if (!tx) return;
+    const cats = getSortedCategories();
+    const wallets = state.wallets;
+    const catOpts = cats.map(c => ({ value: c.id, label: c.name }));
+    const walOpts = wallets.map(w => ({ value: w.id, label: `${w.name} (${fmt(w.balance, true)})` }));
+    const expWalOpts = (state.borrowedAvailable > 0 || editTxState.walletId === 'borrowed')
+      ? [...walOpts, { value: 'borrowed', label: `Borrowed Wallet (${fmt(state.borrowedAvailable, true)})` }]
+      : walOpts;
+    const isSavings = editTxState.type === 'savings';
+    const savOpts = (state.savingsItems || []).map(s => ({ value: s.id, label: s.name }));
+    const actOpts = [
+      { value: 'add', label: 'Deposit (Add to Savings)' },
+      { value: 'withdraw', label: 'Withdraw (Release to Spendable)' }
+    ];
+
+    const selectedCat = catOpts.some(o => o.value === editTxState.categoryId) ? editTxState.categoryId : (catOpts[0]?.value || '');
+    const selectedWal = (editTxState.type === 'expense' ? expWalOpts : walOpts).some(o => o.value === editTxState.walletId)
+      ? editTxState.walletId
+      : ((editTxState.type === 'expense' ? expWalOpts : walOpts)[0]?.value || '');
+    const selectedToWal = walOpts.some(o => o.value === editTxState.toWalletId)
+      ? editTxState.toWalletId
+      : ((walOpts[1] || walOpts[0])?.value || '');
+
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title">Edit Transaction</div>
+        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
+
+      ${!isSavings ? `
+        <div class="seg-tabs three">
+          <button class="seg-tab ${editTxState.type === 'expense' ? 'active' : ''}" onclick="setEditTxType('expense')">Expense</button>
+          <button class="seg-tab ${editTxState.type === 'income' ? 'active' : ''}" onclick="setEditTxType('income')">Income</button>
+          <button class="seg-tab ${editTxState.type === 'transfer' ? 'active' : ''}" onclick="setEditTxType('transfer')">Transfer</button>
+        </div>
+      ` : ''}
+
+      <div class="field-grid">
+        <div class="field">
+          <label>Amount (${curSym()})</label>
+          <input class="input" id="tx-amount" type="number" step="0.01" value="${escHtml(editTxState.amountStr)}" placeholder="0.00" />
+        </div>
+        <div class="field">
+          <label>Date</label>
+          <input class="input" id="tx-date" type="date" value="${escHtml(editTxState.date)}" />
+        </div>
+      </div>
+
+      ${editTxState.type === 'expense' ? `
+        <div class="field-grid">
+          <div class="field">
+            <label>Category</label>
+            ${renderInlineSelect('tx-cat', catOpts, selectedCat)}
+          </div>
+          <div class="field">
+            <label>Pay From</label>
+            ${renderInlineSelect('tx-wallet', expWalOpts, selectedWal)}
+          </div>
+        </div>
+      ` : ''}
+
+      ${editTxState.type === 'income' ? `
+        <div class="field">
+          <label>Deposit Into Wallet</label>
+          ${renderInlineSelect('tx-wallet', walOpts, selectedWal)}
+        </div>
+      ` : ''}
+
+      ${editTxState.type === 'transfer' ? `
+        <div class="field-grid">
+          <div class="field">
+            <label>From Wallet</label>
+            ${renderInlineSelect('tx-wallet', walOpts, selectedWal)}
+          </div>
+          <div class="field">
+            <label>To Wallet</label>
+            ${renderInlineSelect('tx-to-wallet', walOpts, selectedToWal)}
+          </div>
+        </div>
+        <div class="field">
+          <label>Transfer Fee (Optional, ${curSym()})</label>
+          <input class="input" id="tx-fee" type="number" step="0.01" value="${escHtml(editTxState.feeStr)}" placeholder="0" />
+        </div>
+      ` : ''}
+
+      ${isSavings ? `
+        <div class="field">
+          <label>Action</label>
+          ${renderInlineSelect('tx-sav-action', actOpts, editTxState.savingsAction)}
+        </div>
+        ${savOpts.length > 0 ? `
+          <div class="field">
+            <label>Savings Bucket</label>
+            ${renderInlineSelect('tx-sav-bucket', savOpts, savOpts.some(o => o.value === editTxState.savingsId) ? editTxState.savingsId : savOpts[0].value)}
+          </div>
+        ` : `<div style="font-size:11.5px;color:var(--text-muted);margin-bottom:10px">Original savings bucket was deleted — editing only updates this log entry.</div>`}
+      ` : ''}
+
+      <div class="field">
+        <label>Note</label>
+        <input class="input" id="tx-note" type="text" autocomplete="off" value="${escHtml(editTxState.note)}" placeholder="Optional note..." oninput="onNoteInput(this.value)" onblur="setTimeout(hideNoteSuggestions, 150)" />
+        <div class="note-suggestions" id="note-suggestions" style="display:none"></div>
+      </div>
+
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;line-height:1.35">
+        Wallet balances, budgets, and allocation graphs recalculate automatically when saved.
+      </div>
+
+      <div class="btn-row" style="margin-bottom:0">
+        <button class="btn btn-primary btn-full" onclick="saveEditedTransaction()">Save Changes</button>
+        <button class="btn btn-danger" onclick="deleteTransaction('${tx.id}')" title="Delete Transaction">${ICONS.trash}</button>
+      </div>
+    `);
+  }
+
+  window.saveEditedTransaction = () => {
+    if (!editTxState) return;
+    const idx = state.transactions.findIndex(t => t.id === editTxState.id);
+    if (idx < 0) return;
+    const oldTx = state.transactions[idx];
+
+    const newType = editTxState.type;
+    const amount = toCents(document.getElementById('tx-amount')?.value);
+    const date = document.getElementById('tx-date')?.value || oldTx.date;
+    const note = (document.getElementById('tx-note')?.value || '').trim();
+    if (amount <= 0) { showToast('Enter a valid amount'); return; }
+
+    let updated = { id: oldTx.id, type: newType, amount, date, note, categoryId: null, walletId: null };
+    if (newType === 'expense') {
+      const catId = document.getElementById('tx-cat')?.value;
+      const walId = document.getElementById('tx-wallet')?.value;
+      if (!catId || !walId) { showToast('Select category and wallet'); return; }
+      updated.categoryId = catId;
+      updated.walletId = walId;
+    } else if (newType === 'income') {
+      const walId = document.getElementById('tx-wallet')?.value;
+      if (!walId) { showToast('Select a wallet'); return; }
+      updated.walletId = walId;
+    } else if (newType === 'transfer') {
+      const fromId = document.getElementById('tx-wallet')?.value;
+      const toId = document.getElementById('tx-to-wallet')?.value;
+      const fee = toCents(document.getElementById('tx-fee')?.value);
+      if (!fromId || !toId || fromId === toId) { showToast('Pick two different wallets'); return; }
+      updated.walletId = fromId;
+      updated.toWalletId = toId;
+      updated.fee = fee;
+    } else if (newType === 'savings') {
+      const action = document.getElementById('tx-sav-action')?.value || 'add';
+      const savId = document.getElementById('tx-sav-bucket')?.value || oldTx.savingsId || null;
+      const bucket = savId ? (state.savingsItems || []).find(s => s.id === savId) : null;
+      updated.walletId = bucket ? bucket.walletId : oldTx.walletId;
+      updated.savingsId = savId;
+      updated.savingsAction = action;
+    }
+
+    pushUndo('Transaction updated');
+
+    reverseTxEffect(oldTx);
     state.transactions.splice(idx, 1);
+
+    let newDeficit = 0;
+    let clawCatId = null;
+    if (updated.type === 'expense') {
+      const cat = state.categories.find(c => c.id === updated.categoryId);
+      const win = getCycleWindowForDate(updated.date, state.cycleType, state.cycleStartDate);
+      if (!isDateBudgetActive(updated.date, win)) state.enabledPastDays[updated.date] = true;
+      const beforeInfo = (cat && cat.mode === 'daily') ? computeCategoryCycleSchedule(cat, win).days[updated.date] : null;
+      if (cat && cat.mode === 'daily' && beforeInfo && updated.amount > beforeInfo.remaining) {
+        newDeficit = updated.amount - beforeInfo.remaining;
+        clawCatId = cat.id;
+      }
+    }
+
+    state.transactions.push(updated);
+    applyTxEffect(updated);
+
+    editTxState = null;
+    saveState();
+    shouldAnimateMeters = true;
+    closeSheet();
+    renderAll();
+
+    if (clawCatId && newDeficit > 0) {
+      setTimeout(() => openClawbackPopup(clawCatId, updated.date, newDeficit), 120);
+    }
+  };
+
+  window.deleteTransaction = (txId) => {
+    const idx = state.transactions.findIndex(t => t.id === txId);
+    if (idx < 0) return;
+    const tx = state.transactions[idx];
+    pushUndo('Transaction deleted');
+    reverseTxEffect(tx);
+    state.transactions.splice(idx, 1);
+    editTxState = null;
     saveState();
     shouldAnimateMeters = true;
     closeSheet();
@@ -4361,16 +4685,240 @@
     renderAll();
   };
 
-  /* ================= BACKUP / RESTORE / RESET ================= */
-  window.exportBackupJSON = () => {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `pesopulse-backup-${state.todayDate}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast('Backup exported');
+  /* ================= BACKUP / RESTORE / RESET (Phone Filesystem + Share + PC Downloads) ================= */
+  let lastExportedBackup = { json: '', fileName: '', locationLabel: '', uri: '' };
+
+  function makeBackupTimestamp() {
+    const now = new Date();
+    return `${pad2(now.getHours())}${pad2(now.getMinutes())}${pad2(now.getSeconds())}`;
+  }
+
+  function applyRestoredJsonString(rawJsonStr) {
+    const parsed = migrateState(JSON.parse(rawJsonStr));
+    if (!parsed) throw new Error('Invalid backup structure');
+    parsed.setupCompleted = true;
+    state = parsed;
+    selectedDate = state.todayDate;
+    gridCycleAnchorDate = state.todayDate;
+    saveState();
+    applyTheme();
+    shouldAnimateMeters = true;
+    closeSheet();
+    showToast('Backup restored safely');
+    renderAll();
+  }
+
+  window.exportBackupJSON = async () => {
+    const jsonStr = JSON.stringify(state, null, 2);
+    const baseName = `pesopulse-backup-${state.todayDate}.json`;
+    const altName = `pesopulse-backup-${state.todayDate}-${makeBackupTimestamp()}.json`;
+    const capPlugins = window.Capacitor && window.Capacitor.Plugins;
+    const fsPlugin = capPlugins && capPlugins.Filesystem;
+
+    if (fsPlugin && typeof fsPlugin.writeFile === 'function') {
+      // Request public storage permission on older Android (<= 10); safe no-op on Android 11+
+      try {
+        if (typeof fsPlugin.checkPermissions === 'function' && typeof fsPlugin.requestPermissions === 'function') {
+          const perm = await fsPlugin.checkPermissions();
+          if (perm && perm.publicStorage !== 'granted') {
+            await fsPlugin.requestPermissions();
+          }
+        }
+      } catch (_) {}
+
+      let savedName = baseName;
+      let savedDir = 'DOCUMENTS';
+      let savedUri = '';
+      let locationLabel = '';
+      let savedOk = false;
+
+      // Attempt 1: Documents/PesoPulse/<date>.json
+      try {
+        const res = await fsPlugin.writeFile({
+          path: `PesoPulse/${baseName}`,
+          data: jsonStr,
+          directory: 'DOCUMENTS',
+          encoding: 'utf8',
+          recursive: true
+        });
+        savedUri = (res && res.uri) || '';
+        locationLabel = `Documents/PesoPulse/${baseName}`;
+        savedOk = true;
+      } catch (_) {}
+
+      // Attempt 2: Timestamped filename (avoids Android 11+ reinstall EEXIST ownership collision)
+      if (!savedOk) {
+        try {
+          const res = await fsPlugin.writeFile({
+            path: `PesoPulse/${altName}`,
+            data: jsonStr,
+            directory: 'DOCUMENTS',
+            encoding: 'utf8',
+            recursive: true
+          });
+          savedName = altName;
+          savedUri = (res && res.uri) || '';
+          locationLabel = `Documents/PesoPulse/${altName}`;
+          savedOk = true;
+        } catch (_) {}
+      }
+
+      // Attempt 3: App-private Data directory fallback + prompt Save / Share
+      if (!savedOk) {
+        try {
+          savedDir = 'DATA';
+          const res = await fsPlugin.writeFile({
+            path: altName,
+            data: jsonStr,
+            directory: 'DATA',
+            encoding: 'utf8',
+            recursive: true
+          });
+          savedName = altName;
+          savedUri = (res && res.uri) || '';
+          locationLabel = `App storage (tap Save / Share below to store in Downloads or Drive)`;
+          savedOk = true;
+        } catch (_) {}
+      }
+
+      lastExportedBackup = { json: jsonStr, fileName: savedName, locationLabel, uri: savedUri, savedDir };
+      if (savedOk) {
+        openBackupExportSheet(true);
+      } else {
+        openBackupExportSheet(false);
+        showToast('Could not write file — use Copy JSON below');
+      }
+      return;
+    }
+
+    // Browser / Windows Electron fallback: standard download to Downloads folder
+    try {
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = baseName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      lastExportedBackup = { json: jsonStr, fileName: baseName, locationLabel: `Downloads/${baseName}`, uri: '' };
+      showToast(`Saved ${baseName} to Downloads`);
+    } catch (_) {
+      lastExportedBackup = { json: jsonStr, fileName: baseName, locationLabel: 'Use Copy JSON below', uri: '' };
+      openBackupExportSheet(false);
+    }
+  };
+
+  function openBackupExportSheet(fileSaved) {
+    const hasShare = !!((window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share) || navigator.share);
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title">${fileSaved ? 'Backup Saved to Phone' : 'Backup JSON Ready'}</div>
+        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
+      <div class="desc-box" style="word-break:break-word">
+        ${fileSaved
+          ? `<strong>Saved at:</strong><br/>${escHtml(lastExportedBackup.locationLabel)}<br/><br/>Open your phone's <strong>Files</strong> app → <strong>Documents</strong> → <strong>PesoPulse</strong> to view or move it.`
+          : `Automatic file writing was blocked on this device. Use <strong>Save / Share</strong> or <strong>Copy JSON</strong> below to keep a copy.`}
+      </div>
+      <div class="btn-row" style="margin-bottom:8px">
+        ${hasShare ? `<button class="btn btn-primary btn-full" onclick="shareLastBackup()">${ICONS.upload} Save / Share</button>` : ''}
+        <button class="btn ${hasShare ? 'btn-secondary' : 'btn-primary'} btn-full" onclick="copyLastBackup()">Copy JSON</button>
+      </div>
+      <button class="btn btn-secondary btn-sm btn-full" onclick="toggleBackupPreview()">View JSON Text</button>
+      <textarea id="backup-json-preview" readonly style="display:none;width:100%;height:140px;margin-top:8px;padding:10px;border-radius:10px;background:var(--bg-input);border:1px solid var(--border);color:var(--text-primary);font-size:11px;font-family:monospace;resize:none">${escHtml(lastExportedBackup.json)}</textarea>
+    `);
+  }
+
+  window.toggleBackupPreview = () => {
+    const el = document.getElementById('backup-json-preview');
+    if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
+  };
+
+  window.shareLastBackup = async () => {
+    const capPlugins = window.Capacitor && window.Capacitor.Plugins;
+    const fsPlugin = capPlugins && capPlugins.Filesystem;
+    const sharePlugin = capPlugins && capPlugins.Share;
+    try {
+      if (sharePlugin && fsPlugin) {
+        // Write copy to CACHE so Capacitor's default FileProvider shares reliably on all Android versions
+        const cacheRes = await fsPlugin.writeFile({
+          path: lastExportedBackup.fileName || `pesopulse-backup-${state.todayDate}.json`,
+          data: lastExportedBackup.json,
+          directory: 'CACHE',
+          encoding: 'utf8',
+          recursive: true
+        });
+        await sharePlugin.share({
+          title: 'PesoPulse Backup',
+          text: `PesoPulse backup (${state.todayDate})`,
+          url: cacheRes.uri,
+          dialogTitle: 'Save or share backup JSON'
+        });
+        return;
+      }
+      if (navigator.share) {
+        await navigator.share({
+          title: 'PesoPulse Backup',
+          text: lastExportedBackup.json
+        });
+      }
+    } catch (err) {
+      if (err && String(err.message || err).toLowerCase().includes('cancel')) return;
+      showToast('Share unavailable — try Copy JSON');
+    }
+  };
+
+  window.copyLastBackup = async () => {
+    const text = lastExportedBackup.json || JSON.stringify(state, null, 2);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        showToast('Backup JSON copied');
+        return;
+      }
+    } catch (_) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Backup JSON copied');
+    } catch (_) {
+      showToast('Copy failed — tap View JSON to select manually');
+    }
+  };
+
+  window.openPasteImportModal = () => {
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title">Restore from Pasted JSON</div>
+        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
+      <div class="field">
+        <label>Paste your backup JSON text below</label>
+        <textarea id="paste-json-input" class="input" style="height:170px;font-family:monospace;font-size:11.5px;resize:none" placeholder='{"schemaVersion": 3, ...}'></textarea>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="submitPasteImport()">Restore Backup</button>
+    `);
+  };
+
+  window.submitPasteImport = () => {
+    const raw = (document.getElementById('paste-json-input')?.value || '').trim();
+    if (!raw) { showToast('Paste backup JSON first'); return; }
+    try {
+      applyRestoredJsonString(raw);
+    } catch (_) {
+      showToast('Invalid backup JSON text');
+    }
   };
 
   window.importBackupJSON = (e) => {
@@ -4379,17 +4927,7 @@
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const parsed = migrateState(JSON.parse(reader.result));
-        if (!parsed) throw new Error('Invalid');
-        parsed.setupCompleted = true;
-        state = parsed;
-        selectedDate = state.todayDate;
-        gridCycleAnchorDate = state.todayDate;
-        saveState();
-        applyTheme();
-        shouldAnimateMeters = true;
-        showToast('Backup restored safely');
-        renderAll();
+        applyRestoredJsonString(reader.result);
       } catch (_) {
         showToast('Invalid backup JSON file');
       }
