@@ -730,11 +730,11 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 10px;
-    border-radius: 11px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    margin-bottom: 7px;
+    padding: 6px 2px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
   }
   .wgroup-left { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: var(--text-primary); }
   .wgroup-left svg { color: var(--text-muted); transition: transform 0.16s; }
@@ -1124,6 +1124,79 @@
   .color-swatch { width: 26px; height: 26px; border-radius: 8px; border: 2px solid transparent; }
   .color-swatch.active { border-color: var(--text-primary); transform: scale(1.08); }
   .date-filter-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+
+  /* Borderless collapsible wallet group header (no chunky card) */
+  .wgroup { margin-bottom: 12px; }
+  .wgroup-hdr {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 2px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .wgroup-hdr.collapsed { margin-bottom: 0; border-bottom-color: transparent; }
+
+  /* Settings drill-down sub-interface */
+  .settings-sub {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-primary);
+    z-index: 65;
+    display: none;
+    flex-direction: column;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .settings-sub.open { display: flex; }
+  .settings-sub-body { flex: 1; overflow-y: auto; padding: 12px 14px 28px 14px; }
+
+  /* Shared Numeric Calculator Overlay */
+  .calc-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    z-index: 120;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .calc-overlay.open { display: flex; }
+  .calc-sheet {
+    width: 100%;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-strong);
+    border-radius: 20px 20px 0 0;
+    padding: 14px 14px calc(18px + env(safe-area-inset-bottom, 0px)) 14px;
+  }
+  .calc-display {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    text-align: right;
+  }
+  .calc-expr { font-size: 11px; color: var(--text-muted); min-height: 15px; }
+  .calc-val { font-size: 26px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.02em; }
+  .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+  .calc-key {
+    height: 46px;
+    border-radius: 11px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: grid;
+    place-items: center;
+  }
+  .calc-key:active { transform: scale(0.96); }
+  .calc-key.op { color: var(--accent-text); background: var(--accent-dim); border-color: rgba(16,185,129,0.28); }
+  .calc-key.eq { background: var(--accent); color: #050505; }
+
 </style>
 </head>
 <body>
@@ -1156,6 +1229,8 @@
     <button class="toast-undo" id="toast-undo-btn" style="display:none" onclick="performUndo()">Undo</button>
   </div>
 
+  <div class="settings-sub" id="settings-sub"></div>
+  <div class="calc-overlay" id="calc-overlay" onclick="closeCalcModal()"><div class="calc-sheet" id="calc-sheet" onclick="event.stopPropagation()"></div></div>
   <div class="setup-overlay" id="setup-overlay"></div>
 </div>
 
@@ -1163,9 +1238,9 @@
 (() => {
   'use strict';
 
-  const SCHEMA_VERSION = 4;
-  const APP_VERSION = '2.0.0';
-  const APP_VERSION_CODE = 4;
+  const SCHEMA_VERSION = 5;
+  const APP_VERSION = '2.1.0';
+  const APP_VERSION_CODE = 5;
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
   // Keep original storage keys so existing user data upgrades with zero loss!
@@ -1458,6 +1533,10 @@
       budgetStartDate: today,
       includePastCycleDays: false,
       enabledPastDays: {},
+      waivedPastDays: {},
+      deletedLiabilities: [],
+      changeHistory: [],
+      monthlyBudgets: {},
       flexBuffer: 0,
       borrowedAvailable: 0,
       collapsedWalletGroups: {},
@@ -1506,6 +1585,10 @@
       budgetStartDate: d3 >= cycStart ? d3 : cycStart,
       includePastCycleDays: false,
       enabledPastDays: {},
+      waivedPastDays: {},
+      deletedLiabilities: [],
+      changeHistory: [],
+      monthlyBudgets: {},
       flexBuffer: 145000,
       borrowedAvailable: 0,
       collapsedWalletGroups: {},
@@ -1578,6 +1661,10 @@
     merged.budgetStartDate = raw.budgetStartDate || raw.todayDate || base.todayDate;
     merged.includePastCycleDays = typeof raw.includePastCycleDays === 'boolean' ? raw.includePastCycleDays : false;
     merged.enabledPastDays = raw.enabledPastDays && typeof raw.enabledPastDays === 'object' ? raw.enabledPastDays : {};
+    merged.waivedPastDays = raw.waivedPastDays && typeof raw.waivedPastDays === 'object' ? raw.waivedPastDays : {};
+    merged.deletedLiabilities = Array.isArray(raw.deletedLiabilities) ? raw.deletedLiabilities : [];
+    merged.changeHistory = Array.isArray(raw.changeHistory) ? raw.changeHistory : [];
+    merged.monthlyBudgets = raw.monthlyBudgets && typeof raw.monthlyBudgets === 'object' ? raw.monthlyBudgets : {};
     merged.collapsedWalletGroups = raw.collapsedWalletGroups && typeof raw.collapsedWalletGroups === 'object' ? raw.collapsedWalletGroups : {};
     merged.savingsItems = Array.isArray(raw.savingsItems) ? raw.savingsItems : [];
     merged.unallocFilters = Object.assign({}, base.unallocFilters, raw.unallocFilters || {});
@@ -1625,8 +1712,9 @@
   let budgetViewMode = 'daily'; // daily | weekly | cycle
   let selectedDate = null;
   let gridCatFilter = 'all';
+  let gridViewMode = 'cycle';
   let gridCycleAnchorDate = null;
-  let pendingSubTab = 'pending';
+  let pendingSubTab = 'borrowed';
   let unallocMenuOpen = false;
   let splitMenuOpen = false;
   let walletTxFilterDate = ''; // '' = all dates grouped by date
@@ -1713,8 +1801,9 @@
   }
 
   /* ================= SWIPE-OUT-ABLE TOAST / UNDO ================= */
-  function pushUndo(msg) {
+  function pushUndo(msg, section = 'General') {
     undoSnapshot = JSON.stringify(state);
+    recordHistory(section, msg);
     showToast(msg, true);
   }
 
@@ -2030,6 +2119,7 @@
     for (const d of win.dates) {
       if (d >= state.todayDate) continue;
       if (!isDateBudgetActive(d, win)) continue;
+      if (state.waivedPastDays && state.waivedPastDays[d]) continue;
       let totalRem = 0;
       const breakdown = [];
       for (const sc of schedules) {
@@ -2043,6 +2133,24 @@
     }
     return list.reverse();
   }
+
+
+  function recordHistory(section, summary, meta = {}) {
+    if (!state) return;
+    if (!Array.isArray(state.changeHistory)) state.changeHistory = [];
+    state.changeHistory.unshift({
+      id: uid('h'),
+      section,
+      summary,
+      date: state.todayDate || phtTodayISO(),
+      at: Date.now(),
+      meta
+    });
+    if (state.changeHistory.length > 160) state.changeHistory.length = 160;
+  }
+
+  function getMonthKey(iso) { return String(iso || phtTodayISO()).slice(0, 7); }
+  function isMonthlyScopeActive() { return state.cycleType !== 'monthly'; }
 
   /* ================= SAVINGS & BORROWED SYNC HELPERS ================= */
   function getSavingsForWallet(walletId) {
@@ -2109,6 +2217,7 @@
     document.getElementById('fab-add').style.display = (activeTab === 'budget' || activeTab === 'grid') ? 'grid' : 'none';
   }
 
+const TAB_GRAPH_NAMES = { budget: 'Budget Donut', grid: 'Budget Grid', pending: 'Borrowed & Pending', wallets: 'Wallet Allocation', settings: 'Preferences & History' };
   window.setTab = (tab) => {
     if (activeTab === tab) return;
     activeTab = tab;
@@ -2125,6 +2234,7 @@
     }
     const scroll = document.getElementById('main-content');
     if (scroll) scroll.scrollTop = 0;
+    showToast(TAB_GRAPH_NAMES[tab] || tab, false);
   };
 
   function renderActiveTab() {
@@ -2147,7 +2257,8 @@
     else if (tab === 'wallets') renderWalletsTab(container);
     else if (tab === 'settings') renderSettingsTab(container);
 
-    if (animateMetersNext && tab === 'budget') {
+    if (tab === 'budget') {
+      const shouldAnimBars = animateMetersNext;
       animateMetersNext = false;
       requestAnimationFrame(() => {
         container.querySelectorAll('.donut-seg[data-dash]').forEach(el => {
@@ -2155,10 +2266,12 @@
           el.setAttribute('stroke-dasharray', el.dataset.dash);
           el.setAttribute('stroke-dashoffset', el.dataset.offset);
         });
-        container.querySelectorAll('.bar-fill[data-w]').forEach(el => {
-          el.classList.add('anim');
-          el.style.width = el.dataset.w;
-        });
+        if (shouldAnimBars) {
+          container.querySelectorAll('.bar-fill[data-w]').forEach(el => {
+            el.classList.add('anim');
+            el.style.width = el.dataset.w;
+          });
+        }
       });
     }
   }
@@ -2418,11 +2531,11 @@
     const gap = slices.length > 1 ? 2.2 : 0;
     const donutSegmentsHtml = slices.map(sl => {
       const rawLen = (sl.value / denom) * C;
-      const drawLen = Math.max(0, rawLen - (rawLen > gap ? gap : 0));
+      const drawLen = rawLen;
       const dash = `${drawLen.toFixed(2)} ${(C - drawLen).toFixed(2)}`;
       const offset = (-cursor).toFixed(2);
       cursor += rawLen;
-      const initDash = animateMetersNext ? `0 ${C.toFixed(2)}` : dash;
+      const initDash = `0 ${C.toFixed(2)}`;
       return `<circle class="donut-seg" cx="61" cy="61" r="${R}" stroke="${sl.color}" stroke-dasharray="${initDash}" stroke-dashoffset="${offset}" data-dash="${dash}" data-offset="${offset}" />`;
     }).join('');
 
@@ -2539,40 +2652,7 @@
     const cardDateLbl = budgetViewMode === 'daily' ? fmtDateFull(selectedDate) : (budgetViewMode === 'weekly' ? weekWin.label : win.label);
     const sumTitle = budgetViewMode === 'daily' ? "Day's Summary" : (budgetViewMode === 'weekly' ? 'Week Summary' : 'Cycle Summary');
 
-    // Weekly Budget Section & Bar Graph Card on main dashboard
-    const weeklyDashHtml = (budgetViewMode === 'daily' || budgetViewMode === 'weekly') ? `
-      <div class="weekly-dashboard-sec">
-        ${budgetViewMode === 'daily' ? `
-          <div class="budget-sec-header">
-            <span class="sec-label">Weekly Budgets · ${escHtml(weekWin.label)}</span>
-          </div>
-          <div class="weekly-cats-grid">
-            ${weeklyMetrics.map(wm => {
-              const fullRef = Math.max(wm.weekLimit, wm.weekSpent, 1);
-              const pct = Math.max(0, Math.min(100, (wm.weekRemaining / fullRef) * 100));
-              const isOver = wm.weekOverspend > 0;
-              return `
-                <div class="cat-card" onclick="openCategoryWeekSheet('${wm.cat.id}')">
-                  <div class="cat-top" style="margin-bottom:5px">
-                    <div class="cat-id-row">
-                      <div class="cat-icon-box" style="width:22px;height:22px;color:${wm.cat.color}">${ICONS[wm.cat.icon] || ICONS.dots}</div>
-                      <div class="cat-name" style="font-size:12px">${escHtml(wm.cat.name)}</div>
-                    </div>
-                  </div>
-                  <div class="cat-nums" style="margin-bottom:5px">
-                    <span class="cat-rem ${isOver ? 'over' : ''}" style="font-size:12.5px">${fmt(isOver ? -wm.weekOverspend : wm.weekRemaining, true)}</span>
-                    <span class="cat-limit">/ ${fmt(wm.weekLimit, true)}</span>
-                  </div>
-                  <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%;background:${isOver ? 'var(--danger)' : wm.cat.color}"></div></div>
-                  ${wm.weekBorrowedSpent > 0 ? `<div class="cat-foot-tags"><span class="mini-tag borrowed">Borrowed</span></div>` : ''}
-                </div>
-              `;
-            }).join('')}
-          </div>
-        ` : ''}
-        ${renderWeeklyBarGraphCard(weekWin, dailySchedules)}
-      </div>
-    ` : '';
+    const weeklyDashHtml = '';
 
     container.innerHTML = `
       <div class="date-nav-wrap">
@@ -2617,6 +2697,10 @@
                   <button type="button" class="pop-item ${budgetViewMode === 'cycle' ? 'active' : ''}" onclick="setBudgetViewMode('cycle')">
                     <span>Cycle / Monthly</span>${budgetViewMode === 'cycle' ? ICONS.check : ''}
                   </button>
+                  ${isMonthlyScopeActive() ? `
+                  <button type="button" class="pop-item ${budgetViewMode === 'monthly' ? 'active' : ''}" onclick="setBudgetViewMode('monthly')">
+                    <span>Monthly</span>${budgetViewMode === 'monthly' ? ICONS.check : ''}
+                  </button>` : ''}
                 </div>
               ` : ''}
             </div>
@@ -2812,9 +2896,14 @@
         <button class="icon-btn" onclick="stepGridCycle(-1)">${ICONS.chevLeft}</button>
         <div class="date-center-btn" style="cursor:default">
           <div class="date-center-main">${escHtml(win.label)}</div>
-          <div class="date-center-sub">${win.dates.length}-day ${state.cycleType} grid · Hold day to adjust/lock</div>
+          <div class="date-center-sub">${win.dates.length}-day ${state.cycleType} grid · Tap day to adjust/lock</div>
         </div>
         <button class="icon-btn" onclick="stepGridCycle(1)">${ICONS.chevRight}</button>
+      </div>
+      <div class="seg-tabs three" style="margin-bottom:8px">
+        <button class="seg-tab ${gridViewMode === 'weekly' ? 'active' : ''}" onclick="setGridViewMode('weekly')">Weekly</button>
+        <button class="seg-tab ${gridViewMode === 'cycle' ? 'active' : ''}" onclick="setGridViewMode('cycle')">Per Cycle</button>
+        <button class="seg-tab ${gridViewMode === 'monthly' ? 'active' : ''}" onclick="setGridViewMode('monthly')">Monthly</button>
       </div>
       <div class="chip-strip">${chipsHtml}</div>
       <div class="grid-calendar" id="grid-calendar">${tilesHtml}</div>
@@ -2826,24 +2915,10 @@
       const d = tile.dataset.gridDate;
       const cId = tile.dataset.gridCat || null;
 
-      tile.addEventListener('pointerdown', (e) => {
-        longPressed = false; startX = e.clientX; startY = e.clientY;
-        pressTimer = setTimeout(() => {
-          longPressed = true;
-          try { navigator.vibrate?.(25); } catch (_) {}
-          if (cId) openAdjustDayLimitModal(cId, d);
-          else openGridLongPressPicker(d);
-        }, 420);
+      tile.addEventListener('click', () => {
+        if (cId) openAdjustDayLimitModal(cId, d);
+        else openGridLongPressPicker(d);
       });
-      tile.addEventListener('pointermove', (e) => {
-        if (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10) clearTimeout(pressTimer);
-      });
-      tile.addEventListener('pointerup', () => {
-        clearTimeout(pressTimer);
-        if (!longPressed) openGridDaySummary(d);
-      });
-      tile.addEventListener('pointercancel', () => clearTimeout(pressTimer));
-      tile.addEventListener('contextmenu', (e) => e.preventDefault());
     });
   }
 
@@ -2880,6 +2955,7 @@
   }
 
   window.setGridFilter = (id) => { gridCatFilter = id; renderTabInto('grid', document.getElementById('pane-grid')); };
+  window.setGridViewMode = (m) => { gridViewMode = m; renderTabInto('grid', document.getElementById('pane-grid')); };
   window.stepGridCycle = (dir) => {
     const win = getCycleWindowForDate(gridCycleAnchorDate, state.cycleType, state.cycleStartDate);
     gridCycleAnchorDate = shiftCycleWindow(win, state.cycleType, state.cycleStartDate, dir).start;
@@ -3041,6 +3117,21 @@
               <button class="btn btn-secondary btn-sm" onclick="openDeleteLiabilityModal('${b.id}')">${ICONS.trash}</button>
             </div>
           `).join('')}</div>
+        ` : ''}
+        ${(state.deletedLiabilities && state.deletedLiabilities.length > 0) ? `
+          <div class="sec-label" style="margin:14px 2px 6px">Deleted Records (${state.deletedLiabilities.length})</div>
+          <div class="card">${state.deletedLiabilities.map(entry => {
+            const b = entry.record || entry;
+            return `
+            <div class="list-row">
+              <div>
+                <div style="font-size:12.5px;color:var(--text-primary);font-weight:700">${escHtml(b.lender)}</div>
+                <div style="font-size:10.5px;color:var(--text-muted)">${fmt(b.remaining || b.amount)} · ${entry.revertedBalance ? 'Balance was reverted' : 'Record only'}</div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="restoreDeletedLiability('${entry.id}')">Restore</button>
+            </div>
+          `;
+          }).join('')}</div>
         ` : ''}
       `;
     }
@@ -3531,7 +3622,7 @@
         </div>
       </div>
 
-      <div class="sec-label" style="margin:12px 2px 7px">Dark Mode</div>
+      <div class="sec-label" style="margin:12px 2px 7px">Preferences</div>
       <div class="card">
         <div class="list-row" style="padding-top:0">
           <div>
@@ -3606,6 +3697,17 @@
         <div class="field" style="margin-bottom:0">
           <label>GitHub Token (only needed if repo is Private)</label>
           <input class="input" type="password" style="padding:7px 10px;font-size:12px" value="${escHtml(savedTok)}" onchange="saveUpdateToken(this.value)" placeholder="github_pat_..." />
+        </div>
+      </div>
+
+      <div class="sec-label" style="margin:14px 2px 7px">History</div>
+      <div class="card">
+        <div class="list-row" style="cursor:pointer" onclick="openSettingsSubView('history')">
+          <div>
+            <div style="font-size:13px;font-weight:700">Change History</div>
+            <div style="font-size:11px;color:var(--text-muted)">${(state.changeHistory || []).length} recorded edits · View & modify</div>
+          </div>
+          <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
         </div>
       </div>
 
@@ -3763,6 +3865,75 @@
   };
 
 
+
+  window.closeSettingsSubView = () => {
+    document.getElementById('settings-sub')?.classList.remove('open');
+  };
+  window.openSettingsSubView = (view) => {
+    const sub = document.getElementById('settings-sub');
+    if (!sub) return;
+    if (view === 'history') {
+      const hist = state.changeHistory || [];
+      const grouped = new Map();
+      for (const h of hist) {
+        const k = h.date || state.todayDate;
+        if (!grouped.has(k)) grouped.set(k, []);
+        grouped.get(k).push(h);
+      }
+      const blocks = Array.from(grouped.entries()).map(([d, items]) => `
+        <div class="tx-date-group">
+          <div class="tx-date-hdr"><span>${fmtDateFull(d)}</span><span>${items.length}</span></div>
+          <div class="card" style="margin-bottom:8px">
+            ${items.map(it => `
+              <div class="list-row">
+                <div style="min-width:0;flex:1">
+                  <div style="font-size:12.5px;font-weight:700">${escHtml(it.summary)}</div>
+                  <div style="font-size:10.5px;color:var(--text-muted)">${escHtml(it.section || 'General')}</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="editHistoryEntry('${it.id}')">${ICONS.edit}</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteHistoryEntry('${it.id}')">${ICONS.trash}</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      sub.innerHTML = `
+        <div class="txf-top">
+          <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
+          <div class="txf-title">Change History</div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearChangeHistory()">Clear</button>
+        </div>
+        <div class="settings-sub-body">
+          ${blocks || '<div class="empty-box">No recorded changes yet.</div>'}
+        </div>
+      `;
+      sub.classList.add('open');
+    }
+  };
+  window.editHistoryEntry = (id) => {
+    const h = (state.changeHistory || []).find(x => x.id === id); if (!h) return;
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div class="sheet-title">Edit History Note</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
+      <div class="field"><label>Summary</label><input class="input" id="hist-edit-txt" value="${escHtml(h.summary)}" /></div>
+      <button class="btn btn-primary btn-full" onclick="saveHistoryEntry('${id}')">Save</button>
+    `);
+  };
+  window.saveHistoryEntry = (id) => {
+    const h = (state.changeHistory || []).find(x => x.id === id); if (!h) return;
+    const val = (document.getElementById('hist-edit-txt')?.value || '').trim();
+    if (val) h.summary = val;
+    saveState(['settings']); closeSheet(); openSettingsSubView('history');
+  };
+  window.deleteHistoryEntry = (id) => {
+    state.changeHistory = (state.changeHistory || []).filter(x => x.id !== id);
+    saveState(['settings']); openSettingsSubView('history');
+  };
+  window.clearChangeHistory = () => {
+    state.changeHistory = [];
+    saveState(['settings']); openSettingsSubView('history');
+  };
+
   /* ================= SHEETS & POPOVERS ================= */
   function openSheet(html) {
     const ov = document.getElementById('sheet-overlay');
@@ -3855,7 +4026,10 @@
               <div style="font-size:13px;font-weight:700">${fmtDateFull(u.date)}</div>
               <div style="font-size:11px;color:var(--text-muted)">${fmt(u.totalRem)} unused · Tap to open day</div>
             </div>
-            <button class="btn btn-primary btn-sm" onclick="bankDayUnused('${u.date}')">${ICONS.bank} Bank</button>
+            <div style="display:flex;gap:5px">
+              <button class="btn btn-primary btn-sm" onclick="bankDayUnused('${u.date}')">${ICONS.bank} Bank</button>
+              <button class="btn btn-secondary btn-sm" onclick="waiveDayUnused('${u.date}')">Waive</button>
+            </div>
           </div>
         `).join('')}
       </div>
@@ -3871,6 +4045,17 @@
     saveState(); animateMetersNext = true; renderActiveTab();
     if (getUnmanagedPastDays().length > 0) openUnmanagedModal(); else closeSheet();
   };
+
+  window.waiveDayUnused = (dateIso) => {
+    const item = getUnmanagedPastDays().find(u => u.date === dateIso);
+    if (!item) return;
+    pushUndo(`Waived ${fmt(item.totalRem)} unused on ${fmtDateShort(dateIso)}`, 'Budgets');
+    if (!state.waivedPastDays) state.waivedPastDays = {};
+    state.waivedPastDays[dateIso] = true;
+    saveState(); animateMetersNext = true; renderActiveTab();
+    if (getUnmanagedPastDays().length > 0) openUnmanagedModal(); else closeSheet();
+  };
+
   window.bankAllUnmanaged = () => {
     const list = getUnmanagedPastDays(); if (!list.length) return;
     let total = 0; pushUndo('Banked all unmanaged unused budgets');
@@ -3903,7 +4088,7 @@
       ${info.clawSources.length > 0 ? `<div style="font-size:11px;color:var(--danger);margin:-4px 2px 10px">Deducted from: ${info.clawSources.map(s => `${fmtDateShort(s.fromDate)} (-${fmt(s.amount)})`).join(', ')}</div>` : ''}
       <div class="btn-row">
         <button class="btn btn-primary btn-full" onclick="openTxModal({ mode: 'category-spend', categoryId: '${cat.id}' })">${ICONS.plusSm} Spend</button>
-        <button class="btn btn-secondary btn-full" ${info.remaining <= 0 ? 'disabled style="opacity:0.4"' : ''} onclick="openSiphonModal('${cat.id}')">${ICONS.swap} Siphon</button>
+        <button class="btn btn-secondary btn-full" onclick="openSiphonModal('${cat.id}')">${ICONS.swap} ${info.remaining <= 0 ? 'Pull Funds' : 'Siphon'}</button>
         <button class="btn btn-secondary btn-full" ${info.remaining <= 0 ? 'disabled style="opacity:0.4"' : ''} onclick="bankSingleCategoryDay('${cat.id}')">${ICONS.bank} Bank</button>
       </div>
       <div class="btn-row" style="margin-bottom:14px">
@@ -4111,20 +4296,51 @@
   };
 
   /* --- Siphon & Clawback Popup --- */
-  window.openSiphonModal = (fromCatId) => {
-    const fromCat = state.categories.find(c => c.id === fromCatId);
-    const others = getSortedCategories(isCatInDaily).filter(c => c.id !== fromCatId);
+  window.openSiphonModal = (catId) => {
+    const targetCat = state.categories.find(c => c.id === catId);
+    const others = getSortedCategories(isCatInDaily).filter(c => c.id !== catId);
     const win = getCycleWindowForDate(selectedDate, state.cycleType, state.cycleStartDate);
-    const avail = computeCategoryCycleSchedule(fromCat, win).days[selectedDate]?.remaining || 0;
-    if (others.length === 0 || avail <= 0) return;
+    const avail = computeCategoryCycleSchedule(targetCat, win).days[selectedDate]?.remaining || 0;
+    if (others.length === 0) return;
+    if (avail <= 0) {
+      const donors = others.filter(c => (computeCategoryCycleSchedule(c, win).days[selectedDate]?.remaining || 0) > 0);
+      if (donors.length === 0) { showToast('No other category has remaining funds today'); return; }
+      const dOpts = donors.map(c => {
+        const rem = computeCategoryCycleSchedule(c, win).days[selectedDate]?.remaining || 0;
+        return { value: c.id, label: `${c.name} (${fmt(rem, true)})` };
+      });
+      const firstRem = computeCategoryCycleSchedule(donors[0], win).days[selectedDate]?.remaining || 0;
+      openSheet(`
+        <div class="sheet-handle"></div>
+        <div class="sheet-head"><div class="sheet-title">Pull Into ${escHtml(targetCat.name)}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px">${escHtml(targetCat.name)} has 0 left today. Pull funds from another available category.</div>
+        <div class="field"><label>Pull From Category</label>${renderInlineSelect('siphon-from', dOpts, donors[0].id)}</div>
+        <div class="field"><label>Amount (${curSym()})</label><input class="input" id="siphon-amt" type="number" step="0.01" value="${centsToInput(firstRem)}" /></div>
+        <button class="btn btn-primary btn-full" onclick="executePullSiphon('${catId}')">Pull Funds</button>
+      `);
+      return;
+    }
     openSheet(`
       <div class="sheet-handle"></div>
-      <div class="sheet-head"><div class="sheet-title">Siphon from ${escHtml(fromCat.name)}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
+      <div class="sheet-head"><div class="sheet-title">Siphon from ${escHtml(targetCat.name)}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
       <div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px">Available today: <strong>${fmt(avail)}</strong>. Zero-sum transfer between cycle pools.</div>
       <div class="field"><label>Transfer To Category</label>${renderInlineSelect('siphon-to', others.map(c => ({ value: c.id, label: c.name })), others[0].id)}</div>
       <div class="field"><label>Amount (${curSym()})</label><input class="input" id="siphon-amt" type="number" step="0.01" value="${centsToInput(avail)}" /></div>
-      <button class="btn btn-primary btn-full" onclick="executeSiphon('${fromCatId}', ${avail})">Siphon Funds</button>
+      <button class="btn btn-primary btn-full" onclick="executeSiphon('${catId}', ${avail})">Siphon Funds</button>
     `);
+  };
+  window.executePullSiphon = (toCatId) => {
+    const fromCatId = document.getElementById('siphon-from')?.value;
+    const fromCat = state.categories.find(c => c.id === fromCatId);
+    const toCat = state.categories.find(c => c.id === toCatId);
+    const win = getCycleWindowForDate(selectedDate, state.cycleType, state.cycleStartDate);
+    const maxAvail = computeCategoryCycleSchedule(fromCat, win).days[selectedDate]?.remaining || 0;
+    const amt = Math.min(maxAvail, toCents(document.getElementById('siphon-amt')?.value));
+    if (!fromCat || !toCat || amt <= 0) return;
+    pushUndo(`Pulled ${fmt(amt)} from ${fromCat.name} → ${toCat.name}`, 'Budgets');
+    fromCat.siphons[selectedDate] = (fromCat.siphons[selectedDate] || 0) - amt;
+    toCat.siphons[selectedDate] = (toCat.siphons[selectedDate] || 0) + amt;
+    saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
   };
   window.executeSiphon = (fromCatId, maxAvail) => {
     const toCatId = document.getElementById('siphon-to').value;
@@ -5010,8 +5226,37 @@
         state.borrowedAvailable = Math.max(0, state.borrowedAvailable - Math.min(state.borrowedAvailable, b.remaining));
       }
     }
+    if (!Array.isArray(state.deletedLiabilities)) state.deletedLiabilities = [];
+    state.deletedLiabilities.unshift({
+      id: uid('dl'),
+      deletedAt: state.todayDate,
+      revertedBalance: !!revertBalance,
+      record: JSON.parse(JSON.stringify(b))
+    });
+    if (state.deletedLiabilities.length > 40) state.deletedLiabilities.length = 40;
     state.borrowedItems = state.borrowedItems.filter(x => x.id !== id);
     saveState(); closeSheet(); renderActiveTab();
+  };
+
+
+  window.restoreDeletedLiability = (entryId) => {
+    const idx = (state.deletedLiabilities || []).findIndex(e => e.id === entryId);
+    if (idx < 0) return;
+    const entry = state.deletedLiabilities[idx];
+    const b = entry.record;
+    if (!b) return;
+    pushUndo(`Restored liability ${b.lender}`, 'Borrowed');
+    if (entry.revertedBalance && !b.settled) {
+      if (b.synced && b.walletId) {
+        const hw = state.wallets.find(w => w.id === b.walletId);
+        if (hw) hw.balance += Math.max(0, b.unspent || 0);
+      } else {
+        state.borrowedAvailable += Math.min(b.remaining || b.amount || 0, b.remaining || b.amount || 0);
+      }
+    }
+    state.borrowedItems.unshift(b);
+    state.deletedLiabilities.splice(idx, 1);
+    saveState(); renderActiveTab();
   };
 
   window.openRepayModal = (id) => {
@@ -5092,6 +5337,11 @@
       <div class="sheet-handle"></div>
       <div class="sheet-head"><div class="sheet-title">${c ? 'Edit Budget Category' : 'Add Budget Category'}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
       <div class="field"><label>Category Name</label><input class="input" id="ce-name" value="${c ? escHtml(c.name) : ''}" placeholder="e.g. Groceries, Gaming" /></div>
+      <div class="cat-preset-grid" style="margin-bottom:10px">
+        ${['Groceries','Bills','Internet','Rent','Dining Out','Commute','Gym','Medicine','Pets','Gifts'].map(sug => `
+          <button type="button" class="preset-chip" onclick="document.getElementById('ce-name').value='${sug}'">${sug}</button>
+        `).join('')}
+      </div>
       <div class="field-grid">
         <div class="field"><label>Cycle Budget (${curSym()})</label><input class="input" id="ce-budget" type="number" step="0.01" value="${c ? centsToInput(c.cycleBudget) : '1500'}" /></div>
         <div class="field"><label>Icon</label>${renderInlineSelect('ce-icon', iconOpts, c ? c.icon : 'dots')}</div>
@@ -5272,6 +5522,20 @@
   };
 
   /* ================= FIRST-TIME SETUP WIZARD (Budd + 16 Category Presets!) ================= */
+  window.importSetupBackupJSON = (e) => {
+    const file = e.target.files?.[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = migrateState(JSON.parse(reader.result));
+        if (!parsed) throw new Error('Invalid');
+        parsed.setupCompleted = true; state = parsed;
+        selectedDate = state.todayDate; gridCycleAnchorDate = state.todayDate;
+        saveState(); applyTheme(); closeSetupWizard(); showToast('Backup imported'); renderActiveTab();
+      } catch (_) { showToast('Invalid backup JSON file'); }
+    };
+    reader.readAsText(file); e.target.value = '';
+  };
   window.openSetupWizard = (force = false) => {
     setupStep = 0;
     setupDraft = JSON.parse(JSON.stringify(force ? state : createEmptyState()));
@@ -5304,6 +5568,12 @@
         <div class="setup-brand-tag">Budd · Your budget buddy</div>
         <div class="setup-h1">Meet Budd</div>
         <div class="setup-p">Your calm, fast budget buddy that resets automatically at 12:00 AM Philippine Time. Set up your cycle, wallets, and budgets in under a minute.</div>
+        <div class="card" style="margin-bottom:10px">
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:4px">Already have a backup?</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px">Import your JSON backup now to skip setup steps.</div>
+          <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="document.getElementById('setup-import-json').click()">${ICONS.upload} Import Data & Skip Setup</button>
+          <input type="file" id="setup-import-json" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importSetupBackupJSON(event)" />
+        </div>
         <div class="card">
           <div class="list-row" style="padding-top:0"><div><div style="font-size:13px;font-weight:700">Dark Mode</div><div style="font-size:11px;color:var(--text-muted)">Neutral charcoal theme</div></div><button class="switch ${setupDraft.theme === 'dark' ? 'on' : ''}" onclick="setupSetTheme()"></button></div>
           <div class="field" style="margin:10px 0 0 0"><label>Default Currency</label>${renderInlineSelect('setup-currency', currOpts, setupDraft.currency, (v) => { setupDraft.currency = v; renderSetupWizard(); })}</div>
@@ -5419,6 +5689,103 @@
     saveState(); applyTheme(); closeSetupWizard(); shouldScrollDateStrip = true; renderActiveTab();
   };
 
+
+  function bindTabSwipe() {
+    const main = document.getElementById('main-content');
+    if (!main || main.dataset.tabSwipeBound) return;
+    main.dataset.tabSwipeBound = '1';
+    const order = ['budget', 'grid', 'pending', 'wallets', 'settings'];
+    let sx = 0, sy = 0, active = false;
+    main.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; active = true;
+    }, { passive: true });
+    main.addEventListener('touchend', (e) => {
+      if (!active || !e.changedTouches.length) return;
+      active = false;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 76 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+        const idx = order.indexOf(activeTab);
+        if (dx < 0 && idx < order.length - 1) setTab(order[idx + 1]);
+        else if (dx > 0 && idx > 0) setTab(order[idx - 1]);
+      }
+    }, { passive: true });
+  }
+
+  /* Shared Numeric Calculator Keypad for numeric inputs */
+  let calcTargetInput = null, calcExpr = '';
+  window.openCalcModal = (inp) => {
+    if (!inp) return;
+    calcTargetInput = inp;
+    calcExpr = String(inp.value || '');
+    renderCalcSheet();
+    document.getElementById('calc-overlay')?.classList.add('open');
+  };
+  window.closeCalcModal = () => {
+    document.getElementById('calc-overlay')?.classList.remove('open');
+    calcTargetInput = null;
+  };
+  function evalCalcExpr(expr) {
+    const clean = String(expr || '').replace(/[^0-9.+\-*/]/g, '');
+    if (!clean) return '0';
+    try {
+      const val = Function('"use strict";return (' + clean + ')')();
+      if (!Number.isFinite(val)) return '0';
+      return String(Math.round(val * 100) / 100);
+    } catch (_) { return clean; }
+  }
+  function renderCalcSheet() {
+    const sheet = document.getElementById('calc-sheet'); if (!sheet) return;
+    const keys = ['C','÷','×','⌫','7','8','9','-','4','5','6','+','1','2','3','=','0','.','Done',''];
+    sheet.innerHTML = `
+      <div class="calc-display">
+        <div class="calc-expr">${escHtml(calcExpr)}</div>
+        <div class="calc-val">${escHtml(evalCalcExpr(calcExpr) || '0')}</div>
+      </div>
+      <div class="calc-grid">
+        ${keys.map(k => {
+          if (!k) return '<div></div>';
+          const cls = k === '=' || k === 'Done' ? 'eq' : (['÷','×','-','+','C','⌫'].includes(k) ? 'op' : '');
+          return `<button type="button" class="calc-key ${cls}" onclick="pressCalcKey('${k}')">${k}</button>`;
+        }).join('')}
+      </div>
+    `;
+  }
+  window.pressCalcKey = (k) => {
+    if (k === 'C') calcExpr = '';
+    else if (k === '⌫') calcExpr = calcExpr.slice(0, -1);
+    else if (k === '÷') calcExpr += '/';
+    else if (k === '×') calcExpr += '*';
+    else if (k === '=') calcExpr = evalCalcExpr(calcExpr);
+    else if (k === 'Done') {
+      const res = evalCalcExpr(calcExpr);
+      if (calcTargetInput) {
+        calcTargetInput.value = res;
+        calcTargetInput.dispatchEvent(new Event('input', { bubbles: true }));
+        calcTargetInput.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      closeCalcModal();
+      return;
+    } else calcExpr += k;
+    renderCalcSheet();
+  };
+  function bindNumericCalculators() {
+    document.addEventListener('dblclick', (e) => {
+      const inp = e.target.closest('input[type="number"]');
+      if (inp) { e.preventDefault(); openCalcModal(inp); }
+    });
+    // Also allow tapping a tiny calculator trigger via long-press on numeric inputs
+    let timer = null;
+    document.addEventListener('pointerdown', (e) => {
+      const inp = e.target.closest('input[type="number"]');
+      if (!inp) return;
+      timer = setTimeout(() => { try { navigator.vibrate?.(18); } catch (_) {} openCalcModal(inp); }, 450);
+    });
+    document.addEventListener('pointerup', () => clearTimeout(timer));
+    document.addEventListener('pointercancel', () => clearTimeout(timer));
+  }
+
   /* pesopulse-mobile-runtime */
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.Capacitor) {
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
@@ -5428,6 +5795,11 @@
   });
   document.addEventListener('DOMContentLoaded', () => {
     bindToastSwipe();
+    bindTabSwipe();
+    bindNumericCalculators();
+    window.addEventListener('focus', () => { if (activeWorkspace === 'personal') syncCurrentPhtDate(true); });
+    window.addEventListener('pageshow', () => { if (activeWorkspace === 'personal') syncCurrentPhtDate(true); });
+    setInterval(() => { if (!document.hidden && activeWorkspace === 'personal') syncCurrentPhtDate(true); }, 15000);
     const capApp = window.Capacitor?.Plugins?.App;
     if (capApp?.addListener) {
       capApp.addListener('appStateChange', ({ isActive }) => {
