@@ -1,0 +1,26 @@
+{
+  "name": "pesopulse-android",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "description": "PesoPulse mobile finance & dynamic daily budget tracker (Android APK builder)",
+  "private": true,
+  "scripts": {
+    "prepare:android": "node scripts/prepare-android.mjs",
+    "cap:init": "npx cap add android",
+    "cap:assets": "npx @capacitor/assets generate --android",
+    "cap:sync": "npx cap sync android",
+    "apk:debug": "node scripts/prepare-android.mjs && npx cap sync android && node scripts/patch-gradle.mjs && cd android && gradlew assembleDebug",
+    "apk:release": "node scripts/prepare-android.mjs && npx cap sync android && node scripts/patch-gradle.mjs && cd android && gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/app": "^6.0.2",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/splash-screen": "^6.0.3",
+    "@capacitor/status-bar": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0"
+  }
+}
