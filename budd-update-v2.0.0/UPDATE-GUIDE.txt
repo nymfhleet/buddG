@@ -1,0 +1,30 @@
+Budd v2.0.0 — Your budget buddy (Update Package)
+
+How to update your GitHub repo (nymfhleet/creditvan):
+1. Extract this zip.
+2. Copy ALL files/folders from this zip (except UPDATE-GUIDE.txt and desktop/) into:
+   C:\Users\nymfh\Downloads\pesopulse-android\
+   Choose "Replace" when asked.
+   Files updated:
+   - www/index.html, www/manifest.json, www/sw.js, www/icon-192.png, www/icon-512.png
+   - assets/icon-only.png, assets/icon-foreground.png, assets/icon-background.png
+   - assets/splash.png, assets/splash-dark.png, assets/budd_splash_mark.png
+   - package.json (version 2.0.0, versionCode 4)
+   - capacitor.config.json (keeps appId com.pesopulse.app + hostname pesopulse.app, sets appName Budd, CENTER_INSIDE splash)
+   - scripts/prepare-android.mjs
+   - scripts/patch-gradle.mjs (injects BuddUpdaterPlugin.java, registers in MainActivity, adds REQUEST_INSTALL_PACKAGES + FileProvider cache path, fixes stretched splash on Android 8-16)
+   - .github/workflows/build-apk.yml (publishes Budd-v2.0.0.apk directly to Releases)
+3. Push from cmd inside pesopulse-android:
+   git pull --rebase
+   git add .
+   git commit -m "Update to Budd v2.0.0"
+   git push
+4. Wait ~2-3 minutes for GitHub Actions to finish, then grab Budd-v2.0.0.apk from Releases!
+
+Data safety note:
+- appId stays "com.pesopulse.app" and internal storage keys stay "pesopulse_v2_*", so existing data upgrades automatically to schemaVersion 4.
+- Future in-app updates via Settings -> App Updates require the SAME signing keystore across builds (configure KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD in GitHub repo Secrets once).
+- If nymfhleet/creditvan stays Private, enter a read-only GitHub Personal Access Token (Contents: Read) under Settings -> App Updates -> GitHub Token.
+
+Windows .EXE builder:
+- Copy desktop/app/pesopulse.html, desktop/build/icon.png, and desktop/build/icon.ico into your pesopulse-desktop folder, bump version in desktop package.json to 2.0.0, and run build-installer.bat.

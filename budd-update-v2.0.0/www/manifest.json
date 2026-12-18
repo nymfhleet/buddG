@@ -1,0 +1,23 @@
+{
+  "name": "Budd \u2014 Your budget buddy",
+  "short_name": "Budd",
+  "description": "Fast daily, weekly, and cycle budget buddy with synced wallets and liabilities",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
