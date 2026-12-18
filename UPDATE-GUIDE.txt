@@ -1,0 +1,15 @@
+PesoPulse v1.1.0 Update — Affected Files
+
+How to apply to your GitHub Android repo (creditvan):
+1. Extract this zip.
+2. Copy `www/index.html` and `package.json` into the root of your `pesopulse-android` repo folder (replace existing files).
+   - `package.json` bumps version to 1.1.0 (versionCode 2) so your APK updates cleanly.
+   - `.github/workflows/build-apk.yml` is also included if you haven't replaced it yet for GitHub Releases.
+3. Push to GitHub:
+   git add .
+   git commit -m "Update PesoPulse to v1.1.0"
+   git push
+4. Wait ~2-3 minutes for Actions to finish, then download `PesoPulse-v1.1.0.apk` from Releases!
+
+For Windows .EXE builder:
+- Copy `desktop/app/pesopulse.html` into `pesopulse-desktop/app/pesopulse.html`, bump version in desktop `package.json` to 1.1.0, and run `build-installer.bat`.
