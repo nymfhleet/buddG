@@ -147,7 +147,7 @@
   .main-scroll {
     flex: 1;
     position: relative;
-    overflow: hidden;
+    overflow: clip;
     touch-action: pan-y;
   }
 
@@ -166,7 +166,7 @@
     height: 100%;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 12px 12px 92px 12px;
+    padding: 12px 12px 104px 12px;
     -webkit-overflow-scrolling: touch;
   }
 
@@ -213,6 +213,28 @@
   }
   .date-center-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
 
+  .date-pull-cue {
+    width: 28px;
+    height: 3px;
+    border-radius: 99px;
+    background: var(--border-strong);
+    margin: 2px auto 0 auto;
+    opacity: 0.72;
+    transition: width 0.18s ease, opacity 0.18s ease;
+  }
+  .date-nav-wrap.strip-open .date-pull-cue { width: 38px; opacity: 0.45; }
+  .date-strip-collapse {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, margin-top 0.2s ease;
+    margin-top: 0;
+  }
+  .date-nav-wrap.strip-open .date-strip-collapse {
+    max-height: 68px;
+    opacity: 1;
+    margin-top: 8px;
+  }
   .date-strip { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 4px 2px; }
   .date-pill {
     position: relative;
@@ -598,11 +620,11 @@
   .tx-amt.borrowed { color: var(--warn); }
   .tx-amt.repay { color: var(--danger); }
 
-  /* Sticky Smooth Square Green + Button */
+  /* Sticky Smooth Square Green + Button (No Glow + Scroll Hide/Show) */
   .fab-add {
     position: absolute;
     right: 16px;
-    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
     width: 52px;
     height: 52px;
     border-radius: 15px;
@@ -610,61 +632,78 @@
     color: #050505;
     display: grid;
     place-items: center;
-    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.26);
     z-index: 30;
+    will-change: transform, opacity;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
   }
   .fab-add:active { transform: scale(0.93); }
+  .fab-add.fab-hidden {
+    transform: translate3d(0, 120px, 0) scale(0.9);
+    opacity: 0;
+    pointer-events: none;
+  }
 
-  /* Icon-Only Bottom Nav with Smooth Sliding Highlight */
+  /* Floating Pill Bottom Nav (Reference Photo 1) — Icon-Only, White/Black Filled Active State */
+  :root, [data-theme="dark"] {
+    --nav-pill-bg: #161618;
+    --nav-pill-border: rgba(255, 255, 255, 0.08);
+    --hero-card-bg: #f5f5f7;
+    --hero-card-text: #111113;
+    --hero-card-sub: #52525b;
+    --hero-card-muted: #71717a;
+    --hero-card-border: rgba(0, 0, 0, 0.08);
+    --hero-card-track: rgba(0, 0, 0, 0.1);
+    --hero-card-btn-bg: rgba(0, 0, 0, 0.06);
+    --hero-card-circle-stroke: rgba(0, 0, 0, 0.13);
+    --hero-card-circle-fill: rgba(0, 0, 0, 0.075);
+  }
+  [data-theme="light"] {
+    --nav-pill-bg: #ffffff;
+    --nav-pill-border: rgba(0, 0, 0, 0.09);
+    --hero-card-bg: #141416;
+    --hero-card-text: #f4f4f5;
+    --hero-card-sub: #a1a1aa;
+    --hero-card-muted: #a1a1aa;
+    --hero-card-border: rgba(255, 255, 255, 0.12);
+    --hero-card-track: rgba(255, 255, 255, 0.16);
+    --hero-card-btn-bg: rgba(255, 255, 255, 0.1);
+    --hero-card-circle-stroke: rgba(255, 255, 255, 0.16);
+    --hero-card-circle-fill: rgba(255, 255, 255, 0.09);
+  }
   .bottom-nav {
-    position: relative;
-    flex-shrink: 0;
-    height: calc(58px + env(safe-area-inset-bottom, 0px));
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    background: var(--bg-card);
-    border-top: 1px solid var(--border);
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    height: 60px;
+    background: var(--nav-pill-bg);
+    border: 1px solid var(--nav-pill-border);
+    border-radius: 999px;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     align-items: center;
+    padding: 0 8px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
     z-index: 25;
   }
-  .nav-indicator {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 20%;
-    height: 58px;
-    pointer-events: none;
-    z-index: 1;
-    will-change: transform;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  .nav-btn {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: var(--text-primary);
+    opacity: 0.46;
+    transition: opacity 0.18s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .nav-indicator.swiping { transition: none; }
-  .nav-indicator::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 26px;
-    height: 3px;
-    border-radius: 0 0 4px 4px;
-    background: var(--accent);
+  .nav-btn.active {
+    color: var(--text-primary);
+    opacity: 1;
+    transform: scale(1.06);
   }
-  .nav-indicator::after {
-    content: "";
-    position: absolute;
-    top: 9px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 44px;
-    height: 38px;
-    border-radius: 12px;
-    background: var(--accent-dim);
-  }
-  .nav-btn { position: relative; z-index: 2; height: 100%; display: grid; place-items: center; color: var(--text-muted); }
-  .nav-btn.active { color: var(--accent-text); }
-  .nav-badge { position: absolute; top: 11px; right: calc(50% - 14px); width: 7px; height: 7px; border-radius: 99px; background: var(--warn); }
+  .nav-btn svg { width: 22px; height: 22px; }
+  .nav-badge { position: absolute; top: 13px; right: calc(50% - 14px); width: 7px; height: 7px; border-radius: 99px; background: var(--warn); }
 
   /* Cycle Daily Grid */
   .chip-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; }
@@ -704,21 +743,69 @@
   .gdt-amt.over { color: var(--danger); }
   .split-bar { height: 6px; width: 100%; border-radius: 99px; background: var(--track); display: flex; overflow: hidden; gap: 1px; }
 
-  /* Wallets Tab: Unallocated Money + Floating Filter Popover + Collapsible Wallet Groups */
+  /* Wallets Tab: Dashboard Heading + Reference Photo 2 Projected Card + Geometric Circles */
+  .dashboard-title {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin: 2px 2px 12px 2px;
+    line-height: 1.1;
+  }
   .hero-wallet-card {
     position: relative;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 14px;
-    margin-bottom: 12px;
+    background: var(--hero-card-bg);
+    border: 1px solid var(--hero-card-border);
+    border-radius: 22px;
+    padding: 18px 16px 15px 16px;
+    margin-bottom: 14px;
+    color: var(--hero-card-text);
   }
+  .hero-card-bg-art {
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-card-bg-art::before {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    border: 1.5px solid var(--hero-card-circle-stroke);
+  }
+  .hero-card-bg-art::after {
+    content: "";
+    position: absolute;
+    right: 68px;
+    top: 72px;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: var(--hero-card-circle-fill);
+  }
+  .hero-wallet-card > *:not(.hero-card-bg-art) { position: relative; z-index: 1; }
   .hero-top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-  .hero-filter-anchor { position: relative; }
-  .hero-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
-  .hero-amount { font-size: 27px; font-weight: 800; letter-spacing: -0.03em; color: var(--text-primary); margin: 3px 0 4px 0; }
+  .hero-filter-anchor { position: relative; z-index: 4; }
+  .hero-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--hero-card-sub); }
+  .hero-amount { font-size: 30px; font-weight: 900; letter-spacing: -0.03em; color: var(--hero-card-text); margin: 4px 0 4px 0; }
   .hero-amount.neg { color: var(--danger); }
-  .hero-formula-sub { font-size: 11px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.35; }
+  .hero-formula-sub { font-size: 11.5px; color: var(--hero-card-sub); margin-bottom: 12px; line-height: 1.38; font-weight: 500; }
+  .hero-wallet-card .v-drop-btn {
+    background: var(--hero-card-btn-bg);
+    border: 1px solid var(--hero-card-border);
+    color: var(--hero-card-text);
+  }
+  .hero-wallet-card .v-drop-btn.open { border-color: var(--accent); color: var(--hero-card-text); }
+  .hero-wallet-card .alloc-graph-wrap { border-top-color: var(--hero-card-border); }
+  .hero-wallet-card .alloc-bar { background: var(--hero-card-track); }
+  .hero-wallet-card .alloc-leg-left { color: var(--hero-card-sub); }
+  .hero-wallet-card .alloc-leg-val { color: var(--hero-card-text); }
 
   .v-drop-btn {
     display: inline-flex;
@@ -812,8 +899,9 @@
   .wb-sub { font-size: 10.5px; color: var(--text-muted); line-height: 1.3; }
   .wb-tags { display: flex; flex-wrap: wrap; gap: 3px; }
 
-  /* Inline Custom Select */
+  /* Inline Custom Select (Floating Overlay Popover — Zero Layout Shift!) */
   .cselect-wrap { position: relative; width: 100%; }
+  .cselect-wrap.open-wrap { z-index: 96; }
   .cselect-btn {
     width: 100%;
     padding: 10px 12px;
@@ -833,14 +921,23 @@
   .cselect-btn.open svg { transform: rotate(180deg); color: var(--text-primary); }
   .cselect-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
   .cselect-menu {
-    margin-top: 4px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 98;
     background: var(--bg-elevated);
     border: 1px solid var(--border-strong);
-    border-radius: 10px;
+    border-radius: 11px;
     overflow: hidden;
     max-height: 210px;
     overflow-y: auto;
     box-shadow: var(--shadow);
+  }
+  .cselect-menu.flip-up {
+    top: auto;
+    bottom: calc(100% + 4px);
+    transform-origin: bottom center;
   }
   .cselect-opt {
     width: 100%;
@@ -1095,7 +1192,7 @@
     position: absolute;
     left: 14px;
     right: 14px;
-    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
     background: var(--bg-elevated);
     border: 1px solid var(--border-strong);
     border-radius: 12px;
@@ -1312,7 +1409,7 @@
   /* Press-and-hold tab name pill above bottom nav */
   .nav-tooltip {
     position: absolute;
-    bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translate3d(-50%, 8px, 0) scale(0.92);
     background: var(--bg-elevated);
@@ -1344,7 +1441,7 @@
     border-radius: 9px;
     background: var(--bg-elevated);
     border: 1px solid var(--border);
-    color: var(--accent-text);
+    color: var(--text-primary);
     display: grid;
     place-items: center;
     transition: background 0.12s, transform 0.1s, border-color 0.12s;
@@ -1449,7 +1546,7 @@
     position: absolute;
     left: 12px;
     right: 12px;
-    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
     background: var(--bg-elevated);
     border: 1px solid var(--border-strong);
     border-radius: 14px;
@@ -1515,14 +1612,144 @@
   .settings-ico {
     width: 34px;
     height: 34px;
-    border-radius: 10px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
+    background: transparent;
+    border: none;
     display: grid;
     place-items: center;
-    color: var(--accent-text);
+    color: var(--text-primary);
     flex-shrink: 0;
   }
+  .settings-ico svg { width: 24px; height: 24px; }
+
+
+  /* Left-Edge Swipe Sidebar Drawer (> 3/4 screen width) */
+  .sidebar-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.58);
+    z-index: 88;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+  }
+  .sidebar-backdrop.open { opacity: 1; pointer-events: auto; }
+  .sidebar-drawer {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 82%;
+    max-width: 352px;
+    background: var(--bg-card);
+    border-right: 1px solid var(--border-strong);
+    z-index: 89;
+    display: flex;
+    flex-direction: column;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    transform: translate3d(-102%, 0, 0);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 12px 0 36px rgba(0, 0, 0, 0.45);
+    will-change: transform;
+  }
+  .sidebar-drawer.open { transform: translate3d(0, 0, 0); }
+  .sidebar-drawer.dragging { transition: none; }
+  .sidebar-head {
+    padding: 16px 16px 14px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .sidebar-brand { font-size: 24px; font-weight: 900; letter-spacing: -0.04em; color: var(--text-primary); line-height: 1; }
+  .sidebar-brand span { color: var(--accent-text); }
+  .sidebar-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; font-weight: 600; }
+  .sidebar-body { flex: 1; overflow-y: auto; padding: 10px 12px 24px 12px; }
+  .sb-sec { margin-bottom: 6px; border: 1px solid var(--border); border-radius: 13px; background: var(--bg-primary); overflow: hidden; }
+  .sb-sec-hdr {
+    width: 100%;
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: left;
+  }
+  .sb-sec-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .sb-sec-left svg { width: 19px; height: 19px; color: var(--text-primary); flex-shrink: 0; }
+  .sb-sec-chev { color: var(--text-muted); transition: transform 0.18s ease; display: flex; }
+  .sb-sec.expanded .sb-sec-chev { transform: rotate(180deg); color: var(--text-primary); }
+  .sb-sec-list {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 4px 6px 6px 6px;
+  }
+  .sb-sec.expanded .sb-sec-list { display: block; }
+  .sb-item {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: left;
+  }
+  .sb-item:active, .sb-item:hover { background: var(--bg-elevated); color: var(--text-primary); }
+  .sb-item-meta { font-size: 10.5px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+
+  /* Grouped Category Date-Section Drag Zones (Settings & First-Time Setup) */
+  .cat-sec-group {
+    margin-bottom: 12px;
+    border-radius: 14px;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+  .cat-sec-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3px 6px 3px;
+  }
+  .cat-sec-title { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-primary); }
+  .cat-sec-sub { font-size: 10.5px; color: var(--text-muted); font-weight: 600; }
+  .cat-drop-zone {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 10px;
+    min-height: 46px;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+  .cat-drop-zone.drag-target {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .cat-drag-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 2px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cat-drag-row:last-child { border-bottom: none; }
+  .cat-drag-row.dragging-row { opacity: 0.4; }
+  .cat-drop-empty {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 8px 4px;
+    font-style: italic;
+  }
+  .tx-amt.adjustment-add { color: var(--accent-text); }
+  .tx-amt.adjustment-sub { color: var(--danger); }
 
 </style>
 </head>
@@ -1560,6 +1787,8 @@
     <button class="toast-undo" id="toast-undo-btn" style="display:none" onclick="performUndo()">Undo</button>
   </div>
 
+  <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeSidebar()"></div>
+  <aside class="sidebar-drawer" id="sidebar-drawer"></aside>
   <div class="settings-sub" id="settings-sub"></div>
   <div class="calc-overlay" id="calc-overlay" onclick="closeCalcModal()"><div class="calc-sheet" id="calc-sheet" onclick="event.stopPropagation()"></div></div>
   <div class="setup-overlay" id="setup-overlay"></div>
@@ -1569,9 +1798,9 @@
 (() => {
   'use strict';
 
-  const SCHEMA_VERSION = 6;
-  const APP_VERSION = '2.3.0';
-  const APP_VERSION_CODE = 7;
+  const SCHEMA_VERSION = 7;
+  const APP_VERSION = '2.4.0';
+  const APP_VERSION_CODE = 8;
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
   // Keep original storage keys so existing user data upgrades with zero loss!
@@ -1651,8 +1880,29 @@
     edit: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
     refresh: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>`,
     calc: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/><line x1="8" y1="18" x2="8" y2="18.01"/><line x1="12" y1="18" x2="16" y2="18"/></svg>`,
-    loan: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`
+    loan: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>`,
+    wCash: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>`,
+    wEwallet: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/><path d="M9.5 9.5a3.5 3.5 0 0 1 5 0"/><path d="M11 12.2a1.4 1.4 0 0 1 2 0"/></svg>`,
+    wBank: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="21" x2="21" y2="21"/><line x1="6" y1="18" x2="6" y2="10"/><line x1="10" y1="18" x2="10" y2="10"/><line x1="14" y1="18" x2="14" y2="10"/><line x1="18" y1="18" x2="18" y2="10"/><polygon points="12 3 21 8 3 8"/></svg>`,
+    wCredit: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>`
   };
+
+  /* Active Tab Filled Icons: Major body filled while smaller parts stay distinct/cutout */
+  const ICONS_ACTIVE = {
+    budget: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83L12 12z" fill="currentColor"/><path d="M22 12A10 10 0 0 0 12 2v10z" fill="none"/></svg>`,
+    grid: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" fill="none"/><path d="M3 10h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10z" fill="currentColor"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>`,
+    pending: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor"/><polyline points="12 7 12 12 15.5 15" stroke="var(--nav-pill-bg)" stroke-width="2.2"/></svg>`,
+    wallets: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v4" fill="none"/><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z" fill="currentColor"/><circle cx="16.5" cy="14" r="1.4" fill="var(--nav-pill-bg)" stroke="none"/></svg>`,
+    settings: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" fill="currentColor"/><circle cx="12" cy="12" r="3.2" fill="var(--nav-pill-bg)" stroke="none"/></svg>`
+  };
+
+  function getWalletTypeIcon(type) {
+    if (type === 'cash') return ICONS.wCash;
+    if (type === 'ewallet') return ICONS.wEwallet;
+    if (type === 'bank') return ICONS.wBank;
+    if (type === 'credit') return ICONS.wCredit;
+    return ICONS.wallet;
+  }
 
   /* ================= PERSISTENT BRIDGE ================= */
   const StorageAdapter = {
@@ -1743,10 +1993,19 @@
     const menu = document.getElementById(id + '_menu');
     const btn = document.getElementById(id + '_btn');
     if (!menu || !btn) return;
+    const wrap = btn.closest('.cselect-wrap');
     const isOpen = menu.style.display === 'block';
-    document.querySelectorAll('.cselect-menu').forEach(m => { m.style.display = 'none'; });
+    document.querySelectorAll('.cselect-menu').forEach(m => { m.style.display = 'none'; m.classList.remove('flip-up'); });
     document.querySelectorAll('.cselect-btn').forEach(b => { b.classList.remove('open'); });
-    if (!isOpen) { menu.style.display = 'block'; btn.classList.add('open'); }
+    document.querySelectorAll('.cselect-wrap').forEach(w => { w.classList.remove('open-wrap'); });
+    if (!isOpen) {
+      if (wrap) wrap.classList.add('open-wrap');
+      const rect = btn.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      if (spaceBelow < 215 && rect.top > 220) menu.classList.add('flip-up');
+      menu.style.display = 'block';
+      btn.classList.add('open');
+    }
   };
 
   window.pickInlineSelect = (id, val, lbl) => {
@@ -1763,8 +2022,12 @@
         o.innerHTML = `<span>${escHtml(o.dataset.lbl)}</span>${match ? ICONS.check : ''}`;
       });
       menu.style.display = 'none';
+      menu.classList.remove('flip-up');
     }
-    if (btn) btn.classList.remove('open');
+    if (btn) {
+      btn.classList.remove('open');
+      btn.closest('.cselect-wrap')?.classList.remove('open-wrap');
+    }
     if (typeof cSelectHandlers[id] === 'function') cSelectHandlers[id](val);
   };
 
@@ -1884,6 +2147,8 @@
       includePastCycleDays: false,
       enabledPastDays: {},
       waivedPastDays: {},
+      configuredCycles: {},
+      cycleBudgetOverrides: {},
       deletedLiabilities: [],
       changeHistory: [],
       monthlyBudgets: {},
@@ -1938,6 +2203,8 @@
       includePastCycleDays: false,
       enabledPastDays: {},
       waivedPastDays: {},
+      configuredCycles: {},
+      cycleBudgetOverrides: {},
       deletedLiabilities: [],
       changeHistory: [],
       monthlyBudgets: {},
@@ -2016,6 +2283,8 @@
     merged.includePastCycleDays = typeof raw.includePastCycleDays === 'boolean' ? raw.includePastCycleDays : false;
     merged.enabledPastDays = raw.enabledPastDays && typeof raw.enabledPastDays === 'object' ? raw.enabledPastDays : {};
     merged.waivedPastDays = raw.waivedPastDays && typeof raw.waivedPastDays === 'object' ? raw.waivedPastDays : {};
+    merged.configuredCycles = raw.configuredCycles && typeof raw.configuredCycles === 'object' ? raw.configuredCycles : {};
+    merged.cycleBudgetOverrides = raw.cycleBudgetOverrides && typeof raw.cycleBudgetOverrides === 'object' ? raw.cycleBudgetOverrides : {};
     merged.deletedLiabilities = Array.isArray(raw.deletedLiabilities) ? raw.deletedLiabilities : [];
     merged.changeHistory = Array.isArray(raw.changeHistory) ? raw.changeHistory : [];
     merged.monthlyBudgets = raw.monthlyBudgets && typeof raw.monthlyBudgets === 'object' ? raw.monthlyBudgets : {};
@@ -2072,6 +2341,11 @@
   let gridSelectMode = false;
   let gridSelectedDates = new Set();
   let activeSettingsSubView = null;
+  let dateStripExpanded = false;
+  let sidebarOpen = false;
+  let sidebarExpanded = { budget: true, grid: false, pending: false, wallets: false, settings: false };
+  let pendingDailyLimitConfirm = null;
+  let pendingReManageDate = null;
   let unallocJustOpened = false;
   let splitJustOpened = false;
   let lastOpenedWalletGroup = null;
@@ -2317,6 +2591,93 @@
   }
 
   // Exact day-to-cycle budget schedule with memoization cache!
+  function getCatBudgetForWin(cat, win) {
+    if (win && state.cycleBudgetOverrides && state.cycleBudgetOverrides[win.start] && state.cycleBudgetOverrides[win.start][cat.id] != null) {
+      return Math.max(0, state.cycleBudgetOverrides[win.start][cat.id]);
+    }
+    return Math.max(0, cat.cycleBudget || 0);
+  }
+
+  function setCatBudgetForWin(cat, win, newVal) {
+    const curCycWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
+    if (win && win.start !== curCycWin.start && (state.configuredCycles?.[win.start] || state.cycleBudgetOverrides?.[win.start])) {
+      if (!state.cycleBudgetOverrides) state.cycleBudgetOverrides = {};
+      if (!state.cycleBudgetOverrides[win.start]) state.cycleBudgetOverrides[win.start] = {};
+      state.cycleBudgetOverrides[win.start][cat.id] = Math.max(0, newVal);
+    } else {
+      cat.cycleBudget = Math.max(0, newVal);
+    }
+  }
+
+  function isFutureCycleConfigured(win) {
+    const curCycWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
+    if (!win || win.start <= curCycWin.end) return true;
+    return !!(state.configuredCycles && state.configuredCycles[win.start]);
+  }
+
+  function clearAndFlagPastDayStatus(dateIso) {
+    if (!dateIso || dateIso >= state.todayDate) return false;
+    let wasWaivedOrBanked = false;
+    if (state.waivedPastDays && state.waivedPastDays[dateIso]) {
+      delete state.waivedPastDays[dateIso];
+      wasWaivedOrBanked = true;
+    }
+    for (const c of state.categories) {
+      if (c.bankedDays && c.bankedDays[dateIso] > 0) {
+        const prevBanked = c.bankedDays[dateIso];
+        state.flexBuffer = Math.max(0, (state.flexBuffer || 0) - prevBanked);
+        delete c.bankedDays[dateIso];
+        wasWaivedOrBanked = true;
+      }
+    }
+    if (wasWaivedOrBanked) {
+      pendingReManageDate = dateIso;
+    }
+    return wasWaivedOrBanked;
+  }
+
+  function maybePromptReManagePastDay() {
+    if (!pendingReManageDate) return;
+    const d = pendingReManageDate;
+    pendingReManageDate = null;
+    const win = getCycleWindowForDate(d, state.cycleType, state.cycleStartDate);
+    const dailyCats = getSortedCategories(isCatInDaily);
+    let totalRem = 0;
+    for (const c of dailyCats) {
+      const info = computeCategoryCycleSchedule(c, win).days[d];
+      if (info && info.active && info.remaining > 0) totalRem += info.remaining;
+    }
+    setTimeout(() => {
+      openSheet(`
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <div>
+            <div class="sheet-title">${fmtDateShort(d)} Status Cleared</div>
+            <div style="font-size:11px;color:var(--text-muted)">Previous Waived / Banked status was reset after your edit</div>
+          </div>
+          <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+        </div>
+        <div class="desc-box">
+          ${totalRem > 0
+            ? `<strong>${fmt(totalRem)}</strong> unused budget is now available on <strong>${fmtDateFull(d)}</strong>. Would you like to bank it to your Flex Buffer or waive it?`
+            : `Your changes updated <strong>${fmtDateFull(d)}</strong> (no unused leftover remaining). You can still mark this day as Waived or leave it as-is.`}
+        </div>
+        <div class="btn-row" style="margin-bottom:8px">
+          ${totalRem > 0 ? `<button class="btn btn-primary btn-full" onclick="bankDayUnused('${d}')">${ICONS.bank} Bank ${fmt(totalRem)}</button>` : ''}
+          <button class="btn ${totalRem > 0 ? 'btn-secondary' : 'btn-primary'} btn-full" onclick="waivePastDateDirect('${d}')">Waive Day</button>
+        </div>
+        <button class="btn btn-secondary btn-full" onclick="closeSheet()">Keep Unmanaged</button>
+      `);
+    }, 150);
+  }
+
+  window.waivePastDateDirect = (dateIso) => {
+    pushUndo(`Waived ${fmtDateShort(dateIso)}`, 'Budgets');
+    if (!state.waivedPastDays) state.waivedPastDays = {};
+    state.waivedPastDays[dateIso] = true;
+    saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
+  };
+
   function computeCategoryCycleSchedule(cat, win) {
     const ck = `${stateRev}|${cat.id}|${win.start}|${win.end}`;
     if (scheduleCache.has(ck)) return scheduleCache.get(ck);
@@ -2334,7 +2695,8 @@
     }
 
     const unoverriddenCount = Math.max(1, activeDates.length - overriddenActiveCount);
-    const poolForRest = Math.max(0, cat.cycleBudget - overriddenSum);
+    const effCatCycleBudget = getCatBudgetForWin(cat, win);
+    const poolForRest = Math.max(0, effCatCycleBudget - overriddenSum);
     const baseEach = Math.floor(poolForRest / unoverriddenCount);
     const extraDays = poolForRest - baseEach * unoverriddenCount;
     let unovRank = 0;
@@ -2414,7 +2776,7 @@
     }
 
     const cycleAdjustments = win.dates.reduce((s, d) => s + ((cat.siphons && cat.siphons[d]) || 0) + ((cat.replenishedDays && cat.replenishedDays[d]) || 0), 0);
-    const cycleLimit = Math.max(totalBaseSum, cat.cycleBudget) + cycleAdjustments;
+    const cycleLimit = Math.max(totalBaseSum, effCatCycleBudget) + cycleAdjustments;
     const cycleRemaining = Math.max(0, cycleLimit - totalSpent - totalBanked);
 
     const res = {
@@ -2440,11 +2802,12 @@
         byDate[tx.date] = (byDate[tx.date] || 0) + tx.amount;
       }
     }
+    const effCycleB = getCatBudgetForWin(cat, win);
     const res = {
       cat, win, days: {}, byDate, totalSpent, totalBorrowedSpent, totalBanked: 0,
-      cycleLimit: cat.cycleBudget,
-      cycleRemaining: Math.max(0, cat.cycleBudget - totalSpent),
-      cycleOverspend: Math.max(0, totalSpent - cat.cycleBudget),
+      cycleLimit: effCycleB,
+      cycleRemaining: Math.max(0, effCycleB - totalSpent),
+      cycleOverspend: Math.max(0, totalSpent - effCycleB),
       unresolvedDeficit: 0
     };
     scheduleCache.set(ck, res);
@@ -2659,21 +3022,15 @@
     if (el) el.classList.remove('show');
   }
 
-  function updateNavIndicatorPosition(instant = false, dragOffsetRatio = 0) {
-    const ind = document.getElementById('nav-indicator');
-    if (!ind) return;
-    const idx = Math.max(0, TAB_ORDER.indexOf(activeTab));
-    const pos = Math.max(0, Math.min(TAB_ORDER.length - 1, idx + dragOffsetRatio));
-    if (instant || state?.reduceAnimations) ind.classList.add('swiping');
-    else ind.classList.remove('swiping');
-    ind.style.transform = `translate3d(${pos * 100}%, 0, 0)`;
-    if (instant || state?.reduceAnimations) {
-      void ind.offsetWidth;
-      if (dragOffsetRatio === 0) ind.classList.remove('swiping');
-    }
+  function getNavIcon(id, isActive) {
+    if (isActive && ICONS_ACTIVE[id]) return ICONS_ACTIVE[id];
+    const map = { budget: ICONS.pie, grid: ICONS.grid, pending: ICONS.clock, wallets: ICONS.wallet, settings: ICONS.settings };
+    return map[id] || ICONS.dots;
   }
 
   function updateTabTrackPosition(instant = false) {
+    const main = document.getElementById('main-content');
+    if (main && main.scrollLeft !== 0) main.scrollLeft = 0;
     const track = document.getElementById('tab-track');
     if (!track) return;
     const idx = Math.max(0, TAB_ORDER.indexOf(activeTab));
@@ -2683,7 +3040,6 @@
       void track.offsetWidth;
       track.classList.remove('swiping');
     }
-    updateNavIndicatorPosition(instant, 0);
   }
 
   function ensurePaneRendered(tab) {
@@ -2695,29 +3051,35 @@
     }
   }
 
+  function showFabButton() {
+    const fab = document.getElementById('fab-add');
+    if (fab) fab.classList.remove('fab-hidden');
+  }
+
   function updateFabVisibility() {
     const fab = document.getElementById('fab-add');
     if (!fab) return;
     const show = activeTab !== 'settings' && !(activeTab === 'grid' && gridSelectMode);
     fab.style.display = show ? 'grid' : 'none';
+    if (show) fab.classList.remove('fab-hidden');
   }
 
-  function renderBottomNav(instantIndicator = false) {
+  function renderBottomNav() {
     const nav = document.getElementById('bottom-nav');
     if (!nav) return;
     const hasPending = state.pendingItems.some(p => !p.settled) || state.borrowedItems.some(b => !b.settled);
     if (!nav.dataset.initialized) {
       nav.dataset.initialized = '1';
       const items = [
-        { id: 'budget', icon: ICONS.pie, label: 'Budget Donut' },
-        { id: 'grid', icon: ICONS.grid, label: 'Budget Grid' },
-        { id: 'pending', icon: ICONS.clock, label: 'Borrowed & Pending', hasBadgeSlot: true },
-        { id: 'wallets', icon: ICONS.wallet, label: 'Wallets' },
-        { id: 'settings', icon: ICONS.settings, label: 'Settings' }
+        { id: 'budget', label: 'Budget Donut' },
+        { id: 'grid', label: 'Budget Grid' },
+        { id: 'pending', label: 'Borrowed & Pending', hasBadgeSlot: true },
+        { id: 'wallets', label: 'Wallets' },
+        { id: 'settings', label: 'Settings' }
       ];
-      nav.innerHTML = `<div class="nav-indicator" id="nav-indicator"></div>` + items.map(it => `
+      nav.innerHTML = items.map(it => `
         <button class="nav-btn ${activeTab === it.id ? 'active' : ''}" data-nav-tab="${it.id}" aria-label="${it.label}">
-          ${it.icon}
+          <span class="nav-ico-slot">${getNavIcon(it.id, activeTab === it.id)}</span>
           ${it.hasBadgeSlot ? `<span class="nav-badge" id="nav-pending-badge" style="display:${hasPending ? 'block' : 'none'}"></span>` : ''}
         </button>
       `).join('');
@@ -2746,12 +3108,15 @@
       });
     } else {
       nav.querySelectorAll('.nav-btn[data-nav-tab]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.navTab === activeTab);
+        const tId = btn.dataset.navTab;
+        const isAct = tId === activeTab;
+        btn.classList.toggle('active', isAct);
+        const slot = btn.querySelector('.nav-ico-slot');
+        if (slot) slot.innerHTML = getNavIcon(tId, isAct);
       });
       const badge = document.getElementById('nav-pending-badge');
       if (badge) badge.style.display = hasPending ? 'block' : 'none';
     }
-    updateNavIndicatorPosition(instantIndicator, 0);
     updateFabVisibility();
   }
 
@@ -2764,8 +3129,9 @@
     unallocMenuOpen = false;
     ensurePaneRendered(tab);
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + tab));
-    renderBottomNav(instant);
+    renderBottomNav();
     updateTabTrackPosition(instant);
+    showFabButton();
     if (changed) {
       const pane = document.getElementById('pane-' + tab);
       if (pane) pane.scrollTop = 0;
@@ -2774,7 +3140,7 @@
 
   function renderActiveTab() {
     document.getElementById('fab-add').innerHTML = ICONS.plus;
-    renderBottomNav(true);
+    renderBottomNav();
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + activeTab));
     const pane = document.getElementById('pane-' + activeTab);
     if (pane) {
@@ -2856,20 +3222,22 @@
     const wallet = tx.walletId === 'borrowed' ? { name: 'Borrowed Wallet' } : state.wallets.find(w => w.id === tx.walletId);
     const toWallet = state.wallets.find(w => w.id === tx.toWalletId);
 
-    const defaultTitles = { income: 'Income', savings: 'Savings Allocation', borrowed: 'Borrowed Inflow', repay: 'Loan Repayment', transfer: 'Transfer' };
+    const defaultTitles = { income: 'Income', savings: 'Savings Allocation', borrowed: 'Borrowed Inflow', repay: 'Loan Repayment', transfer: 'Transfer', adjustment: 'Wallet Balance Adjustment' };
     const titleText = tx.note || (cat ? cat.name : (defaultTitles[tx.type] || 'Transaction'));
     const datePart = showDate ? ` · ${fmtDateShort(tx.date)}` : '';
 
     let sub = '';
-    let iconHtml = cat ? (ICONS[cat.icon] || ICONS.dots) : (tx.type === 'income' ? ICONS.arrowDown : tx.type === 'savings' ? ICONS.piggy : tx.type === 'borrowed' ? ICONS.loan : tx.type === 'repay' ? ICONS.arrowUp : ICONS.swap);
-    let iconColor = cat ? cat.color : (tx.type === 'income' ? 'var(--accent-text)' : tx.type === 'savings' ? 'var(--cyan)' : tx.type === 'borrowed' ? 'var(--warn)' : tx.type === 'repay' ? 'var(--danger)' : 'var(--text-secondary)');
-    let amtPrefix = (tx.type === 'expense' || tx.type === 'repay') ? '-' : ((tx.type === 'income' || tx.type === 'borrowed') ? '+' : '');
+    let iconHtml = cat ? (ICONS[cat.icon] || ICONS.dots) : (tx.type === 'income' ? ICONS.arrowDown : tx.type === 'savings' ? ICONS.piggy : tx.type === 'borrowed' ? ICONS.loan : tx.type === 'repay' ? ICONS.arrowUp : tx.type === 'adjustment' ? getWalletTypeIcon(wallet?.type) : ICONS.swap);
+    let iconColor = cat ? cat.color : (tx.type === 'income' ? 'var(--accent-text)' : tx.type === 'savings' ? 'var(--cyan)' : tx.type === 'borrowed' ? 'var(--warn)' : tx.type === 'repay' ? 'var(--danger)' : tx.type === 'adjustment' ? 'var(--text-primary)' : 'var(--text-secondary)');
+    let amtPrefix = (tx.type === 'expense' || tx.type === 'repay' || (tx.type === 'adjustment' && tx.direction === 'sub')) ? '-' : ((tx.type === 'income' || tx.type === 'borrowed' || (tx.type === 'adjustment' && tx.direction !== 'sub')) ? '+' : '');
+    let amtCls = tx.type === 'adjustment' ? (tx.direction === 'sub' ? 'adjustment-sub' : 'adjustment-add') : tx.type;
 
     if (tx.type === 'expense') sub = `${cat ? cat.name : 'Expense'} · ${wallet ? wallet.name : ''}${datePart}`;
     else if (tx.type === 'income') sub = `Income · ${wallet ? wallet.name : ''}${datePart}`;
     else if (tx.type === 'savings') sub = `Savings · ${wallet ? wallet.name : ''}${datePart}`;
     else if (tx.type === 'borrowed') sub = `Borrowed · ${wallet ? wallet.name : ''}${datePart}`;
     else if (tx.type === 'repay') sub = `Repayment · ${wallet ? wallet.name : ''}${datePart}`;
+    else if (tx.type === 'adjustment') sub = `Direct Edit · ${wallet ? wallet.name : ''}${datePart}`;
     else {
       const tFee = getTransferFee(tx);
       sub = `${wallet ? wallet.name : ''} → ${toWallet ? toWallet.name : ''}${tFee > 0 ? ` · Fee ${fmt(tFee)}` : ''}${datePart}`;
@@ -2886,7 +3254,7 @@
             <div class="tx-meta">${escHtml(sub)}</div>
           </div>
         </div>
-        <div class="tx-amt ${tx.type}">${amtPrefix}${fmt(tx.amount)}</div>
+        <div class="tx-amt ${amtCls}">${amtPrefix}${fmt(tx.amount)}</div>
       </div>
     `;
   }
@@ -2902,8 +3270,9 @@
     const curCycWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
     const dWin = getCycleWindowForDate(d, state.cycleType, state.cycleStartDate);
     const active = isDateBudgetActive(d, dWin);
-    const inCurrentCycle = d >= curCycWin.start && d <= curCycWin.end;
-    const isFutureOut = d > curCycWin.end;
+    const futureConfigured = d > curCycWin.end && isFutureCycleConfigured(dWin);
+    const inCurrentCycle = (d >= curCycWin.start && d <= curCycWin.end) || futureConfigured;
+    const isFutureOut = d > curCycWin.end && !futureConfigured;
     const isWaived = !!(state.waivedPastDays && state.waivedPastDays[d]);
     let lim = 0, sp = 0, banked = 0, baseLim = 0, lockedCount = 0;
     const segs = [];
@@ -3414,7 +3783,7 @@
     });
 
     container.innerHTML = `
-      <div class="date-nav-wrap">
+      <div class="date-nav-wrap ${dateStripExpanded ? 'strip-open' : ''}" id="budget-date-nav">
         <div class="date-center-row">
           <button class="icon-btn" onclick="stepDateOrCycle(-1)" aria-label="Previous">${ICONS.chevLeft}</button>
           <button class="date-center-btn" onclick="openDatePickerModal()">
@@ -3426,9 +3795,24 @@
           </button>
           <button class="icon-btn" onclick="stepDateOrCycle(1)" aria-label="Next">${ICONS.chevRight}</button>
         </div>
-        <div class="date-strip" id="date-strip">${stripHtml}</div>
+        <div class="date-strip-collapse">
+          <div class="date-strip" id="date-strip">${stripHtml}</div>
+        </div>
+        <div class="date-pull-cue" title="Slide down to show dates"></div>
       </div>
 
+      ${!isFutureCycleConfigured(win) ? `
+        <div class="info-banner" style="flex-direction:column;align-items:stretch;gap:8px">
+          <div>
+            <div class="unmanaged-title">${ICONS.lock} Future Cycle Not Yet Configured (${escHtml(win.label)})</div>
+            <div class="unmanaged-sub">Apply your current budgeting preset or input custom values for this cycle.</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-primary btn-sm" style="flex:1" onclick="applyPresetToFutureCycle('${win.start}')">Apply Current Preset</button>
+            <button class="btn btn-secondary btn-sm" style="flex:1" onclick="openFutureCycleBudgetSheet('${win.start}')">Input New Values</button>
+          </div>
+        </div>
+      ` : ''}
       ${skippedBannerHtml}
       ${unmanagedHtml}
 
@@ -3480,7 +3864,7 @@
 
           <div class="side-card" onclick="openFlexBufferModal()" style="cursor:pointer">
             <div class="side-card-head">
-              <span class="side-card-title"><span style="color:var(--accent)">${ICONS.shield}</span>Flex Buffer</span>
+              <span class="side-card-title"><span style="color:var(--text-primary)">${ICONS.shield}</span>Flex Buffer</span>
             </div>
             <div class="flex-val">${fmt(state.flexBuffer)}</div>
             <div class="side-card-sub">Safety cushion for overspends & banked leftovers</div>
@@ -3507,14 +3891,82 @@
       </div>
     `;
 
+    const mainEl = document.getElementById('main-content');
+    if (mainEl && mainEl.scrollLeft !== 0) mainEl.scrollLeft = 0;
+
     if (shouldScrollDateStrip) {
       shouldScrollDateStrip = false;
-      requestAnimationFrame(() => {
-        const activePill = container.querySelector('[data-active-pill="1"]');
-        if (activePill) activePill.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
-      });
+      requestAnimationFrame(() => centerBudgetDateStrip(container));
     }
+    bindDateAreaPullGesture(container);
     if (budgetViewMode === 'daily') bindDailyCardDragReorder();
+  }
+
+  function centerBudgetDateStrip(root = document.getElementById('pane-budget')) {
+    if (!root) return;
+    const strip = root.querySelector('#date-strip');
+    const activePill = root.querySelector('[data-active-pill="1"]');
+    if (strip && activePill) {
+      const targetLeft = activePill.offsetLeft - Math.max(0, (strip.clientWidth - activePill.offsetWidth) / 2);
+      strip.scrollLeft = Math.max(0, targetLeft);
+    }
+    const mainEl = document.getElementById('main-content');
+    if (mainEl && mainEl.scrollLeft !== 0) mainEl.scrollLeft = 0;
+  }
+
+  function bindDateAreaPullGesture(container) {
+    const wrap = container.querySelector('#budget-date-nav');
+    if (!wrap || wrap.dataset.pullBound) return;
+    wrap.dataset.pullBound = '1';
+    let sy = 0, sx = 0, tracking = false;
+
+    wrap.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+
+    wrap.addEventListener('touchmove', (e) => {
+      if (!tracking || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - sx;
+      const dy = e.touches[0].clientY - sy;
+      if (Math.abs(dy) > 18 && Math.abs(dy) > Math.abs(dx) * 1.15) {
+        if (dy > 0 && !dateStripExpanded) {
+          dateStripExpanded = true;
+          wrap.classList.add('strip-open');
+          requestAnimationFrame(() => centerBudgetDateStrip(container));
+          tracking = false;
+        } else if (dy < 0 && dateStripExpanded) {
+          dateStripExpanded = false;
+          wrap.classList.remove('strip-open');
+          tracking = false;
+        }
+      }
+    }, { passive: true });
+
+    wrap.addEventListener('touchend', () => { tracking = false; }, { passive: true });
+    wrap.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return;
+      sx = e.clientX; sy = e.clientY; tracking = true;
+    });
+    wrap.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch' || !tracking) return;
+      const dy = e.clientY - sy, dx = e.clientX - sx;
+      if (Math.abs(dy) > 18 && Math.abs(dy) > Math.abs(dx) * 1.15) {
+        if (dy > 0 && !dateStripExpanded) {
+          dateStripExpanded = true;
+          wrap.classList.add('strip-open');
+          requestAnimationFrame(() => centerBudgetDateStrip(container));
+          tracking = false;
+        } else if (dy < 0 && dateStripExpanded) {
+          dateStripExpanded = false;
+          wrap.classList.remove('strip-open');
+          tracking = false;
+        }
+      }
+    });
+    wrap.addEventListener('pointerup', () => { tracking = false; });
   }
 
   window.toggleSplitMenu = () => {
@@ -3713,51 +4165,9 @@
     const val = parseFloat(document.getElementById('multi-day-val')?.value);
     const dates = Array.from(gridSelectedDates).sort();
     if (!cat || !Number.isFinite(val) || val < 0 || dates.length === 0) return;
-
     const newBase = Math.round(val * 100);
-    pushUndo(`Set ${cat.name} to ${fmt(newBase)} on ${dates.length} day(s)`, 'Budgets');
-
-    let totalDelta = 0;
-    const firstWin = getCycleWindowForDate(dates[0], state.cycleType, state.cycleStartDate);
-    const preSched = computeCategoryCycleSchedule(cat, firstWin);
-
-    for (const d of dates) {
-      state.enabledPastDays[d] = true;
-      const oldB = (preSched.days[d] && preSched.days[d].base) || 0;
-      totalDelta += (newBase - oldB);
-      cat.dayOverrides[d] = newBase;
-    }
-
-    if (multiDayMode === 'cycle') {
-      cat.cycleBudget = Math.max(0, cat.cycleBudget + totalDelta);
-    } else if (totalDelta !== 0) {
-      const selSet = new Set(dates);
-      const lastSel = dates[dates.length - 1];
-      const futureUnlocked = firstWin.dates.filter(d => d > lastSel && !selSet.has(d) && isDateBudgetActive(d, firstWin) && !(cat.lockedDays && cat.lockedDays[d]));
-      if (futureUnlocked.length === 0) {
-        cat.cycleBudget = Math.max(0, cat.cycleBudget + totalDelta);
-      } else {
-        for (const d of firstWin.dates) {
-          if (d < lastSel && !selSet.has(d) && cat.dayOverrides[d] == null && isDateBudgetActive(d, firstWin)) {
-            cat.dayOverrides[d] = preSched.days[d].base;
-          }
-        }
-        const sign = -totalDelta;
-        const per = Math.trunc(sign / futureUnlocked.length);
-        let rem = sign - per * futureUnlocked.length;
-        futureUnlocked.forEach(d => {
-          const step = per + (rem !== 0 ? (rem > 0 ? 1 : -1) : 0);
-          if (rem !== 0) rem += (rem > 0 ? -1 : 1);
-          cat.dayOverrides[d] = Math.max(0, preSched.days[d].base + step);
-        });
-      }
-    }
-
-    saveState();
-    animateMetersNext = true;
-    closeSheet();
-    exitGridSelectMode(false);
-    renderActiveTab();
+    const preview = computeDailyLimitPreview(cat, dates, newBase, multiDayMode);
+    openDailyLimitConfirmPrompt({ cat, newBase, mode: multiDayMode, isMulti: true, preview });
   };
 
   window.clearMultiDayOverrides = () => {
@@ -3766,12 +4176,16 @@
     const dates = Array.from(gridSelectedDates).sort();
     if (!cat || dates.length === 0) return;
     pushUndo(`Reset ${cat.name} limits on ${dates.length} day(s)`, 'Budgets');
-    for (const d of dates) delete cat.dayOverrides[d];
+    for (const d of dates) {
+      delete cat.dayOverrides[d];
+      clearAndFlagPastDayStatus(d);
+    }
     saveState();
     animateMetersNext = true;
     closeSheet();
     exitGridSelectMode(false);
     renderActiveTab();
+    maybePromptReManagePastDay();
   };
 
   function renderGridTab(container) {
@@ -3871,8 +4285,9 @@
       const weeks = [];
       for (let off = 0; off < 6; off++) weeks.push(getWeekWindowForDate(addDays(baseWeek.start, off * 7)));
       tilesHtml = weeks.map(ww => {
-        const overlapsCurCycle = ww.start <= curCycWin.end && ww.end >= curCycWin.start;
-        const isFutureOut = ww.start > curCycWin.end;
+        const wwCyc = getCycleWindowForDate(ww.start, state.cycleType, state.cycleStartDate);
+        const overlapsCurCycle = (ww.start <= curCycWin.end && ww.end >= curCycWin.start) || isFutureCycleConfigured(wwCyc);
+        const isFutureOut = ww.start > curCycWin.end && !isFutureCycleConfigured(wwCyc);
         const isPast = ww.end < state.todayDate;
         const isCurrent = state.todayDate >= ww.start && state.todayDate <= ww.end;
         const isSelected = ww.start === weekWin.start;
@@ -3910,8 +4325,8 @@
       const cycles = [];
       for (let off = 0; off < 6; off++) cycles.push(shiftCycleWindow(baseCyc, state.cycleType, state.cycleStartDate, off));
       tilesHtml = cycles.map(cw => {
-        const isCurCycle = cw.start === curCycWin.start;
-        const isFutureOut = cw.start > curCycWin.end;
+        const isCurCycle = cw.start === curCycWin.start || isFutureCycleConfigured(cw);
+        const isFutureOut = cw.start > curCycWin.end && !isFutureCycleConfigured(cw);
         const isPast = cw.end < curCycWin.start;
         const isSelected = cw.start === win.start;
 
@@ -3949,8 +4364,9 @@
       const months = [];
       for (let off = 0; off < 12; off++) months.push(shiftMonthWindow(baseMonth, off));
       tilesHtml = months.map(mw => {
-        const overlapsCurCycle = mw.start <= curCycWin.end && mw.end >= curCycWin.start;
-        const isFutureOut = mw.start > curCycWin.end;
+        const mwCyc = getCycleWindowForDate(mw.start, state.cycleType, state.cycleStartDate);
+        const overlapsCurCycle = (mw.start <= curCycWin.end && mw.end >= curCycWin.start) || isFutureCycleConfigured(mwCyc);
+        const isFutureOut = mw.start > curCycWin.end && !isFutureCycleConfigured(mwCyc);
         const isPast = mw.end < state.todayDate;
         const isCurrent = state.todayDate >= mw.start && state.todayDate <= mw.end;
         const isSelected = mw.start === monthWin.start;
@@ -4042,8 +4458,24 @@
             renderGridSelectBar();
             return;
           }
-          if (cId) openAdjustDayLimitModal(cId, d);
-          else openGridLongPressPicker(d);
+          const dWinClick = getCycleWindowForDate(d, state.cycleType, state.cycleStartDate);
+          const curWinClick = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
+          if (d > curWinClick.end && !isFutureCycleConfigured(dWinClick)) {
+            openFutureLockedDateSheet(d, cId);
+            return;
+          }
+          if (cId) {
+            const catObj = state.categories.find(x => x.id === cId);
+            if (catObj && d > state.todayDate && catObj.lockedDays && catObj.lockedDays[d]) {
+              openFutureLockedDateSheet(d, cId);
+              return;
+            }
+            openAdjustDayLimitModal(cId, d);
+          } else {
+            const anyLockedFuture = d > state.todayDate && getSortedCategories(isCatInDaily).some(c => c.lockedDays && c.lockedDays[d]);
+            if (anyLockedFuture) openFutureLockedDateSheet(d, null);
+            else openGridLongPressPicker(d);
+          }
         });
       });
     }
@@ -4053,11 +4485,17 @@
   window.selectGridScopeAnchor = (startIso, mode) => {
     gridCycleAnchorDate = startIso;
     renderTabInto('grid', document.getElementById('pane-grid'));
+    const curCycWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
+    const targetCycWin = getCycleWindowForDate(startIso, state.cycleType, state.cycleStartDate);
+    if (startIso > curCycWin.end && !isFutureCycleConfigured(targetCycWin)) {
+      openFutureLockedDateSheet(startIso, null);
+      return;
+    }
     const label = mode === 'weekly'
       ? getWeekWindowForDate(startIso).label
       : mode === 'monthly'
         ? getMonthWindowForDate(startIso).label
-        : getCycleWindowForDate(startIso, state.cycleType, state.cycleStartDate).label;
+        : targetCycWin.label;
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head">
@@ -4071,6 +4509,111 @@
     `);
   };
 
+  window.openFutureLockedDateSheet = (dateIso, catId = null) => {
+    const win = getCycleWindowForDate(dateIso, state.cycleType, state.cycleStartDate);
+    const curCycWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
+    const isUnconfiguredCycle = dateIso > curCycWin.end && !isFutureCycleConfigured(win);
+    const cat = catId ? state.categories.find(c => c.id === catId) : null;
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">${isUnconfiguredCycle ? 'Future Locked Cycle' : 'Future Locked Date'}</div>
+          <div style="font-size:11px;color:var(--text-muted)">${fmtDateFull(dateIso)} · ${escHtml(win.label)}</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
+      <div class="desc-box">
+        ${isUnconfiguredCycle
+          ? `<strong>${escHtml(win.label)}</strong> is a future cycle outside your current period. Choose how you want to set up its budget:`
+          : `<strong>${fmtDateShort(dateIso)}</strong>${cat ? ` (${escHtml(cat.name)})` : ''} is locked. Choose whether to apply your current budgeting preset or input new budgeting values:`}
+      </div>
+      <button class="btn btn-primary btn-full" style="margin-bottom:8px" onclick="${isUnconfiguredCycle ? `applyPresetToFutureCycle('${win.start}')` : `applyPresetToLockedDate('${dateIso}', '${catId || ''}')`}">
+        Apply Current Budgeting Preset
+      </button>
+      <button class="btn btn-secondary btn-full" style="margin-bottom:8px" onclick="${isUnconfiguredCycle ? `openFutureCycleBudgetSheet('${win.start}')` : (catId ? `openAdjustDayLimitModal('${catId}', '${dateIso}')` : `openFutureCycleBudgetSheet('${win.start}', '${dateIso}')`)}">
+        Input New Budgeting Values
+      </button>
+      ${!isUnconfiguredCycle ? `<button class="btn btn-secondary btn-full" onclick="${catId ? `toggleLockDay('${catId}', '${dateIso}');closeSheet()` : `openGridLongPressPicker('${dateIso}')`}">Manage Day Locks</button>` : ''}
+    `);
+  };
+
+  window.applyPresetToFutureCycle = (cycleStartIso) => {
+    const win = getCycleWindowForDate(cycleStartIso, state.cycleType, state.cycleStartDate);
+    pushUndo(`Applied current budget preset to ${win.label}`, 'Budgets');
+    if (!state.configuredCycles) state.configuredCycles = {};
+    if (!state.cycleBudgetOverrides) state.cycleBudgetOverrides = {};
+    state.configuredCycles[win.start] = true;
+    const snap = {};
+    for (const c of state.categories) snap[c.id] = c.cycleBudget;
+    state.cycleBudgetOverrides[win.start] = snap;
+    saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
+  };
+
+  window.applyPresetToLockedDate = (dateIso, catId = '') => {
+    const targets = catId ? state.categories.filter(c => c.id === catId) : getSortedCategories(isCatInDaily);
+    pushUndo(`Applied current preset to ${fmtDateShort(dateIso)}`, 'Budgets');
+    for (const c of targets) {
+      delete c.dayOverrides[dateIso];
+      if (c.lockedDays) delete c.lockedDays[dateIso];
+    }
+    saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
+  };
+
+  window.openFutureCycleBudgetSheet = (cycleStartIso, specificDateIso = '') => {
+    const win = getCycleWindowForDate(cycleStartIso, state.cycleType, state.cycleStartDate);
+    const cats = getSortedCategories();
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">${specificDateIso ? `Set Values · ${fmtDateShort(specificDateIso)}` : `New Budget · ${escHtml(win.label)}`}</div>
+          <div style="font-size:11px;color:var(--text-muted)">${specificDateIso ? 'Input daily limits for this locked date' : 'Input custom cycle budget values per category'}</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
+      <div class="card">
+        ${cats.map(c => {
+          const val = specificDateIso
+            ? (computeCategoryCycleSchedule(c, win).days[specificDateIso]?.base || 0)
+            : getCatBudgetForWin(c, win);
+          return `
+            <div class="field" style="margin-bottom:9px">
+              <label>${escHtml(c.name)} (${specificDateIso ? 'Daily Limit' : (c.mode === 'monthly' ? 'Monthly' : 'Cycle')} · ${curSym()})</label>
+              <input class="input" data-fc-cat="${c.id}" type="number" step="0.01" value="${centsToInput(val)}" />
+            </div>
+          `;
+        }).join('')}
+      </div>
+      <button class="btn btn-primary btn-full" onclick="saveFutureCycleBudgetValues('${win.start}', '${specificDateIso}')">Save Budget Values</button>
+    `);
+  };
+
+  window.saveFutureCycleBudgetValues = (cycleStartIso, specificDateIso = '') => {
+    const win = getCycleWindowForDate(cycleStartIso, state.cycleType, state.cycleStartDate);
+    const inputs = document.querySelectorAll('#sheet-body input[data-fc-cat]');
+    if (!inputs.length) return;
+    pushUndo(specificDateIso ? `Updated budgets for ${fmtDateShort(specificDateIso)}` : `Set custom budget for ${win.label}`, 'Budgets');
+    if (specificDateIso) {
+      state.enabledPastDays[specificDateIso] = true;
+      inputs.forEach(inp => {
+        const c = state.categories.find(x => x.id === inp.dataset.fcCat);
+        const v = Math.max(0, Math.round((parseFloat(inp.value) || 0) * 100));
+        if (c) c.dayOverrides[specificDateIso] = v;
+      });
+    } else {
+      if (!state.configuredCycles) state.configuredCycles = {};
+      if (!state.cycleBudgetOverrides) state.cycleBudgetOverrides = {};
+      state.configuredCycles[win.start] = true;
+      const overrides = {};
+      inputs.forEach(inp => {
+        overrides[inp.dataset.fcCat] = Math.max(0, Math.round((parseFloat(inp.value) || 0) * 100));
+      });
+      state.cycleBudgetOverrides[win.start] = overrides;
+    }
+    saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
+  };
+
   window.jumpToBudgetScope = (startIso, mode) => {
     selectedDate = startIso;
     budgetViewMode = mode;
@@ -4080,7 +4623,7 @@
     setTab('budget');
   };
 
-  function openGridLongPressPicker(dateIso) {
+  window.openGridLongPressPicker = (dateIso) => {
     const dailyCats = getSortedCategories(isCatInDaily);
     const win = getCycleWindowForDate(dateIso, state.cycleType, state.cycleStartDate);
     openSheet(`
@@ -4244,7 +4787,7 @@
       bodyHtml = `
         <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
           <div style="cursor:pointer" onclick="openBorrowedUnspentAdjustHub()">
-            <div style="font-size:10px;color:var(--text-muted);font-weight:600;display:flex;align-items:center;gap:4px">Borrowed Unspent <span style="color:var(--accent-text)">${ICONS.edit}</span></div>
+            <div style="font-size:10px;color:var(--text-muted);font-weight:600;display:flex;align-items:center;gap:4px">Borrowed Unspent <span style="color:var(--text-primary)">${ICONS.edit}</span></div>
             <div style="font-size:17px;font-weight:800;margin-top:2px;color:var(--warn)">${fmt(totalBorrowedAvail)}</div>
             <div style="font-size:10px;color:var(--text-muted)">Tap to adjust value</div>
           </div>
@@ -4370,6 +4913,7 @@
     }).join('');
 
     return `
+      <div class="hero-card-bg-art" aria-hidden="true"></div>
       <div class="hero-top-row">
         <div>
           <div class="hero-lbl">Projected Amount</div>
@@ -4482,7 +5026,7 @@
                   <div class="wallet-box" onclick="openWalletDetailSheet('${w.id}')">
                     <div class="wb-head">
                       <span class="wb-name">${escHtml(w.name)}</span>
-                      <span style="color:var(--text-muted)">${ICONS.wallet}</span>
+                      <span style="color:var(--text-muted)">${getWalletTypeIcon(w.type)}</span>
                     </div>
                     <div class="wb-bal">${fmt(w.balance)}</div>
                     ${(wSav > 0 || wBor > 0) ? `
@@ -4552,6 +5096,7 @@
     `;
 
     container.innerHTML = `
+      <div class="dashboard-title">Dashboard</div>
       <div class="hero-wallet-card" id="wallet-hero-card">
         ${buildProjectedHeroInnerHTML()}
       </div>
@@ -5121,36 +5666,66 @@
         </div>
       `;
     } else if (view === 'categories') {
+      const curWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
+      const activeDayCount = Math.max(1, curWin.dates.filter(d => isDateBudgetActive(d, curWin)).length);
+      const weeksInCyc = getWeekCountInCycle(curWin);
+      const sections = [
+        { key: 'daily', title: 'Daily Budgets', sub: `Split across ${activeDayCount} active day(s)` },
+        { key: 'weekly', title: 'Weekly Budgets', sub: `~${weeksInCyc.toFixed(1).replace(/\.0$/, '')} weeks per cycle` },
+        { key: 'cycle', title: 'Per-Cycle Budgets', sub: `${curWin.dates.length}-day ${state.cycleType} pool` },
+        { key: 'monthly', title: 'Monthly Budgets', sub: 'Calendar month allocation' }
+      ];
       const allCats = getSortedCategories();
+      const formatCatSectionDetail = (c) => {
+        const extras = [];
+        if (c.mode !== 'daily' && c.showInDaily) extras.push('→ Daily');
+        if ((c.mode === 'cycle' || c.mode === 'monthly') && c.showInWeekly) extras.push('→ Weekly');
+        const ex = extras.length ? ' · ' + extras.join(' ') : '';
+        if (c.mode === 'daily') return `${fmt(Math.round(c.cycleBudget / activeDayCount))}/day · ${fmt(c.cycleBudget)} / cycle${ex}`;
+        if (c.mode === 'weekly') return `${fmt(Math.round(c.cycleBudget / weeksInCyc))}/wk · ${fmt(c.cycleBudget)} / cycle${ex}`;
+        if (c.mode === 'monthly') return `${fmt(c.cycleBudget)} / month${ex}`;
+        return `${fmt(c.cycleBudget)} / ${curWin.dates.length}d cycle${ex}`;
+      };
       sub.innerHTML = `
         <div class="txf-top">
           <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
           <div class="txf-title">Budget Categories</div>
           <button type="button" class="icon-btn" onclick="openCategoryEditorModal()" title="Add Category">${ICONS.plusSm}</button>
         </div>
-        <div class="settings-sub-body">
-          <div class="card">
-            ${allCats.map(c => {
-              const tags = [c.mode === 'daily' ? 'Daily' : c.mode === 'weekly' ? 'Weekly' : c.mode === 'monthly' ? 'Monthly' : 'Cycle'];
-              if (c.mode !== 'daily' && c.showInDaily) tags.push('→ Daily');
-              if ((c.mode === 'cycle' || c.mode === 'monthly') && c.showInWeekly) tags.push('→ Weekly');
-              return `
-                <div class="list-row" style="cursor:pointer" onclick="openCategoryEditorModal('${c.id}')">
-                  <div style="display:flex;align-items:center;gap:9px">
-                    <div class="cat-icon-box" style="color:${c.color}">${ICONS[c.icon] || ICONS.dots}</div>
-                    <div>
-                      <div style="font-size:13px;font-weight:700">${escHtml(c.name)}</div>
-                      <div style="font-size:11px;color:var(--text-muted)">${tags.join(' ')} · ${fmt(c.cycleBudget)} / ${c.mode === 'monthly' ? 'month' : 'cycle'}</div>
-                    </div>
-                  </div>
-                  <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
+        <div class="settings-sub-body" id="settings-cats-drag-root">
+          <div style="font-size:11px;color:var(--text-muted);margin:0 2px 10px 2px">Drag the grip icon to move categories between Daily, Weekly, Per-Cycle, and Monthly sections.</div>
+          ${sections.map(sec => {
+            const list = allCats.filter(c => (c.mode || 'daily') === sec.key);
+            return `
+              <div class="cat-sec-group">
+                <div class="cat-sec-hdr">
+                  <span class="cat-sec-title">${sec.title} (${list.length})</span>
+                  <span class="cat-sec-sub">${sec.sub}</span>
                 </div>
-              `;
-            }).join('')}
-          </div>
+                <div class="cat-drop-zone" data-cat-section="${sec.key}">
+                  ${list.length === 0
+                    ? `<div class="cat-drop-empty">Drop category here for ${sec.title.toLowerCase()}</div>`
+                    : list.map(c => `
+                      <div class="cat-drag-row" data-drag-row-cat="${c.id}">
+                        <div class="drag-handle" data-sec-drag-cat="${c.id}" title="Drag to another section">${ICONS.grip}</div>
+                        <div style="display:flex;align-items:center;gap:9px;flex:1;min-width:0;cursor:pointer" onclick="openCategoryEditorModal('${c.id}')">
+                          <div class="cat-icon-box" style="color:${c.color}">${ICONS[c.icon] || ICONS.dots}</div>
+                          <div style="min-width:0">
+                            <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(c.name)}</div>
+                            <div style="font-size:11px;color:var(--text-muted)">${escHtml(formatCatSectionDetail(c))}</div>
+                          </div>
+                        </div>
+                        <span style="color:var(--text-muted);cursor:pointer" onclick="openCategoryEditorModal('${c.id}')">${ICONS.chevRight}</span>
+                      </div>
+                    `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
           <button class="btn btn-primary btn-full" onclick="openCategoryEditorModal()">${ICONS.plusSm} Add Category</button>
         </div>
       `;
+      bindCategorySectionDrag(sub.querySelector('#settings-cats-drag-root'), false);
     } else if (view === 'presets') {
       sub.innerHTML = `
         <div class="txf-top">
@@ -5160,13 +5735,24 @@
         </div>
         <div class="settings-sub-body">
           <div class="card">
-            ${state.presets.length === 0 ? `<div style="font-size:12px;color:var(--text-muted);padding:6px 0">No presets yet. Tap + to create one-tap transactions.</div>` : state.presets.map(pr => {
+            ${state.presets.length === 0 ? `<div style="font-size:12px;color:var(--text-muted);padding:6px 0">No presets yet. Tap + to create Expense, Income, or Transfer presets.</div>` : state.presets.map(pr => {
+              const pType = pr.type || 'expense';
               const cat = state.categories.find(c => c.id === pr.categoryId);
+              const wal = state.wallets.find(w => w.id === pr.walletId);
+              const toWal = state.wallets.find(w => w.id === pr.toWalletId);
+              const detail = pType === 'expense'
+                ? `${fmt(pr.amount)} · ${cat ? escHtml(cat.name) : 'Expense'}${wal ? ' · ' + escHtml(wal.name) : ''}`
+                : pType === 'income'
+                  ? `+${fmt(pr.amount)} · ${wal ? escHtml(wal.name) : 'Income'}`
+                  : `${fmt(pr.amount)} · ${wal ? escHtml(wal.name) : ''} → ${toWal ? escHtml(toWal.name) : ''}${pr.fee ? ' (Fee ' + fmt(pr.fee) + ')' : ''}`;
               return `
                 <div class="list-row">
-                  <div style="cursor:pointer;flex:1" onclick="openPresetEditorModal('${pr.id}')">
-                    <div style="font-size:13px;font-weight:700">${escHtml(pr.label)}</div>
-                    <div style="font-size:11px;color:var(--text-muted)">${fmt(pr.amount)} · ${cat ? escHtml(cat.name) : ''}</div>
+                  <div style="cursor:pointer;flex:1;min-width:0" onclick="openPresetEditorModal('${pr.id}')">
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <span style="font-size:13px;font-weight:700">${escHtml(pr.label)}</span>
+                      <span class="mini-tag" style="text-transform:capitalize">${pType}</span>
+                    </div>
+                    <div style="font-size:11px;color:var(--text-muted);margin-top:2px">${detail}</div>
                   </div>
                   <button class="btn btn-secondary btn-sm" onclick="deletePreset('${pr.id}')">${ICONS.trash}</button>
                 </div>
@@ -5347,6 +5933,55 @@
     attachCalcButtons(sub);
   }
 
+  function bindCategorySectionDrag(root, isSetup = false) {
+    if (!root) return;
+    let draggingId = null, targetSection = null;
+    root.querySelectorAll('[data-sec-drag-cat]').forEach(handle => {
+      handle.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        draggingId = handle.dataset.secDragCat;
+        const row = root.querySelector(`[data-drag-row-cat="${draggingId}"]`);
+        if (row) row.classList.add('dragging-row');
+        const onMove = (ev) => {
+          const zone = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.cat-drop-zone[data-cat-section]');
+          root.querySelectorAll('.cat-drop-zone').forEach(z => z.classList.remove('drag-target'));
+          if (zone) {
+            targetSection = zone.dataset.catSection;
+            zone.classList.add('drag-target');
+          } else {
+            targetSection = null;
+          }
+        };
+        const onUp = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          root.querySelectorAll('.cat-drop-zone').forEach(z => z.classList.remove('drag-target'));
+          if (row) row.classList.remove('dragging-row');
+          if (draggingId && targetSection) {
+            const list = isSetup ? setupDraft.categories : state.categories;
+            const cat = list.find(c => c.id === draggingId);
+            if (cat && cat.mode !== targetSection) {
+              if (!isSetup) pushUndo(`Moved ${cat.name} to ${targetSection} budgets`, 'Budgets');
+              cat.mode = targetSection;
+              cat.showInDaily = (targetSection === 'daily');
+              cat.showInWeekly = (targetSection === 'daily' || targetSection === 'weekly');
+              if (isSetup) {
+                renderSetupWizard();
+              } else {
+                saveState();
+                animateMetersNext = true;
+                renderSettingsSubViewContent('categories');
+              }
+            }
+          }
+          draggingId = null; targetSection = null;
+        };
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+      });
+    });
+  }
+
   window.openSettingsSubView = (view) => {
     const sub = document.getElementById('settings-sub');
     if (!sub) return;
@@ -5424,8 +6059,9 @@
 
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.cselect-wrap')) {
-      document.querySelectorAll('.cselect-menu').forEach(m => { m.style.display = 'none'; });
+      document.querySelectorAll('.cselect-menu').forEach(m => { m.style.display = 'none'; m.classList.remove('flip-up'); });
       document.querySelectorAll('.cselect-btn').forEach(b => { b.classList.remove('open'); });
+      document.querySelectorAll('.cselect-wrap').forEach(w => { w.classList.remove('open-wrap'); });
     }
     if (splitMenuOpen && !e.target.closest('.int-swap-btn') && !e.target.closest('.anchor-popover')) {
       splitMenuOpen = false;
@@ -5767,56 +6403,207 @@
     saveState(['budget', 'grid']);
   };
 
+  function computeDailyLimitPreview(cat, dates, newBase, mode) {
+    const sortedDates = dates.slice().sort();
+    const win = getCycleWindowForDate(sortedDates[0], state.cycleType, state.cycleStartDate);
+    const preSched = computeCategoryCycleSchedule(cat, win);
+    const oldTotal = getCatBudgetForWin(cat, win);
+    let totalDelta = 0;
+    for (const d of sortedDates) {
+      const oldB = (preSched.days[d] && preSched.days[d].base) || 0;
+      totalDelta += (newBase - oldB);
+    }
+
+    let newTotal = oldTotal;
+    let totalAffected = false;
+    let otherDaysAffected = [];
+    let clampedWarning = false;
+
+    if (mode === 'cycle') {
+      newTotal = Math.max(0, oldTotal + totalDelta);
+      totalAffected = (newTotal !== oldTotal);
+    } else if (totalDelta !== 0) {
+      const selSet = new Set(sortedDates);
+      const lastSel = sortedDates[sortedDates.length - 1];
+      const futureUnlocked = win.dates.filter(d => d > lastSel && !selSet.has(d) && isDateBudgetActive(d, win) && !(cat.lockedDays && cat.lockedDays[d]));
+      if (futureUnlocked.length === 0) {
+        newTotal = Math.max(0, oldTotal + totalDelta);
+        totalAffected = (newTotal !== oldTotal);
+      } else {
+        const sign = -totalDelta;
+        const per = Math.trunc(sign / futureUnlocked.length);
+        let rem = sign - per * futureUnlocked.length;
+        let actualShiftSum = 0;
+        futureUnlocked.forEach(d => {
+          const step = per + (rem !== 0 ? (rem > 0 ? 1 : -1) : 0);
+          if (rem !== 0) rem += (rem > 0 ? -1 : 1);
+          const oldVal = preSched.days[d].base;
+          const nextVal = Math.max(0, oldVal + step);
+          if (oldVal + step < 0) clampedWarning = true;
+          actualShiftSum += (nextVal - oldVal);
+          otherDaysAffected.push({ date: d, oldVal, nextVal, diff: nextVal - oldVal });
+        });
+        const netCycleShift = totalDelta + actualShiftSum;
+        if (netCycleShift !== 0) {
+          newTotal = Math.max(0, oldTotal + netCycleShift);
+          totalAffected = true;
+        }
+      }
+    }
+    return { win, sortedDates, oldTotal, newTotal, totalDelta, totalAffected, otherDaysAffected, clampedWarning };
+  }
+
+  function openDailyLimitConfirmPrompt(payload) {
+    pendingDailyLimitConfirm = payload;
+    const { cat, newBase, mode, isMulti, preview } = payload;
+    const { oldTotal, newTotal, totalAffected, otherDaysAffected, clampedWarning } = preview;
+    const hasOther = otherDaysAffected.length > 0;
+    const impactTitle = (totalAffected && hasOther)
+      ? 'Total Budget & Other Days Affected'
+      : totalAffected
+        ? 'Total Cycle Budget Will Change'
+        : hasOther
+          ? 'Other Daily Budgets Will Change'
+          : 'Confirm Daily Limit Change';
+
+    let impactHtml = '';
+    if (totalAffected) {
+      const diff = newTotal - oldTotal;
+      impactHtml += `
+        <div class="list-row">
+          <div>
+            <div style="font-size:12px;font-weight:700">${escHtml(cat.name)} Total Cycle Budget</div>
+            <div style="font-size:11px;color:var(--text-muted)">${clampedWarning ? 'Clamped future day(s) at 0 overflowed to total' : 'Updated directly by your limit change'}</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:12.5px;font-weight:800">${fmt(oldTotal)} → ${fmt(newTotal)}</div>
+            <div style="font-size:10.5px;font-weight:700;color:${diff >= 0 ? 'var(--accent-text)' : 'var(--danger)'}">${diff >= 0 ? '+' : ''}${fmt(diff)}</div>
+          </div>
+        </div>
+      `;
+    }
+    if (hasOther) {
+      const firstD = otherDaysAffected[0].date;
+      const lastD = otherDaysAffected[otherDaysAffected.length - 1].date;
+      const avgOld = Math.round(otherDaysAffected.reduce((s, x) => s + x.oldVal, 0) / otherDaysAffected.length);
+      const avgNew = Math.round(otherDaysAffected.reduce((s, x) => s + x.nextVal, 0) / otherDaysAffected.length);
+      const avgDiff = avgNew - avgOld;
+      impactHtml += `
+        <div class="list-row">
+          <div>
+            <div style="font-size:12px;font-weight:700">${otherDaysAffected.length} Other Daily ${otherDaysAffected.length === 1 ? 'Budget' : 'Budgets'}</div>
+            <div style="font-size:11px;color:var(--text-muted)">${firstD === lastD ? fmtDateShort(firstD) : `${fmtDateShort(firstD)} – ${fmtDateShort(lastD)}`} (unlocked)</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:12.5px;font-weight:800">~${fmt(avgOld)} → ~${fmt(avgNew)}/day</div>
+            <div style="font-size:10.5px;font-weight:700;color:${avgDiff >= 0 ? 'var(--accent-text)' : 'var(--danger)'}">${avgDiff >= 0 ? '+' : ''}${fmt(avgDiff)}/day</div>
+          </div>
+        </div>
+      `;
+    }
+    if (!totalAffected && !hasOther) {
+      impactHtml = `<div style="font-size:12px;color:var(--text-secondary);padding:4px 0">No change to total cycle budget or other daily budgets.</div>`;
+    }
+
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">${impactTitle}</div>
+          <div style="font-size:11px;color:var(--text-muted)">${escHtml(cat.name)} · Setting ${fmt(newBase)}/day on ${preview.sortedDates.length} ${preview.sortedDates.length === 1 ? 'day' : 'days'}</div>
+        </div>
+        <button class="icon-btn" onclick="goBackDailyLimitPrompt()">${ICONS.close}</button>
+      </div>
+      <div class="card" style="margin-bottom:12px">${impactHtml}</div>
+      <div class="btn-row" style="margin-bottom:0">
+        <button class="btn btn-secondary btn-full" onclick="goBackDailyLimitPrompt()">Go Back</button>
+        <button class="btn btn-primary btn-full" onclick="confirmDailyLimitPrompt()">Continue</button>
+      </div>
+    `);
+  }
+
+  window.goBackDailyLimitPrompt = () => {
+    const p = pendingDailyLimitConfirm;
+    pendingDailyLimitConfirm = null;
+    if (!p) { closeSheet(); return; }
+    if (p.isMulti) {
+      openMultiDayBudgetModal();
+      setTimeout(() => {
+        if (document.getElementById('multi-day-val')) document.getElementById('multi-day-val').value = centsToInput(p.newBase);
+        setMultiDayMode(p.mode);
+      }, 20);
+    } else {
+      openAdjustDayLimitModal(p.cat.id, p.preview.sortedDates[0]);
+      setTimeout(() => {
+        if (document.getElementById('adj-day-val')) document.getElementById('adj-day-val').value = centsToInput(p.newBase);
+        setAdjDayMode(p.mode);
+      }, 20);
+    }
+  };
+
+  window.confirmDailyLimitPrompt = () => {
+    const p = pendingDailyLimitConfirm;
+    pendingDailyLimitConfirm = null;
+    if (!p) { closeSheet(); return; }
+    const { cat, newBase, mode, isMulti, preview } = p;
+    const { win, sortedDates, newTotal, totalAffected, otherDaysAffected } = preview;
+
+    pushUndo(
+      isMulti
+        ? `Set ${cat.name} to ${fmt(newBase)} on ${sortedDates.length} day(s)`
+        : `Adjusted ${cat.name} limit on ${fmtDateShort(sortedDates[0])}`,
+      'Budgets'
+    );
+
+    const preSched = computeCategoryCycleSchedule(cat, win);
+    for (const d of sortedDates) {
+      state.enabledPastDays[d] = true;
+      cat.dayOverrides[d] = newBase;
+      clearAndFlagPastDayStatus(d);
+    }
+
+    if (mode === 'cycle') {
+      setCatBudgetForWin(cat, win, newTotal);
+    } else {
+      if (otherDaysAffected.length === 0) {
+        setCatBudgetForWin(cat, win, newTotal);
+      } else {
+        const selSet = new Set(sortedDates);
+        const lastSel = sortedDates[sortedDates.length - 1];
+        for (const d of win.dates) {
+          if (d < lastSel && !selSet.has(d) && cat.dayOverrides[d] == null && isDateBudgetActive(d, win)) {
+            cat.dayOverrides[d] = preSched.days[d].base;
+          }
+        }
+        otherDaysAffected.forEach(item => { cat.dayOverrides[item.date] = item.nextVal; });
+        if (totalAffected) setCatBudgetForWin(cat, win, newTotal);
+      }
+    }
+
+    saveState();
+    animateMetersNext = true;
+    closeSheet();
+    if (isMulti) exitGridSelectMode(false);
+    renderActiveTab();
+    maybePromptReManagePastDay();
+  };
+
   window.saveAdjustDayLimit = (catId, dateIso, oldBase) => {
     const cat = state.categories.find(c => c.id === catId); if (!cat) return;
     const val = parseFloat(document.getElementById('adj-day-val')?.value);
     if (!Number.isFinite(val) || val < 0) return;
     const newBase = Math.round(val * 100);
-    const delta = newBase - oldBase;
-    const win = getCycleWindowForDate(dateIso, state.cycleType, state.cycleStartDate);
-
-    pushUndo(`Adjusted ${cat.name} limit on ${fmtDateShort(dateIso)}`);
-    state.enabledPastDays[dateIso] = true;
-
-    // Read current schedule bases BEFORE modifying overrides
-    const preSched = computeCategoryCycleSchedule(cat, win);
-    cat.dayOverrides[dateIso] = newBase;
-
-    if (adjDayMode === 'cycle') {
-      cat.cycleBudget = Math.max(0, cat.cycleBudget + delta);
-    } else if (delta !== 0) {
-      const futureUnlocked = win.dates.filter(d => d > dateIso && isDateBudgetActive(d, win) && !(cat.lockedDays && cat.lockedDays[d]));
-      if (futureUnlocked.length === 0) {
-        cat.cycleBudget = Math.max(0, cat.cycleBudget + delta);
-        showToast('No unlocked future days — adjusted cycle budget instead', true);
-      } else {
-        // Freeze non-future days that don't have overrides so ONLY future unlocked days change!
-        for (const d of win.dates) {
-          if (d < dateIso && cat.dayOverrides[d] == null && isDateBudgetActive(d, win)) {
-            cat.dayOverrides[d] = preSched.days[d].base;
-          }
-        }
-        // Evenly distribute -delta across future unlocked active days after dateIso
-        const sign = -delta;
-        const per = Math.trunc(sign / futureUnlocked.length);
-        let rem = sign - per * futureUnlocked.length;
-        futureUnlocked.forEach(d => {
-          const step = per + (rem !== 0 ? (rem > 0 ? 1 : -1) : 0);
-          if (rem !== 0) rem += (rem > 0 ? -1 : 1);
-          const nextVal = Math.max(0, preSched.days[d].base + step);
-          cat.dayOverrides[d] = nextVal;
-        });
-      }
-    }
-
-    saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
+    const preview = computeDailyLimitPreview(cat, [dateIso], newBase, adjDayMode);
+    openDailyLimitConfirmPrompt({ cat, newBase, mode: adjDayMode, isMulti: false, preview });
   };
 
   window.clearAdjustDayLimit = (catId, dateIso) => {
     const cat = state.categories.find(c => c.id === catId); if (!cat) return;
-    pushUndo(`Reset ${cat.name} limit on ${fmtDateShort(dateIso)}`);
+    pushUndo(`Reset ${cat.name} limit on ${fmtDateShort(dateIso)}`, 'Budgets');
     delete cat.dayOverrides[dateIso];
+    clearAndFlagPastDayStatus(dateIso);
     saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
+    maybePromptReManagePastDay();
   };
 
   /* --- Siphon & Clawback Popup --- */
@@ -5864,7 +6651,9 @@
     pushUndo(`Pulled ${fmt(amt)} from ${fromCat.name} → ${toCat.name}`, 'Budgets');
     fromCat.siphons[selectedDate] = (fromCat.siphons[selectedDate] || 0) - amt;
     toCat.siphons[selectedDate] = (toCat.siphons[selectedDate] || 0) + amt;
+    clearAndFlagPastDayStatus(selectedDate);
     saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
+    maybePromptReManagePastDay();
   };
   window.executeSiphon = (fromCatId, maxAvail) => {
     const toCatId = document.getElementById('siphon-to').value;
@@ -5875,7 +6664,9 @@
     pushUndo(`Siphoned ${fmt(amt)} from ${fromCat.name} → ${toCat.name}`);
     fromCat.siphons[selectedDate] = (fromCat.siphons[selectedDate] || 0) - amt;
     toCat.siphons[selectedDate] = (toCat.siphons[selectedDate] || 0) + amt;
+    clearAndFlagPastDayStatus(selectedDate);
     saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
+    maybePromptReManagePastDay();
   };
 
   function openClawbackPopup(catId, dateIso, deficit) {
@@ -5983,6 +6774,9 @@
       if (b) { b.remaining += tx.amount; b.settled = false; }
       if (tx.walletId === 'borrowed') state.borrowedAvailable += tx.amount;
       else { const w = state.wallets.find(x => x.id === tx.walletId); if (w) w.balance += tx.amount; }
+    } else if (tx.type === 'adjustment') {
+      const w = state.wallets.find(x => x.id === tx.walletId);
+      if (w) w.balance += (tx.direction === 'sub' ? tx.amount : -tx.amount);
     }
   }
 
@@ -6009,6 +6803,9 @@
     } else if (tx.type === 'savings') {
       const { bucket, action } = resolveSavingsLink(tx);
       if (bucket) bucket.amount = action === 'add' ? bucket.amount + tx.amount : Math.max(0, bucket.amount - tx.amount);
+    } else if (tx.type === 'adjustment') {
+      const w = state.wallets.find(x => x.id === tx.walletId);
+      if (w) w.balance += (tx.direction === 'sub' ? -tx.amount : tx.amount);
     }
   }
 
@@ -6182,13 +6979,18 @@
     });
 
     const isSavingsEdit = txForm.isEdit && txForm.type === 'savings';
-    const isFixedTypeEdit = txForm.isEdit && (txForm.type === 'borrowed' || txForm.type === 'repay');
+    const isFixedTypeEdit = txForm.isEdit && (txForm.type === 'borrowed' || txForm.type === 'repay' || txForm.type === 'adjustment');
     const title = txForm.isEdit ? 'Edit Transaction'
       : (txForm.lockedCat ? `Spend · ${lockedCat ? lockedCat.name : ''}`
       : (txForm.type === 'expense' ? 'New Expense' : txForm.type === 'income' ? (txForm.incomeIsBorrowed ? 'Borrowed Inflow' : 'New Income') : 'Wallet Transfer'));
 
     const autoBorrowName = `${(txForm.note || (cats.find(c => c.id === txForm.categoryId)?.name) || 'Expense').trim()} · ${fmtDateShort(txForm.date)}`;
-    const relevantPresets = txForm.lockedCat ? state.presets.filter(p => p.categoryId === txForm.categoryId) : state.presets;
+    const relevantPresets = state.presets.filter(p => {
+      const pType = p.type || 'expense';
+      if (pType !== txForm.type) return false;
+      if (txForm.lockedCat && pType === 'expense') return p.categoryId === txForm.categoryId;
+      return true;
+    });
     const savOpts = (state.savingsItems || []).map(s => ({ value: s.id, label: s.name }));
 
     el.innerHTML = `
@@ -6212,7 +7014,7 @@
           <input class="txf-amt-input" id="tx-amount" type="number" step="0.01" inputmode="decimal" placeholder="0.00" value="${escHtml(txForm.amountStr)}" />
         </div>
 
-        ${(!txForm.isEdit && txForm.type === 'expense' && relevantPresets.length > 0) ? `
+        ${(!txForm.isEdit && relevantPresets.length > 0) ? `
           <div class="preset-row">${relevantPresets.map(pr => `<button type="button" class="preset-chip" onclick="applyPresetToTx('${pr.id}')">${escHtml(pr.label)} · ${fmt(pr.amount)}</button>`).join('')}</div>
         ` : ''}
 
@@ -6313,7 +7115,7 @@
         <button type="button" class="btn btn-primary btn-full" onclick="submitTxForm()">
           ${txForm.isEdit ? 'Save Changes' : (txForm.type === 'income' && txForm.incomeIsBorrowed ? 'Save Borrowed Inflow' : `Save ${txForm.type === 'expense' ? 'Expense' : txForm.type === 'income' ? 'Income' : 'Transfer'}`)}
         </button>
-        ${(!txForm.isEdit && txForm.type === 'expense') ? `<button type="button" class="btn btn-secondary" style="white-space:nowrap" onclick="saveCurrentAsPreset()">+ Preset</button>` : ''}
+        ${(!txForm.isEdit && ['expense','income','transfer'].includes(txForm.type)) ? `<button type="button" class="btn btn-secondary" style="white-space:nowrap" onclick="saveCurrentAsPreset()">+ Preset</button>` : ''}
       </div>
     `;
     clearTimeout(txfCloseTimer);
@@ -6336,20 +7138,48 @@
 
   window.applyPresetToTx = (presetId) => {
     const pr = state.presets.find(p => p.id === presetId); if (!pr) return;
+    const pType = pr.type || 'expense';
+    if (txForm && txForm.type !== pType && !txForm.lockedCat) {
+      txForm.type = pType;
+      renderFullscreenTx();
+    }
     if (document.getElementById('tx-amount')) document.getElementById('tx-amount').value = centsToInput(pr.amount);
-    const cat = state.categories.find(c => c.id === pr.categoryId);
-    if (cat && document.getElementById('tx-cat_lbl')) pickInlineSelect('tx-cat', cat.id, cat.name);
+    if (pType === 'expense') {
+      const cat = state.categories.find(c => c.id === pr.categoryId);
+      if (cat && document.getElementById('tx-cat_lbl')) pickInlineSelect('tx-cat', cat.id, cat.name);
+    }
     const wal = state.wallets.find(w => w.id === pr.walletId);
     if (wal && document.getElementById('tx-wallet_lbl')) pickInlineSelect('tx-wallet', wal.id, `${wal.name} (${fmt(wal.balance, true)})`);
+    if (pType === 'transfer') {
+      const tw = state.wallets.find(w => w.id === pr.toWalletId);
+      if (tw && document.getElementById('tx-to-wallet_lbl')) pickInlineSelect('tx-to-wallet', tw.id, `${tw.name} (${fmt(tw.balance, true)})`);
+      if (document.getElementById('tx-fee')) document.getElementById('tx-fee').value = pr.fee ? centsToInput(pr.fee) : '';
+    }
     if (document.getElementById('tx-note')) document.getElementById('tx-note').value = pr.note || pr.label;
   };
   window.saveCurrentAsPreset = () => {
     syncTxFormFields();
     const amt = toCents(txForm.amountStr);
     if (amt <= 0) { showToast('Enter an amount first'); return; }
+    const pType = txForm.type || 'expense';
     const cat = state.categories.find(c => c.id === txForm.categoryId);
-    state.presets.push({ id: uid('pr'), label: txForm.note.trim() || (cat ? cat.name : 'Quick Spend'), amount: amt, categoryId: txForm.categoryId, walletId: txForm.walletId, note: txForm.note.trim() });
-    saveState(['settings']); showToast('Saved as preset'); renderFullscreenTx();
+    const defaultLbl = pType === 'expense'
+      ? (cat ? cat.name : 'Quick Expense')
+      : pType === 'income'
+        ? 'Quick Income'
+        : 'Quick Transfer';
+    state.presets.push({
+      id: uid('pr'),
+      type: pType,
+      label: txForm.note.trim() || defaultLbl,
+      amount: amt,
+      categoryId: pType === 'expense' ? txForm.categoryId : null,
+      walletId: txForm.walletId,
+      toWalletId: pType === 'transfer' ? txForm.toWalletId : null,
+      fee: pType === 'transfer' ? toCents(txForm.feeStr) : 0,
+      note: txForm.note.trim()
+    });
+    saveState(['settings']); showToast(`Saved ${pType} preset`); renderFullscreenTx();
   };
 
   window.submitTxForm = () => {
@@ -6402,6 +7232,9 @@
       } else if (txForm.type === 'borrowed' || txForm.type === 'repay') {
         updated.walletId = oldTx.walletId;
         updated.borrowedId = oldTx.borrowedId;
+      } else if (txForm.type === 'adjustment') {
+        updated.walletId = oldTx.walletId;
+        updated.direction = oldTx.direction || 'add';
       }
 
       pushUndo('Transaction updated');
@@ -6476,7 +7309,10 @@
         applyTxEffect(updated);
       }
 
+      if (oldTx.type === 'expense') clearAndFlagPastDayStatus(oldTx.date);
+      if (updated.type === 'expense') clearAndFlagPastDayStatus(updated.date);
       saveState(); animateMetersNext = true; closeFullscreenTx(); renderActiveTab();
+      maybePromptReManagePastDay();
       return;
     }
 
@@ -6565,6 +7401,7 @@
 
     if (myExpense > 0) {
       state.transactions.push({ id: uid('tx'), type: 'expense', amount: myExpense, categoryId: txForm.categoryId, walletId: txForm.walletId, date, note, isBorrowed, borrowedId: txBorrowedId, directBorrowed: skipWalletDeduct });
+      clearAndFlagPastDayStatus(date);
     }
 
     selectedDate = date;
@@ -6573,22 +7410,27 @@
 
     if (cat && isCatInDaily(cat) && beforeInfo && myExpense > beforeInfo.remaining) {
       setTimeout(() => openClawbackPopup(cat.id, date, myExpense - beforeInfo.remaining), 120);
+    } else {
+      maybePromptReManagePastDay();
     }
   };
 
   window.deleteTransaction = (txId) => {
     const idx = state.transactions.findIndex(t => t.id === txId); if (idx < 0) return;
+    const delTx = state.transactions[idx];
     pushUndo('Transaction deleted');
-    reverseTxEffect(state.transactions[idx]);
+    reverseTxEffect(delTx);
     state.transactions.splice(idx, 1);
+    if (delTx.type === 'expense') clearAndFlagPastDayStatus(delTx.date);
     saveState(); animateMetersNext = true; closeSheet(); closeFullscreenTx(); renderActiveTab();
+    maybePromptReManagePastDay();
   };
 
   /* --- Flex Buffer Modal --- */
   window.openFlexBufferModal = () => {
     openSheet(`
       <div class="sheet-handle"></div>
-      <div class="sheet-head"><div style="display:flex;align-items:center;gap:7px"><span style="color:var(--accent)">${ICONS.shield}</span><div class="sheet-title">Flex Buffer</div></div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
+      <div class="sheet-head"><div style="display:flex;align-items:center;gap:7px"><span style="color:var(--text-primary)">${ICONS.shield}</span><div class="sheet-title">Flex Buffer</div></div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
       <div class="desc-box"><strong>What is the Flex Buffer?</strong><br/>Your Flex Buffer is a safety cushion kept outside daily limits. Banked daily leftovers grow here, and if you exceed a category's daily limit, <strong>1-Click Replenish</strong> absorbs the deficit from this buffer without shrinking the rest of your cycle.</div>
       <div class="card" style="text-align:center"><div style="font-size:10px;color:var(--text-muted);font-weight:600">Current Balance</div><div style="font-size:24px;font-weight:800;color:var(--accent-text);margin-top:4px">${fmt(state.flexBuffer)}</div></div>
       <div class="field"><label>Add or Set Flex Buffer Amount (${curSym()})</label><input class="input" id="flex-adj-amt" type="number" step="0.01" placeholder="e.g. 500" /></div>
@@ -6914,8 +7756,42 @@
     const type = document.getElementById('w-type')?.value || 'cash';
     const balance = Math.round((parseFloat(document.getElementById('w-bal')?.value) || 0) * 100);
     if (!name) { showToast('Enter wallet name'); return; }
-    if (walletId) { const w = state.wallets.find(x => x.id === walletId); if (w) { w.name = name; w.type = type; w.balance = balance; } }
-    else state.wallets.push({ id: uid('w'), name, type, balance });
+    if (walletId) {
+      const w = state.wallets.find(x => x.id === walletId);
+      if (w) {
+        const delta = balance - w.balance;
+        if (delta !== 0) pushUndo(`Adjusted ${name} balance (${delta > 0 ? '+' : '-'}${fmt(Math.abs(delta))})`, 'Wallets');
+        w.name = name; w.type = type; w.balance = balance;
+        if (delta !== 0) {
+          state.transactions.push({
+            id: uid('tx'),
+            type: 'adjustment',
+            direction: delta > 0 ? 'add' : 'sub',
+            amount: Math.abs(delta),
+            categoryId: null,
+            walletId: w.id,
+            date: state.todayDate,
+            note: `Direct balance edit (${name})`
+          });
+        }
+      }
+    } else {
+      const newId = uid('w');
+      pushUndo(`Added wallet ${name}`, 'Wallets');
+      state.wallets.push({ id: newId, name, type, balance });
+      if (balance !== 0) {
+        state.transactions.push({
+          id: uid('tx'),
+          type: 'adjustment',
+          direction: balance > 0 ? 'add' : 'sub',
+          amount: Math.abs(balance),
+          categoryId: null,
+          walletId: newId,
+          date: state.todayDate,
+          note: `Opening balance (${name})`
+        });
+      }
+    }
     saveState(); closeSheet(); renderActiveTab();
   };
   window.deleteWallet = (walletId) => { state.wallets = state.wallets.filter(w => w.id !== walletId); saveState(); closeSheet(); renderActiveTab(); };
@@ -6989,29 +7865,87 @@
   };
   window.deleteCategory = (catId) => { state.categories = state.categories.filter(c => c.id !== catId); saveState(); animateMetersNext = true; closeSheet(); renderActiveTab(); };
 
+  let presetDraft = null;
   window.openPresetEditorModal = (presetId = null) => {
     const pr = presetId ? state.presets.find(p => p.id === presetId) : null;
+    presetDraft = {
+      id: presetId || '',
+      type: pr?.type || 'expense',
+      label: pr ? pr.label : '',
+      amountStr: pr ? centsToInput(pr.amount) : '',
+      categoryId: pr?.categoryId || state.categories[0]?.id || '',
+      walletId: pr?.walletId || state.wallets[0]?.id || '',
+      toWalletId: pr?.toWalletId || (state.wallets[1] || state.wallets[0])?.id || '',
+      feeStr: pr?.fee ? centsToInput(pr.fee) : '',
+      note: pr ? (pr.note || '') : ''
+    };
+    renderPresetEditorSheet();
+  };
+  window.setPresetDraftType = (t) => {
+    if (!presetDraft) return;
+    if (document.getElementById('pr-label')) presetDraft.label = document.getElementById('pr-label').value;
+    if (document.getElementById('pr-amt')) presetDraft.amountStr = document.getElementById('pr-amt').value;
+    if (document.getElementById('pr-note')) presetDraft.note = document.getElementById('pr-note').value;
+    if (document.getElementById('pr-wal')) presetDraft.walletId = document.getElementById('pr-wal').value;
+    if (document.getElementById('pr-to-wal')) presetDraft.toWalletId = document.getElementById('pr-to-wal').value;
+    if (document.getElementById('pr-fee')) presetDraft.feeStr = document.getElementById('pr-fee').value;
+    presetDraft.type = t;
+    renderPresetEditorSheet();
+  };
+  function renderPresetEditorSheet() {
+    if (!presetDraft) return;
     const catOpts = getSortedCategories().map(c => ({ value: c.id, label: c.name }));
     const walOpts = state.wallets.map(w => ({ value: w.id, label: w.name }));
+    const pType = presetDraft.type;
     openSheet(`
       <div class="sheet-handle"></div>
-      <div class="sheet-head"><div class="sheet-title">${pr ? 'Edit Preset' : 'New Transaction Preset'}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-      <div class="field"><label>Preset Name</label><input class="input" id="pr-label" value="${pr ? escHtml(pr.label) : ''}" placeholder="e.g. Morning Coffee" /></div>
-      <div class="field-grid"><div class="field"><label>Amount (${curSym()})</label><input class="input" id="pr-amt" type="number" step="0.01" value="${pr ? centsToInput(pr.amount) : ''}" /></div><div class="field"><label>Category</label>${renderInlineSelect('pr-cat', catOpts, pr ? pr.categoryId : catOpts[0]?.value)}</div></div>
-      <div class="field"><label>Default Wallet</label>${renderInlineSelect('pr-wal', walOpts, pr ? pr.walletId : walOpts[0]?.value)}</div>
-      <div class="field"><label>Default Note</label><input class="input" id="pr-note" value="${pr ? escHtml(pr.note) : ''}" placeholder="Optional note" /></div>
-      <button class="btn btn-primary btn-full" onclick="savePreset('${presetId || ''}')">Save Preset</button>
+      <div class="sheet-head"><div class="sheet-title">${presetDraft.id ? 'Edit Preset' : 'New Transaction Preset'}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
+      <div class="seg-tabs three" style="margin-bottom:10px">
+        <button type="button" class="seg-tab ${pType === 'expense' ? 'active' : ''}" onclick="setPresetDraftType('expense')">Expense</button>
+        <button type="button" class="seg-tab ${pType === 'income' ? 'active' : ''}" onclick="setPresetDraftType('income')">Income</button>
+        <button type="button" class="seg-tab ${pType === 'transfer' ? 'active' : ''}" onclick="setPresetDraftType('transfer')">Transfer</button>
+      </div>
+      <div class="field"><label>Preset Name</label><input class="input" id="pr-label" value="${escHtml(presetDraft.label)}" placeholder="${pType === 'income' ? 'e.g. Client Retainer' : pType === 'transfer' ? 'e.g. Cash-In GCash' : 'e.g. Morning Coffee'}" /></div>
+      ${pType === 'expense' ? `
+        <div class="field-grid">
+          <div class="field"><label>Amount (${curSym()})</label><input class="input" id="pr-amt" type="number" step="0.01" value="${escHtml(presetDraft.amountStr)}" /></div>
+          <div class="field"><label>Category</label>${renderInlineSelect('pr-cat', catOpts, presetDraft.categoryId || catOpts[0]?.value, (v) => { presetDraft.categoryId = v; })}</div>
+        </div>
+        <div class="field"><label>Pay From Wallet</label>${renderInlineSelect('pr-wal', walOpts, presetDraft.walletId || walOpts[0]?.value, (v) => { presetDraft.walletId = v; })}</div>
+      ` : pType === 'income' ? `
+        <div class="field-grid">
+          <div class="field"><label>Amount (${curSym()})</label><input class="input" id="pr-amt" type="number" step="0.01" value="${escHtml(presetDraft.amountStr)}" /></div>
+          <div class="field"><label>Deposit Into</label>${renderInlineSelect('pr-wal', walOpts, presetDraft.walletId || walOpts[0]?.value, (v) => { presetDraft.walletId = v; })}</div>
+        </div>
+      ` : `
+        <div class="field-grid">
+          <div class="field"><label>Amount (${curSym()})</label><input class="input" id="pr-amt" type="number" step="0.01" value="${escHtml(presetDraft.amountStr)}" /></div>
+          <div class="field"><label>Transfer Fee (${curSym()})</label><input class="input" id="pr-fee" type="number" step="0.01" value="${escHtml(presetDraft.feeStr)}" placeholder="0" /></div>
+        </div>
+        <div class="field-grid">
+          <div class="field"><label>From Wallet</label>${renderInlineSelect('pr-wal', walOpts, presetDraft.walletId || walOpts[0]?.value, (v) => { presetDraft.walletId = v; })}</div>
+          <div class="field"><label>To Wallet</label>${renderInlineSelect('pr-to-wal', walOpts, presetDraft.toWalletId || (walOpts[1] || walOpts[0])?.value, (v) => { presetDraft.toWalletId = v; })}</div>
+        </div>
+      `}
+      <div class="field"><label>Default Note</label><input class="input" id="pr-note" value="${escHtml(presetDraft.note)}" placeholder="Optional note" /></div>
+      <button class="btn btn-primary btn-full" onclick="savePreset('${presetDraft.id}')">Save Preset</button>
     `);
-  };
+  }
   window.savePreset = (presetId) => {
+    const pType = presetDraft?.type || 'expense';
     const label = (document.getElementById('pr-label')?.value || '').trim();
     const amount = toCents(document.getElementById('pr-amt')?.value);
-    const categoryId = document.getElementById('pr-cat')?.value;
-    const walletId = document.getElementById('pr-wal')?.value;
+    const categoryId = pType === 'expense' ? (document.getElementById('pr-cat')?.value || null) : null;
+    const walletId = document.getElementById('pr-wal')?.value || state.wallets[0]?.id || null;
+    const toWalletId = pType === 'transfer' ? (document.getElementById('pr-to-wal')?.value || null) : null;
+    const fee = pType === 'transfer' ? toCents(document.getElementById('pr-fee')?.value) : 0;
     const note = (document.getElementById('pr-note')?.value || '').trim();
     if (!label || amount <= 0) { showToast('Enter name and amount'); return; }
-    if (presetId) { const pr = state.presets.find(p => p.id === presetId); if (pr) Object.assign(pr, { label, amount, categoryId, walletId, note }); }
-    else state.presets.push({ id: uid('pr'), label, amount, categoryId, walletId, note });
+    if (pType === 'transfer' && walletId === toWalletId) { showToast('Pick two different wallets'); return; }
+    const payload = { type: pType, label, amount, categoryId, walletId, toWalletId, fee, note };
+    if (presetId) { const pr = state.presets.find(p => p.id === presetId); if (pr) Object.assign(pr, payload); }
+    else state.presets.push(Object.assign({ id: uid('pr') }, payload));
+    presetDraft = null;
     saveState(['settings']); closeSheet(); renderActiveTab();
   };
   window.deletePreset = (id) => { state.presets = state.presets.filter(p => p.id !== id); saveState(['settings']); renderActiveTab(); };
@@ -7215,21 +8149,63 @@
         </div>
       `;
     } else if (setupStep === 3) {
+      const sWin = getCycleWindowForDate(setupDraft.todayDate, setupDraft.cycleType, setupDraft.cycleStartDate);
+      const sDays = Math.max(1, setupDraft.includePastCycleDays ? sWin.dates.length : sWin.dates.filter(d => d >= setupDraft.todayDate).length);
+      const sWeeks = Math.max(1, sWin.dates.length / 7);
+      const setupSections = [
+        { key: 'daily', title: 'Daily Budgets', sub: `${sDays} active days` },
+        { key: 'weekly', title: 'Weekly Budgets', sub: `~${sWeeks.toFixed(1).replace(/\.0$/, '')} wks / cycle` },
+        { key: 'cycle', title: 'Per-Cycle Budgets', sub: `${sWin.dates.length}-day cycle` },
+        { key: 'monthly', title: 'Monthly Budgets', sub: 'Calendar month' }
+      ];
+      const fmtSetupHint = (c) => {
+        const b = c.cycleBudget || 0;
+        if (c.mode === 'daily') return `≈ ${sym}${Math.round(b / sDays / 100).toLocaleString()}/day`;
+        if (c.mode === 'weekly') return `≈ ${sym}${Math.round(b / sWeeks / 100).toLocaleString()}/wk`;
+        if (c.mode === 'monthly') return `per month`;
+        return `per ${sWin.dates.length}-day cycle`;
+      };
       body = `
         <div class="setup-h1">Pick Your Budgets</div>
-        <div class="setup-p">Tap presets below to toggle categories on or off, then set your cycle amounts.</div>
+        <div class="setup-p">Tap presets to toggle, set amounts, or drag categories between Daily, Weekly, Cycle, and Monthly sections.</div>
         <div class="cat-preset-grid">
           ${SETUP_CATEGORY_PRESETS.map(p => {
             const on = setupSelectedPresetKeys.has(p.key);
             return `<button type="button" class="preset-chip ${on ? 'selected' : ''}" onclick="setupTogglePresetCat('${p.key}')">${escHtml(p.name)}</button>`;
           }).join('')}
         </div>
-        <div class="card">
-          ${setupDraft.categories.map((c, idx) => `<div class="field-grid" style="margin-bottom:8px"><input class="input" value="${escHtml(c.name)}" oninput="setupUpdateCat(${idx}, 'name', this.value)" /><input class="input" type="number" step="0.01" value="${centsToInput(c.cycleBudget)}" placeholder="0" oninput="setupUpdateCat(${idx}, 'cycleBudget', this.value)" /></div>`).join('')}
-          <button class="btn btn-secondary btn-sm btn-full" onclick="setupAddCat()">${ICONS.plusSm} Custom Category</button>
+        <div id="setup-cats-drag-root">
+          ${setupSections.map(sec => {
+            const items = setupDraft.categories.map((c, idx) => ({ c, idx })).filter(x => (x.c.mode || 'daily') === sec.key);
+            return `
+              <div class="cat-sec-group">
+                <div class="cat-sec-hdr">
+                  <span class="cat-sec-title">${sec.title} (${items.length})</span>
+                  <span class="cat-sec-sub">${sec.sub}</span>
+                </div>
+                <div class="cat-drop-zone" data-cat-section="${sec.key}">
+                  ${items.length === 0
+                    ? `<div class="cat-drop-empty">Drag a category here</div>`
+                    : items.map(({ c, idx }) => `
+                      <div class="cat-drag-row" data-drag-row-cat="${c.id}">
+                        <div class="drag-handle" data-sec-drag-cat="${c.id}" title="Drag to change section">${ICONS.grip}</div>
+                        <div style="flex:1;min-width:0">
+                          <div class="field-grid" style="margin-bottom:3px">
+                            <input class="input" style="padding:7px 9px;font-size:12.5px" value="${escHtml(c.name)}" oninput="setupUpdateCat(${idx}, 'name', this.value)" />
+                            <input class="input" style="padding:7px 9px;font-size:12.5px" type="number" step="0.01" value="${centsToInput(c.cycleBudget)}" placeholder="0" oninput="setupUpdateCat(${idx}, 'cycleBudget', this.value)" />
+                          </div>
+                          <div style="font-size:10px;color:var(--text-muted);padding-left:2px" data-setup-hint="${idx}">${fmtSetupHint(c)}</div>
+                        </div>
+                      </div>
+                    `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
         </div>
+        <button class="btn btn-secondary btn-sm btn-full" style="margin-bottom:12px" onclick="setupAddCat()">${ICONS.plusSm} Custom Category</button>
         <div class="card">
-          <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;margin-bottom:5px"><span style="color:var(--accent)">${ICONS.shield}</span><span>Flex Buffer (Safety Cushion)</span></div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;margin-bottom:5px"><span style="color:var(--text-primary)">${ICONS.shield}</span><span>Flex Buffer (Safety Cushion)</span></div>
           <div style="font-size:11.5px;color:var(--text-secondary);line-height:1.42;margin-bottom:8px">Extra cushion outside your daily limits. Banked leftovers grow here, and <strong>1-Click Replenish</strong> absorbs overspends without shrinking future days.</div>
           <input class="input" type="number" step="0.01" value="${centsToInput(setupDraft.flexBuffer)}" placeholder="0" oninput="setupUpdateFlex(this.value)" />
         </div>
@@ -7251,6 +8227,7 @@
     }
 
     ov.innerHTML = `<div class="setup-steps-bar">${pips}</div><div class="setup-body">${body}</div><div class="setup-foot">${setupStep > 0 ? `<button class="btn btn-secondary" onclick="setupPrev()">Back</button>` : ''}<button class="btn btn-primary btn-full" onclick="setupNext()">${setupStep === 4 ? 'Start with BuddG' : 'Continue'}</button></div>`;
+    if (setupStep === 3) bindCategorySectionDrag(ov.querySelector('#setup-cats-drag-root'), true);
   }
 
   window.setupTogglePresetCat = (key) => {
@@ -7305,7 +8282,8 @@
     let tracking = false, axisLocked = null, baseIdx = 0;
 
     main.addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) return;
+      if (e.touches.length !== 1 || sidebarOpen) return;
+      if (e.touches[0].clientX <= 26) { tracking = false; return; }
       if (e.target.closest('.date-strip, .chip-strip, .preset-row, .wgc-bars.scroll-bars, .drag-handle, input, textarea, select')) {
         tracking = false;
         return;
@@ -7346,8 +8324,7 @@
         }
         lastDx = effDx;
         track.style.transform = `translate3d(calc(${-baseIdx * 100}% + ${effDx}px), 0, 0)`;
-        const wNow = main.clientWidth || 360;
-        updateNavIndicatorPosition(true, -effDx / wNow);
+
       }
     }, { passive: true });
 
@@ -7374,6 +8351,242 @@
     };
     main.addEventListener('touchend', finishSwipe, { passive: true });
     main.addEventListener('touchcancel', finishSwipe, { passive: true });
+  }
+
+
+  /* ================= LEFT-EDGE SWIPE SIDEBAR (> 3/4 SCREEN WITH DROPDOWN SECTIONS) ================= */
+  window.toggleSidebarSec = (key) => {
+    sidebarExpanded[key] = !sidebarExpanded[key];
+    renderSidebarContent();
+  };
+
+  window.sidebarJump = (action, arg = '') => {
+    closeSidebar();
+    if (action === 'budget-mode') {
+      budgetViewMode = arg;
+      shouldScrollDateStrip = true;
+      dirtyTabs.add('budget');
+      setTab('budget');
+    } else if (action === 'flex') {
+      setTab('budget');
+      setTimeout(() => openFlexBufferModal(), 120);
+    } else if (action === 'unmanaged') {
+      setTab('budget');
+      setTimeout(() => openUnmanagedModal(), 120);
+    } else if (action === 'grid-mode') {
+      gridViewMode = arg;
+      dirtyTabs.add('grid');
+      setTab('grid');
+    } else if (action === 'pending-sub') {
+      pendingSubTab = arg;
+      dirtyTabs.add('pending');
+      setTab('pending');
+    } else if (action === 'borrow-modal') {
+      pendingSubTab = 'borrowed';
+      setTab('pending');
+      setTimeout(() => openBorrowModal(), 120);
+    } else if (action === 'pend-modal') {
+      pendingSubTab = 'pending';
+      setTab('pending');
+      setTimeout(() => openAddPendingModal(arg), 120);
+    } else if (action === 'wallets') {
+      setTab('wallets');
+    } else if (action === 'wallet-detail') {
+      setTab('wallets');
+      setTimeout(() => openWalletDetailSheet(arg), 120);
+    } else if (action === 'savings') {
+      setTab('wallets');
+      setTimeout(() => openSavingsManagerSheet(), 120);
+    } else if (action === 'add-wallet') {
+      setTab('wallets');
+      setTimeout(() => openWalletEditorModal(), 120);
+    } else if (action === 'settings-sub') {
+      setTab('settings');
+      setTimeout(() => openSettingsSubView(arg), 100);
+    }
+  };
+
+  function renderSidebarContent() {
+    const drawer = document.getElementById('sidebar-drawer');
+    if (!drawer || !state) return;
+    const unmCount = getUnmanagedPastDays().length;
+    const activeBor = state.borrowedItems.filter(b => !b.settled).length;
+    const activePend = state.pendingItems.filter(p => !p.settled).length;
+    const secHtml = (key, title, icon, itemsHtml) => `
+      <div class="sb-sec ${sidebarExpanded[key] ? 'expanded' : ''}">
+        <button type="button" class="sb-sec-hdr" onclick="toggleSidebarSec('${key}')">
+          <span class="sb-sec-left">${icon}<span>${title}</span></span>
+          <span class="sb-sec-chev">${ICONS.chevDown}</span>
+        </button>
+        <div class="sb-sec-list">${itemsHtml}</div>
+      </div>
+    `;
+
+    drawer.innerHTML = `
+      <div class="sidebar-head">
+        <div>
+          <div class="sidebar-brand">Budd<span>G</span></div>
+          <div class="sidebar-sub">Your Budget Buddie · v${APP_VERSION}</div>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeSidebar()" aria-label="Close menu">${ICONS.close}</button>
+      </div>
+      <div class="sidebar-body">
+        ${secHtml('budget', 'Budget & Views', ICONS.pie, `
+          <button class="sb-item" onclick="sidebarJump('budget-mode','daily')"><span>Daily Budget</span><span class="sb-item-meta">${fmtDateShort(selectedDate || state.todayDate)}</span></button>
+          <button class="sb-item" onclick="sidebarJump('budget-mode','weekly')"><span>Weekly Budget</span><span class="sb-item-meta">7-day</span></button>
+          <button class="sb-item" onclick="sidebarJump('budget-mode','cycle')"><span>This Cycle</span><span class="sb-item-meta">${escHtml(state.cycleType)}</span></button>
+          <button class="sb-item" onclick="sidebarJump('budget-mode','monthly')"><span>Monthly Budget</span><span class="sb-item-meta">Month</span></button>
+          <button class="sb-item" onclick="sidebarJump('flex')"><span>Flex Buffer</span><span class="sb-item-meta">${fmt(state.flexBuffer, true)}</span></button>
+          ${unmCount > 0 ? `<button class="sb-item" onclick="sidebarJump('unmanaged')"><span>Unmanaged Past Days</span><span class="sb-item-meta" style="color:var(--warn)">${unmCount}</span></button>` : ''}
+        `)}
+
+        ${secHtml('grid', 'Budget Grid', ICONS.grid, `
+          <button class="sb-item" onclick="sidebarJump('grid-mode','daily')"><span>Daily Grid</span><span class="sb-item-meta">Tiles</span></button>
+          <button class="sb-item" onclick="sidebarJump('grid-mode','weekly')"><span>Weekly Grid</span><span class="sb-item-meta">Weeks</span></button>
+          <button class="sb-item" onclick="sidebarJump('grid-mode','cycle')"><span>Per-Cycle Grid</span><span class="sb-item-meta">Cycles</span></button>
+          <button class="sb-item" onclick="sidebarJump('grid-mode','monthly')"><span>Monthly Grid</span><span class="sb-item-meta">12 mo</span></button>
+        `)}
+
+        ${secHtml('pending', 'Borrowed & Pending', ICONS.clock, `
+          <button class="sb-item" onclick="sidebarJump('pending-sub','borrowed')"><span>Borrowed Liabilities</span><span class="sb-item-meta">${activeBor} active</span></button>
+          <button class="sb-item" onclick="sidebarJump('pending-sub','pending')"><span>Pending Receivables</span><span class="sb-item-meta">${activePend} active</span></button>
+          <button class="sb-item" onclick="sidebarJump('borrow-modal')"><span>+ Record Borrowed</span><span class="sb-item-meta">Quick</span></button>
+          <button class="sb-item" onclick="sidebarJump('pend-modal','lent')"><span>+ Lend Money</span><span class="sb-item-meta">Loan</span></button>
+          <button class="sb-item" onclick="sidebarJump('pend-modal','receivable')"><span>+ Future Payout</span><span class="sb-item-meta">Income</span></button>
+        `)}
+
+        ${secHtml('wallets', 'Wallets & Savings', ICONS.wallet, `
+          <button class="sb-item" onclick="sidebarJump('wallets')"><span>Dashboard Overview</span><span class="sb-item-meta">${state.wallets.length} wallets</span></button>
+          <button class="sb-item" onclick="sidebarJump('savings')"><span>Savings Wallet</span><span class="sb-item-meta">${fmt(getTotalSavings(), true)}</span></button>
+          ${state.wallets.map(w => `
+            <button class="sb-item" onclick="sidebarJump('wallet-detail','${w.id}')"><span style="display:flex;align-items:center;gap:6px">${getWalletTypeIcon(w.type)}<span>${escHtml(w.name)}</span></span><span class="sb-item-meta">${fmt(w.balance, true)}</span></button>
+          `).join('')}
+          <button class="sb-item" onclick="sidebarJump('add-wallet')"><span>+ Add New Wallet</span><span class="sb-item-meta">New</span></button>
+        `)}
+
+        ${secHtml('settings', 'Settings & Tools', ICONS.settings, `
+          <button class="sb-item" onclick="sidebarJump('settings-sub','cycle')"><span>Payday & Cycle</span><span class="sb-item-meta">${escHtml(state.cycleType)}</span></button>
+          <button class="sb-item" onclick="sidebarJump('settings-sub','categories')"><span>Budget Categories</span><span class="sb-item-meta">${state.categories.length}</span></button>
+          <button class="sb-item" onclick="sidebarJump('settings-sub','presets')"><span>Quick Presets</span><span class="sb-item-meta">${state.presets.length}</span></button>
+          <button class="sb-item" onclick="sidebarJump('settings-sub','preferences')"><span>Appearance & Currency</span><span class="sb-item-meta">${escHtml(state.currency)}</span></button>
+          <button class="sb-item" onclick="sidebarJump('settings-sub','history')"><span>Change History</span><span class="sb-item-meta">${(state.changeHistory || []).length}</span></button>
+          <button class="sb-item" onclick="sidebarJump('settings-sub','backup')"><span>Data & Backup</span><span class="sb-item-meta">JSON</span></button>
+          <button class="sb-item" onclick="sidebarJump('settings-sub','updates')"><span>App Updates</span><span class="sb-item-meta">v${APP_VERSION}</span></button>
+        `)}
+      </div>
+    `;
+  }
+
+  window.openSidebar = () => {
+    sidebarOpen = true;
+    renderSidebarContent();
+    const drawer = document.getElementById('sidebar-drawer');
+    const bd = document.getElementById('sidebar-backdrop');
+    if (drawer) { drawer.style.transform = ''; drawer.classList.remove('dragging'); drawer.classList.add('open'); }
+    if (bd) { bd.style.opacity = ''; bd.classList.add('open'); }
+  };
+
+  window.closeSidebar = () => {
+    sidebarOpen = false;
+    const drawer = document.getElementById('sidebar-drawer');
+    const bd = document.getElementById('sidebar-backdrop');
+    if (drawer) { drawer.style.transform = ''; drawer.classList.remove('dragging', 'open'); }
+    if (bd) { bd.style.opacity = ''; bd.classList.remove('open'); }
+  };
+
+  function bindSidebarEdgeSwipe() {
+    const app = document.getElementById('app');
+    const drawer = document.getElementById('sidebar-drawer');
+    const bd = document.getElementById('sidebar-backdrop');
+    if (!app || !drawer || !bd || app.dataset.sidebarSwipeBound) return;
+    app.dataset.sidebarSwipeBound = '1';
+
+    let mode = null;
+    let sx = 0, sy = 0, lastDx = 0, drawerW = 300;
+
+    app.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      if (document.getElementById('setup-overlay')?.classList.contains('open')) return;
+      if (document.getElementById('tx-fullscreen')?.classList.contains('open')) return;
+      if (document.getElementById('sheet-overlay')?.classList.contains('open')) return;
+      const x = e.touches[0].clientX;
+      const y = e.touches[0].clientY;
+      sx = x; sy = y; lastDx = 0;
+      drawerW = drawer.offsetWidth || Math.round(app.clientWidth * 0.82);
+
+      if (!sidebarOpen && x <= 26) {
+        mode = 'opening';
+        renderSidebarContent();
+        drawer.classList.add('dragging');
+      } else if (sidebarOpen) {
+        mode = 'closing';
+        drawer.classList.add('dragging');
+      } else {
+        mode = null;
+      }
+    }, { passive: true });
+
+    app.addEventListener('touchmove', (e) => {
+      if (!mode || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - sx;
+      const dy = e.touches[0].clientY - sy;
+      if (Math.abs(dy) > Math.abs(dx) * 1.4 && Math.abs(lastDx) < 12) {
+        drawer.classList.remove('dragging');
+        drawer.style.transform = '';
+        bd.style.opacity = '';
+        mode = null;
+        return;
+      }
+      lastDx = dx;
+      if (mode === 'opening') {
+        const p = Math.max(0, Math.min(1, dx / drawerW));
+        drawer.style.transform = `translate3d(${-100 + p * 100}%, 0, 0)`;
+        bd.style.opacity = String(p);
+      } else if (mode === 'closing' && dx < 0) {
+        const p = Math.max(0, Math.min(1, 1 + dx / drawerW));
+        drawer.style.transform = `translate3d(${(p - 1) * 100}%, 0, 0)`;
+        bd.style.opacity = String(p);
+      }
+    }, { passive: true });
+
+    const endEdge = () => {
+      if (!mode) return;
+      drawer.classList.remove('dragging');
+      drawer.style.transform = '';
+      bd.style.opacity = '';
+      if (mode === 'opening') {
+        if (lastDx > 52) openSidebar();
+        else closeSidebar();
+      } else if (mode === 'closing') {
+        if (lastDx < -48) closeSidebar();
+        else openSidebar();
+      }
+      mode = null;
+    };
+    app.addEventListener('touchend', endEdge, { passive: true });
+    app.addEventListener('touchcancel', endEdge, { passive: true });
+  }
+
+  function bindFabScrollHide() {
+    document.querySelectorAll('.tab-pane').forEach(pane => {
+      if (pane.dataset.fabScrollBound) return;
+      pane.dataset.fabScrollBound = '1';
+      let lastTop = 0;
+      pane.addEventListener('scroll', () => {
+        const fab = document.getElementById('fab-add');
+        if (!fab || activeTab === 'settings') return;
+        const cur = pane.scrollTop;
+        const delta = cur - lastTop;
+        if (cur <= 16) {
+          fab.classList.remove('fab-hidden');
+        } else if (delta > 6 && cur > 28) {
+          fab.classList.add('fab-hidden');
+        } else if (delta < -6) {
+          fab.classList.remove('fab-hidden');
+        }
+        lastTop = cur;
+      }, { passive: true });
+    });
   }
 
   /* Shared Numeric Calculator Keypad — Explicit Button Beside Number Inputs (No Auto-Popup!) */
@@ -7496,6 +8709,8 @@
   document.addEventListener('DOMContentLoaded', () => {
     bindToastSwipe();
     bindTabSwipe();
+    bindSidebarEdgeSwipe();
+    bindFabScrollHide();
     bindNumericCalculators();
     window.addEventListener('focus', () => { if (activeWorkspace === 'personal') syncCurrentPhtDate(true); });
     window.addEventListener('pageshow', () => { if (activeWorkspace === 'personal') syncCurrentPhtDate(true); });
@@ -7507,6 +8722,7 @@
       });
       capApp.addListener('backButton', ({ canGoBack }) => {
         if (document.getElementById('calc-overlay')?.classList.contains('open')) { closeCalcModal(); return; }
+        if (sidebarOpen) { closeSidebar(); return; }
         if (document.getElementById('sheet-overlay')?.classList.contains('open')) { closeSheet(); return; }
         if (document.getElementById('tx-fullscreen')?.classList.contains('open')) { closeFullscreenTx(); return; }
         if (document.getElementById('settings-sub')?.classList.contains('open')) { closeSettingsSubView(); return; }
