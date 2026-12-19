@@ -173,31 +173,6 @@
   .sidebar-menu-btn:active { transform: scale(0.96); }
   .sidebar-menu-btn svg { width: 16px; height: 16px; color: var(--text-primary); }
 
-  /* Subtle Tactile Left-Edge Sidebar Handle */
-  .sidebar-edge-tab {
-    position: absolute;
-    left: 0;
-    top: 44%;
-    transform: translateY(-50%);
-    width: 16px;
-    height: 54px;
-    border-radius: 0 12px 12px 0;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-strong);
-    border-left: none;
-    color: var(--text-secondary);
-    display: grid;
-    place-items: center;
-    z-index: 26;
-    opacity: 0.72;
-    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.24);
-    transition: opacity 0.18s ease, width 0.16s ease, transform 0.18s ease, color 0.14s ease;
-    touch-action: pan-x;
-  }
-  .sidebar-edge-tab:hover, .sidebar-edge-tab:active { opacity: 1; width: 20px; color: var(--text-primary); }
-  .sidebar-edge-tab svg { width: 12px; height: 12px; }
-  .sidebar-edge-tab.hidden { opacity: 0; pointer-events: none; transform: translate(-100%, -50%); }
-
   .main-scroll {
     flex: 1 1 0%;
     min-height: 0;
@@ -1282,7 +1257,7 @@
   .toast.swiping { transition: none; }
   .toast-undo { padding: 4px 10px; border-radius: 7px; background: var(--accent-dim); color: var(--accent-text); font-weight: 700; font-size: 11.5px; flex-shrink: 0; }
 
-  /* First-Time Setup Wizard Overlay */
+  /* First-Time Setup Wizard Overlay (Polished v2.4.x Aesthetic) */
   .setup-overlay {
     position: absolute;
     inset: 0;
@@ -1290,18 +1265,137 @@
     z-index: 100;
     display: none;
     flex-direction: column;
-    padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px)) 18px;
-    overflow-y: auto;
+    overflow: hidden;
+    padding-top: env(safe-area-inset-top, 0px);
   }
   .setup-overlay.open { display: flex; }
-  .setup-steps-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 18px; }
-  .setup-pip { height: 4px; border-radius: 99px; background: var(--border); }
+  .setup-top {
+    flex-shrink: 0;
+    padding: 14px 16px 10px 16px;
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border);
+  }
+  .setup-top-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .setup-step-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+  .setup-steps-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .setup-pip { height: 4px; border-radius: 99px; background: var(--border); transition: background 0.2s ease; }
   .setup-pip.done { background: var(--accent); }
-  .setup-body { flex: 1; display: flex; flex-direction: column; }
-  .setup-brand-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 6px; }
-  .setup-h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
-  .setup-p { font-size: 13px; color: var(--text-secondary); line-height: 1.45; margin-bottom: 14px; }
-  .setup-foot { display: flex; gap: 8px; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .setup-body {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 16px 24px 16px;
+    display: flex;
+    flex-direction: column;
+  }
+  .setup-hero-card {
+    position: relative;
+    background: var(--hero-card-bg);
+    border: 1px solid var(--hero-card-border);
+    border-radius: 22px;
+    padding: 18px 16px 16px 16px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .setup-hero-card > *:not(.hero-card-bg-art) { position: relative; z-index: 1; }
+  .setup-brand-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 6px; }
+  .setup-h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--text-primary); margin-bottom: 8px; }
+  .setup-p { font-size: 13px; color: var(--text-secondary); line-height: 1.48; margin-bottom: 14px; }
+  .setup-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 13px;
+    margin-bottom: 10px;
+  }
+  .setup-wallet-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 9px;
+  }
+  .setup-type-pills { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+  .setup-mini-pill {
+    padding: 5px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+  .setup-mini-pill.active { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg-primary); }
+  .setup-cad-pills { display: flex; gap: 4px; margin-top: 6px; }
+  .setup-cad-pill {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .setup-cad-pill.active { background: var(--accent-dim); border-color: var(--accent); color: var(--accent-text); }
+  .setup-curr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .setup-curr-btn {
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+  }
+  .setup-curr-btn.active { border-color: var(--accent); background: var(--accent-dim); }
+  .setup-curr-sym { font-size: 18px; font-weight: 800; color: var(--text-primary); }
+  .setup-curr-code { font-size: 12px; font-weight: 700; color: var(--text-primary); }
+  .setup-curr-name { font-size: 10.5px; color: var(--text-muted); }
+  .setup-composer {
+    background: var(--bg-card);
+    border: 1px solid var(--accent);
+    border-radius: 18px;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+  .setup-icon-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .setup-ico-chip {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    color: var(--text-secondary);
+  }
+  .setup-ico-chip.active { border-color: var(--accent); color: var(--accent-text); background: var(--accent-dim); }
+  .setup-del-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--danger-dim);
+    border: 1px solid rgba(239, 68, 68, 0.28);
+    color: var(--danger);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .setup-del-btn:active { transform: scale(0.92); }
+  .setup-foot {
+    flex-shrink: 0;
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px)) 16px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-card);
+  }
 
   .desc-box {
     background: var(--bg-elevated);
@@ -1687,12 +1781,28 @@
   .settings-ico svg { width: 24px; height: 24px; }
 
 
-  /* Left-Edge Swipe Sidebar Drawer (> 3/4 screen width) */
+  /* Push-Slide Stage + Facebook-Style Sidebar Drawer */
+  .app-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg-primary);
+    z-index: 50;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  }
+  .app-stage.dragging { transition: none; box-shadow: -10px 0 28px rgba(0, 0, 0, 0.45); }
+  .app-shell.sidebar-open .app-stage { box-shadow: -10px 0 28px rgba(0, 0, 0, 0.45); }
   .sidebar-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.58);
-    z-index: 88;
+    background: rgba(0, 0, 0, 0.48);
+    z-index: 60;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.24s ease;
@@ -1703,72 +1813,216 @@
     top: 0;
     bottom: 0;
     left: 0;
-    width: 82%;
-    max-width: 352px;
-    background: var(--bg-card);
-    border-right: 1px solid var(--border-strong);
-    z-index: 89;
+    width: 86%;
+    max-width: 368px;
+    background: var(--bg-primary);
+    border-right: 1px solid var(--border);
+    z-index: 52;
     display: flex;
     flex-direction: column;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    transform: translate3d(-102%, 0, 0);
+    transform: translate3d(-100%, 0, 0);
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    box-shadow: 12px 0 36px rgba(0, 0, 0, 0.45);
     will-change: transform;
+    pointer-events: none;
   }
-  .sidebar-drawer.open { transform: translate3d(0, 0, 0); }
-  .sidebar-drawer.dragging { transition: none; }
-  .sidebar-head {
-    padding: 16px 16px 14px 16px;
-    border-bottom: 1px solid var(--border);
+  .sidebar-drawer.open { transform: translate3d(0, 0, 0); pointer-events: auto; }
+  .sidebar-drawer.dragging { transition: none; pointer-events: auto; }
+  .sidebar-body {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 14px 28px 14px;
+  }
+
+  /* Facebook-style Top Profile Pill Card */
+  .sb-profile-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    margin-bottom: 16px;
   }
-  .sidebar-brand { font-size: 24px; font-weight: 900; letter-spacing: -0.04em; color: var(--text-primary); line-height: 1; }
-  .sidebar-brand span { color: var(--accent-text); }
-  .sidebar-sub { font-size: 11px; color: var(--text-muted); margin-top: 3px; font-weight: 600; }
-  .sidebar-body { flex: 1; overflow-y: auto; padding: 10px 12px 24px 12px; }
-  .sb-sec { margin-bottom: 6px; border: 1px solid var(--border); border-radius: 13px; background: var(--bg-primary); overflow: hidden; }
-  .sb-sec-hdr {
-    width: 100%;
-    padding: 11px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+  .sb-profile-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+  .sb-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 1.5px solid var(--accent);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--accent-text);
+    letter-spacing: -0.04em;
+    flex-shrink: 0;
+  }
+  .sb-brand { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary); line-height: 1.15; }
+  .sb-brand span { color: var(--accent-text); }
+  .sb-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sb-head-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .sb-circle-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    color: var(--text-primary);
+    transition: background 0.14s ease, transform 0.1s ease;
+  }
+  .sb-circle-btn:active { transform: scale(0.92); background: var(--bg-hover); }
+
+  /* "Your shortcuts" Horizontal Square Tiles */
+  .sb-sec-label {
     font-size: 13px;
     font-weight: 700;
     color: var(--text-primary);
-    text-align: left;
+    margin: 0 2px 10px 2px;
   }
-  .sb-sec-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .sb-sec-left svg { width: 19px; height: 19px; color: var(--text-primary); flex-shrink: 0; }
-  .sb-sec-chev { color: var(--text-muted); transition: transform 0.18s ease; display: flex; }
-  .sb-sec.expanded .sb-sec-chev { transform: rotate(180deg); color: var(--text-primary); }
-  .sb-sec-list {
-    display: none;
-    border-top: 1px solid var(--border);
-    padding: 4px 6px 6px 6px;
+  .sb-shortcuts-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
   }
-  .sb-sec.expanded .sb-sec-list { display: block; }
-  .sb-item {
+  .sb-shortcut-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    padding: 0;
+    text-align: center;
+    min-width: 0;
+  }
+  .sb-shortcut-tile:active .sb-shortcut-box { transform: scale(0.93); background: var(--bg-hover); }
+  .sb-shortcut-box {
+    position: relative;
     width: 100%;
-    padding: 9px 10px;
-    border-radius: 9px;
+    aspect-ratio: 1 / 1;
+    border-radius: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    color: var(--text-primary);
+    transition: transform 0.12s ease, background 0.14s ease;
+  }
+  .sb-shortcut-box svg { width: 24px; height: 24px; }
+  .sb-shortcut-dot {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 99px;
+    background: var(--danger);
+    color: #ffffff;
+    font-size: 9.5px;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+  }
+  .sb-shortcut-lbl {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  /* Flat Directly-Clickable Menu Rows */
+  .sb-flat-list { display: flex; flex-direction: column; gap: 2px; }
+  .sb-row {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 8px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    font-size: 12.5px;
-    font-weight: 600;
+    gap: 12px;
+    text-align: left;
+    color: var(--text-primary);
+    transition: background 0.12s ease;
+  }
+  .sb-row:active, .sb-row:hover { background: var(--bg-card); }
+  .sb-row-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+  .sb-row-ico {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    color: var(--text-primary);
+    flex-shrink: 0;
+  }
+  .sb-row-ico svg { width: 22px; height: 22px; }
+  .sb-row-title { font-size: 14.5px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sb-row-pill {
+    font-size: 11px;
+    font-weight: 700;
     color: var(--text-secondary);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 99px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .sb-row-pill.warn { color: var(--warn); background: var(--warn-dim); border-color: rgba(245, 158, 11, 0.35); }
+  .sb-row-pill.accent { color: var(--accent-text); background: var(--accent-dim); border-color: rgba(16, 185, 129, 0.35); }
+
+  /* "See more" wide pill button */
+  .sb-more-wrap { display: none; flex-direction: column; gap: 2px; margin-top: 2px; padding-top: 6px; border-top: 1px solid var(--border); }
+  .sb-more-wrap.expanded { display: flex; }
+  .sb-see-more-btn {
+    width: 100%;
+    height: 40px;
+    margin: 10px 0 4px 0;
+    border-radius: 10px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 13.5px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    transition: background 0.14s ease, transform 0.1s ease;
+  }
+  .sb-see-more-btn:active { background: var(--bg-hover); transform: scale(0.985); }
+
+  /* Divider + Collapsible Footer Section ("Settings & tools" like Facebook's "Help and support") */
+  .sb-divider { height: 1px; background: var(--border); margin: 12px 0 6px 0; }
+  .sb-sub-group-hdr {
+    width: 100%;
+    min-height: 46px;
+    padding: 8px 8px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
     text-align: left;
   }
-  .sb-item:active, .sb-item:hover { background: var(--bg-elevated); color: var(--text-primary); }
-  .sb-item-meta { font-size: 10.5px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+  .sb-sub-group-hdr:active { background: var(--bg-card); }
+  .sb-sub-group-title { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+  .sb-sub-group-chev { color: var(--text-secondary); display: flex; transition: transform 0.2s ease; }
+  .sb-sub-group.expanded .sb-sub-group-chev { transform: rotate(180deg); color: var(--text-primary); }
+  .sb-sub-group-body { display: none; flex-direction: column; gap: 2px; padding-top: 2px; }
+  .sb-sub-group.expanded .sb-sub-group-body { display: flex; }
+  .sb-mini-hdr { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); padding: 8px 8px 4px 8px; }
 
   /* Grouped Category Date-Section Drag Zones (Settings & First-Time Setup) */
   .cat-sec-group {
@@ -1820,33 +2074,37 @@
 </head>
 <body>
 <div class="app-shell" id="app">
-  <div class="demo-ribbon" id="demo-ribbon">
-    <span>Demo Preview</span>
-    <button onclick="switchWorkspace('personal')">Back to My App</button>
-  </div>
+  <aside class="sidebar-drawer" id="sidebar-drawer" aria-label="Menu drawer"></aside>
 
-  <div class="app-topbar">
-    <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" onclick="openSidebar()" aria-label="Open menu">
-      <span id="sidebar-menu-ico" style="display:flex"></span>
-      <span>Menu</span>
-    </button>
-  </div>
-
-  <button type="button" class="sidebar-edge-tab" id="sidebar-edge-tab" onclick="openSidebar()" aria-label="Swipe or tap to open sidebar"></button>
-
-  <main class="main-scroll" id="main-content">
-    <div class="tab-track" id="tab-track">
-      <div class="tab-pane active" id="pane-budget"></div>
-      <div class="tab-pane" id="pane-grid"></div>
-      <div class="tab-pane" id="pane-pending"></div>
-      <div class="tab-pane" id="pane-wallets"></div>
+  <div class="app-stage" id="app-stage">
+    <div class="demo-ribbon" id="demo-ribbon">
+      <span>Demo Preview</span>
+      <button onclick="switchWorkspace('personal')">Back to My App</button>
     </div>
-  </main>
-  <div class="nav-tooltip" id="nav-tooltip"></div>
 
-  <div class="grid-select-bar" id="grid-select-bar"></div>
+    <div class="app-topbar">
+      <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" onclick="openSidebar()" aria-label="Open menu">
+        <span id="sidebar-menu-ico" style="display:flex"></span>
+        <span>Menu</span>
+      </button>
+    </div>
 
-  <nav class="bottom-nav" id="bottom-nav"></nav>
+    <main class="main-scroll" id="main-content">
+      <div class="tab-track" id="tab-track">
+        <div class="tab-pane active" id="pane-budget"></div>
+        <div class="tab-pane" id="pane-grid"></div>
+        <div class="tab-pane" id="pane-pending"></div>
+        <div class="tab-pane" id="pane-wallets"></div>
+      </div>
+    </main>
+    <div class="nav-tooltip" id="nav-tooltip"></div>
+
+    <div class="grid-select-bar" id="grid-select-bar"></div>
+
+    <nav class="bottom-nav" id="bottom-nav"></nav>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeSidebar()"></div>
+  </div>
 
   <div class="sheet-overlay" id="sheet-overlay" onclick="onOverlayClick(event)">
     <div class="sheet" id="sheet-body" onclick="event.stopPropagation()"></div>
@@ -1859,8 +2117,6 @@
     <button class="toast-undo" id="toast-undo-btn" style="display:none" onclick="performUndo()">Undo</button>
   </div>
 
-  <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeSidebar()"></div>
-  <aside class="sidebar-drawer" id="sidebar-drawer"></aside>
   <div class="settings-sub" id="settings-sub"></div>
   <div class="calc-overlay" id="calc-overlay" onclick="closeCalcModal()"><div class="calc-sheet" id="calc-sheet" onclick="event.stopPropagation()"></div></div>
   <div class="setup-overlay" id="setup-overlay"></div>
@@ -1871,8 +2127,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 7;
-  const APP_VERSION = '2.4.4';
-  const APP_VERSION_CODE = 12;
+  const APP_VERSION = '2.4.5';
+  const APP_VERSION_CODE = 13;
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
   // Keep original storage keys so existing user data upgrades with zero loss!
@@ -1888,22 +2144,22 @@
 
   // Expanded preset categories for First-Time Setup Wizard
   const SETUP_CATEGORY_PRESETS = [
-    { key: 'food', name: 'Food & Dining', color: '#f97316', icon: 'food', mode: 'daily', cycleBudget: 600000, selected: true },
-    { key: 'trans', name: 'Transport', color: '#06b6d4', icon: 'car', mode: 'daily', cycleBudget: 240000, selected: true },
-    { key: 'coffee', name: 'Coffee & Treats', color: '#a855f7', icon: 'coffee', mode: 'daily', cycleBudget: 180000, selected: false },
-    { key: 'groceries', name: 'Groceries', color: '#10b981', icon: 'bag', mode: 'weekly', showInDaily: false, cycleBudget: 400000, selected: false },
-    { key: 'bills', name: 'Bills & Utilities', color: '#ec4899', icon: 'home', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 250000, selected: false },
-    { key: 'internet', name: 'Internet & Load', color: '#3b82f6', icon: 'phone', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 150000, selected: false },
-    { key: 'rent', name: 'Rent / Housing', color: '#71717a', icon: 'home', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 500000, selected: false },
-    { key: 'school', name: 'School & Supplies', color: '#eab308', icon: 'book', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 100000, selected: false },
-    { key: 'subs', name: 'Subscriptions', color: '#a855f7', icon: 'bolt', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 60000, selected: false },
-    { key: 'shopping', name: 'Shopping', color: '#f97316', icon: 'bag', mode: 'weekly', showInDaily: false, cycleBudget: 200000, selected: false },
-    { key: 'fun', name: 'Entertainment', color: '#ec4899', icon: 'film', mode: 'weekly', showInDaily: false, cycleBudget: 150000, selected: false },
-    { key: 'health', name: 'Health & Meds', color: '#10b981', icon: 'heart', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 100000, selected: false },
-    { key: 'care', name: 'Personal Care', color: '#06b6d4', icon: 'sparkles', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 80000, selected: false },
-    { key: 'pets', name: 'Pets', color: '#eab308', icon: 'paw', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 120000, selected: false },
-    { key: 'gifts', name: 'Gifts & Dates', color: '#ec4899', icon: 'heart', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 100000, selected: false },
-    { key: 'other', name: 'Other Spendings', color: '#71717a', icon: 'dots', mode: 'daily', isOther: true, cycleBudget: 150000, selected: true }
+    { key: 'food', name: 'Food & Dining', color: '#f97316', icon: 'food', mode: 'daily', cycleBudget: 0, selected: true },
+    { key: 'trans', name: 'Transport', color: '#06b6d4', icon: 'car', mode: 'daily', cycleBudget: 0, selected: true },
+    { key: 'coffee', name: 'Coffee & Treats', color: '#a855f7', icon: 'coffee', mode: 'daily', cycleBudget: 0, selected: false },
+    { key: 'groceries', name: 'Groceries', color: '#10b981', icon: 'bag', mode: 'weekly', showInDaily: false, cycleBudget: 0, selected: false },
+    { key: 'bills', name: 'Bills & Utilities', color: '#ec4899', icon: 'home', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
+    { key: 'internet', name: 'Internet & Load', color: '#3b82f6', icon: 'phone', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
+    { key: 'rent', name: 'Rent / Housing', color: '#71717a', icon: 'home', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
+    { key: 'school', name: 'School & Supplies', color: '#eab308', icon: 'book', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
+    { key: 'subs', name: 'Subscriptions', color: '#a855f7', icon: 'bolt', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
+    { key: 'shopping', name: 'Shopping', color: '#f97316', icon: 'bag', mode: 'weekly', showInDaily: false, cycleBudget: 0, selected: false },
+    { key: 'fun', name: 'Entertainment', color: '#ec4899', icon: 'film', mode: 'weekly', showInDaily: false, cycleBudget: 0, selected: false },
+    { key: 'health', name: 'Health & Meds', color: '#10b981', icon: 'heart', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
+    { key: 'care', name: 'Personal Care', color: '#06b6d4', icon: 'sparkles', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
+    { key: 'pets', name: 'Pets', color: '#eab308', icon: 'paw', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
+    { key: 'gifts', name: 'Gifts & Dates', color: '#ec4899', icon: 'heart', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
+    { key: 'other', name: 'Other Spendings', color: '#71717a', icon: 'dots', mode: 'daily', isOther: true, cycleBudget: 0, selected: true }
   ];
 
   /* ================= MONOCHROME VECTOR SVG ICONS ================= */
@@ -1956,6 +2212,8 @@
     wCash: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>`,
     wEwallet: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/><path d="M9.5 9.5a3.5 3.5 0 0 1 5 0"/><path d="M11 12.2a1.4 1.4 0 0 1 2 0"/></svg>`,
     wBank: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="21" x2="21" y2="21"/><line x1="6" y1="18" x2="6" y2="10"/><line x1="10" y1="18" x2="10" y2="10"/><line x1="14" y1="18" x2="14" y2="10"/><line x1="18" y1="18" x2="18" y2="10"/><polygon points="12 3 21 8 3 8"/></svg>`,
+    sun: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+    moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
     menu: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="17" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`,
     wCredit: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>`
   };
@@ -2243,9 +2501,9 @@
       ],
       savingsItems: [],
       categories: [
-        { id: 'c_food', name: 'Food & Dining', color: '#f97316', icon: 'food', mode: 'daily', showInWeekly: true, showInDaily: true, cycleBudget: 600000, order: 0, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
-        { id: 'c_trans', name: 'Transport', color: '#06b6d4', icon: 'car', mode: 'daily', showInWeekly: true, showInDaily: true, cycleBudget: 240000, order: 1, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
-        { id: 'c_other', name: 'Other Spendings', color: '#71717a', icon: 'dots', mode: 'daily', showInWeekly: true, showInDaily: true, isOther: true, cycleBudget: 150000, order: 2, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} }
+        { id: 'c_food', name: 'Food & Dining', color: '#f97316', icon: 'food', mode: 'daily', showInWeekly: true, showInDaily: true, cycleBudget: 0, order: 0, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
+        { id: 'c_trans', name: 'Transport', color: '#06b6d4', icon: 'car', mode: 'daily', showInWeekly: true, showInDaily: true, cycleBudget: 0, order: 1, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
+        { id: 'c_other', name: 'Other Spendings', color: '#71717a', icon: 'dots', mode: 'daily', showInWeekly: true, showInDaily: true, isOther: true, cycleBudget: 0, order: 2, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} }
       ],
       transactions: [],
       pendingItems: [],
@@ -2380,7 +2638,7 @@
         showInWeekly: typeof c.showInWeekly === 'boolean' ? c.showInWeekly : (mode === 'daily' || mode === 'weekly')
       };
     });
-    if (!merged.categories.some(c => c.isOther)) {
+    if (prevVer < 7 && !merged.categories.some(c => c.isOther)) {
       merged.categories.push({
         id: 'c_other', name: 'Other Spendings', color: '#71717a', icon: 'dots',
         mode: 'daily', showInDaily: true, showInWeekly: true, isOther: true, cycleBudget: 0,
@@ -2416,7 +2674,8 @@
   let activeSettingsSubView = null;
   let dateStripExpanded = false;
   let sidebarOpen = false;
-  let sidebarExpanded = { budget: true, grid: false, pending: false, wallets: false, settings: true };
+  let sidebarMoreOpen = false;
+  let sidebarSettingsOpen = true;
   let pendingDailyLimitConfirm = null;
   let pendingReManageDate = null;
   let unallocJustOpened = false;
@@ -3211,8 +3470,6 @@
   function renderActiveTab() {
     const menuIco = document.getElementById('sidebar-menu-ico');
     if (menuIco && !menuIco.innerHTML) menuIco.innerHTML = ICONS.menu;
-    const edgeTab = document.getElementById('sidebar-edge-tab');
-    if (edgeTab && !edgeTab.innerHTML) edgeTab.innerHTML = ICONS.chevRight;
     renderBottomNav();
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + activeTab));
     const pane = document.getElementById('pane-' + activeTab);
@@ -7979,13 +8236,13 @@
         `).join('')}
       </div>
       <div class="field-grid">
-        <div class="field"><label id="ce-budget-lbl">${editCatMode === 'monthly' ? 'Monthly' : 'Cycle'} Budget (${curSym()})</label><input class="input" id="ce-budget" type="number" step="0.01" value="${c ? centsToInput(c.cycleBudget) : '1500'}" /></div>
+        <div class="field"><label id="ce-budget-lbl">${editCatMode === 'monthly' ? 'Monthly' : 'Cycle'} Budget (${curSym()})</label><input class="input" id="ce-budget" type="number" step="0.01" value="${c ? centsToInput(c.cycleBudget) : ''}" placeholder="0" /></div>
         <div class="field"><label>Icon</label>${renderInlineSelect('ce-icon', iconOpts, c ? c.icon : 'dots')}</div>
       </div>
       <div class="field"><label>Primary Cadence</label>${renderInlineSelect('ce-mode', modeOpts, editCatMode, (v) => { editCatMode = v; updateCatSplitTogglesUI(); })}</div>
       <div id="ce-cross-toggles"></div>
       <div class="field"><label>Accent Color</label><div class="color-dot-row" id="ce-colors">${PALETTE.map(col => `<button type="button" class="color-swatch ${col === editCatColor ? 'active' : ''}" style="background:${col}" onclick="pickEditCatColor('${col}')"></button>`).join('')}</div></div>
-      <div class="btn-row"><button class="btn btn-primary btn-full" onclick="saveCategory('${catId || ''}')">Save Category</button>${c && !c.isOther ? `<button class="btn btn-danger" onclick="deleteCategory('${c.id}')">${ICONS.trash}</button>` : ''}</div>
+      <div class="btn-row"><button class="btn btn-primary btn-full" onclick="saveCategory('${catId || ''}')">Save Category</button>${c ? `<button class="btn btn-danger" onclick="deleteCategory('${c.id}')">${ICONS.trash}</button>` : ''}</div>
     `);
     updateCatSplitTogglesUI();
   };
@@ -8217,7 +8474,11 @@
     showToast('Workspace reset'); renderActiveTab();
   };
 
-  /* ================= FIRST-TIME SETUP WIZARD (Budd + 16 Category Presets!) ================= */
+  /* ================= FIRST-TIME SETUP WIZARD (Polished v2.4.x UI · Zero Trash Values · Add/Delete Categories & Wallets) ================= */
+  let setupCustomCatOpen = false;
+  let lastSetupRenderedStep = -1;
+  let setupNewCatDraft = { name: '', mode: 'daily', icon: 'bag', color: PALETTE[3], budgetStr: '' };
+
   window.importSetupBackupJSON = (e) => {
     const file = e.target.files?.[0]; if (!file) return;
     const reader = new FileReader();
@@ -8232,105 +8493,297 @@
     };
     reader.readAsText(file); e.target.value = '';
   };
+
   window.openSetupWizard = (force = false) => {
     setupStep = 0;
+    lastSetupRenderedStep = -1;
+    setupCustomCatOpen = false;
+    setupNewCatDraft = { name: '', mode: 'daily', icon: 'bag', color: PALETTE[3], budgetStr: '' };
     setupDraft = JSON.parse(JSON.stringify(force ? state : createEmptyState()));
-    setupSelectedPresetKeys = new Set(SETUP_CATEGORY_PRESETS.filter(p => p.selected).map(p => p.key));
     if (!force) {
+      setupDraft.flexBuffer = 0;
+      setupDraft.wallets = [
+        { id: 'w_cash', name: 'Cash', type: 'cash', balance: 0 },
+        { id: 'w_ewallet', name: 'GCash', type: 'ewallet', balance: 0 }
+      ];
+      setupSelectedPresetKeys = new Set(SETUP_CATEGORY_PRESETS.filter(p => p.selected).map(p => p.key));
       setupDraft.categories = SETUP_CATEGORY_PRESETS.filter(p => p.selected).map((p, i) => ({
         id: `c_${p.key}`, name: p.name, color: p.color, icon: p.icon, mode: p.mode,
         showInDaily: p.mode === 'daily' ? true : !!p.showInDaily,
         showInWeekly: p.mode === 'daily' || p.mode === 'weekly' ? true : !!p.showInWeekly,
-        isOther: !!p.isOther, cycleBudget: p.cycleBudget, order: i,
+        isOther: !!p.isOther, cycleBudget: 0, order: i,
         dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {}
       }));
+    } else {
+      // Match preset chips against existing categories
+      setupSelectedPresetKeys = new Set();
+      for (const p of SETUP_CATEGORY_PRESETS) {
+        if (setupDraft.categories.some(c => c.id === `c_${p.key}`)) setupSelectedPresetKeys.add(p.key);
+      }
     }
+    document.documentElement.setAttribute('data-theme', setupDraft.theme || 'dark');
     document.getElementById('setup-overlay').classList.add('open');
     renderSetupWizard();
   };
   function closeSetupWizard() { document.getElementById('setup-overlay').classList.remove('open'); }
 
+  function fmtSetupMoney(cents) {
+    const sym = CURRENCIES[setupDraft.currency] || '₱';
+    const neg = cents < 0;
+    const abs = Math.abs(Math.round(cents || 0));
+    const whole = Math.floor(abs / 100);
+    const rem = abs % 100;
+    return `${neg ? '-' : ''}${sym}${whole.toLocaleString('en-US')}${rem ? '.' + pad2(rem) : ''}`;
+  }
+
+  function getSetupCycleStats() {
+    const win = getCycleWindowForDate(setupDraft.todayDate, setupDraft.cycleType, setupDraft.cycleStartDate);
+    const days = Math.max(1, setupDraft.includePastCycleDays ? win.dates.length : win.dates.filter(d => d >= setupDraft.todayDate).length);
+    const weeks = Math.max(1, win.dates.length / 7);
+    return { win, days, weeks };
+  }
+
+  function updateSetupLiveTotals() {
+    const totalW = setupDraft.wallets.reduce((s, w) => s + (w.balance || 0), 0);
+    const totalB = setupDraft.categories.reduce((s, c) => s + (c.cycleBudget || 0), 0);
+    const wEl = document.getElementById('setup-wallet-total');
+    if (wEl) wEl.textContent = fmtSetupMoney(totalW);
+    const bEl = document.getElementById('setup-budget-total');
+    if (bEl) bEl.textContent = `${setupDraft.categories.length} ${setupDraft.categories.length === 1 ? 'category' : 'categories'} · ${fmtSetupMoney(totalB)} planned`;
+    const { win, days, weeks } = getSetupCycleStats();
+    setupDraft.categories.forEach((c, idx) => {
+      const hEl = document.querySelector(`[data-setup-hint="${idx}"]`);
+      if (!hEl) return;
+      const b = c.cycleBudget || 0;
+      if (b === 0) { hEl.textContent = 'Blank = 0 (set anytime later)'; return; }
+      if (c.mode === 'daily') hEl.textContent = `≈ ${fmtSetupMoney(Math.round(b / days))}/day across ${days} active days`;
+      else if (c.mode === 'weekly') hEl.textContent = `≈ ${fmtSetupMoney(Math.round(b / weeks))}/wk`;
+      else if (c.mode === 'monthly') hEl.textContent = `${fmtSetupMoney(b)} per month`;
+      else hEl.textContent = `${fmtSetupMoney(b)} per ${win.dates.length}-day cycle`;
+    });
+  }
+
   function renderSetupWizard() {
     const ov = document.getElementById('setup-overlay');
+    if (!ov || !setupDraft) return;
+    const prevSetupBody = ov.querySelector('.setup-body');
+    const keepScroll = (lastSetupRenderedStep === setupStep && prevSetupBody) ? prevSetupBody.scrollTop : 0;
+    lastSetupRenderedStep = setupStep;
     const sym = CURRENCIES[setupDraft.currency] || '₱';
+    const stepNames = ['Welcome', 'Cycle', 'Wallets', 'Budgets', 'Review'];
     const pips = [0,1,2,3,4].map(i => `<div class="setup-pip ${i <= setupStep ? 'done' : ''}"></div>`).join('');
-    const currOpts = [{ value: 'PHP', label: 'Philippine Peso (₱)' }, { value: 'USD', label: 'US Dollar ($)' }, { value: 'EUR', label: 'Euro (€)' }, { value: 'JPY', label: 'Japanese Yen (¥)' }];
-    const cycleOpts = [{ value: 'weekly', label: 'Weekly (7 days)' }, { value: 'biweekly', label: 'Bi-Weekly (14 days)' }, { value: 'semimonthly', label: 'Semi-Monthly (15 days)' }, { value: 'monthly', label: 'Monthly' }];
-    const weekOpts = [{ value: 'mon-sun', label: 'Monday – Sunday (Default)' }, { value: 'payday', label: 'From Payday Cycle Start' }];
+    const currDefs = [
+      { code: 'PHP', sym: '₱', name: 'Philippine Peso' },
+      { code: 'USD', sym: '$', name: 'US Dollar' },
+      { code: 'EUR', sym: '€', name: 'Euro' },
+      { code: 'JPY', sym: '¥', name: 'Japanese Yen' }
+    ];
+    const cycleDefs = [
+      { val: 'weekly', title: 'Weekly', sub: '7-day cycle' },
+      { val: 'biweekly', title: 'Bi-Weekly', sub: '14-day cycle' },
+      { val: 'semimonthly', title: 'Semi-Monthly', sub: '15-day cycle' },
+      { val: 'monthly', title: 'Monthly', sub: 'Calendar / payday month' }
+    ];
+    const weekOpts = [
+      { value: 'mon-sun', label: 'Monday – Sunday (Default)' },
+      { value: 'payday', label: 'From Payday Cycle Start' }
+    ];
 
     let body = '';
     if (setupStep === 0) {
       body = `
-        <div class="setup-brand-tag">BuddG · Your Budget Buddie</div>
-        <div class="setup-h1">Meet BuddG</div>
-        <div class="setup-p">Your calm, fast Budget Buddie that resets automatically at 12:00 AM Philippine Time. Set up your cycle, wallets, and budgets in under a minute.</div>
-        <div class="card" style="margin-bottom:10px">
-          <div style="font-size:12.5px;font-weight:700;margin-bottom:4px">Already have a backup?</div>
-          <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px">Import your JSON backup now to skip setup steps.</div>
+        <div class="setup-hero-card">
+          <div class="hero-card-bg-art" aria-hidden="true"></div>
+          <div class="setup-brand-tag">BuddG · Your Budget Buddie</div>
+          <div class="setup-h1">Meet BuddG</div>
+          <div class="setup-p" style="margin-bottom:0">Simple daily, weekly, and cycle budgeting that resets automatically at 12:00 AM Philippine Time. Every field starts blank—anything left empty is saved as <strong>${sym}0</strong>.</div>
+        </div>
+
+        <div class="setup-card">
+          <div class="list-row" style="padding:2px 0 12px 0">
+            <div>
+              <div style="font-size:13.5px;font-weight:700">Appearance</div>
+              <div style="font-size:11px;color:var(--text-muted)">${setupDraft.theme === 'dark' ? 'Neutral charcoal dark mode' : 'Clean light mode'}</div>
+            </div>
+            <button type="button" class="switch ${setupDraft.theme === 'dark' ? 'on' : ''}" onclick="setupSetTheme()" aria-label="Toggle Dark Mode"></button>
+          </div>
+          <div class="sec-label" style="margin:6px 0 8px 0">Default Currency</div>
+          <div class="setup-curr-grid">
+            ${currDefs.map(cr => `
+              <button type="button" class="setup-curr-btn ${setupDraft.currency === cr.code ? 'active' : ''}" onclick="setupSetCurrency('${cr.code}')">
+                <div>
+                  <div class="setup-curr-code">${cr.code}</div>
+                  <div class="setup-curr-name">${cr.name}</div>
+                </div>
+                <span class="setup-curr-sym">${cr.sym}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="setup-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+            <div>
+              <div style="font-size:13px;font-weight:700">Already have a backup?</div>
+              <div style="font-size:11px;color:var(--text-muted)">Restore your JSON file to skip setup.</div>
+            </div>
+          </div>
           <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="document.getElementById('setup-import-json').click()">${ICONS.upload} Import Data & Skip Setup</button>
           <input type="file" id="setup-import-json" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importSetupBackupJSON(event)" />
         </div>
-        <div class="card">
-          <div class="list-row" style="padding-top:0"><div><div style="font-size:13px;font-weight:700">Dark Mode</div><div style="font-size:11px;color:var(--text-muted)">Neutral charcoal theme</div></div><button class="switch ${setupDraft.theme === 'dark' ? 'on' : ''}" onclick="setupSetTheme()"></button></div>
-          <div class="field" style="margin:10px 0 0 0"><label>Default Currency</label>${renderInlineSelect('setup-currency', currOpts, setupDraft.currency, (v) => { setupDraft.currency = v; renderSetupWizard(); })}</div>
-        </div>
       `;
     } else if (setupStep === 1) {
-      const win = getCycleWindowForDate(setupDraft.todayDate, setupDraft.cycleType, setupDraft.cycleStartDate);
+      const { win, days } = getSetupCycleStats();
       const isMidCycle = win.start < setupDraft.todayDate;
       const pastDays = isMidCycle ? diffDays(win.start, setupDraft.todayDate) : 0;
       const remDays = win.dates.length - pastDays;
       body = `
+        <div class="setup-brand-tag">Payday Schedule</div>
         <div class="setup-h1">Your Payday Cycle</div>
-        <div class="setup-p">Daily resets happen automatically at 12:00 AM PHT. Choose your main cycle and how weekly views align.</div>
-        <div class="card">
-          <div class="field"><label>Cycle Length</label>${renderInlineSelect('setup-cycle-type', cycleOpts, setupDraft.cycleType, (v) => { setupDraft.cycleType = v; renderSetupWizard(); })}</div>
-          <div class="field"><label>Cycle Start Date</label><input class="input" type="date" value="${setupDraft.cycleStartDate}" onchange="setupSetCycleStart(this.value)" /></div>
+        <div class="setup-p">Pick how often your budget resets. Current window: <strong>${escHtml(win.label)}</strong> (${days} active ${days === 1 ? 'day' : 'days'}).</div>
+
+        <div class="setup-card">
+          <div class="sec-label" style="margin-bottom:8px">Cycle Length</div>
+          <div class="setup-curr-grid" style="margin-bottom:12px">
+            ${cycleDefs.map(cd => `
+              <button type="button" class="choice-card ${setupDraft.cycleType === cd.val ? 'active' : ''}" style="margin:0;padding:10px" onclick="setupSetCycleType('${cd.val}')">
+                <div class="choice-title">${cd.title}</div>
+                <div class="choice-sub">${cd.sub}</div>
+              </button>
+            `).join('')}
+          </div>
+          <div class="field"><label>Cycle Start / Payday Anchor Date</label><input class="input" type="date" value="${setupDraft.cycleStartDate}" onchange="setupSetCycleStart(this.value)" /></div>
           <div class="field" style="margin-bottom:0"><label>Weekly View Alignment</label>${renderInlineSelect('setup-week-mode', weekOpts, setupDraft.weekMode || 'mon-sun', (v) => { setupDraft.weekMode = v; })}</div>
         </div>
+
         ${isMidCycle ? `
-          <div class="card" style="border-color:rgba(16,185,129,0.35)">
-            <div style="font-size:12.5px;font-weight:700;margin-bottom:4px">Starting Mid-Cycle (${pastDays} days passed)</div>
-            <button type="button" class="choice-card ${!setupDraft.includePastCycleDays ? 'active' : ''}" onclick="setupSetMidCycle(false)"><div class="choice-title">Start from Today (Recommended)</div><div class="choice-sub">Splits across remaining ${remDays} days only. Past dates stay untouched unless edited.</div></button>
-            <button type="button" class="choice-card ${setupDraft.includePastCycleDays ? 'active' : ''}" onclick="setupSetMidCycle(true)"><div class="choice-title">Include Previous Days</div><div class="choice-sub">Splits across all ${win.dates.length} days from ${fmtDateShort(win.start)}.</div></button>
+          <div class="setup-card" style="border-color:rgba(16,185,129,0.35)">
+            <div style="font-size:13px;font-weight:700;margin-bottom:6px">Starting Mid-Cycle (${pastDays} ${pastDays === 1 ? 'day' : 'days'} passed)</div>
+            <button type="button" class="choice-card ${!setupDraft.includePastCycleDays ? 'active' : ''}" onclick="setupSetMidCycle(false)">
+              <div class="choice-title">Start from Today (Recommended)</div>
+              <div class="choice-sub">Splits across the remaining ${remDays} days only. Past dates stay untouched.</div>
+            </button>
+            <button type="button" class="choice-card ${setupDraft.includePastCycleDays ? 'active' : ''}" style="margin-bottom:0" onclick="setupSetMidCycle(true)">
+              <div class="choice-title">Include Previous Days</div>
+              <div class="choice-sub">Splits across all ${win.dates.length} days starting ${fmtDateShort(win.start)}.</div>
+            </button>
           </div>
         ` : ''}
       `;
     } else if (setupStep === 2) {
+      const totalW = setupDraft.wallets.reduce((s, w) => s + (w.balance || 0), 0);
+      const wTypes = [
+        { k: 'cash', lbl: 'Cash' },
+        { k: 'ewallet', lbl: 'E-Wallet' },
+        { k: 'bank', lbl: 'Bank' },
+        { k: 'credit', lbl: 'Credit' }
+      ];
       body = `
+        <div class="setup-brand-tag">Wallets</div>
         <div class="setup-h1">Starting Wallets</div>
-        <div class="setup-p">Enter your current balances. You can group them automatically by Cash, E-Wallet, Bank, or Credit and assign Savings buckets anytime.</div>
-        <div class="card">
-          ${setupDraft.wallets.map((w, idx) => `<div class="field-grid" style="margin-bottom:8px"><input class="input" value="${escHtml(w.name)}" placeholder="Wallet name" oninput="setupUpdateWallet(${idx}, 'name', this.value)" /><input class="input" type="number" step="0.01" value="${centsToInput(w.balance)}" placeholder="0" oninput="setupUpdateWallet(${idx}, 'balance', this.value)" /></div>`).join('')}
-          <button class="btn btn-secondary btn-sm btn-full" onclick="setupAddWallet()">${ICONS.plusSm} Add Another Wallet</button>
+        <div class="setup-p">Enter your real balances—leave blank for <strong>${sym}0</strong>. Tap a quick tag below to add more wallets or remove any you don't use.</div>
+
+        <div class="setup-hero-card" style="margin-bottom:12px">
+          <div class="hero-card-bg-art" aria-hidden="true"></div>
+          <div class="hero-lbl">Total Starting Balance</div>
+          <div class="hero-amount" id="setup-wallet-total" style="margin:4px 0 0 0">${fmtSetupMoney(totalW)}</div>
         </div>
+
+        <div class="cat-preset-grid" style="margin-bottom:12px">
+          <button type="button" class="preset-chip" onclick="setupQuickAddWallet('Cash','cash')">+ Cash</button>
+          <button type="button" class="preset-chip" onclick="setupQuickAddWallet('GCash','ewallet')">+ GCash</button>
+          <button type="button" class="preset-chip" onclick="setupQuickAddWallet('Maya','ewallet')">+ Maya</button>
+          <button type="button" class="preset-chip" onclick="setupQuickAddWallet('Bank','bank')">+ Bank</button>
+          <button type="button" class="preset-chip" onclick="setupQuickAddWallet('Credit Card','credit')">+ Credit</button>
+        </div>
+
+        ${setupDraft.wallets.length === 0 ? `<div class="empty-box" style="margin-bottom:10px">No wallets added yet. Tap a button above to add one (optional — defaults to Cash ${sym}0 if skipped).</div>` : setupDraft.wallets.map((w, idx) => `
+          <div class="setup-wallet-card">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+              <div class="cat-icon-box" style="width:30px;height:30px;color:var(--text-primary)">${getWalletTypeIcon(w.type)}</div>
+              <input class="input" style="padding:8px 10px;font-size:13px;font-weight:600" value="${escHtml(w.name)}" placeholder="Wallet name" oninput="setupUpdateWallet(${idx}, 'name', this.value)" />
+              <button type="button" class="setup-del-btn" onclick="setupDeleteWallet(${idx})" title="Delete wallet" aria-label="Delete wallet">${ICONS.trash}</button>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label>Starting Balance (${sym})</label>
+              <input class="input" type="number" step="0.01" inputmode="decimal" value="${centsToInput(w.balance)}" placeholder="0" oninput="setupUpdateWallet(${idx}, 'balance', this.value)" />
+            </div>
+            <div class="setup-type-pills">
+              ${wTypes.map(t => `<button type="button" class="setup-mini-pill ${w.type === t.k ? 'active' : ''}" onclick="setupSetWalletType(${idx}, '${t.k}')">${t.lbl}</button>`).join('')}
+            </div>
+          </div>
+        `).join('')}
+
+        <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="setupAddWallet()">${ICONS.plusSm} Add Custom Wallet</button>
       `;
     } else if (setupStep === 3) {
-      const sWin = getCycleWindowForDate(setupDraft.todayDate, setupDraft.cycleType, setupDraft.cycleStartDate);
-      const sDays = Math.max(1, setupDraft.includePastCycleDays ? sWin.dates.length : sWin.dates.filter(d => d >= setupDraft.todayDate).length);
-      const sWeeks = Math.max(1, sWin.dates.length / 7);
+      const { win, days, weeks } = getSetupCycleStats();
+      const totalB = setupDraft.categories.reduce((s, c) => s + (c.cycleBudget || 0), 0);
       const setupSections = [
-        { key: 'daily', title: 'Daily Budgets', sub: `${sDays} active days` },
-        { key: 'weekly', title: 'Weekly Budgets', sub: `~${sWeeks.toFixed(1).replace(/\.0$/, '')} wks / cycle` },
-        { key: 'cycle', title: 'Per-Cycle Budgets', sub: `${sWin.dates.length}-day cycle` },
-        { key: 'monthly', title: 'Monthly Budgets', sub: 'Calendar month' }
+        { key: 'daily', title: 'Daily', sub: `${days} active days` },
+        { key: 'weekly', title: 'Weekly', sub: `~${weeks.toFixed(1).replace(/\.0$/, '')} wks / cycle` },
+        { key: 'cycle', title: 'Per-Cycle', sub: `${win.dates.length}-day cycle` },
+        { key: 'monthly', title: 'Monthly', sub: 'Calendar month' }
       ];
       const fmtSetupHint = (c) => {
         const b = c.cycleBudget || 0;
-        if (c.mode === 'daily') return `≈ ${sym}${Math.round(b / sDays / 100).toLocaleString()}/day`;
-        if (c.mode === 'weekly') return `≈ ${sym}${Math.round(b / sWeeks / 100).toLocaleString()}/wk`;
-        if (c.mode === 'monthly') return `per month`;
-        return `per ${sWin.dates.length}-day cycle`;
+        if (b === 0) return 'Blank = 0 (set anytime later)';
+        if (c.mode === 'daily') return `≈ ${fmtSetupMoney(Math.round(b / days))}/day across ${days} active days`;
+        if (c.mode === 'weekly') return `≈ ${fmtSetupMoney(Math.round(b / weeks))}/wk`;
+        if (c.mode === 'monthly') return `${fmtSetupMoney(b)} per month`;
+        return `${fmtSetupMoney(b)} per ${win.dates.length}-day cycle`;
       };
+      const iconChoices = ['food','car','coffee','bag','home','phone','book','bolt','film','heart','sparkles','paw','dots'];
+      const cadChips = [{ k: 'daily', l: 'Daily' }, { k: 'weekly', l: 'Weekly' }, { k: 'cycle', l: 'Cycle' }, { k: 'monthly', l: 'Monthly' }];
+
       body = `
-        <div class="setup-h1">Pick Your Budgets</div>
-        <div class="setup-p">Tap presets to toggle, set amounts, or drag categories between Daily, Weekly, Cycle, and Monthly sections.</div>
-        <div class="cat-preset-grid">
+        <div class="setup-brand-tag">Budgets & Categories</div>
+        <div class="setup-h1">Set Your Budgets</div>
+        <div class="setup-p" style="margin-bottom:10px">Toggle presets, add custom categories, or delete ones you don't need. Blank amounts default to <strong>${sym}0</strong>.</div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:var(--bg-card);border:1px solid var(--border);margin-bottom:12px">
+          <span style="font-size:12px;font-weight:700;color:var(--text-primary)" id="setup-budget-total">${setupDraft.categories.length} ${setupDraft.categories.length === 1 ? 'category' : 'categories'} · ${fmtSetupMoney(totalB)} planned</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="toggleSetupCatComposer()">${setupCustomCatOpen ? 'Close' : '+ Add New'}</button>
+        </div>
+
+        ${setupCustomCatOpen ? `
+          <div class="setup-composer">
+            <div style="font-size:13px;font-weight:800;margin-bottom:9px">New Custom Category</div>
+            <div class="field" style="margin-bottom:9px"><label>Category Name</label><input class="input" id="sc-new-name" value="${escHtml(setupNewCatDraft.name)}" placeholder="e.g. Gym, Load, Subscriptions" oninput="setupNewCatDraftUpdate('name', this.value)" /></div>
+            <div class="field" style="margin-bottom:9px"><label>Starting Budget (${sym} · blank = 0)</label><input class="input" id="sc-new-budget" type="number" step="0.01" inputmode="decimal" value="${escHtml(setupNewCatDraft.budgetStr)}" placeholder="0" oninput="setupNewCatDraftUpdate('budgetStr', this.value)" /></div>
+            <div class="field" style="margin-bottom:9px">
+              <label>Cadence</label>
+              <div class="setup-type-pills" style="margin-top:0">
+                ${cadChips.map(ch => `<button type="button" class="setup-mini-pill ${setupNewCatDraft.mode === ch.k ? 'active' : ''}" onclick="setupNewCatDraftSet('mode','${ch.k}')">${ch.l}</button>`).join('')}
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:9px">
+              <label>Icon</label>
+              <div class="setup-icon-row">
+                ${iconChoices.map(ic => `<button type="button" class="setup-ico-chip ${setupNewCatDraft.icon === ic ? 'active' : ''}" onclick="setupNewCatDraftSet('icon','${ic}')">${ICONS[ic] || ICONS.dots}</button>`).join('')}
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:11px">
+              <label>Color</label>
+              <div class="color-dot-row">
+                ${PALETTE.map(col => `<button type="button" class="color-swatch ${setupNewCatDraft.color === col ? 'active' : ''}" style="background:${col}" onclick="setupNewCatDraftSet('color','${col}')"></button>`).join('')}
+              </div>
+            </div>
+            <div class="btn-row" style="margin-bottom:0">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleSetupCatComposer(false)">Cancel</button>
+              <button type="button" class="btn btn-primary btn-sm btn-full" onclick="setupSubmitNewCat()">Add Category</button>
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="sec-label" style="margin-bottom:6px">Quick Presets (Tap to toggle)</div>
+        <div class="cat-preset-grid" style="margin-bottom:14px">
           ${SETUP_CATEGORY_PRESETS.map(p => {
-            const on = setupSelectedPresetKeys.has(p.key);
+            const on = setupDraft.categories.some(c => c.id === `c_${p.key}`);
             return `<button type="button" class="preset-chip ${on ? 'selected' : ''}" onclick="setupTogglePresetCat('${p.key}')">${escHtml(p.name)}</button>`;
           }).join('')}
         </div>
+
         <div id="setup-cats-drag-root">
           ${setupSections.map(sec => {
             const items = setupDraft.categories.map((c, idx) => ({ c, idx })).filter(x => (x.c.mode || 'daily') === sec.key);
@@ -8342,16 +8795,23 @@
                 </div>
                 <div class="cat-drop-zone" data-cat-section="${sec.key}">
                   ${items.length === 0
-                    ? `<div class="cat-drop-empty">Drag a category here</div>`
+                    ? `<div class="cat-drop-empty">Drag a category here or tap ${sec.title} on any row</div>`
                     : items.map(({ c, idx }) => `
-                      <div class="cat-drag-row" data-drag-row-cat="${c.id}">
-                        <div class="drag-handle" data-sec-drag-cat="${c.id}" title="Drag to change section">${ICONS.grip}</div>
+                      <div class="cat-drag-row" data-drag-row-cat="${c.id}" style="align-items:flex-start;padding:9px 2px">
+                        <div class="drag-handle" data-sec-drag-cat="${c.id}" style="margin-top:6px" title="Drag to change section">${ICONS.grip}</div>
                         <div style="flex:1;min-width:0">
-                          <div class="field-grid" style="margin-bottom:3px">
-                            <input class="input" style="padding:7px 9px;font-size:12.5px" value="${escHtml(c.name)}" oninput="setupUpdateCat(${idx}, 'name', this.value)" />
-                            <input class="input" style="padding:7px 9px;font-size:12.5px" type="number" step="0.01" value="${centsToInput(c.cycleBudget)}" placeholder="0" oninput="setupUpdateCat(${idx}, 'cycleBudget', this.value)" />
+                          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+                            <div class="cat-icon-box" style="width:26px;height:26px;color:${c.color}">${ICONS[c.icon] || ICONS.dots}</div>
+                            <input class="input" style="padding:7px 9px;font-size:12.5px;font-weight:600;flex:1;min-width:0" value="${escHtml(c.name)}" placeholder="Category name" oninput="setupUpdateCat(${idx}, 'name', this.value)" />
+                            <button type="button" class="setup-del-btn" onclick="setupDeleteCat(${idx})" title="Delete category" aria-label="Delete ${escHtml(c.name)}">${ICONS.trash}</button>
                           </div>
-                          <div style="font-size:10px;color:var(--text-muted);padding-left:2px" data-setup-hint="${idx}">${fmtSetupHint(c)}</div>
+                          <div style="display:flex;align-items:center;gap:6px">
+                            <input class="input" style="padding:7px 9px;font-size:12.5px" type="number" step="0.01" inputmode="decimal" value="${centsToInput(c.cycleBudget)}" placeholder="0" oninput="setupUpdateCat(${idx}, 'cycleBudget', this.value)" />
+                          </div>
+                          <div style="font-size:10px;color:var(--text-muted);padding:3px 2px 0 2px" data-setup-hint="${idx}">${fmtSetupHint(c)}</div>
+                          <div class="setup-cad-pills">
+                            ${cadChips.map(ch => `<button type="button" class="setup-cad-pill ${(c.mode || 'daily') === ch.k ? 'active' : ''}" onclick="setupMoveCatMode(${idx}, '${ch.k}')">${ch.l}</button>`).join('')}
+                          </div>
                         </div>
                       </div>
                     `).join('')}
@@ -8360,37 +8820,71 @@
             `;
           }).join('')}
         </div>
-        <button class="btn btn-secondary btn-sm btn-full" style="margin-bottom:12px" onclick="setupAddCat()">${ICONS.plusSm} Custom Category</button>
-        <div class="card">
-          <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;margin-bottom:5px"><span style="color:var(--text-primary)">${ICONS.shield}</span><span>Flex Buffer (Safety Cushion)</span></div>
-          <div style="font-size:11.5px;color:var(--text-secondary);line-height:1.42;margin-bottom:8px">Extra cushion outside your daily limits. Banked leftovers grow here, and <strong>1-Click Replenish</strong> absorbs overspends without shrinking future days.</div>
-          <input class="input" type="number" step="0.01" value="${centsToInput(setupDraft.flexBuffer)}" placeholder="0" oninput="setupUpdateFlex(this.value)" />
+
+        <button type="button" class="btn btn-secondary btn-sm btn-full" style="margin-bottom:12px" onclick="toggleSetupCatComposer(true)">${ICONS.plusSm} Add Custom Category</button>
+
+        <div class="setup-card">
+          <div style="display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;margin-bottom:4px"><span style="color:var(--text-primary)">${ICONS.shield}</span><span>Flex Buffer (Optional)</span></div>
+          <div style="font-size:11.5px;color:var(--text-secondary);line-height:1.42;margin-bottom:9px">Extra safety cushion kept outside daily limits. Leave blank for <strong>${sym}0</strong>.</div>
+          <input class="input" type="number" step="0.01" inputmode="decimal" value="${centsToInput(setupDraft.flexBuffer)}" placeholder="0" oninput="setupUpdateFlex(this.value)" />
         </div>
       `;
     } else {
-      const totalW = setupDraft.wallets.reduce((s, w) => s + w.balance, 0);
-      const totalB = setupDraft.categories.reduce((s, c) => s + c.cycleBudget, 0);
+      const cleanWallets = setupDraft.wallets.filter(w => (w.name || '').trim());
+      const cleanCats = setupDraft.categories.filter(c => (c.name || '').trim());
+      const totalW = cleanWallets.reduce((s, w) => s + (w.balance || 0), 0);
+      const totalB = cleanCats.reduce((s, c) => s + (c.cycleBudget || 0), 0);
+      const projected = totalW - totalB - (setupDraft.flexBuffer || 0);
+      const hasZero = (totalW === 0 || totalB === 0);
       body = `
-        <div class="setup-brand-tag">BuddG · Your Budget Buddie</div>
+        <div class="setup-brand-tag">All Set</div>
         <div class="setup-h1">Ready to Track</div>
-        <div class="setup-p">Everything can be changed anytime in Settings. Existing data stays safe across updates.</div>
-        <div class="card">
-          <div class="list-row"><span style="color:var(--text-muted)">Cycle</span><strong style="text-transform:capitalize">${setupDraft.cycleType} (${setupDraft.weekMode === 'payday' ? 'Payday Week' : 'Mon–Sun'})</strong></div>
-          <div class="list-row"><span style="color:var(--text-muted)">Total Wallets</span><strong>${sym}${(totalW / 100).toLocaleString()}</strong></div>
-          <div class="list-row"><span style="color:var(--text-muted)">Budgets (${setupDraft.categories.length})</span><strong>${sym}${(totalB / 100).toLocaleString()}</strong></div>
-          <div class="list-row"><span style="color:var(--text-muted)">Flex Buffer</span><strong style="color:var(--accent-text)">${sym}${(setupDraft.flexBuffer / 100).toLocaleString()}</strong></div>
+        <div class="setup-p">Review your starting numbers below. Everything can be edited anytime from Settings or Wallets.</div>
+
+        <div class="setup-hero-card">
+          <div class="hero-card-bg-art" aria-hidden="true"></div>
+          <div class="hero-lbl">Starting Total Wallets</div>
+          <div class="hero-amount">${fmtSetupMoney(totalW)}</div>
+          <div class="hero-formula-sub" style="margin-bottom:0">
+            Budgets ${fmtSetupMoney(totalB)} · Flex ${fmtSetupMoney(setupDraft.flexBuffer || 0)} · Unallocated <strong style="color:${projected < 0 ? 'var(--danger)' : 'var(--accent-text)'}">${fmtSetupMoney(projected)}</strong>
+          </div>
         </div>
+
+        <div class="setup-card">
+          <div class="list-row"><span style="color:var(--text-muted)">Cycle</span><strong style="text-transform:capitalize">${setupDraft.cycleType} (${setupDraft.weekMode === 'payday' ? 'Payday Week' : 'Mon–Sun'})</strong></div>
+          <div class="list-row"><span style="color:var(--text-muted)">Wallets (${cleanWallets.length || 1})</span><strong>${cleanWallets.length ? cleanWallets.map(w => escHtml(w.name)).join(', ') : 'Cash (0)'}</strong></div>
+          <div class="list-row"><span style="color:var(--text-muted)">Categories (${cleanCats.length})</span><strong>${fmtSetupMoney(totalB)}</strong></div>
+          <div class="list-row"><span style="color:var(--text-muted)">Flex Buffer</span><strong style="color:var(--accent-text)">${fmtSetupMoney(setupDraft.flexBuffer || 0)}</strong></div>
+        </div>
+
+        ${hasZero ? `<div class="desc-box" style="margin-bottom:0">Blank or unedited fields are saved as <strong>${sym}0</strong>—zero placeholder amounts added.</div>` : ''}
       `;
     }
 
-    ov.innerHTML = `<div class="setup-steps-bar">${pips}</div><div class="setup-body">${body}</div><div class="setup-foot">${setupStep > 0 ? `<button class="btn btn-secondary" onclick="setupPrev()">Back</button>` : ''}<button class="btn btn-primary btn-full" onclick="setupNext()">${setupStep === 4 ? 'Start with BuddG' : 'Continue'}</button></div>`;
+    ov.innerHTML = `
+      <div class="setup-top">
+        <div class="setup-top-meta">
+          <span class="setup-step-lbl">Step ${setupStep + 1} of 5 · ${stepNames[setupStep]}</span>
+          <button type="button" class="icon-btn" onclick="setupSetTheme()" aria-label="Toggle theme" style="width:28px;height:28px">${setupDraft.theme === 'dark' ? ICONS.sun : ICONS.moon}</button>
+        </div>
+        <div class="setup-steps-bar">${pips}</div>
+      </div>
+      <div class="setup-body">${body}</div>
+      <div class="setup-foot">
+        ${setupStep > 0 ? `<button type="button" class="btn btn-secondary" onclick="setupPrev()">Back</button>` : ''}
+        <button type="button" class="btn btn-primary btn-full" onclick="setupNext()">${setupStep === 4 ? 'Start with BuddG' : 'Continue'}</button>
+      </div>
+    `;
     if (setupStep === 3) bindCategorySectionDrag(ov.querySelector('#setup-cats-drag-root'), true);
+    attachCalcButtons(ov);
+    const newSetupBody = ov.querySelector('.setup-body');
+    if (newSetupBody && keepScroll > 0) newSetupBody.scrollTop = keepScroll;
   }
 
   window.setupTogglePresetCat = (key) => {
     const p = SETUP_CATEGORY_PRESETS.find(x => x.key === key); if (!p) return;
-    if (setupSelectedPresetKeys.has(key)) {
-      if (p.isOther) return;
+    const exists = setupDraft.categories.some(c => c.id === `c_${key}`);
+    if (exists) {
       setupSelectedPresetKeys.delete(key);
       setupDraft.categories = setupDraft.categories.filter(c => c.id !== `c_${key}`);
     } else {
@@ -8399,123 +8893,134 @@
         id: `c_${p.key}`, name: p.name, color: p.color, icon: p.icon, mode: p.mode,
         showInDaily: p.mode === 'daily' ? true : !!p.showInDaily,
         showInWeekly: p.mode === 'daily' || p.mode === 'weekly' ? true : !!p.showInWeekly,
-        isOther: !!p.isOther, cycleBudget: p.cycleBudget, order: setupDraft.categories.length,
+        isOther: !!p.isOther, cycleBudget: 0, order: setupDraft.categories.length,
         dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {}
       });
     }
     renderSetupWizard();
   };
-  window.setupSetTheme = () => { setupDraft.theme = setupDraft.theme === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', setupDraft.theme); renderSetupWizard(); };
-  window.setupSetCycleStart = (val) => { setupDraft.cycleStartDate = val; renderSetupWizard(); };
-  window.setupSetMidCycle = (inc) => { setupDraft.includePastCycleDays = !!inc; setupDraft.budgetStartDate = setupDraft.todayDate; renderSetupWizard(); };
-  window.setupUpdateWallet = (i, k, v) => { if (k === 'balance') setupDraft.wallets[i].balance = Math.round((parseFloat(v) || 0) * 100); else setupDraft.wallets[i].name = v; };
-  window.setupAddWallet = () => { setupDraft.wallets.push({ id: uid('w'), name: 'Bank', type: 'bank', balance: 0 }); renderSetupWizard(); };
-  window.setupUpdateCat = (i, k, v) => { if (k === 'cycleBudget') setupDraft.categories[i].cycleBudget = Math.round((parseFloat(v) || 0) * 100); else setupDraft.categories[i].name = v; };
-  window.setupAddCat = () => {
-    const idx = setupDraft.categories.length;
-    setupDraft.categories.push({ id: uid('c'), name: 'New Category', color: PALETTE[idx % PALETTE.length], icon: 'bag', mode: 'daily', showInDaily: true, showInWeekly: true, cycleBudget: 100000, order: idx, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} });
+  window.setupSetTheme = () => {
+    setupDraft.theme = setupDraft.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', setupDraft.theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', setupDraft.theme === 'light' ? '#f7f7f8' : '#090909');
     renderSetupWizard();
   };
-  window.setupUpdateFlex = (v) => { setupDraft.flexBuffer = Math.round((parseFloat(v) || 0) * 100); };
+  window.setupSetCurrency = (code) => { setupDraft.currency = code; renderSetupWizard(); };
+  window.setupSetCycleType = (ct) => { setupDraft.cycleType = ct; renderSetupWizard(); };
+  window.setupSetCycleStart = (val) => { if (val) { setupDraft.cycleStartDate = val; renderSetupWizard(); } };
+  window.setupSetMidCycle = (inc) => { setupDraft.includePastCycleDays = !!inc; setupDraft.budgetStartDate = setupDraft.todayDate; renderSetupWizard(); };
+  window.setupUpdateWallet = (i, k, v) => {
+    if (!setupDraft.wallets[i]) return;
+    if (k === 'balance') { setupDraft.wallets[i].balance = toCents(v); updateSetupLiveTotals(); }
+    else setupDraft.wallets[i].name = v;
+  };
+  window.setupSetWalletType = (i, t) => { if (setupDraft.wallets[i]) { setupDraft.wallets[i].type = t; renderSetupWizard(); } };
+  window.setupQuickAddWallet = (name, type) => { setupDraft.wallets.push({ id: uid('w'), name, type, balance: 0 }); renderSetupWizard(); };
+  window.setupAddWallet = () => { setupDraft.wallets.push({ id: uid('w'), name: '', type: 'bank', balance: 0 }); renderSetupWizard(); };
+  window.setupDeleteWallet = (i) => { setupDraft.wallets.splice(i, 1); renderSetupWizard(); };
+
+  window.setupUpdateCat = (i, k, v) => {
+    if (!setupDraft.categories[i]) return;
+    if (k === 'cycleBudget') { setupDraft.categories[i].cycleBudget = toCents(v); updateSetupLiveTotals(); }
+    else setupDraft.categories[i].name = v;
+  };
+  window.setupMoveCatMode = (i, mode) => {
+    const c = setupDraft.categories[i];
+    if (!c) return;
+    c.mode = mode;
+    c.showInDaily = (mode === 'daily');
+    c.showInWeekly = (mode === 'daily' || mode === 'weekly');
+    renderSetupWizard();
+  };
+  window.setupDeleteCat = (i) => {
+    const c = setupDraft.categories[i];
+    if (!c) return;
+    if (c.id && c.id.startsWith('c_')) setupSelectedPresetKeys.delete(c.id.slice(2));
+    setupDraft.categories.splice(i, 1);
+    renderSetupWizard();
+  };
+  window.toggleSetupCatComposer = (forceState) => {
+    setupCustomCatOpen = typeof forceState === 'boolean' ? forceState : !setupCustomCatOpen;
+    if (setupCustomCatOpen) {
+      setupNewCatDraft = { name: '', mode: 'daily', icon: 'bag', color: PALETTE[setupDraft.categories.length % PALETTE.length], budgetStr: '' };
+    }
+    renderSetupWizard();
+    if (setupCustomCatOpen) {
+      setTimeout(() => document.getElementById('sc-new-name')?.focus(), 40);
+    }
+  };
+  window.setupNewCatDraftUpdate = (k, v) => { setupNewCatDraft[k] = v; };
+  window.setupNewCatDraftSet = (k, v) => { setupNewCatDraft[k] = v; renderSetupWizard(); };
+  window.setupSubmitNewCat = () => {
+    const nm = (document.getElementById('sc-new-name')?.value || setupNewCatDraft.name || '').trim();
+    const bStr = document.getElementById('sc-new-budget')?.value ?? setupNewCatDraft.budgetStr;
+    if (!nm) { showToast('Enter a category name'); document.getElementById('sc-new-name')?.focus(); return; }
+    const mode = setupNewCatDraft.mode || 'daily';
+    setupDraft.categories.push({
+      id: uid('c'),
+      name: nm,
+      color: setupNewCatDraft.color || PALETTE[setupDraft.categories.length % PALETTE.length],
+      icon: setupNewCatDraft.icon || 'bag',
+      mode,
+      showInDaily: mode === 'daily',
+      showInWeekly: mode === 'daily' || mode === 'weekly',
+      cycleBudget: toCents(bStr),
+      order: setupDraft.categories.length,
+      dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {}
+    });
+    setupCustomCatOpen = false;
+    renderSetupWizard();
+    showToast(`Added "${nm}"`);
+  };
+  window.setupUpdateFlex = (v) => { setupDraft.flexBuffer = toCents(v); };
   window.setupPrev = () => { if (setupStep > 0) { setupStep--; renderSetupWizard(); } };
   window.setupNext = () => {
     if (setupStep < 4) { setupStep++; renderSetupWizard(); return; }
-    setupDraft.setupCompleted = true; setupDraft.budgetStartDate = setupDraft.todayDate;
-    setupDraft.wallets = setupDraft.wallets.filter(w => (w.name || '').trim());
-    if (!setupDraft.wallets.length) setupDraft.wallets.push({ id: 'w_cash', name: 'Cash', type: 'cash', balance: 0 });
-    setupDraft.categories = setupDraft.categories.filter(c => (c.name || '').trim()).map((c, i) => ({ ...c, order: i }));
-    state = setupDraft; selectedDate = state.todayDate; gridCycleAnchorDate = state.todayDate;
-    saveState(); applyTheme(); closeSetupWizard(); shouldScrollDateStrip = true; renderActiveTab();
+    setupDraft.setupCompleted = true;
+    setupDraft.budgetStartDate = setupDraft.todayDate;
+    setupDraft.wallets = setupDraft.wallets
+      .filter(w => (w.name || '').trim())
+      .map(w => ({ ...w, name: w.name.trim(), balance: Math.max(0, w.balance || 0) }));
+    if (!setupDraft.wallets.length) {
+      setupDraft.wallets.push({ id: 'w_cash', name: 'Cash', type: 'cash', balance: 0 });
+    }
+    setupDraft.categories = setupDraft.categories
+      .filter(c => (c.name || '').trim())
+      .map((c, i) => ({ ...c, name: c.name.trim(), cycleBudget: Math.max(0, c.cycleBudget || 0), order: i }));
+    setupDraft.flexBuffer = Math.max(0, setupDraft.flexBuffer || 0);
+    state = setupDraft;
+    selectedDate = state.todayDate;
+    gridCycleAnchorDate = state.todayDate;
+    saveState();
+    applyTheme();
+    closeSetupWizard();
+    shouldScrollDateStrip = true;
+    renderActiveTab();
   };
 
+  /* ================= FACEBOOK-STYLE PUSH-SLIDE SIDEBAR + UNIFIED TAB SWIPE ================= */
+  window.toggleSidebarSettings = () => {
+    sidebarSettingsOpen = !sidebarSettingsOpen;
+    const grp = document.getElementById('sb-settings-group');
+    if (grp) grp.classList.toggle('expanded', sidebarSettingsOpen);
+  };
 
-  function bindTabSwipe() {
-    const main = document.getElementById('main-content');
-    const track = document.getElementById('tab-track');
-    if (!main || !track || main.dataset.tabSwipeBound) return;
-    main.dataset.tabSwipeBound = '1';
+  window.toggleSidebarMore = () => {
+    sidebarMoreOpen = !sidebarMoreOpen;
+    const more = document.getElementById('sb-more-wrap');
+    const btn = document.getElementById('sb-see-more-btn');
+    if (more) more.classList.toggle('expanded', sidebarMoreOpen);
+    if (btn) btn.textContent = sidebarMoreOpen ? 'See less' : 'See more';
+  };
 
-    let sx = 0, sy = 0, lastDx = 0, startTime = 0;
-    let tracking = false, axisLocked = null, baseIdx = 0;
-
-    main.addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1 || sidebarOpen) return;
-      const relX = e.touches[0].clientX - main.getBoundingClientRect().left;
-      if (relX <= 28) { tracking = false; return; }
-      if (e.target.closest('.date-strip, .chip-strip, .preset-row, .wgc-bars.scroll-bars, .drag-handle, input, textarea, select')) {
-        tracking = false;
-        return;
-      }
-      sx = e.touches[0].clientX;
-      sy = e.touches[0].clientY;
-      lastDx = 0;
-      startTime = Date.now();
-      baseIdx = Math.max(0, TAB_ORDER.indexOf(activeTab));
-      tracking = true;
-      axisLocked = null;
-    }, { passive: true });
-
-    main.addEventListener('touchmove', (e) => {
-      if (!tracking || e.touches.length !== 1) return;
-      const dx = e.touches[0].clientX - sx;
-      const dy = e.touches[0].clientY - sy;
-
-      if (!axisLocked) {
-        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
-        if (Math.abs(dx) > Math.abs(dy) * 1.25) {
-          axisLocked = 'x';
-          track.classList.add('swiping');
-        } else {
-          axisLocked = 'y';
-          tracking = false;
-          return;
-        }
-      }
-
-      if (axisLocked === 'x') {
-        if (dx < 0 && baseIdx < TAB_ORDER.length - 1) ensurePaneRendered(TAB_ORDER[baseIdx + 1]);
-        else if (dx > 0 && baseIdx > 0) ensurePaneRendered(TAB_ORDER[baseIdx - 1]);
-
-        let effDx = dx;
-        if ((baseIdx === 0 && dx > 0) || (baseIdx === TAB_ORDER.length - 1 && dx < 0)) {
-          effDx = dx * 0.22;
-        }
-        lastDx = effDx;
-        track.style.transform = `translate3d(calc(${-baseIdx * 100}% + ${effDx}px), 0, 0)`;
-
-      }
-    }, { passive: true });
-
-    const finishSwipe = () => {
-      if (!tracking && axisLocked !== 'x') return;
-      const wasHorizontal = axisLocked === 'x';
-      tracking = false;
-      axisLocked = null;
-      if (!wasHorizontal) return;
-
-      track.classList.remove('swiping');
-      const w = main.clientWidth || 360;
-      const dt = Math.max(1, Date.now() - startTime);
-      const vx = Math.abs(lastDx) / dt;
-      const shouldSwitch = Math.abs(lastDx) > w * 0.24 || (vx > 0.38 && Math.abs(lastDx) > 36);
-
-      if (shouldSwitch && lastDx < 0 && baseIdx < TAB_ORDER.length - 1) {
-        setTab(TAB_ORDER[baseIdx + 1], false);
-      } else if (shouldSwitch && lastDx > 0 && baseIdx > 0) {
-        setTab(TAB_ORDER[baseIdx - 1], false);
-      } else {
-        updateTabTrackPosition(false);
-      }
-    };
-    main.addEventListener('touchend', finishSwipe, { passive: true });
-    main.addEventListener('touchcancel', finishSwipe, { passive: true });
-  }
-
-
-  /* ================= LEFT-EDGE SWIPE SIDEBAR (> 3/4 SCREEN WITH DROPDOWN SECTIONS) ================= */
-  window.toggleSidebarSec = (key) => {
-    sidebarExpanded[key] = !sidebarExpanded[key];
-    renderSidebarContent();
+  window.toggleSidebarTheme = () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    saveState([]);
+    applyTheme();
+    const tBtn = document.getElementById('sb-theme-btn');
+    if (tBtn) tBtn.innerHTML = state.theme === 'dark' ? ICONS.sun : ICONS.moon;
+    renderActiveTab();
   };
 
   window.sidebarJump = (action, arg = '') => {
@@ -8527,10 +9032,10 @@
       setTab('budget');
     } else if (action === 'flex') {
       setTab('budget');
-      setTimeout(() => openFlexBufferModal(), 120);
+      setTimeout(() => openFlexBufferModal(), 160);
     } else if (action === 'unmanaged') {
       setTab('budget');
-      setTimeout(() => openUnmanagedModal(), 120);
+      setTimeout(() => openUnmanagedModal(), 160);
     } else if (action === 'grid-mode') {
       gridViewMode = arg;
       dirtyTabs.add('grid');
@@ -8542,192 +9047,351 @@
     } else if (action === 'borrow-modal') {
       pendingSubTab = 'borrowed';
       setTab('pending');
-      setTimeout(() => openBorrowModal(), 120);
+      setTimeout(() => openBorrowModal(), 160);
     } else if (action === 'pend-modal') {
       pendingSubTab = 'pending';
       setTab('pending');
-      setTimeout(() => openAddPendingModal(arg), 120);
+      setTimeout(() => openAddPendingModal(arg), 160);
     } else if (action === 'wallets') {
       setTab('wallets');
     } else if (action === 'wallet-detail') {
       setTab('wallets');
-      setTimeout(() => openWalletDetailSheet(arg), 120);
+      setTimeout(() => openWalletDetailSheet(arg), 160);
     } else if (action === 'savings') {
       setTab('wallets');
-      setTimeout(() => openSavingsManagerSheet(), 120);
+      setTimeout(() => openSavingsManagerSheet(), 160);
     } else if (action === 'add-wallet') {
       setTab('wallets');
-      setTimeout(() => openWalletEditorModal(), 120);
+      setTimeout(() => openWalletEditorModal(), 160);
     } else if (action === 'settings-sub') {
-      setTimeout(() => openSettingsSubView(arg), 80);
+      setTimeout(() => openSettingsSubView(arg), 110);
     }
   };
 
   function renderSidebarContent() {
     const drawer = document.getElementById('sidebar-drawer');
     if (!drawer || !state) return;
+    const prevBody = drawer.querySelector('.sidebar-body');
+    const prevScroll = prevBody ? prevBody.scrollTop : 0;
+
     const unmCount = getUnmanagedPastDays().length;
     const activeBor = state.borrowedItems.filter(b => !b.settled).length;
     const activePend = state.pendingItems.filter(p => !p.settled).length;
-    const secHtml = (key, title, icon, itemsHtml) => `
-      <div class="sb-sec ${sidebarExpanded[key] ? 'expanded' : ''}">
-        <button type="button" class="sb-sec-hdr" onclick="toggleSidebarSec('${key}')">
-          <span class="sb-sec-left">${icon}<span>${title}</span></span>
-          <span class="sb-sec-chev">${ICONS.chevDown}</span>
-        </button>
-        <div class="sb-sec-list">${itemsHtml}</div>
-      </div>
+    const hasUpdate = !!(updateState.latest && updateState.latest.hasUpdate);
+
+    const safeArg = (v) => escHtml(String(v || '')).replace(/'/g, '&#39;');
+    const row = (icon, title, action, arg = '', pill = '', pillCls = '') => `
+      <button type="button" class="sb-row" onclick="sidebarJump('${safeArg(action)}','${safeArg(arg)}')">
+        <span class="sb-row-left">
+          <span class="sb-row-ico">${icon}</span>
+          <span class="sb-row-title">${escHtml(title)}</span>
+        </span>
+        ${pill ? `<span class="sb-row-pill ${pillCls}">${escHtml(pill)}</span>` : ''}
+      </button>
     `;
 
     drawer.innerHTML = `
-      <div class="sidebar-head">
-        <div>
-          <div class="sidebar-brand">Budd<span>G</span></div>
-          <div class="sidebar-sub">Your Budget Buddie · v${APP_VERSION}</div>
-        </div>
-        <button type="button" class="icon-btn" onclick="closeSidebar()" aria-label="Close menu">${ICONS.close}</button>
-      </div>
       <div class="sidebar-body">
-        ${secHtml('budget', 'Budget & Views', ICONS.pie, `
-          <button class="sb-item" onclick="sidebarJump('budget-mode','daily')"><span>Daily Budget</span><span class="sb-item-meta">${fmtDateShort(selectedDate || state.todayDate)}</span></button>
-          <button class="sb-item" onclick="sidebarJump('budget-mode','weekly')"><span>Weekly Budget</span><span class="sb-item-meta">7-day</span></button>
-          <button class="sb-item" onclick="sidebarJump('budget-mode','cycle')"><span>This Cycle</span><span class="sb-item-meta">${escHtml(state.cycleType)}</span></button>
-          <button class="sb-item" onclick="sidebarJump('budget-mode','monthly')"><span>Monthly Budget</span><span class="sb-item-meta">Month</span></button>
-          <button class="sb-item" onclick="sidebarJump('flex')"><span>Flex Buffer</span><span class="sb-item-meta">${fmt(state.flexBuffer, true)}</span></button>
-          ${unmCount > 0 ? `<button class="sb-item" onclick="sidebarJump('unmanaged')"><span>Unmanaged Past Days</span><span class="sb-item-meta" style="color:var(--warn)">${unmCount}</span></button>` : ''}
-        `)}
+        <div class="sb-profile-card">
+          <div class="sb-profile-left">
+            <div class="sb-avatar">B</div>
+            <div style="min-width:0">
+              <div class="sb-brand">Budd<span>G</span></div>
+              <div class="sb-sub">Your Budget Buddie · v${APP_VERSION}</div>
+            </div>
+          </div>
+          <div class="sb-head-actions">
+            <button type="button" class="sb-circle-btn" id="sb-theme-btn" onclick="toggleSidebarTheme()" aria-label="Toggle theme">${state.theme === 'dark' ? ICONS.sun : ICONS.moon}</button>
+            <button type="button" class="sb-circle-btn" onclick="closeSidebar()" aria-label="Close menu">${ICONS.close}</button>
+          </div>
+        </div>
 
-        ${secHtml('grid', 'Budget Grid', ICONS.grid, `
-          <button class="sb-item" onclick="sidebarJump('grid-mode','daily')"><span>Daily Grid</span><span class="sb-item-meta">Tiles</span></button>
-          <button class="sb-item" onclick="sidebarJump('grid-mode','weekly')"><span>Weekly Grid</span><span class="sb-item-meta">Weeks</span></button>
-          <button class="sb-item" onclick="sidebarJump('grid-mode','cycle')"><span>Per-Cycle Grid</span><span class="sb-item-meta">Cycles</span></button>
-          <button class="sb-item" onclick="sidebarJump('grid-mode','monthly')"><span>Monthly Grid</span><span class="sb-item-meta">12 mo</span></button>
-        `)}
+        <div class="sb-sec-label">Your shortcuts</div>
+        <div class="sb-shortcuts-strip">
+          <button type="button" class="sb-shortcut-tile" onclick="sidebarJump('budget-mode','daily')">
+            <div class="sb-shortcut-box" style="color:var(--accent-text)">${ICONS.pie}</div>
+            <span class="sb-shortcut-lbl">Daily</span>
+          </button>
+          <button type="button" class="sb-shortcut-tile" onclick="sidebarJump('grid-mode','daily')">
+            <div class="sb-shortcut-box">${ICONS.grid}</div>
+            <span class="sb-shortcut-lbl">Grid</span>
+          </button>
+          <button type="button" class="sb-shortcut-tile" onclick="sidebarJump('wallets')">
+            <div class="sb-shortcut-box">${ICONS.wallet}</div>
+            <span class="sb-shortcut-lbl">Wallets</span>
+          </button>
+          <button type="button" class="sb-shortcut-tile" onclick="sidebarJump('pending-sub','borrowed')">
+            <div class="sb-shortcut-box">${ICONS.loan}${activeBor > 0 ? `<span class="sb-shortcut-dot">${activeBor}</span>` : ''}</div>
+            <span class="sb-shortcut-lbl">Borrowed</span>
+          </button>
+        </div>
 
-        ${secHtml('pending', 'Borrowed & Pending', ICONS.clock, `
-          <button class="sb-item" onclick="sidebarJump('pending-sub','borrowed')"><span>Borrowed Liabilities</span><span class="sb-item-meta">${activeBor} active</span></button>
-          <button class="sb-item" onclick="sidebarJump('pending-sub','pending')"><span>Pending Receivables</span><span class="sb-item-meta">${activePend} active</span></button>
-          <button class="sb-item" onclick="sidebarJump('borrow-modal')"><span>+ Record Borrowed</span><span class="sb-item-meta">Quick</span></button>
-          <button class="sb-item" onclick="sidebarJump('pend-modal','lent')"><span>+ Lend Money</span><span class="sb-item-meta">Loan</span></button>
-          <button class="sb-item" onclick="sidebarJump('pend-modal','receivable')"><span>+ Future Payout</span><span class="sb-item-meta">Income</span></button>
-        `)}
+        <div class="sb-flat-list">
+          ${row(ICONS.calendar, 'Weekly Budget', 'budget-mode', 'weekly', '7-day')}
+          ${row(ICONS.swap, 'This Cycle', 'budget-mode', 'cycle', state.cycleType)}
+          ${row(ICONS.grid, 'Monthly Budget', 'budget-mode', 'monthly', 'Month')}
+          ${row(ICONS.shield, 'Flex Buffer', 'flex', '', fmt(state.flexBuffer, true), state.flexBuffer > 0 ? 'accent' : '')}
+          ${unmCount > 0 ? row(ICONS.alert, 'Unmanaged Past Days', 'unmanaged', '', String(unmCount), 'warn') : ''}
+          ${row(ICONS.piggy, 'Savings Wallet', 'savings', '', fmt(getTotalSavings(), true))}
+          ${row(ICONS.clock, 'Pending Receivables', 'pending-sub', 'pending', activePend > 0 ? `${activePend} active` : '')}
+        </div>
 
-        ${secHtml('wallets', 'Wallets & Savings', ICONS.wallet, `
-          <button class="sb-item" onclick="sidebarJump('wallets')"><span>Dashboard Overview</span><span class="sb-item-meta">${state.wallets.length} wallets</span></button>
-          <button class="sb-item" onclick="sidebarJump('savings')"><span>Savings Wallet</span><span class="sb-item-meta">${fmt(getTotalSavings(), true)}</span></button>
-          ${state.wallets.map(w => `
-            <button class="sb-item" onclick="sidebarJump('wallet-detail','${w.id}')"><span style="display:flex;align-items:center;gap:6px">${getWalletTypeIcon(w.type)}<span>${escHtml(w.name)}</span></span><span class="sb-item-meta">${fmt(w.balance, true)}</span></button>
-          `).join('')}
-          <button class="sb-item" onclick="sidebarJump('add-wallet')"><span>+ Add New Wallet</span><span class="sb-item-meta">New</span></button>
-        `)}
+        <div class="sb-more-wrap ${sidebarMoreOpen ? 'expanded' : ''}" id="sb-more-wrap">
+          <div class="sb-mini-hdr">Budget Grid</div>
+          ${row(ICONS.grid, 'Daily Grid', 'grid-mode', 'daily')}
+          ${row(ICONS.grid, 'Weekly Grid', 'grid-mode', 'weekly')}
+          ${row(ICONS.grid, 'Per-Cycle Grid', 'grid-mode', 'cycle')}
+          ${row(ICONS.grid, 'Monthly Grid', 'grid-mode', 'monthly')}
 
-        ${secHtml('settings', 'Settings & Tools', ICONS.settings, `
-          <button class="sb-item" onclick="sidebarJump('settings-sub','hub')"><span>All Settings</span><span class="sb-item-meta">Hub</span></button>
-          <button class="sb-item" onclick="sidebarJump('settings-sub','cycle')"><span>Payday & Cycle</span><span class="sb-item-meta">${escHtml(state.cycleType)}</span></button>
-          <button class="sb-item" onclick="sidebarJump('settings-sub','categories')"><span>Budget Categories</span><span class="sb-item-meta">${state.categories.length}</span></button>
-          <button class="sb-item" onclick="sidebarJump('settings-sub','presets')"><span>Quick Presets</span><span class="sb-item-meta">${state.presets.length}</span></button>
-          <button class="sb-item" onclick="sidebarJump('settings-sub','preferences')"><span>Appearance & Currency</span><span class="sb-item-meta">${escHtml(state.currency)}</span></button>
-          <button class="sb-item" onclick="sidebarJump('settings-sub','history')"><span>Change History</span><span class="sb-item-meta">${(state.changeHistory || []).length}</span></button>
-          <button class="sb-item" onclick="sidebarJump('settings-sub','backup')"><span>Data & Backup</span><span class="sb-item-meta">JSON</span></button>
-          <button class="sb-item" onclick="sidebarJump('settings-sub','updates')"><span>App Updates</span><span class="sb-item-meta">v${APP_VERSION}</span></button>
-        `)}
+          <div class="sb-mini-hdr">Quick Actions</div>
+          ${row(ICONS.plusSm, 'Record Borrowed', 'borrow-modal')}
+          ${row(ICONS.plusSm, 'Lend Money', 'pend-modal', 'lent')}
+          ${row(ICONS.plusSm, 'Future Payout', 'pend-modal', 'receivable')}
+          ${row(ICONS.plusSm, 'Add New Wallet', 'add-wallet')}
+
+          ${state.wallets.length > 0 ? `
+            <div class="sb-mini-hdr">Your Wallets</div>
+            ${state.wallets.map(w => row(getWalletTypeIcon(w.type), w.name, 'wallet-detail', w.id, fmt(w.balance, true))).join('')}
+          ` : ''}
+        </div>
+
+        <button type="button" class="sb-see-more-btn" id="sb-see-more-btn" onclick="toggleSidebarMore()">${sidebarMoreOpen ? 'See less' : 'See more'}</button>
+
+        <div class="sb-divider"></div>
+
+        <div class="sb-sub-group ${sidebarSettingsOpen ? 'expanded' : ''}" id="sb-settings-group">
+          <button type="button" class="sb-sub-group-hdr" onclick="toggleSidebarSettings()">
+            <span class="sb-row-left">
+              <span class="sb-row-ico">${ICONS.settings}</span>
+              <span class="sb-sub-group-title">Settings &amp; tools</span>
+            </span>
+            <span class="sb-sub-group-chev">${ICONS.chevDown}</span>
+          </button>
+          <div class="sb-sub-group-body">
+            ${row(ICONS.settings, 'All Settings', 'settings-sub', 'hub')}
+            ${row(ICONS.calendar, 'Payday & Cycle', 'settings-sub', 'cycle', state.cycleType)}
+            ${row(ICONS.pie, 'Budget Categories', 'settings-sub', 'categories', String(state.categories.length))}
+            ${row(ICONS.bolt, 'Quick Presets', 'settings-sub', 'presets', String(state.presets.length))}
+            ${row(ICONS.sparkles, 'Appearance & Currency', 'settings-sub', 'preferences', state.currency)}
+            ${row(ICONS.clock, 'Change History', 'settings-sub', 'history', String((state.changeHistory || []).length))}
+            ${row(ICONS.download, 'Data & Backup', 'settings-sub', 'backup', 'JSON')}
+            ${row(ICONS.refresh, 'App Updates', 'settings-sub', 'updates', hasUpdate ? 'New' : `v${APP_VERSION}`, hasUpdate ? 'accent' : '')}
+          </div>
+        </div>
       </div>
     `;
+
+    const newBody = drawer.querySelector('.sidebar-body');
+    if (newBody && prevScroll > 0) newBody.scrollTop = prevScroll;
   }
 
-  window.openSidebar = () => {
-    sidebarOpen = true;
-    renderSidebarContent();
+  function applySidebarOpenPosition(drawerW) {
+    const app = document.getElementById('app');
     const drawer = document.getElementById('sidebar-drawer');
+    const stage = document.getElementById('app-stage');
     const bd = document.getElementById('sidebar-backdrop');
-    const edgeTab = document.getElementById('sidebar-edge-tab');
-    if (drawer) { drawer.style.transform = ''; drawer.classList.remove('dragging'); drawer.classList.add('open'); }
-    if (bd) { bd.style.opacity = ''; bd.classList.add('open'); }
-    if (edgeTab) edgeTab.classList.add('hidden');
+    if (!app || !drawer || !stage || !bd) return;
+    const w = drawerW || drawer.offsetWidth || Math.round(app.clientWidth * 0.86);
+    drawer.classList.remove('dragging');
+    stage.classList.remove('dragging');
+    bd.style.transition = '';
+    drawer.style.transform = '';
+    drawer.classList.add('open');
+    app.classList.add('sidebar-open');
+    stage.style.transform = `translate3d(${w}px, 0, 0)`;
+    bd.style.opacity = '';
+    bd.classList.add('open');
+  }
+
+  window.openSidebar = (rerender = true) => {
+    const drawer = document.getElementById('sidebar-drawer');
+    const app = document.getElementById('app');
+    if (rerender && !sidebarOpen) renderSidebarContent();
+    sidebarOpen = true;
+    const w = (drawer && drawer.offsetWidth) || Math.round((app?.clientWidth || 360) * 0.86);
+    applySidebarOpenPosition(w);
   };
 
   window.closeSidebar = () => {
     sidebarOpen = false;
+    const app = document.getElementById('app');
     const drawer = document.getElementById('sidebar-drawer');
+    const stage = document.getElementById('app-stage');
     const bd = document.getElementById('sidebar-backdrop');
-    const edgeTab = document.getElementById('sidebar-edge-tab');
+    if (app) app.classList.remove('sidebar-open');
     if (drawer) { drawer.style.transform = ''; drawer.classList.remove('dragging', 'open'); }
-    if (bd) { bd.style.opacity = ''; bd.classList.remove('open'); }
-    if (edgeTab) edgeTab.classList.remove('hidden');
+    if (stage) { stage.style.transform = ''; stage.classList.remove('dragging'); }
+    if (bd) { bd.style.transition = ''; bd.style.opacity = ''; bd.classList.remove('open'); }
   };
+
+  function bindTabSwipe() {
+    // Unified with bindSidebarEdgeSwipe so budget-tab right-swipe & push sidebar share one conflict-free gesture controller
+  }
 
   function bindSidebarEdgeSwipe() {
     const app = document.getElementById('app');
+    const main = document.getElementById('main-content');
+    const track = document.getElementById('tab-track');
     const drawer = document.getElementById('sidebar-drawer');
+    const stage = document.getElementById('app-stage');
     const bd = document.getElementById('sidebar-backdrop');
-    if (!app || !drawer || !bd || app.dataset.sidebarSwipeBound) return;
-    app.dataset.sidebarSwipeBound = '1';
+    if (!app || !main || !track || !drawer || !stage || !bd || app.dataset.unifiedSwipeBound) return;
+    app.dataset.unifiedSwipeBound = '1';
 
-    let mode = null;
-    let sx = 0, sy = 0, lastDx = 0, drawerW = 300;
+    let gesture = null;
+    let sx = 0, sy = 0, lastDx = 0, startTime = 0, baseIdx = 0, drawerW = 310;
 
     app.addEventListener('touchstart', (e) => {
       if (e.touches.length !== 1) return;
       if (document.getElementById('setup-overlay')?.classList.contains('open')) return;
       if (document.getElementById('tx-fullscreen')?.classList.contains('open')) return;
       if (document.getElementById('sheet-overlay')?.classList.contains('open')) return;
-      const x = e.touches[0].clientX;
-      const y = e.touches[0].clientY;
-      const relX = x - app.getBoundingClientRect().left;
-      sx = x; sy = y; lastDx = 0;
-      drawerW = drawer.offsetWidth || Math.round(app.clientWidth * 0.82);
+      if (document.getElementById('settings-sub')?.classList.contains('open')) return;
+      if (document.getElementById('calc-overlay')?.classList.contains('open')) return;
 
-      if (!sidebarOpen && (relX <= 28 || e.target.closest('#sidebar-edge-tab'))) {
-        mode = 'opening';
-        renderSidebarContent();
-        drawer.classList.add('dragging');
-      } else if (sidebarOpen) {
-        mode = 'closing';
-        drawer.classList.add('dragging');
+      const t = e.touches[0];
+      const relX = t.clientX - app.getBoundingClientRect().left;
+      sx = t.clientX; sy = t.clientY; lastDx = 0; startTime = Date.now();
+      drawerW = drawer.offsetWidth || Math.round(app.clientWidth * 0.86);
+
+      if (sidebarOpen) {
+        if (e.target.closest('#sidebar-drawer') || e.target.closest('#sidebar-backdrop')) {
+          gesture = 'pending-close';
+        } else {
+          gesture = null;
+        }
+        return;
+      }
+
+      if (e.target.closest('.date-strip, .chip-strip, .preset-row, .wgc-bars.scroll-bars, .drag-handle, .anchor-popover, .cselect-menu, input, textarea, select')) {
+        gesture = null;
+        return;
+      }
+
+      baseIdx = Math.max(0, TAB_ORDER.indexOf(activeTab));
+      if (relX <= 28) {
+        gesture = 'pending-edge-open';
+      } else if (e.target.closest('#main-content')) {
+        gesture = 'pending-main';
       } else {
-        mode = null;
+        gesture = null;
       }
     }, { passive: true });
 
     app.addEventListener('touchmove', (e) => {
-      if (!mode || e.touches.length !== 1) return;
+      if (!gesture || e.touches.length !== 1) return;
       const dx = e.touches[0].clientX - sx;
       const dy = e.touches[0].clientY - sy;
-      if (Math.abs(dy) > Math.abs(dx) * 1.4 && Math.abs(lastDx) < 12) {
-        drawer.classList.remove('dragging');
-        drawer.style.transform = '';
-        bd.style.opacity = '';
-        mode = null;
-        return;
+
+      if (gesture.startsWith('pending')) {
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        // Let vertical scrolling win immediately without disturbing drawer DOM or clicks
+        if (Math.abs(dy) >= Math.abs(dx) * 0.85) {
+          gesture = null;
+          return;
+        }
+        if (Math.abs(dx) <= Math.abs(dy) * 1.25) return;
+
+        if (gesture === 'pending-close') {
+          if (dx >= 0) return;
+          gesture = 'sidebar-close';
+          drawer.classList.add('dragging');
+          stage.classList.add('dragging');
+          bd.style.transition = 'none';
+        } else if (gesture === 'pending-edge-open') {
+          if (dx <= 0) { gesture = null; return; }
+          gesture = 'sidebar-open';
+          renderSidebarContent();
+          drawer.classList.add('dragging');
+          stage.classList.add('dragging');
+          bd.style.transition = 'none';
+          bd.classList.add('open');
+        } else if (gesture === 'pending-main') {
+          // On Budget Donut tab (index 0), swiping right from ANYWHERE reveals the sidebar with push slide!
+          if (baseIdx === 0 && dx > 0) {
+            gesture = 'sidebar-open';
+            renderSidebarContent();
+            drawer.classList.add('dragging');
+            stage.classList.add('dragging');
+            bd.style.transition = 'none';
+            bd.classList.add('open');
+          } else {
+            gesture = 'tab';
+            track.classList.add('swiping');
+          }
+        }
       }
-      lastDx = dx;
-      if (mode === 'opening') {
-        const p = Math.max(0, Math.min(1, dx / drawerW));
-        drawer.style.transform = `translate3d(${-100 + p * 100}%, 0, 0)`;
-        bd.style.opacity = String(p);
-      } else if (mode === 'closing' && dx < 0) {
-        const p = Math.max(0, Math.min(1, 1 + dx / drawerW));
-        drawer.style.transform = `translate3d(${(p - 1) * 100}%, 0, 0)`;
-        bd.style.opacity = String(p);
+
+      if (gesture === 'sidebar-open') {
+        const clamped = Math.max(0, Math.min(drawerW, dx));
+        lastDx = clamped;
+        drawer.style.transform = `translate3d(${clamped - drawerW}px, 0, 0)`;
+        stage.style.transform = `translate3d(${clamped}px, 0, 0)`;
+        bd.style.opacity = String(clamped / drawerW);
+      } else if (gesture === 'sidebar-close') {
+        const clamped = Math.max(-drawerW, Math.min(0, dx));
+        lastDx = clamped;
+        drawer.style.transform = `translate3d(${clamped}px, 0, 0)`;
+        stage.style.transform = `translate3d(${drawerW + clamped}px, 0, 0)`;
+        bd.style.opacity = String(1 + clamped / drawerW);
+      } else if (gesture === 'tab') {
+        if (dx < 0 && baseIdx < TAB_ORDER.length - 1) ensurePaneRendered(TAB_ORDER[baseIdx + 1]);
+        else if (dx > 0 && baseIdx > 0) ensurePaneRendered(TAB_ORDER[baseIdx - 1]);
+        let effDx = dx;
+        if ((baseIdx === 0 && dx > 0) || (baseIdx === TAB_ORDER.length - 1 && dx < 0)) {
+          effDx = dx * 0.22;
+        }
+        lastDx = effDx;
+        track.style.transform = `translate3d(calc(${-baseIdx * 100}% + ${effDx}px), 0, 0)`;
       }
     }, { passive: true });
 
-    const endEdge = () => {
-      if (!mode) return;
-      drawer.classList.remove('dragging');
-      drawer.style.transform = '';
-      bd.style.opacity = '';
-      if (mode === 'opening') {
-        if (lastDx > 52) openSidebar();
-        else closeSidebar();
-      } else if (mode === 'closing') {
-        if (lastDx < -48) closeSidebar();
-        else openSidebar();
+    const finishGesture = () => {
+      if (!gesture) return;
+      const g = gesture;
+      gesture = null;
+      // Critical fix: taps never call openSidebar() / renderSidebarContent(), preserving exact button clicks & scroll!
+      if (g.startsWith('pending')) return;
+
+      const dt = Math.max(1, Date.now() - startTime);
+      const vx = Math.abs(lastDx) / dt;
+
+      if (g === 'sidebar-open') {
+        if (lastDx > drawerW * 0.24 || (vx > 0.35 && lastDx > 36)) {
+          openSidebar(false);
+        } else {
+          closeSidebar();
+        }
+      } else if (g === 'sidebar-close') {
+        if (lastDx < -drawerW * 0.22 || (vx > 0.35 && lastDx < -36)) {
+          closeSidebar();
+        } else {
+          // Snap back open without wiping drawer DOM or resetting scroll
+          applySidebarOpenPosition(drawerW);
+        }
+      } else if (g === 'tab') {
+        track.classList.remove('swiping');
+        const w = main.clientWidth || 360;
+        const shouldSwitch = Math.abs(lastDx) > w * 0.24 || (vx > 0.38 && Math.abs(lastDx) > 36);
+        if (shouldSwitch && lastDx < 0 && baseIdx < TAB_ORDER.length - 1) {
+          setTab(TAB_ORDER[baseIdx + 1], false);
+        } else if (shouldSwitch && lastDx > 0 && baseIdx > 0) {
+          setTab(TAB_ORDER[baseIdx - 1], false);
+        } else {
+          updateTabTrackPosition(false);
+        }
       }
-      mode = null;
     };
-    app.addEventListener('touchend', endEdge, { passive: true });
-    app.addEventListener('touchcancel', endEdge, { passive: true });
+
+    app.addEventListener('touchend', finishGesture, { passive: true });
+    app.addEventListener('touchcancel', finishGesture, { passive: true });
+
+    window.addEventListener('resize', () => {
+      if (sidebarOpen) {
+        const w = drawer.offsetWidth || Math.round(app.clientWidth * 0.86);
+        stage.style.transform = `translate3d(${w}px, 0, 0)`;
+      }
+    });
   }
 
   function bindMainScrollGuard() {
