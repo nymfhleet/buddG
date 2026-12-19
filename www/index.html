@@ -1509,12 +1509,23 @@
   .calc-key.eq { background: var(--accent); color: #050505; }
 
 
-  /* Remove Animations preference */
+  /* Remove Animations preference & Instant Theme-Switch Paint Lock */
   html.no-anim *, html.no-anim *::before, html.no-anim *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+  html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .settings-sub.open.instant-open,
+  .tx-fullscreen.open.instant-open,
+  .sheet-overlay.open.instant-open,
+  .sheet-overlay.open.instant-open .sheet {
+    animation: none !important;
+    transition: none !important;
   }
 
   /* Consistent Donut Card + Center Nav Height */
@@ -1867,21 +1878,7 @@
   .sb-brand { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary); line-height: 1.15; }
   .sb-brand span { color: var(--accent-text); }
   .sb-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sb-head-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
-  .sb-circle-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    display: grid;
-    place-items: center;
-    color: var(--text-primary);
-    transition: background 0.14s ease, transform 0.1s ease;
-  }
-  .sb-circle-btn:active { transform: scale(0.92); background: var(--bg-hover); }
-
-  /* "Your shortcuts" Horizontal Square Tiles */
+  /* "Your shortcuts" 3-Column Quick Action Tiles (Expense · Income · Transfer) */
   .sb-sec-label {
     font-size: 13px;
     font-weight: 700;
@@ -1890,8 +1887,8 @@
   }
   .sb-shortcuts-strip {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
     margin-bottom: 14px;
   }
   .sb-shortcut-tile {
@@ -1904,11 +1901,11 @@
     text-align: center;
     min-width: 0;
   }
-  .sb-shortcut-tile:active .sb-shortcut-box { transform: scale(0.93); background: var(--bg-hover); }
+  .sb-shortcut-tile:active .sb-shortcut-box { transform: scale(0.94); background: var(--bg-hover); }
   .sb-shortcut-box {
     position: relative;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    height: 60px;
     border-radius: 16px;
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -1917,24 +1914,9 @@
     color: var(--text-primary);
     transition: transform 0.12s ease, background 0.14s ease;
   }
-  .sb-shortcut-box svg { width: 24px; height: 24px; }
-  .sb-shortcut-dot {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    min-width: 16px;
-    height: 16px;
-    padding: 0 4px;
-    border-radius: 99px;
-    background: var(--danger);
-    color: #ffffff;
-    font-size: 9.5px;
-    font-weight: 800;
-    display: grid;
-    place-items: center;
-  }
+  .sb-shortcut-box svg { width: 22px; height: 22px; }
   .sb-shortcut-lbl {
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 600;
     color: var(--text-secondary);
     white-space: nowrap;
@@ -1947,8 +1929,8 @@
   .sb-flat-list { display: flex; flex-direction: column; gap: 2px; }
   .sb-row {
     width: 100%;
-    min-height: 46px;
-    padding: 10px 8px;
+    min-height: 44px;
+    padding: 9px 8px;
     border-radius: 12px;
     display: flex;
     align-items: center;
@@ -1959,17 +1941,17 @@
     transition: background 0.12s ease;
   }
   .sb-row:active, .sb-row:hover { background: var(--bg-card); }
-  .sb-row-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+  .sb-row-left { display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1; }
   .sb-row-ico {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     display: grid;
     place-items: center;
     color: var(--text-primary);
     flex-shrink: 0;
   }
-  .sb-row-ico svg { width: 22px; height: 22px; }
-  .sb-row-title { font-size: 14.5px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sb-row-ico svg { width: 21px; height: 21px; }
+  .sb-row-title { font-size: 14px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sb-row-pill {
     font-size: 11px;
     font-weight: 700;
@@ -1984,27 +1966,35 @@
   .sb-row-pill.warn { color: var(--warn); background: var(--warn-dim); border-color: rgba(245, 158, 11, 0.35); }
   .sb-row-pill.accent { color: var(--accent-text); background: var(--accent-dim); border-color: rgba(16, 185, 129, 0.35); }
 
-  /* "See more" wide pill button */
-  .sb-more-wrap { display: none; flex-direction: column; gap: 2px; margin-top: 2px; padding-top: 6px; border-top: 1px solid var(--border); }
-  .sb-more-wrap.expanded { display: flex; }
-  .sb-see-more-btn {
-    width: 100%;
-    height: 40px;
-    margin: 10px 0 4px 0;
-    border-radius: 10px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    color: var(--text-primary);
-    font-size: 13.5px;
-    font-weight: 700;
-    display: grid;
-    place-items: center;
-    transition: background 0.14s ease, transform 0.1s ease;
+  /* Spread-out Wallets Header */
+  .sb-wallets-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 4px 4px 4px;
   }
-  .sb-see-more-btn:active { background: var(--bg-hover); transform: scale(0.985); }
+  .sb-wallets-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .sb-wallets-acts { display: flex; align-items: center; gap: 6px; }
+  .sb-mini-link {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+  }
+  .sb-mini-link:active { background: var(--bg-hover); color: var(--text-primary); }
 
-  /* Divider + Collapsible Footer Section ("Settings & tools" like Facebook's "Help and support") */
-  .sb-divider { height: 1px; background: var(--border); margin: 12px 0 6px 0; }
+  /* Divider + Expandable Collapsible Sections with Indented Subsections */
+  .sb-divider { height: 1px; background: var(--border); margin: 10px 0 6px 0; }
+  .sb-sub-group { margin-bottom: 2px; }
   .sb-sub-group-hdr {
     width: 100%;
     min-height: 46px;
@@ -2016,13 +2006,26 @@
     gap: 10px;
     text-align: left;
   }
-  .sb-sub-group-hdr:active { background: var(--bg-card); }
-  .sb-sub-group-title { font-size: 15px; font-weight: 700; color: var(--text-primary); }
-  .sb-sub-group-chev { color: var(--text-secondary); display: flex; transition: transform 0.2s ease; }
+  .sb-sub-group-hdr:active, .sb-sub-group-hdr:hover { background: var(--bg-card); }
+  .sb-sub-group-title { font-size: 14.5px; font-weight: 700; color: var(--text-primary); }
+  .sb-sub-group-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .sb-sub-group-chev { color: var(--text-secondary); display: flex; transition: transform 0.18s ease; }
   .sb-sub-group.expanded .sb-sub-group-chev { transform: rotate(180deg); color: var(--text-primary); }
-  .sb-sub-group-body { display: none; flex-direction: column; gap: 2px; padding-top: 2px; }
+  .sb-sub-group-body {
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    margin: 2px 0 6px 19px;
+    padding-left: 11px;
+    border-left: 1.5px solid var(--border);
+  }
   .sb-sub-group.expanded .sb-sub-group-body { display: flex; }
-  .sb-mini-hdr { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); padding: 8px 8px 4px 8px; }
+  .sb-sub-group-body .sb-row { min-height: 40px; padding: 8px 8px; }
+  .sb-sub-group-body .sb-row-ico { width: 20px; height: 20px; color: var(--text-secondary); }
+  .sb-sub-group-body .sb-row-ico svg { width: 18px; height: 18px; }
+  .sb-sub-group-body .sb-row-title { font-size: 13.5px; font-weight: 500; color: var(--text-secondary); }
+  .sb-sub-group-body .sb-row:active .sb-row-title,
+  .sb-sub-group-body .sb-row:hover .sb-row-title { color: var(--text-primary); }
 
   /* Grouped Category Date-Section Drag Zones (Settings & First-Time Setup) */
   .cat-sec-group {
@@ -2127,8 +2130,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 7;
-  const APP_VERSION = '2.4.5';
-  const APP_VERSION_CODE = 13;
+  const APP_VERSION = '2.4.6';
+  const APP_VERSION_CODE = 14;
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
   // Keep original storage keys so existing user data upgrades with zero loss!
@@ -2168,6 +2171,7 @@
     grid: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
     clock: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>`,
     wallet: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M16 14h.01"/><path d="M18 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v4"/></svg>`,
+    sliders: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="var(--bg-primary)"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="var(--bg-primary)"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="10" cy="18" r="2" fill="var(--bg-primary)"/></svg>`,
     settings: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
     plus: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
     plusSm: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
@@ -2674,8 +2678,7 @@
   let activeSettingsSubView = null;
   let dateStripExpanded = false;
   let sidebarOpen = false;
-  let sidebarMoreOpen = false;
-  let sidebarSettingsOpen = true;
+  let sidebarExpanded = { budget: false, grid: false, pending: false, settings: false };
   let pendingDailyLimitConfirm = null;
   let pendingReManageDate = null;
   let unallocJustOpened = false;
@@ -3327,17 +3330,39 @@
     if (sidebarOpen) renderSidebarContent();
   }
 
+  let silentPersistTimer = null;
+  function persistStateDeferred() {
+    clearTimeout(silentPersistTimer);
+    silentPersistTimer = setTimeout(() => {
+      if (!state) return;
+      const key = activeWorkspace === 'demo' ? WS_KEY_DEMO : WS_KEY_PERSONAL;
+      state.schemaVersion = SCHEMA_VERSION;
+      state.appVersion = APP_VERSION;
+      StorageAdapter.set(key, JSON.stringify(state));
+    }, 0);
+  }
+
+  function applyThemeFast(nextTheme) {
+    const root = document.documentElement;
+    root.classList.add('theme-switching');
+    root.setAttribute('data-theme', nextTheme || 'dark');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', nextTheme === 'light' ? '#f7f7f8' : '#090909');
+    void root.offsetHeight;
+    requestAnimationFrame(() => root.classList.remove('theme-switching'));
+  }
+
   window.toggleReduceAnimations = () => {
     state.reduceAnimations = !state.reduceAnimations;
-    saveState([]);
-    applyTheme();
-    refreshSettingsSubViewIfOpen();
+    document.documentElement.classList.toggle('no-anim', !!state.reduceAnimations);
+    document.querySelectorAll('[data-anim-switch]').forEach(el => el.classList.toggle('on', !!state.reduceAnimations));
+    persistStateDeferred();
   };
   window.toggleTheme = () => {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
-    saveState([]);
-    applyTheme();
-    renderActiveTab();
+    applyThemeFast(state.theme);
+    document.querySelectorAll('[data-theme-switch]').forEach(el => el.classList.toggle('on', state.theme === 'dark'));
+    persistStateDeferred();
   };
 
   window.switchWorkspace = (ws) => {
@@ -6004,6 +6029,7 @@
     const sub = document.getElementById('settings-sub');
     activeSettingsSubView = null;
     if (!sub || !sub.classList.contains('open')) return;
+    sub.classList.remove('instant-open');
     if (state?.reduceAnimations) { sub.classList.remove('open', 'closing'); return; }
     sub.classList.add('closing');
     clearTimeout(settingsSubCloseTimer);
@@ -6190,14 +6216,14 @@
                 <div style="font-size:13px;font-weight:700">Dark Mode</div>
                 <div style="font-size:11px;color:var(--text-muted)">Neutral charcoal dark interface</div>
               </div>
-              <button class="switch ${state.theme === 'dark' ? 'on' : ''}" onclick="toggleTheme()" aria-label="Toggle Dark Mode"></button>
+              <button class="switch ${state.theme === 'dark' ? 'on' : ''}" data-theme-switch="1" onclick="toggleTheme()" aria-label="Toggle Dark Mode"></button>
             </div>
             <div class="list-row">
               <div>
                 <div style="font-size:13px;font-weight:700">Remove Animations</div>
                 <div style="font-size:11px;color:var(--text-muted)">Disable slides, pop-expands, and transitions</div>
               </div>
-              <button class="switch ${state.reduceAnimations ? 'on' : ''}" onclick="toggleReduceAnimations()" aria-label="Toggle Animations"></button>
+              <button class="switch ${state.reduceAnimations ? 'on' : ''}" data-anim-switch="1" onclick="toggleReduceAnimations()" aria-label="Toggle Animations"></button>
             </div>
             <div class="field" style="margin:10px 0 0 0">
               <label>Currency</label>
@@ -6396,13 +6422,15 @@
     });
   }
 
-  window.openSettingsSubView = (view) => {
+  window.openSettingsSubView = (view, instant = false) => {
     const sub = document.getElementById('settings-sub');
     if (!sub) return;
+    const alreadyOpen = sub.classList.contains('open');
     activeSettingsSubView = view;
     renderSettingsSubViewContent(view);
     clearTimeout(settingsSubCloseTimer);
     sub.classList.remove('closing');
+    sub.classList.toggle('instant-open', !!(instant || alreadyOpen));
     sub.classList.add('open');
   };
   window.editHistoryEntry = (id) => {
@@ -7243,6 +7271,7 @@
     txForm = {
       isEdit: false,
       editId: null,
+      instantOpen: !!opts.instant,
       lockedCat: isLockedCat,
       type: opts.mode === 'income' ? 'income' : (opts.mode === 'transfer' ? 'transfer' : 'expense'),
       amountStr: '',
@@ -7359,6 +7388,7 @@
     const el = document.getElementById('tx-fullscreen');
     txForm = null;
     if (!el || !el.classList.contains('open')) return;
+    el.classList.remove('instant-open');
     if (state?.reduceAnimations) { el.classList.remove('open', 'closing'); return; }
     el.classList.add('closing');
     clearTimeout(txfCloseTimer);
@@ -7534,6 +7564,7 @@
     `;
     clearTimeout(txfCloseTimer);
     el.classList.remove('closing');
+    el.classList.toggle('instant-open', !!(txForm && txForm.instantOpen));
     el.classList.add('open');
     attachCalcButtons(el);
   }
@@ -8603,9 +8634,9 @@
           <div class="list-row" style="padding:2px 0 12px 0">
             <div>
               <div style="font-size:13.5px;font-weight:700">Appearance</div>
-              <div style="font-size:11px;color:var(--text-muted)">${setupDraft.theme === 'dark' ? 'Neutral charcoal dark mode' : 'Clean light mode'}</div>
+              <div style="font-size:11px;color:var(--text-muted)" data-setup-theme-lbl="1">${setupDraft.theme === 'dark' ? 'Neutral charcoal dark mode' : 'Clean light mode'}</div>
             </div>
-            <button type="button" class="switch ${setupDraft.theme === 'dark' ? 'on' : ''}" onclick="setupSetTheme()" aria-label="Toggle Dark Mode"></button>
+            <button type="button" class="switch ${setupDraft.theme === 'dark' ? 'on' : ''}" data-setup-theme-switch="1" onclick="setupSetTheme()" aria-label="Toggle Dark Mode"></button>
           </div>
           <div class="sec-label" style="margin:6px 0 8px 0">Default Currency</div>
           <div class="setup-curr-grid">
@@ -8865,7 +8896,7 @@
       <div class="setup-top">
         <div class="setup-top-meta">
           <span class="setup-step-lbl">Step ${setupStep + 1} of 5 · ${stepNames[setupStep]}</span>
-          <button type="button" class="icon-btn" onclick="setupSetTheme()" aria-label="Toggle theme" style="width:28px;height:28px">${setupDraft.theme === 'dark' ? ICONS.sun : ICONS.moon}</button>
+          <button type="button" class="icon-btn" data-setup-theme-ico="1" onclick="setupSetTheme()" aria-label="Toggle theme" style="width:28px;height:28px">${setupDraft.theme === 'dark' ? ICONS.sun : ICONS.moon}</button>
         </div>
         <div class="setup-steps-bar">${pips}</div>
       </div>
@@ -8901,10 +8932,10 @@
   };
   window.setupSetTheme = () => {
     setupDraft.theme = setupDraft.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', setupDraft.theme);
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', setupDraft.theme === 'light' ? '#f7f7f8' : '#090909');
-    renderSetupWizard();
+    applyThemeFast(setupDraft.theme);
+    document.querySelectorAll('[data-setup-theme-switch]').forEach(el => el.classList.toggle('on', setupDraft.theme === 'dark'));
+    document.querySelectorAll('[data-setup-theme-ico]').forEach(el => { el.innerHTML = setupDraft.theme === 'dark' ? ICONS.sun : ICONS.moon; });
+    document.querySelectorAll('[data-setup-theme-lbl]').forEach(el => { el.textContent = setupDraft.theme === 'dark' ? 'Neutral charcoal dark mode' : 'Clean light mode'; });
   };
   window.setupSetCurrency = (code) => { setupDraft.currency = code; renderSetupWizard(); };
   window.setupSetCycleType = (ct) => { setupDraft.cycleType = ct; renderSetupWizard(); };
@@ -8999,72 +9030,60 @@
     renderActiveTab();
   };
 
-  /* ================= FACEBOOK-STYLE PUSH-SLIDE SIDEBAR + UNIFIED TAB SWIPE ================= */
-  window.toggleSidebarSettings = () => {
-    sidebarSettingsOpen = !sidebarSettingsOpen;
-    const grp = document.getElementById('sb-settings-group');
-    if (grp) grp.classList.toggle('expanded', sidebarSettingsOpen);
-  };
-
-  window.toggleSidebarMore = () => {
-    sidebarMoreOpen = !sidebarMoreOpen;
-    const more = document.getElementById('sb-more-wrap');
-    const btn = document.getElementById('sb-see-more-btn');
-    if (more) more.classList.toggle('expanded', sidebarMoreOpen);
-    if (btn) btn.textContent = sidebarMoreOpen ? 'See less' : 'See more';
-  };
-
-  window.toggleSidebarTheme = () => {
-    state.theme = state.theme === 'dark' ? 'light' : 'dark';
-    saveState([]);
-    applyTheme();
-    const tBtn = document.getElementById('sb-theme-btn');
-    if (tBtn) tBtn.innerHTML = state.theme === 'dark' ? ICONS.sun : ICONS.moon;
-    renderActiveTab();
+  /* ================= FACEBOOK-STYLE PUSH-SLIDE SIDEBAR + INSTANT JUMP NAVIGATION ================= */
+  window.toggleSidebarGroup = (key) => {
+    sidebarExpanded[key] = !sidebarExpanded[key];
+    const grp = document.getElementById(`sb-group-${key}`);
+    if (grp) grp.classList.toggle('expanded', !!sidebarExpanded[key]);
   };
 
   window.sidebarJump = (action, arg = '') => {
-    closeSidebar();
-    if (action === 'budget-mode') {
+    // Jump directly to destination with zero sidebar slide-close lag
+    closeSidebar(true);
+    if (action === 'tx-modal') {
+      openTxModal({ mode: arg === 'expense' ? 'global' : arg, instant: true });
+    } else if (action === 'budget-mode') {
       budgetViewMode = arg;
       shouldScrollDateStrip = true;
       dirtyTabs.add('budget');
-      setTab('budget');
+      setTab('budget', true);
     } else if (action === 'flex') {
-      setTab('budget');
-      setTimeout(() => openFlexBufferModal(), 160);
+      setTab('budget', true);
+      openFlexBufferModal();
     } else if (action === 'unmanaged') {
-      setTab('budget');
-      setTimeout(() => openUnmanagedModal(), 160);
+      setTab('budget', true);
+      openUnmanagedModal();
     } else if (action === 'grid-mode') {
       gridViewMode = arg;
       dirtyTabs.add('grid');
-      setTab('grid');
+      setTab('grid', true);
     } else if (action === 'pending-sub') {
       pendingSubTab = arg;
       dirtyTabs.add('pending');
-      setTab('pending');
+      setTab('pending', true);
     } else if (action === 'borrow-modal') {
       pendingSubTab = 'borrowed';
-      setTab('pending');
-      setTimeout(() => openBorrowModal(), 160);
+      dirtyTabs.add('pending');
+      setTab('pending', true);
+      openBorrowModal();
     } else if (action === 'pend-modal') {
       pendingSubTab = 'pending';
-      setTab('pending');
-      setTimeout(() => openAddPendingModal(arg), 160);
+      dirtyTabs.add('pending');
+      setTab('pending', true);
+      openAddPendingModal(arg);
     } else if (action === 'wallets') {
-      setTab('wallets');
+      setTab('wallets', true);
     } else if (action === 'wallet-detail') {
-      setTab('wallets');
-      setTimeout(() => openWalletDetailSheet(arg), 160);
+      setTab('wallets', true);
+      openWalletDetailSheet(arg);
     } else if (action === 'savings') {
-      setTab('wallets');
-      setTimeout(() => openSavingsManagerSheet(), 160);
+      setTab('wallets', true);
+      openSavingsManagerSheet();
     } else if (action === 'add-wallet') {
-      setTab('wallets');
-      setTimeout(() => openWalletEditorModal(), 160);
+      setTab('wallets', true);
+      openWalletEditorModal();
     } else if (action === 'settings-sub') {
-      setTimeout(() => openSettingsSubView(arg), 110);
+      openSettingsSubView(arg, true);
     }
   };
 
@@ -9090,6 +9109,26 @@
       </button>
     `;
 
+    const expGroup = (key, icon, title, itemsHtml, badge = '', badgeCls = '') => `
+      <div class="sb-sub-group ${sidebarExpanded[key] ? 'expanded' : ''}" id="sb-group-${key}">
+        <button type="button" class="sb-sub-group-hdr" onclick="toggleSidebarGroup('${key}')">
+          <span class="sb-row-left">
+            <span class="sb-row-ico">${icon}</span>
+            <span class="sb-sub-group-title">${title}</span>
+          </span>
+          <span class="sb-sub-group-right">
+            ${badge ? `<span class="sb-row-pill ${badgeCls}">${escHtml(badge)}</span>` : ''}
+            <span class="sb-sub-group-chev">${ICONS.chevDown}</span>
+          </span>
+        </button>
+        <div class="sb-sub-group-body">${itemsHtml}</div>
+      </div>
+    `;
+
+    const walletsSpreadHtml = state.wallets.length > 0
+      ? state.wallets.map(w => row(getWalletTypeIcon(w.type), w.name, 'wallet-detail', w.id, fmt(w.balance, true))).join('')
+      : `<div style="font-size:12px;color:var(--text-muted);padding:6px 8px">No wallets yet</div>`;
+
     drawer.innerHTML = `
       <div class="sidebar-body">
         <div class="sb-profile-card">
@@ -9100,84 +9139,77 @@
               <div class="sb-sub">Your Budget Buddie · v${APP_VERSION}</div>
             </div>
           </div>
-          <div class="sb-head-actions">
-            <button type="button" class="sb-circle-btn" id="sb-theme-btn" onclick="toggleSidebarTheme()" aria-label="Toggle theme">${state.theme === 'dark' ? ICONS.sun : ICONS.moon}</button>
-            <button type="button" class="sb-circle-btn" onclick="closeSidebar()" aria-label="Close menu">${ICONS.close}</button>
-          </div>
         </div>
 
         <div class="sb-sec-label">Your shortcuts</div>
         <div class="sb-shortcuts-strip">
-          <button type="button" class="sb-shortcut-tile" onclick="sidebarJump('budget-mode','daily')">
-            <div class="sb-shortcut-box" style="color:var(--accent-text)">${ICONS.pie}</div>
-            <span class="sb-shortcut-lbl">Daily</span>
+          <button type="button" class="sb-shortcut-tile" onclick="sidebarJump('tx-modal','expense')">
+            <div class="sb-shortcut-box" style="color:var(--danger)">${ICONS.arrowUp}</div>
+            <span class="sb-shortcut-lbl">Expense</span>
           </button>
-          <button type="button" class="sb-shortcut-tile" onclick="sidebarJump('grid-mode','daily')">
-            <div class="sb-shortcut-box">${ICONS.grid}</div>
-            <span class="sb-shortcut-lbl">Grid</span>
+          <button type="button" class="sb-shortcut-tile" onclick="sidebarJump('tx-modal','income')">
+            <div class="sb-shortcut-box" style="color:var(--accent-text)">${ICONS.arrowDown}</div>
+            <span class="sb-shortcut-lbl">Income</span>
           </button>
-          <button type="button" class="sb-shortcut-tile" onclick="sidebarJump('wallets')">
-            <div class="sb-shortcut-box">${ICONS.wallet}</div>
-            <span class="sb-shortcut-lbl">Wallets</span>
-          </button>
-          <button type="button" class="sb-shortcut-tile" onclick="sidebarJump('pending-sub','borrowed')">
-            <div class="sb-shortcut-box">${ICONS.loan}${activeBor > 0 ? `<span class="sb-shortcut-dot">${activeBor}</span>` : ''}</div>
-            <span class="sb-shortcut-lbl">Borrowed</span>
+          <button type="button" class="sb-shortcut-tile" onclick="sidebarJump('tx-modal','transfer')">
+            <div class="sb-shortcut-box">${ICONS.swap}</div>
+            <span class="sb-shortcut-lbl">Transfer</span>
           </button>
         </div>
 
         <div class="sb-flat-list">
+          ${row(ICONS.shield, 'Flex Buffer', 'flex', '', fmt(state.flexBuffer, true), state.flexBuffer > 0 ? 'accent' : '')}
+          ${row(ICONS.piggy, 'Savings', 'savings', '', fmt(getTotalSavings(), true))}
+        </div>
+
+        <div class="sb-wallets-hdr">
+          <span class="sb-wallets-lbl">Wallets (${state.wallets.length})</span>
+          <div class="sb-wallets-acts">
+            <button type="button" class="sb-mini-link" onclick="sidebarJump('wallets')">Overview</button>
+            <button type="button" class="sb-mini-link" onclick="sidebarJump('add-wallet')">+ New</button>
+          </div>
+        </div>
+        <div class="sb-flat-list">
+          ${walletsSpreadHtml}
+        </div>
+
+        <div class="sb-divider"></div>
+
+        ${expGroup('budget', ICONS.pie, 'Cycle Budgets', `
+          ${row(ICONS.pie, 'Daily Budget', 'budget-mode', 'daily', fmtDateShort(selectedDate || state.todayDate))}
           ${row(ICONS.calendar, 'Weekly Budget', 'budget-mode', 'weekly', '7-day')}
           ${row(ICONS.swap, 'This Cycle', 'budget-mode', 'cycle', state.cycleType)}
           ${row(ICONS.grid, 'Monthly Budget', 'budget-mode', 'monthly', 'Month')}
-          ${row(ICONS.shield, 'Flex Buffer', 'flex', '', fmt(state.flexBuffer, true), state.flexBuffer > 0 ? 'accent' : '')}
           ${unmCount > 0 ? row(ICONS.alert, 'Unmanaged Past Days', 'unmanaged', '', String(unmCount), 'warn') : ''}
-          ${row(ICONS.piggy, 'Savings Wallet', 'savings', '', fmt(getTotalSavings(), true))}
-          ${row(ICONS.clock, 'Pending Receivables', 'pending-sub', 'pending', activePend > 0 ? `${activePend} active` : '')}
-        </div>
+        `, unmCount > 0 ? `${unmCount}` : '', unmCount > 0 ? 'warn' : '')}
 
-        <div class="sb-more-wrap ${sidebarMoreOpen ? 'expanded' : ''}" id="sb-more-wrap">
-          <div class="sb-mini-hdr">Budget Grid</div>
+        ${expGroup('grid', ICONS.grid, 'Budget Grids', `
           ${row(ICONS.grid, 'Daily Grid', 'grid-mode', 'daily')}
           ${row(ICONS.grid, 'Weekly Grid', 'grid-mode', 'weekly')}
           ${row(ICONS.grid, 'Per-Cycle Grid', 'grid-mode', 'cycle')}
           ${row(ICONS.grid, 'Monthly Grid', 'grid-mode', 'monthly')}
+        `)}
 
-          <div class="sb-mini-hdr">Quick Actions</div>
+        ${expGroup('pending', ICONS.clock, 'Borrowed &amp; Pending', `
+          ${row(ICONS.loan, 'Borrowed Liabilities', 'pending-sub', 'borrowed', activeBor > 0 ? `${activeBor} active` : '')}
+          ${row(ICONS.clock, 'Pending Receivables', 'pending-sub', 'pending', activePend > 0 ? `${activePend} active` : '')}
           ${row(ICONS.plusSm, 'Record Borrowed', 'borrow-modal')}
           ${row(ICONS.plusSm, 'Lend Money', 'pend-modal', 'lent')}
           ${row(ICONS.plusSm, 'Future Payout', 'pend-modal', 'receivable')}
-          ${row(ICONS.plusSm, 'Add New Wallet', 'add-wallet')}
-
-          ${state.wallets.length > 0 ? `
-            <div class="sb-mini-hdr">Your Wallets</div>
-            ${state.wallets.map(w => row(getWalletTypeIcon(w.type), w.name, 'wallet-detail', w.id, fmt(w.balance, true))).join('')}
-          ` : ''}
-        </div>
-
-        <button type="button" class="sb-see-more-btn" id="sb-see-more-btn" onclick="toggleSidebarMore()">${sidebarMoreOpen ? 'See less' : 'See more'}</button>
+        `, (activeBor + activePend) > 0 ? String(activeBor + activePend) : '')}
 
         <div class="sb-divider"></div>
 
-        <div class="sb-sub-group ${sidebarSettingsOpen ? 'expanded' : ''}" id="sb-settings-group">
-          <button type="button" class="sb-sub-group-hdr" onclick="toggleSidebarSettings()">
-            <span class="sb-row-left">
-              <span class="sb-row-ico">${ICONS.settings}</span>
-              <span class="sb-sub-group-title">Settings &amp; tools</span>
-            </span>
-            <span class="sb-sub-group-chev">${ICONS.chevDown}</span>
-          </button>
-          <div class="sb-sub-group-body">
-            ${row(ICONS.settings, 'All Settings', 'settings-sub', 'hub')}
-            ${row(ICONS.calendar, 'Payday & Cycle', 'settings-sub', 'cycle', state.cycleType)}
-            ${row(ICONS.pie, 'Budget Categories', 'settings-sub', 'categories', String(state.categories.length))}
-            ${row(ICONS.bolt, 'Quick Presets', 'settings-sub', 'presets', String(state.presets.length))}
-            ${row(ICONS.sparkles, 'Appearance & Currency', 'settings-sub', 'preferences', state.currency)}
-            ${row(ICONS.clock, 'Change History', 'settings-sub', 'history', String((state.changeHistory || []).length))}
-            ${row(ICONS.download, 'Data & Backup', 'settings-sub', 'backup', 'JSON')}
-            ${row(ICONS.refresh, 'App Updates', 'settings-sub', 'updates', hasUpdate ? 'New' : `v${APP_VERSION}`, hasUpdate ? 'accent' : '')}
-          </div>
-        </div>
+        ${expGroup('settings', ICONS.settings, 'Settings &amp; tools', `
+          ${row(ICONS.sliders, 'All Settings', 'settings-sub', 'hub')}
+          ${row(ICONS.calendar, 'Payday & Cycle', 'settings-sub', 'cycle', state.cycleType)}
+          ${row(ICONS.pie, 'Budget Categories', 'settings-sub', 'categories', String(state.categories.length))}
+          ${row(ICONS.bolt, 'Quick Presets', 'settings-sub', 'presets', String(state.presets.length))}
+          ${row(ICONS.sparkles, 'Appearance & Currency', 'settings-sub', 'preferences', state.currency)}
+          ${row(ICONS.clock, 'Change History', 'settings-sub', 'history', String((state.changeHistory || []).length))}
+          ${row(ICONS.download, 'Data & Backup', 'settings-sub', 'backup', 'JSON')}
+          ${row(ICONS.refresh, 'App Updates', 'settings-sub', 'updates', hasUpdate ? 'New' : `v${APP_VERSION}`, hasUpdate ? 'accent' : '')}
+        `, hasUpdate ? 'New' : '', hasUpdate ? 'accent' : '')}
       </div>
     `;
 
@@ -9212,16 +9244,31 @@
     applySidebarOpenPosition(w);
   };
 
-  window.closeSidebar = () => {
+  window.closeSidebar = (instant = false) => {
     sidebarOpen = false;
     const app = document.getElementById('app');
     const drawer = document.getElementById('sidebar-drawer');
     const stage = document.getElementById('app-stage');
     const bd = document.getElementById('sidebar-backdrop');
+    if (instant) {
+      if (drawer) drawer.classList.add('dragging');
+      if (stage) stage.classList.add('dragging');
+      if (bd) bd.style.transition = 'none';
+    }
     if (app) app.classList.remove('sidebar-open');
-    if (drawer) { drawer.style.transform = ''; drawer.classList.remove('dragging', 'open'); }
-    if (stage) { stage.style.transform = ''; stage.classList.remove('dragging'); }
-    if (bd) { bd.style.transition = ''; bd.style.opacity = ''; bd.classList.remove('open'); }
+    if (drawer) { drawer.style.transform = ''; drawer.classList.remove('open'); }
+    if (stage) { stage.style.transform = ''; }
+    if (bd) { bd.style.opacity = ''; bd.classList.remove('open'); }
+    if (instant) {
+      if (stage) void stage.offsetWidth;
+      if (drawer) drawer.classList.remove('dragging');
+      if (stage) stage.classList.remove('dragging');
+      if (bd) bd.style.transition = '';
+    } else {
+      if (drawer) drawer.classList.remove('dragging');
+      if (stage) stage.classList.remove('dragging');
+      if (bd) bd.style.transition = '';
+    }
   };
 
   function bindTabSwipe() {
@@ -9476,6 +9523,7 @@
     inputs.forEach(inp => {
       if (inp.dataset.calcBtnAttached) return;
       inp.dataset.calcBtnAttached = '1';
+      inp.setAttribute('data-calc-btn-attached', '1');
       const parent = inp.parentElement;
       if (!parent) return;
       const btn = document.createElement('button');
@@ -9505,9 +9553,14 @@
     const appEl = document.getElementById('app') || document.body;
     const obs = new MutationObserver((muts) => {
       for (const m of muts) {
-        if (m.addedNodes && m.addedNodes.length) {
-          attachCalcButtons(appEl);
-          break;
+        if (!m.addedNodes || !m.addedNodes.length) continue;
+        for (const node of m.addedNodes) {
+          if (node.nodeType !== 1) continue;
+          if (node.tagName === 'INPUT' && node.type === 'number') {
+            attachCalcButtons(node.parentElement || appEl);
+          } else if (node.querySelector && node.querySelector('input[type="number"]:not([data-calc-btn-attached])')) {
+            attachCalcButtons(node);
+          }
         }
       }
     });
