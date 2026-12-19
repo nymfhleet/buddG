@@ -15,26 +15,125 @@ if (fs.existsSync(gradlePath)) {
   gradle = gradle.replace(/versionCode\s+\d+/, `versionCode ${versionCode}`);
   gradle = gradle.replace(/versionName\s+"[^"]+"/, `versionName "${versionName}"`);
 
+  // Repair legacy bug from v2.4.2/v2.4.3 where `signingConfig signingConfigs.release`
+  // could be inserted inside `signingConfigs { release { ... } }` instead of `buildTypes { release { ... } }`.
+  const markerIdx = gradle.indexOf('// pesopulseReleaseSigning');
+  if (markerIdx >= 0) {
+    const openBrace = gradle.indexOf('{', markerIdx);
+    if (openBrace >= 0) {
+      let depth = 1;
+      let p = openBrace + 1;
+      while (p < gradle.length && depth > 0) {
+        if (gradle[p] === '{') depth++;
+        else if (gradle[p] === '}') depth--;
+        p++;
+      }
+      if (depth === 0) {
+        const lineStart = gradle.lastIndexOf('\n', markerIdx);
+        const startCut = lineStart >= 0 ? lineStart : markerIdx;
+        gradle = gradle.slice(0, startCut) + '\n' + gradle.slice(p);
+      }
+    }
+  }
+  // Also strip any stray `signingConfig signingConfigs.release` inside any `signingConfigs` block
+  const scIdx = gradle.search(/\bsigningConfigs\s*\{/);
+  if (scIdx >= 0) {
+    const scOpen = gradle.indexOf('{', scIdx);
+    if (scOpen >= 0) {
+      let depth = 1;
+      let p = scOpen + 1;
+      while (p < gradle.length && depth > 0) {
+        if (gradle[p] === '{') depth++;
+        else if (gradle[p] === '}') depth--;
+        p++;
+      }
+      if (depth === 0) {
+        const cleanedSc = gradle.slice(scIdx, p).replace(/\n[ \t]*signingConfig\s+signingConfigs\.release/, '');
+        gradle = gradle.slice(0, scIdx) + cleanedSc + gradle.slice(p);
+      }
+    }
+  }
+
   const ksPropsPath = path.resolve('android/keystore.properties');
-  if (fs.existsSync(ksPropsPath) && !gradle.includes('pesopulseReleaseSigning')) {
-    const signingBlock = `
+  const hasProps = fs.existsSync(ksPropsPath);
+  const hasEnv = Boolean(
+    process.env.KEYSTORE_FILE &&
+    process.env.KEYSTORE_PASSWORD &&
+    process.env.KEY_ALIAS &&
+    process.env.KEY_PASSWORD
+  );
+
+  if (hasProps || hasEnv) {
+    if (!gradle.includes('pesopulseReleaseSigning') && !/signingConfigs\s*\{/.test(gradle)) {
+      const signingBlock = `
     // pesopulseReleaseSigning
     signingConfigs {
         release {
             def propsFile = rootProject.file('keystore.properties')
             if (propsFile.exists()) {
                 def props = new Properties()
-                props.load(new FileInputStream(propsFile))
-                storeFile file(props['storeFile'])
-                storePassword props['storePassword']
-                keyAlias props['keyAlias']
-                keyPassword props['keyPassword']
+                propsFile.withInputStream { props.load(it) }
+                def sf = props['storeFile']?.toString()?.trim()
+                if (sf) {
+                    def fAbs = new File(sf)
+                    def fRoot = rootProject.file(sf)
+                    storeFile fAbs.isAbsolute() ? fAbs : (fRoot.exists() ? fRoot : file(sf))
+                }
+                storePassword props['storePassword']?.toString()
+                keyAlias props['keyAlias']?.toString()
+                keyPassword props['keyPassword']?.toString()
+            } else if (System.getenv('KEYSTORE_FILE')) {
+                def sf = System.getenv('KEYSTORE_FILE').trim()
+                def fAbs = new File(sf)
+                def fRoot = rootProject.file(sf)
+                storeFile fAbs.isAbsolute() ? fAbs : (fRoot.exists() ? fRoot : file(sf))
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
             }
         }
     }
 `;
-    gradle = gradle.replace(/buildTypes\s*\{/, `${signingBlock}\n    buildTypes {`);
-    gradle = gradle.replace(/release\s*\{/, `release {\n            signingConfig signingConfigs.release`);
+      gradle = gradle.replace(/\bbuildTypes\s*\{/, `${signingBlock}\n    buildTypes {`);
+    }
+
+    // Attach `signingConfig signingConfigs.release` strictly inside `buildTypes { ... release {`
+    const btIdx = gradle.search(/\bbuildTypes\s*\{/);
+    if (btIdx >= 0) {
+      const beforeBt = gradle.slice(0, btIdx);
+      const fromBt = gradle.slice(btIdx);
+      const relMatch = fromBt.match(/(^|\n)([ \t]*)release\s*\{/);
+      if (relMatch) {
+        const relEnd = relMatch.index + relMatch[0].length;
+        // Inspect the release block body up to its matching closing brace
+        let depth = 1;
+        let p = relEnd;
+        while (p < fromBt.length && depth > 0) {
+          if (fromBt[p] === '{') depth++;
+          else if (fromBt[p] === '}') depth--;
+          p++;
+        }
+        const relBody = fromBt.slice(relEnd, p - 1);
+        if (!/signingConfig\s+signingConfigs\.release/.test(relBody)) {
+          const indent = (relMatch[2] || '        ') + '    ';
+          const patchedFromBt =
+            fromBt.slice(0, relEnd) +
+            `\n${indent}signingConfig signingConfigs.release` +
+            fromBt.slice(relEnd);
+          gradle = beforeBt + patchedFromBt;
+        }
+      } else {
+        console.log('[WARN] Could not find `release {` inside `buildTypes {` in android/app/build.gradle.');
+      }
+    } else {
+      console.log('[WARN] Could not find `buildTypes {` in android/app/build.gradle.');
+    }
+
+    const sourceLabel = hasProps ? 'android/keystore.properties' : 'environment variables';
+    console.log(`[OK] Release signing configured from ${sourceLabel} (attached to buildTypes.release).`);
+  } else {
+    console.log('[WARN] No release keystore found (android/keystore.properties or KEYSTORE_* env vars).');
+    console.log('[WARN] Debug builds on fresh CI runners generate a NEW key every run, causing update conflicts!');
   }
 
   fs.writeFileSync(gradlePath, gradle, 'utf-8');
@@ -67,6 +166,7 @@ if (fs.existsSync(manifestPath)) {
   const perms = [
     '<uses-permission android:name="android.permission.INTERNET" />',
     '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />',
+    '<uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />',
     '<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />',
     '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />'
   ];
