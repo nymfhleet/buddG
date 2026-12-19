@@ -144,10 +144,66 @@
     border: 1px solid var(--border);
   }
 
+  /* Slim Top Bar with Obvious Sidebar Menu Trigger */
+  .app-topbar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px 4px 12px;
+    background: var(--bg-primary);
+    z-index: 20;
+  }
+  .sidebar-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 32px;
+    padding: 0 11px 0 9px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+  }
+  .sidebar-menu-btn:hover { background: var(--bg-elevated); border-color: var(--border-strong); }
+  .sidebar-menu-btn:active { transform: scale(0.96); }
+  .sidebar-menu-btn svg { width: 16px; height: 16px; color: var(--text-primary); }
+
+  /* Subtle Tactile Left-Edge Sidebar Handle */
+  .sidebar-edge-tab {
+    position: absolute;
+    left: 0;
+    top: 44%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 54px;
+    border-radius: 0 12px 12px 0;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-left: none;
+    color: var(--text-secondary);
+    display: grid;
+    place-items: center;
+    z-index: 26;
+    opacity: 0.72;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.24);
+    transition: opacity 0.18s ease, width 0.16s ease, transform 0.18s ease, color 0.14s ease;
+    touch-action: pan-x;
+  }
+  .sidebar-edge-tab:hover, .sidebar-edge-tab:active { opacity: 1; width: 20px; color: var(--text-primary); }
+  .sidebar-edge-tab svg { width: 12px; height: 12px; }
+  .sidebar-edge-tab.hidden { opacity: 0; pointer-events: none; transform: translate(-100%, -50%); }
+
   .main-scroll {
-    flex: 1;
+    flex: 1 1 0%;
+    min-height: 0;
+    min-width: 0;
     position: relative;
-    overflow: clip;
+    overflow: hidden;
     touch-action: pan-y;
   }
 
@@ -156,6 +212,7 @@
     display: flex;
     width: 100%;
     height: 100%;
+    min-height: 0;
     will-change: transform;
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -164,9 +221,11 @@
     flex: 0 0 100%;
     width: 100%;
     height: 100%;
+    min-height: 0;
     overflow-y: auto;
     overflow-x: hidden;
-    padding: 12px 12px 104px 12px;
+    overscroll-behavior-y: contain;
+    padding: 8px 12px 116px 12px;
     -webkit-overflow-scrolling: touch;
   }
 
@@ -620,34 +679,14 @@
   .tx-amt.borrowed { color: var(--warn); }
   .tx-amt.repay { color: var(--danger); }
 
-  /* Sticky Smooth Square Green + Button (No Glow + Scroll Hide/Show) */
-  .fab-add {
-    position: absolute;
-    right: 16px;
-    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
-    width: 52px;
-    height: 52px;
-    border-radius: 15px;
-    background: var(--accent);
-    color: #050505;
-    display: grid;
-    place-items: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.26);
-    z-index: 30;
-    will-change: transform, opacity;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-  }
-  .fab-add:active { transform: scale(0.93); }
-  .fab-add.fab-hidden {
-    transform: translate3d(0, 120px, 0) scale(0.9);
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  /* Floating Pill Bottom Nav (Reference Photo 1) — Icon-Only, White/Black Filled Active State */
+  /* Floating Pill Bottom Nav (Reference Photo 1) — 4 Tabs + Raised Center White-Circle + Button */
   :root, [data-theme="dark"] {
     --nav-pill-bg: #161618;
-    --nav-pill-border: rgba(255, 255, 255, 0.08);
+    --nav-pill-border: rgba(255, 255, 255, 0.09);
+    --nav-plus-bg: #ffffff;
+    --nav-plus-fg: #090909;
+    --nav-plus-border: rgba(255, 255, 255, 0.15);
+    --nav-plus-shadow: 0 6px 18px rgba(0, 0, 0, 0.46), 0 0 0 5px var(--bg-primary);
     --hero-card-bg: #f5f5f7;
     --hero-card-text: #111113;
     --hero-card-sub: #52525b;
@@ -660,7 +699,11 @@
   }
   [data-theme="light"] {
     --nav-pill-bg: #ffffff;
-    --nav-pill-border: rgba(0, 0, 0, 0.09);
+    --nav-pill-border: rgba(0, 0, 0, 0.1);
+    --nav-plus-bg: #ffffff;
+    --nav-plus-fg: #111113;
+    --nav-plus-border: rgba(0, 0, 0, 0.14);
+    --nav-plus-shadow: 0 6px 18px rgba(0, 0, 0, 0.16), 0 0 0 5px var(--bg-primary);
     --hero-card-bg: #141416;
     --hero-card-text: #f4f4f5;
     --hero-card-sub: #a1a1aa;
@@ -681,10 +724,11 @@
     border: 1px solid var(--nav-pill-border);
     border-radius: 999px;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: 1fr 1fr 72px 1fr 1fr;
     align-items: center;
     padding: 0 8px;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+    overflow: visible;
     z-index: 25;
   }
   .nav-btn {
@@ -703,6 +747,28 @@
     transform: scale(1.06);
   }
   .nav-btn svg { width: 22px; height: 22px; }
+  .nav-plus-slot {
+    position: relative;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    z-index: 4;
+  }
+  .nav-plus-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--nav-plus-bg);
+    color: var(--nav-plus-fg);
+    border: 1px solid var(--nav-plus-border);
+    box-shadow: var(--nav-plus-shadow);
+    display: grid;
+    place-items: center;
+    transform: translateY(-12px);
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+  }
+  .nav-plus-btn:active { transform: translateY(-12px) scale(0.92); }
+  .nav-plus-btn svg { width: 24px; height: 24px; }
   .nav-badge { position: absolute; top: 13px; right: calc(50% - 14px); width: 7px; height: 7px; border-radius: 99px; background: var(--warn); }
 
   /* Cycle Daily Grid */
@@ -1192,7 +1258,7 @@
     position: absolute;
     left: 14px;
     right: 14px;
-    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     background: var(--bg-elevated);
     border: 1px solid var(--border-strong);
     border-radius: 12px;
@@ -1402,14 +1468,13 @@
   .calc-overlay.closing { opacity: 0; }
   .calc-overlay.closing .calc-sheet { animation: sheetSlideDown 0.16s cubic-bezier(0.4, 0, 1, 1) forwards; }
   .wallet-boxes-grid.just-opened { animation: fadeSlideIn 0.16s ease-out; }
-  .fab-add { transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease; }
   .nav-btn { transition: color 0.16s ease, transform 0.12s ease; }
   .nav-btn:active { transform: scale(0.9); }
 
   /* Press-and-hold tab name pill above bottom nav */
   .nav-tooltip {
     position: absolute;
-    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     left: 50%;
     transform: translate3d(-50%, 8px, 0) scale(0.92);
     background: var(--bg-elevated);
@@ -1546,7 +1611,7 @@
     position: absolute;
     left: 12px;
     right: 12px;
-    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
     background: var(--bg-elevated);
     border: 1px solid var(--border-strong);
     border-radius: 14px;
@@ -1760,19 +1825,26 @@
     <button onclick="switchWorkspace('personal')">Back to My App</button>
   </div>
 
+  <div class="app-topbar">
+    <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" onclick="openSidebar()" aria-label="Open menu">
+      <span id="sidebar-menu-ico" style="display:flex"></span>
+      <span>Menu</span>
+    </button>
+  </div>
+
+  <button type="button" class="sidebar-edge-tab" id="sidebar-edge-tab" onclick="openSidebar()" aria-label="Swipe or tap to open sidebar"></button>
+
   <main class="main-scroll" id="main-content">
     <div class="tab-track" id="tab-track">
       <div class="tab-pane active" id="pane-budget"></div>
       <div class="tab-pane" id="pane-grid"></div>
       <div class="tab-pane" id="pane-pending"></div>
       <div class="tab-pane" id="pane-wallets"></div>
-      <div class="tab-pane" id="pane-settings"></div>
     </div>
   </main>
   <div class="nav-tooltip" id="nav-tooltip"></div>
 
   <div class="grid-select-bar" id="grid-select-bar"></div>
-  <button class="fab-add" id="fab-add" onclick="openTxModal({ mode: 'global' })" aria-label="Add Transaction"></button>
 
   <nav class="bottom-nav" id="bottom-nav"></nav>
 
@@ -1799,8 +1871,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 7;
-  const APP_VERSION = '2.4.0';
-  const APP_VERSION_CODE = 8;
+  const APP_VERSION = '2.4.2';
+  const APP_VERSION_CODE = 10;
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
   // Keep original storage keys so existing user data upgrades with zero loss!
@@ -1884,6 +1956,7 @@
     wCash: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>`,
     wEwallet: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/><path d="M9.5 9.5a3.5 3.5 0 0 1 5 0"/><path d="M11 12.2a1.4 1.4 0 0 1 2 0"/></svg>`,
     wBank: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="21" x2="21" y2="21"/><line x1="6" y1="18" x2="6" y2="10"/><line x1="10" y1="18" x2="10" y2="10"/><line x1="14" y1="18" x2="14" y2="10"/><line x1="18" y1="18" x2="18" y2="10"/><polygon points="12 3 21 8 3 8"/></svg>`,
+    menu: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="17" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>`,
     wCredit: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>`
   };
 
@@ -2332,7 +2405,7 @@
   let state = null;
   let stateRev = 1;
   let scheduleCache = new Map();
-  let dirtyTabs = new Set(['budget', 'grid', 'pending', 'wallets', 'settings']);
+  let dirtyTabs = new Set(['budget', 'grid', 'pending', 'wallets']);
   let activeTab = 'budget';
   let budgetViewMode = 'daily'; // daily | weekly | cycle
   let selectedDate = null;
@@ -2343,7 +2416,7 @@
   let activeSettingsSubView = null;
   let dateStripExpanded = false;
   let sidebarOpen = false;
-  let sidebarExpanded = { budget: true, grid: false, pending: false, wallets: false, settings: false };
+  let sidebarExpanded = { budget: true, grid: false, pending: false, wallets: false, settings: true };
   let pendingDailyLimitConfirm = null;
   let pendingReManageDate = null;
   let unallocJustOpened = false;
@@ -2364,15 +2437,15 @@
   let setupStep = 0;
   let setupDraft = null;
   let setupSelectedPresetKeys = null;
-  let updateState = { checking: false, latest: null, error: '', downloading: false, progress: 0 };
+  let updateState = { checking: false, latest: null, error: '', downloading: false, progress: 0, needsPermission: false, statusMsg: '' };
 
-  function markStateMutated(tabs = ['budget', 'grid', 'pending', 'wallets', 'settings']) {
+  function markStateMutated(tabs = ['budget', 'grid', 'pending', 'wallets']) {
     stateRev++;
     scheduleCache.clear();
     tabs.forEach(t => dirtyTabs.add(t));
   }
 
-  function saveState(tabs = ['budget', 'grid', 'pending', 'wallets', 'settings']) {
+  function saveState(tabs = ['budget', 'grid', 'pending', 'wallets']) {
     const key = activeWorkspace === 'demo' ? WS_KEY_DEMO : WS_KEY_PERSONAL;
     state.schemaVersion = SCHEMA_VERSION;
     state.appVersion = APP_VERSION;
@@ -2425,7 +2498,7 @@
     selectedDate = state.todayDate;
     gridCycleAnchorDate = state.todayDate;
     scheduleCache.clear();
-    dirtyTabs = new Set(['budget', 'grid', 'pending', 'wallets', 'settings']);
+    dirtyTabs = new Set(['budget', 'grid', 'pending', 'wallets']);
     applyTheme();
     const ribbon = document.getElementById('demo-ribbon');
     if (ribbon) ribbon.classList.toggle('show', ws === 'demo');
@@ -2988,16 +3061,22 @@
     if (meta) meta.setAttribute('content', state.theme === 'light' ? '#f7f7f8' : '#090909');
   }
 
+  function refreshSettingsSubViewIfOpen() {
+    if (activeSettingsSubView && document.getElementById('settings-sub')?.classList.contains('open')) {
+      renderSettingsSubViewContent(activeSettingsSubView);
+    }
+    if (sidebarOpen) renderSidebarContent();
+  }
+
   window.toggleReduceAnimations = () => {
     state.reduceAnimations = !state.reduceAnimations;
-    saveState(['settings']);
+    saveState([]);
     applyTheme();
-    renderTabInto('settings', document.getElementById('pane-settings'));
-    if (activeSettingsSubView === 'preferences') renderSettingsSubViewContent('preferences');
+    refreshSettingsSubViewIfOpen();
   };
   window.toggleTheme = () => {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
-    saveState(['settings']);
+    saveState([]);
     applyTheme();
     renderActiveTab();
   };
@@ -3007,8 +3086,8 @@
     loadWorkspace(ws);
   };
 
-  const TAB_ORDER = ['budget', 'grid', 'pending', 'wallets', 'settings'];
-  const TAB_GRAPH_NAMES = { budget: 'Budget Donut', grid: 'Budget Grid', pending: 'Borrowed & Pending', wallets: 'Wallet Allocation', settings: 'Settings' };
+  const TAB_ORDER = ['budget', 'grid', 'pending', 'wallets'];
+  const TAB_GRAPH_NAMES = { budget: 'Budget Donut', grid: 'Budget Grid', pending: 'Borrowed & Pending', wallets: 'Wallet Allocation' };
   let navTipTimer = null;
 
   function showNavTooltip(label) {
@@ -3024,7 +3103,7 @@
 
   function getNavIcon(id, isActive) {
     if (isActive && ICONS_ACTIVE[id]) return ICONS_ACTIVE[id];
-    const map = { budget: ICONS.pie, grid: ICONS.grid, pending: ICONS.clock, wallets: ICONS.wallet, settings: ICONS.settings };
+    const map = { budget: ICONS.pie, grid: ICONS.grid, pending: ICONS.clock, wallets: ICONS.wallet };
     return map[id] || ICONS.dots;
   }
 
@@ -3051,17 +3130,8 @@
     }
   }
 
-  function showFabButton() {
-    const fab = document.getElementById('fab-add');
-    if (fab) fab.classList.remove('fab-hidden');
-  }
-
   function updateFabVisibility() {
-    const fab = document.getElementById('fab-add');
-    if (!fab) return;
-    const show = activeTab !== 'settings' && !(activeTab === 'grid' && gridSelectMode);
-    fab.style.display = show ? 'grid' : 'none';
-    if (show) fab.classList.remove('fab-hidden');
+    // Plus button is permanently integrated into the center of the bottom pill bar
   }
 
   function renderBottomNav() {
@@ -3070,19 +3140,21 @@
     const hasPending = state.pendingItems.some(p => !p.settled) || state.borrowedItems.some(b => !b.settled);
     if (!nav.dataset.initialized) {
       nav.dataset.initialized = '1';
-      const items = [
-        { id: 'budget', label: 'Budget Donut' },
-        { id: 'grid', label: 'Budget Grid' },
-        { id: 'pending', label: 'Borrowed & Pending', hasBadgeSlot: true },
-        { id: 'wallets', label: 'Wallets' },
-        { id: 'settings', label: 'Settings' }
-      ];
-      nav.innerHTML = items.map(it => `
+      const renderTabBtn = (it) => `
         <button class="nav-btn ${activeTab === it.id ? 'active' : ''}" data-nav-tab="${it.id}" aria-label="${it.label}">
           <span class="nav-ico-slot">${getNavIcon(it.id, activeTab === it.id)}</span>
           ${it.hasBadgeSlot ? `<span class="nav-badge" id="nav-pending-badge" style="display:${hasPending ? 'block' : 'none'}"></span>` : ''}
         </button>
-      `).join('');
+      `;
+      nav.innerHTML =
+        renderTabBtn({ id: 'budget', label: 'Budget Donut' }) +
+        renderTabBtn({ id: 'grid', label: 'Budget Grid' }) +
+        `<div class="nav-plus-slot">
+          <button type="button" class="nav-plus-btn" id="nav-plus-btn" onclick="openTxModal({ mode: 'global' })" aria-label="Add Transaction">${ICONS.plus}</button>
+        </div>` +
+        renderTabBtn({ id: 'pending', label: 'Borrowed & Pending', hasBadgeSlot: true }) +
+        renderTabBtn({ id: 'wallets', label: 'Wallets' });
+
       nav.querySelectorAll('.nav-btn[data-nav-tab]').forEach(btn => {
         const tId = btn.dataset.navTab;
         let held = false;
@@ -3117,7 +3189,6 @@
       const badge = document.getElementById('nav-pending-badge');
       if (badge) badge.style.display = hasPending ? 'block' : 'none';
     }
-    updateFabVisibility();
   }
 
   window.setTab = (tab, instant = false) => {
@@ -3131,7 +3202,6 @@
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + tab));
     renderBottomNav();
     updateTabTrackPosition(instant);
-    showFabButton();
     if (changed) {
       const pane = document.getElementById('pane-' + tab);
       if (pane) pane.scrollTop = 0;
@@ -3139,7 +3209,10 @@
   };
 
   function renderActiveTab() {
-    document.getElementById('fab-add').innerHTML = ICONS.plus;
+    const menuIco = document.getElementById('sidebar-menu-ico');
+    if (menuIco && !menuIco.innerHTML) menuIco.innerHTML = ICONS.menu;
+    const edgeTab = document.getElementById('sidebar-edge-tab');
+    if (edgeTab && !edgeTab.innerHTML) edgeTab.innerHTML = ICONS.chevRight;
     renderBottomNav();
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + activeTab));
     const pane = document.getElementById('pane-' + activeTab);
@@ -3148,9 +3221,7 @@
       dirtyTabs.delete(activeTab);
     }
     updateTabTrackPosition(true);
-    if (activeSettingsSubView && document.getElementById('settings-sub')?.classList.contains('open')) {
-      renderSettingsSubViewContent(activeSettingsSubView);
-    }
+    refreshSettingsSubViewIfOpen();
   }
 
   function renderTabInto(tab, container) {
@@ -3159,10 +3230,6 @@
     else if (tab === 'grid') renderGridTab(container);
     else if (tab === 'pending') renderPendingTab(container);
     else if (tab === 'wallets') renderWalletsTab(container);
-    else if (tab === 'settings') {
-      renderSettingsTab(container);
-      if (activeSettingsSubView && document.getElementById('settings-sub')?.classList.contains('open')) renderSettingsSubViewContent(activeSettingsSubView);
-    }
 
     if (tab === 'budget') {
       const shouldAnimBars = animateMetersNext;
@@ -4052,7 +4119,7 @@
               daily.splice(toIdx, 0, moved);
               daily.forEach((c, idx) => { c.order = idx; });
               getSortedCategories(c => !isCatInDaily(c)).forEach((c, idx) => { c.order = daily.length + idx; });
-              saveState(['budget', 'grid', 'settings']);
+              saveState(['budget', 'grid']);
               renderTabInto('budget', document.getElementById('pane-budget'));
             }
           }
@@ -5462,7 +5529,7 @@
     const repo = (StorageAdapter.get(UPDATE_REPO_KEY) || DEFAULT_UPDATE_REPO).trim();
     const token = (StorageAdapter.get(UPDATE_TOKEN_KEY) || '').trim();
     updateState = { checking: true, latest: null, error: '', downloading: false, progress: 0 };
-    renderTabInto('settings', document.getElementById('pane-settings'));
+    refreshSettingsSubViewIfOpen();
     try {
       const headers = { Accept: 'application/vnd.github+json' };
       if (token) headers.Authorization = `Bearer ${token}`;
@@ -5493,21 +5560,52 @@
     } catch (err) {
       updateState = { checking: false, latest: null, downloading: false, progress: 0, error: err?.message || 'Unable to scan for updates.' };
     }
-    renderTabInto('settings', document.getElementById('pane-settings'));
+    refreshSettingsSubViewIfOpen();
   };
+
+  let installStatusListenerBound = false;
+  function bindUpdaterStatusListener() {
+    if (installStatusListenerBound) return;
+    const updater = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BuddUpdater;
+    if (!updater || typeof updater.addListener !== 'function') return;
+    installStatusListenerBound = true;
+    updater.addListener('installStatus', (ev) => {
+      if (!ev) return;
+      if (ev.status === 'resumed' || ev.status === 'confirm' || ev.status === 'fallback') {
+        updateState.needsPermission = false;
+        updateState.statusMsg = ev.message || 'Installer launched.';
+        showToast(updateState.statusMsg);
+      } else if (ev.status === 'success') {
+        updateState.needsPermission = false;
+        updateState.statusMsg = 'Update installed!';
+        showToast(updateState.statusMsg);
+      } else if (ev.status === 'conflict') {
+        updateState.needsPermission = false;
+        updateState.statusMsg = ev.message || 'Signing key conflict — install manually after backup.';
+        showToast(updateState.statusMsg);
+      } else if (ev.status === 'error') {
+        updateState.statusMsg = ev.message || 'Install failed.';
+        showToast(updateState.statusMsg);
+      } else if (ev.status === 'permission_denied') {
+        updateState.needsPermission = true;
+        updateState.statusMsg = 'Permission still off — enable once or tap Install Downloaded APK.';
+      }
+      refreshSettingsSubViewIfOpen();
+    }).catch?.(() => {});
+  }
 
   window.openApkDownloadedSheet = () => {
     const info = lastDownloadedApk || { fileName: 'buddg-update.apk', savedPath: 'Downloads/BuddG/' };
     openSheet(`
       <div class="sheet-handle"></div>
-      <div class="sheet-head"><div class="sheet-title">Update APK Saved</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
+      <div class="sheet-head"><div class="sheet-title">Update APK Ready</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
       <div class="desc-box" style="word-break:break-word">
         <strong>Saved path:</strong><br/>${escHtml(info.savedPath)}<br/><br/>
-        If Android's installer did not finish automatically, open the folder below and tap the APK file manually.
+        If Android's installer did not open or finish automatically, tap <strong>Install Again</strong> (uses the cached APK without re-downloading) or open the folder manually.
       </div>
       <div class="btn-row" style="margin-bottom:0">
-        <button class="btn btn-primary btn-full" onclick="openDownloadedApkFolder()">Open APK Folder</button>
-        <button class="btn btn-secondary" onclick="installLatestUpdate()">Retry</button>
+        <button class="btn btn-primary btn-full" onclick="closeSheet();installCachedUpdate(true)">Install Again</button>
+        <button class="btn btn-secondary" onclick="openDownloadedApkFolder()">Folder</button>
       </div>
     `);
   };
@@ -5518,46 +5616,89 @@
         await updater.openDownloadFolder({ path: lastDownloadedApk?.savedPath || 'Downloads/BuddG' });
         return;
       } catch (e) {
-        showToast(e?.message || 'Open Files → Downloads → Budd');
+        showToast(e?.message || 'Open Files → Downloads → BuddG');
         return;
       }
     }
     showToast(`Saved at: ${lastDownloadedApk?.savedPath || 'Downloads/BuddG/'}`);
   };
-  window.installLatestUpdate = async () => {
+  window.openInstallPermSettings = async () => {
+    const updater = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BuddUpdater;
+    if (updater && typeof updater.openInstallPermissionSettings === 'function') {
+      try {
+        bindUpdaterStatusListener();
+        await updater.openInstallPermissionSettings();
+        return;
+      } catch (_) {}
+    }
+    showToast('Open Android Settings → Apps → BuddG → Install unknown apps');
+  };
+  window.installCachedUpdate = async (skipPermGate = true) => {
+    const updater = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BuddUpdater;
+    if (updater && typeof updater.installCachedApk === 'function') {
+      try {
+        bindUpdaterStatusListener();
+        const res = await updater.installCachedApk({ skipPermGate: !!skipPermGate });
+        if (res && res.needsPermission) {
+          updateState.needsPermission = true;
+          updateState.statusMsg = 'Enable "Install unknown apps" once — returning here auto-starts install.';
+          showToast(updateState.statusMsg);
+        } else {
+          updateState.needsPermission = false;
+          updateState.statusMsg = 'Installer launched.';
+          showToast('Installer launched');
+        }
+        refreshSettingsSubViewIfOpen();
+        return;
+      } catch (err) {
+        showToast(err?.message || 'Could not launch cached APK — trying download');
+      }
+    }
+    installLatestUpdate(true);
+  };
+  window.installLatestUpdate = async (skipPermGate = false) => {
     const lu = updateState.latest;
     if (!lu) return;
     const token = (StorageAdapter.get(UPDATE_TOKEN_KEY) || '').trim();
     const updater = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BuddUpdater;
 
     if (updater && typeof updater.downloadAndInstall === 'function' && lu.apkUrl) {
+      bindUpdaterStatusListener();
       updateState.downloading = true;
       updateState.progress = 1;
-      renderTabInto('settings', document.getElementById('pane-settings'));
+      updateState.statusMsg = '';
+      refreshSettingsSubViewIfOpen();
       let listenerHandle = null;
       try {
         if (updater.addListener) {
           listenerHandle = await updater.addListener('progress', (ev) => {
             if (ev && typeof ev.percent === 'number') {
               updateState.progress = Math.max(1, Math.min(100, ev.percent));
-              renderTabInto('settings', document.getElementById('pane-settings'));
+              refreshSettingsSubViewIfOpen();
             }
           });
         }
         const res = await updater.downloadAndInstall({
           url: lu.apkUrl,
           fileName: lu.apkName,
-          token: lu.useToken ? token : ''
+          token: lu.useToken ? token : '',
+          skipPermGate: !!skipPermGate
         });
         updateState.downloading = false;
-        if (res && res.needsPermission) {
-          showToast('Enable "Install unknown apps" for BuddG, then tap Install again');
-        } else {
+        if (res && (res.savedPath || res.cachePath)) {
           lastDownloadedApk = {
             fileName: lu.apkName,
-            savedPath: (res && res.savedPath) || `Downloads/BuddG/${lu.apkName}`,
-            cachePath: (res && res.cachePath) || `cache/updates/${lu.apkName}`
+            savedPath: res.savedPath || `Downloads/BuddG/${lu.apkName}`,
+            cachePath: res.cachePath || `cache/updates/${lu.apkName}`
           };
+        }
+        if (res && res.needsPermission) {
+          updateState.needsPermission = true;
+          updateState.statusMsg = 'APK downloaded! Enable "Allow from this source" once — returning to BuddG will launch install automatically.';
+          showToast('APK ready — enable "Allow from this source" once');
+        } else {
+          updateState.needsPermission = false;
+          updateState.statusMsg = 'Installer launched.';
           showToast('Installer launched — APK saved');
           openApkDownloadedSheet();
         }
@@ -5567,7 +5708,7 @@
         if (lu.apkBrowserUrl) window.open(lu.apkBrowserUrl, '_system');
       } finally {
         try { await listenerHandle?.remove?.(); } catch (_) {}
-        renderTabInto('settings', document.getElementById('pane-settings'));
+        refreshSettingsSubViewIfOpen();
       }
       return;
     }
@@ -5616,7 +5757,17 @@
     const sub = document.getElementById('settings-sub');
     if (!sub) return;
 
-    if (view === 'cycle') {
+    if (view === 'hub') {
+      sub.innerHTML = `
+        <div class="txf-top">
+          <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
+          <div class="txf-title">Settings</div>
+          <div style="width:32px"></div>
+        </div>
+        <div class="settings-sub-body" id="settings-hub-body"></div>
+      `;
+      renderSettingsTab(sub.querySelector('#settings-hub-body'));
+    } else if (view === 'cycle') {
       const cycleOpts = [
         { value: 'weekly', label: 'Weekly (7 days)' },
         { value: 'biweekly', label: 'Bi-Weekly (14 days)' },
@@ -5814,12 +5965,18 @@
               <div style="font-size:13px;font-weight:800;color:var(--accent-text)">Update Available: ${escHtml(lu.tag)}</div>
               <div style="font-size:11px;color:var(--text-secondary);margin-top:2px">${escHtml(lu.name || '')}${lu.sizeLabel ? ' · ' + escHtml(lu.sizeLabel) : ''}</div>
               ${lu.notes ? `<div style="font-size:11px;color:var(--text-secondary);margin-top:6px;line-height:1.4">${escHtml(lu.notes.slice(0, 260))}</div>` : ''}
+              ${updateState.statusMsg ? `<div style="font-size:11px;color:var(--text-primary);margin-top:7px;line-height:1.4;font-weight:600">${escHtml(updateState.statusMsg)}</div>` : ''}
               ${updateState.downloading
                 ? `<div style="margin-top:10px">
                     <div style="font-size:11px;color:var(--text-primary);margin-bottom:4px;font-weight:600">Downloading APK... ${updateState.progress}%</div>
                     <div class="bar-track"><div class="bar-fill" style="width:${updateState.progress}%;background:var(--accent)"></div></div>
                   </div>`
-                : `<button class="btn btn-primary btn-full btn-sm" style="margin-top:10px" onclick="installLatestUpdate()">${ICONS.download} Download & Install Update</button>`}
+                : updateState.needsPermission
+                  ? `<div class="btn-row" style="margin:10px 0 0 0">
+                      <button class="btn btn-primary btn-full btn-sm" onclick="installCachedUpdate(true)">Install Downloaded APK</button>
+                      <button class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="openInstallPermSettings()">Permission</button>
+                    </div>`
+                  : `<button class="btn btn-primary btn-full btn-sm" style="margin-top:10px" onclick="installLatestUpdate(false)">${ICONS.download} Download & Install Update</button>`}
             </div>
           `;
         } else {
@@ -6004,7 +6161,7 @@
     const h = (state.changeHistory || []).find(x => x.id === id); if (!h) return;
     const val = (document.getElementById('hist-edit-txt')?.value || '').trim();
     if (val) h.summary = val;
-    saveState(['settings']); closeSheet(); openSettingsSubView('history');
+    saveState([]); closeSheet(); openSettingsSubView('history');
   };
   window.undoHistoryEntry = (id) => {
     const idx = (state.changeHistory || []).findIndex(x => x.id === id);
@@ -6029,11 +6186,11 @@
   };
   window.deleteHistoryEntry = (id) => {
     state.changeHistory = (state.changeHistory || []).filter(x => x.id !== id);
-    saveState(['settings']); openSettingsSubView('history');
+    saveState([]); openSettingsSubView('history');
   };
   window.clearChangeHistory = () => {
     state.changeHistory = [];
-    saveState(['settings']); openSettingsSubView('history');
+    saveState([]); openSettingsSubView('history');
   };
 
   /* ================= SHEETS & POPOVERS ================= */
@@ -7179,7 +7336,7 @@
       fee: pType === 'transfer' ? toCents(txForm.feeStr) : 0,
       note: txForm.note.trim()
     });
-    saveState(['settings']); showToast(`Saved ${pType} preset`); renderFullscreenTx();
+    saveState([]); showToast(`Saved ${pType} preset`); renderFullscreenTx();
   };
 
   window.submitTxForm = () => {
@@ -7946,9 +8103,9 @@
     if (presetId) { const pr = state.presets.find(p => p.id === presetId); if (pr) Object.assign(pr, payload); }
     else state.presets.push(Object.assign({ id: uid('pr') }, payload));
     presetDraft = null;
-    saveState(['settings']); closeSheet(); renderActiveTab();
+    saveState([]); closeSheet(); renderActiveTab();
   };
-  window.deletePreset = (id) => { state.presets = state.presets.filter(p => p.id !== id); saveState(['settings']); renderActiveTab(); };
+  window.deletePreset = (id) => { state.presets = state.presets.filter(p => p.id !== id); saveState([]); renderActiveTab(); };
 
   /* ================= BACKUP / RESTORE (Documents/BuddG/ + Share + Copy + Paste) ================= */
   let lastExportedBackup = { json: '', fileName: '', locationLabel: '' };
@@ -8283,7 +8440,8 @@
 
     main.addEventListener('touchstart', (e) => {
       if (e.touches.length !== 1 || sidebarOpen) return;
-      if (e.touches[0].clientX <= 26) { tracking = false; return; }
+      const relX = e.touches[0].clientX - main.getBoundingClientRect().left;
+      if (relX <= 28) { tracking = false; return; }
       if (e.target.closest('.date-strip, .chip-strip, .preset-row, .wgc-bars.scroll-bars, .drag-handle, input, textarea, select')) {
         tracking = false;
         return;
@@ -8401,8 +8559,7 @@
       setTab('wallets');
       setTimeout(() => openWalletEditorModal(), 120);
     } else if (action === 'settings-sub') {
-      setTab('settings');
-      setTimeout(() => openSettingsSubView(arg), 100);
+      setTimeout(() => openSettingsSubView(arg), 80);
     }
   };
 
@@ -8465,6 +8622,7 @@
         `)}
 
         ${secHtml('settings', 'Settings & Tools', ICONS.settings, `
+          <button class="sb-item" onclick="sidebarJump('settings-sub','hub')"><span>All Settings</span><span class="sb-item-meta">Hub</span></button>
           <button class="sb-item" onclick="sidebarJump('settings-sub','cycle')"><span>Payday & Cycle</span><span class="sb-item-meta">${escHtml(state.cycleType)}</span></button>
           <button class="sb-item" onclick="sidebarJump('settings-sub','categories')"><span>Budget Categories</span><span class="sb-item-meta">${state.categories.length}</span></button>
           <button class="sb-item" onclick="sidebarJump('settings-sub','presets')"><span>Quick Presets</span><span class="sb-item-meta">${state.presets.length}</span></button>
@@ -8482,16 +8640,20 @@
     renderSidebarContent();
     const drawer = document.getElementById('sidebar-drawer');
     const bd = document.getElementById('sidebar-backdrop');
+    const edgeTab = document.getElementById('sidebar-edge-tab');
     if (drawer) { drawer.style.transform = ''; drawer.classList.remove('dragging'); drawer.classList.add('open'); }
     if (bd) { bd.style.opacity = ''; bd.classList.add('open'); }
+    if (edgeTab) edgeTab.classList.add('hidden');
   };
 
   window.closeSidebar = () => {
     sidebarOpen = false;
     const drawer = document.getElementById('sidebar-drawer');
     const bd = document.getElementById('sidebar-backdrop');
+    const edgeTab = document.getElementById('sidebar-edge-tab');
     if (drawer) { drawer.style.transform = ''; drawer.classList.remove('dragging', 'open'); }
     if (bd) { bd.style.opacity = ''; bd.classList.remove('open'); }
+    if (edgeTab) edgeTab.classList.remove('hidden');
   };
 
   function bindSidebarEdgeSwipe() {
@@ -8511,10 +8673,11 @@
       if (document.getElementById('sheet-overlay')?.classList.contains('open')) return;
       const x = e.touches[0].clientX;
       const y = e.touches[0].clientY;
+      const relX = x - app.getBoundingClientRect().left;
       sx = x; sy = y; lastDx = 0;
       drawerW = drawer.offsetWidth || Math.round(app.clientWidth * 0.82);
 
-      if (!sidebarOpen && x <= 26) {
+      if (!sidebarOpen && (relX <= 28 || e.target.closest('#sidebar-edge-tab'))) {
         mode = 'opening';
         renderSidebarContent();
         drawer.classList.add('dragging');
@@ -8567,26 +8730,14 @@
     app.addEventListener('touchcancel', endEdge, { passive: true });
   }
 
-  function bindFabScrollHide() {
-    document.querySelectorAll('.tab-pane').forEach(pane => {
-      if (pane.dataset.fabScrollBound) return;
-      pane.dataset.fabScrollBound = '1';
-      let lastTop = 0;
-      pane.addEventListener('scroll', () => {
-        const fab = document.getElementById('fab-add');
-        if (!fab || activeTab === 'settings') return;
-        const cur = pane.scrollTop;
-        const delta = cur - lastTop;
-        if (cur <= 16) {
-          fab.classList.remove('fab-hidden');
-        } else if (delta > 6 && cur > 28) {
-          fab.classList.add('fab-hidden');
-        } else if (delta < -6) {
-          fab.classList.remove('fab-hidden');
-        }
-        lastTop = cur;
+  function bindMainScrollGuard() {
+    const main = document.getElementById('main-content');
+    if (main && !main.dataset.scrollGuardBound) {
+      main.dataset.scrollGuardBound = '1';
+      main.addEventListener('scroll', () => {
+        if (main.scrollLeft !== 0) main.scrollLeft = 0;
       }, { passive: true });
-    });
+    }
   }
 
   /* Shared Numeric Calculator Keypad — Explicit Button Beside Number Inputs (No Auto-Popup!) */
@@ -8710,7 +8861,8 @@
     bindToastSwipe();
     bindTabSwipe();
     bindSidebarEdgeSwipe();
-    bindFabScrollHide();
+    bindMainScrollGuard();
+    bindUpdaterStatusListener();
     bindNumericCalculators();
     window.addEventListener('focus', () => { if (activeWorkspace === 'personal') syncCurrentPhtDate(true); });
     window.addEventListener('pageshow', () => { if (activeWorkspace === 'personal') syncCurrentPhtDate(true); });
