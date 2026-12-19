@@ -1,7 +1,7 @@
 {
-  "name": "Budd \u2014 Your budget buddy",
-  "short_name": "Budd",
-  "description": "Fast daily, weekly, and cycle budget buddy with synced wallets and liabilities",
+  "name": "BuddG \u2014 Your Budget Buddie",
+  "short_name": "BuddG",
+  "description": "Your Budget Buddie \u2014 fast daily, weekly, cycle & monthly budget tracker",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",

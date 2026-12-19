@@ -139,7 +139,7 @@ public class BuddUpdaterPlugin extends Plugin {
     @PluginMethod
     public void downloadAndInstall(PluginCall call) {
         final String initialUrl = call.getString("url", "");
-        final String rawName = call.getString("fileName", "budd-update.apk");
+        final String rawName = call.getString("fileName", "buddg-update.apk");
         final String token = call.getString("token", "");
 
         if (initialUrl == null || initialUrl.trim().isEmpty()) {
@@ -184,7 +184,7 @@ public class BuddUpdaterPlugin extends Plugin {
                     conn.setInstanceFollowRedirects(false);
                     conn.setConnectTimeout(15000);
                     conn.setReadTimeout(30000);
-                    conn.setRequestProperty("User-Agent", "Budd-Updater/2.0");
+                    conn.setRequestProperty("User-Agent", "BuddG-Updater/2.3");
 
                     // Only attach Authorization token to GitHub host; never forward to signed S3/CDN redirect!
                     if (token != null && !token.trim().isEmpty()
@@ -273,7 +273,7 @@ public class BuddUpdaterPlugin extends Plugin {
                         ContentValues cv = new ContentValues();
                         cv.put(MediaStore.Downloads.DISPLAY_NAME, finalFileName);
                         cv.put(MediaStore.Downloads.MIME_TYPE, "application/vnd.android.package-archive");
-                        cv.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Budd");
+                        cv.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/BuddG");
                         ContentResolver resolver = ctx.getContentResolver();
                         Uri dlUri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
                         if (dlUri != null) {
@@ -284,12 +284,12 @@ public class BuddUpdaterPlugin extends Plugin {
                                     int nRead;
                                     while ((nRead = fis.read(cpBuf)) != -1) os.write(cpBuf, 0, nRead);
                                     os.flush();
-                                    savedPath = "Downloads/Budd/" + finalFileName;
+                                    savedPath = "Downloads/BuddG/" + finalFileName;
                                 }
                             }
                         }
                     } else {
-                        File dlDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Budd");
+                        File dlDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "BuddG");
                         if (!dlDir.exists()) dlDir.mkdirs();
                         File pubApk = new File(dlDir, finalFileName);
                         try (InputStream fis = new FileInputStream(apkFile);
@@ -298,7 +298,7 @@ public class BuddUpdaterPlugin extends Plugin {
                             int nRead;
                             while ((nRead = fis.read(cpBuf)) != -1) fos.write(cpBuf, 0, nRead);
                             fos.flush();
-                            savedPath = "Downloads/Budd/" + finalFileName;
+                            savedPath = "Downloads/BuddG/" + finalFileName;
                         }
                     }
                 } catch (Exception ignored) {}
@@ -344,7 +344,7 @@ public class BuddUpdaterPlugin extends Plugin {
         } catch (Exception ignored) {}
 
         try {
-            Uri uri = Uri.parse("content://com.android.externalstorage.documents/document/primary%3ADownload%2FBudd");
+            Uri uri = Uri.parse("content://com.android.externalstorage.documents/document/primary%3ADownload%2FBuddG");
             Intent intent = new Intent(Intent.ACTION_VIEW);
             intent.setDataAndType(uri, "vnd.android.document/directory");
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -353,7 +353,7 @@ public class BuddUpdaterPlugin extends Plugin {
             res.put("opened", true);
             call.resolve(res);
         } catch (Exception e) {
-            call.reject("Could not open Downloads folder automatically. Open Files -> Downloads -> Budd.");
+            call.reject("Could not open Downloads folder automatically. Open Files -> Downloads -> BuddG.");
         }
     }
 }

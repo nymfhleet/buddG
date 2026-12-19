@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="manifest" href="./manifest.json" />
-<title>Budd — Your budget buddy</title>
+<title>BuddG — Your Budget Buddie</title>
 <style>
   :root, [data-theme="dark"] {
     --bg-outer: #050505;
@@ -615,8 +615,9 @@
   }
   .fab-add:active { transform: scale(0.93); }
 
-  /* Icon-Only Bottom Nav */
+  /* Icon-Only Bottom Nav with Smooth Sliding Highlight */
   .bottom-nav {
+    position: relative;
     flex-shrink: 0;
     height: calc(58px + env(safe-area-inset-bottom, 0px));
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -627,17 +628,42 @@
     align-items: center;
     z-index: 25;
   }
-  .nav-btn { position: relative; height: 100%; display: grid; place-items: center; color: var(--text-muted); }
-  .nav-btn.active { color: var(--text-primary); }
-  .nav-btn.active::after {
+  .nav-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20%;
+    height: 58px;
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-indicator.swiping { transition: none; }
+  .nav-indicator::before {
     content: "";
     position: absolute;
     top: 0;
-    width: 22px;
-    height: 2.5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 26px;
+    height: 3px;
     border-radius: 0 0 4px 4px;
     background: var(--accent);
   }
+  .nav-indicator::after {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--accent-dim);
+  }
+  .nav-btn { position: relative; z-index: 2; height: 100%; display: grid; place-items: center; color: var(--text-muted); }
+  .nav-btn.active { color: var(--accent-text); }
   .nav-badge { position: absolute; top: 11px; right: calc(50% - 14px); width: 7px; height: 7px; border-radius: 99px; background: var(--warn); }
 
   /* Cycle Daily Grid */
@@ -1261,7 +1287,9 @@
   }
   .anchor-popover {
     transform-origin: top right;
-    animation: expandFromBtn 0.17s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .anchor-popover.just-opened {
+    animation: expandFromBtn 0.16s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .cselect-menu {
     transform-origin: top center;
@@ -1276,7 +1304,7 @@
   .calc-overlay.open .calc-sheet { animation: sheetSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
   .calc-overlay.closing { opacity: 0; }
   .calc-overlay.closing .calc-sheet { animation: sheetSlideDown 0.16s cubic-bezier(0.4, 0, 1, 1) forwards; }
-  .wallet-boxes-grid { animation: fadeSlideIn 0.18s ease-out; }
+  .wallet-boxes-grid.just-opened { animation: fadeSlideIn 0.16s ease-out; }
   .fab-add { transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease; }
   .nav-btn { transition: color 0.16s ease, transform 0.12s ease; }
   .nav-btn:active { transform: scale(0.9); }
@@ -1372,6 +1400,130 @@
     padding-top: 16px;
   }
 
+
+  /* Grid: Waived pill, Grayed-out finished/past & future-out-of-cycle tiles, Multi-Select mode */
+  .waived-pill {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    text-align: center;
+    line-height: 1.25;
+  }
+  .grid-day-tile.day-over {
+    background: var(--bg-primary);
+    opacity: 0.62;
+  }
+  .grid-day-tile.day-over .gdt-amt { color: var(--text-muted); }
+  .grid-day-tile.future-out {
+    background: var(--bg-primary);
+    border-style: dashed;
+    opacity: 0.42;
+  }
+  .grid-day-tile.future-out .gdt-amt { color: var(--text-muted); font-weight: 600; }
+  .grid-day-tile.multi-selected {
+    opacity: 1 !important;
+    border-color: var(--accent) !important;
+    background: var(--accent-dim) !important;
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+  .gdt-sel-badge {
+    width: 15px;
+    height: 15px;
+    border-radius: 5px;
+    border: 1.5px solid var(--border-strong);
+    display: grid;
+    place-items: center;
+    font-size: 9px;
+    flex-shrink: 0;
+  }
+  .grid-day-tile.multi-selected .gdt-sel-badge {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #050505;
+  }
+  .grid-select-bar {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: var(--shadow);
+    z-index: 42;
+    animation: sheetSlideUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .grid-select-bar.show { display: flex; }
+
+  /* Settings Hub: Big BuddG Brand Header & Grouped Nav Rows */
+  .settings-brand-hero {
+    padding: 10px 4px 16px 4px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .settings-brand-title {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--text-primary);
+  }
+  .settings-brand-title span { color: var(--accent-text); }
+  .settings-brand-sub {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .settings-ver-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 99px;
+    background: var(--accent-dim);
+    color: var(--accent-text);
+    border: 1px solid rgba(16,185,129,0.3);
+    white-space: nowrap;
+  }
+  .settings-menu-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+  }
+  .settings-menu-row:first-child { padding-top: 3px; }
+  .settings-menu-row:last-child { border-bottom: none; padding-bottom: 3px; }
+  .settings-menu-row:active { opacity: 0.75; }
+  .settings-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    color: var(--accent-text);
+    flex-shrink: 0;
+  }
+
 </style>
 </head>
 <body>
@@ -1392,6 +1544,7 @@
   </main>
   <div class="nav-tooltip" id="nav-tooltip"></div>
 
+  <div class="grid-select-bar" id="grid-select-bar"></div>
   <button class="fab-add" id="fab-add" onclick="openTxModal({ mode: 'global' })" aria-label="Add Transaction"></button>
 
   <nav class="bottom-nav" id="bottom-nav"></nav>
@@ -1417,8 +1570,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 6;
-  const APP_VERSION = '2.2.0';
-  const APP_VERSION_CODE = 6;
+  const APP_VERSION = '2.3.0';
+  const APP_VERSION_CODE = 7;
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
   // Keep original storage keys so existing user data upgrades with zero loss!
@@ -1916,6 +2069,12 @@
   let selectedDate = null;
   let gridCatFilter = 'all';
   let gridViewMode = 'daily';
+  let gridSelectMode = false;
+  let gridSelectedDates = new Set();
+  let activeSettingsSubView = null;
+  let unallocJustOpened = false;
+  let splitJustOpened = false;
+  let lastOpenedWalletGroup = null;
   let lastDownloadedApk = null;
   let gridCycleAnchorDate = null;
   let pendingSubTab = 'borrowed';
@@ -2471,6 +2630,7 @@
     saveState(['settings']);
     applyTheme();
     renderTabInto('settings', document.getElementById('pane-settings'));
+    if (activeSettingsSubView === 'preferences') renderSettingsSubViewContent('preferences');
   };
   window.toggleTheme = () => {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
@@ -2499,6 +2659,20 @@
     if (el) el.classList.remove('show');
   }
 
+  function updateNavIndicatorPosition(instant = false, dragOffsetRatio = 0) {
+    const ind = document.getElementById('nav-indicator');
+    if (!ind) return;
+    const idx = Math.max(0, TAB_ORDER.indexOf(activeTab));
+    const pos = Math.max(0, Math.min(TAB_ORDER.length - 1, idx + dragOffsetRatio));
+    if (instant || state?.reduceAnimations) ind.classList.add('swiping');
+    else ind.classList.remove('swiping');
+    ind.style.transform = `translate3d(${pos * 100}%, 0, 0)`;
+    if (instant || state?.reduceAnimations) {
+      void ind.offsetWidth;
+      if (dragOffsetRatio === 0) ind.classList.remove('swiping');
+    }
+  }
+
   function updateTabTrackPosition(instant = false) {
     const track = document.getElementById('tab-track');
     if (!track) return;
@@ -2509,6 +2683,7 @@
       void track.offsetWidth;
       track.classList.remove('swiping');
     }
+    updateNavIndicatorPosition(instant, 0);
   }
 
   function ensurePaneRendered(tab) {
@@ -2520,57 +2695,76 @@
     }
   }
 
-  function renderBottomNav() {
+  function updateFabVisibility() {
+    const fab = document.getElementById('fab-add');
+    if (!fab) return;
+    const show = activeTab !== 'settings' && !(activeTab === 'grid' && gridSelectMode);
+    fab.style.display = show ? 'grid' : 'none';
+  }
+
+  function renderBottomNav(instantIndicator = false) {
     const nav = document.getElementById('bottom-nav');
+    if (!nav) return;
     const hasPending = state.pendingItems.some(p => !p.settled) || state.borrowedItems.some(b => !b.settled);
-    const items = [
-      { id: 'budget', icon: ICONS.pie, label: 'Budget Donut' },
-      { id: 'grid', icon: ICONS.grid, label: 'Budget Grid' },
-      { id: 'pending', icon: ICONS.clock, label: 'Borrowed & Pending', badge: hasPending },
-      { id: 'wallets', icon: ICONS.wallet, label: 'Wallets' },
-      { id: 'settings', icon: ICONS.settings, label: 'Settings' }
-    ];
-    nav.innerHTML = items.map(it => `
-      <button class="nav-btn ${activeTab === it.id ? 'active' : ''}" data-nav-tab="${it.id}" aria-label="${it.label}">
-        ${it.icon}
-        ${it.badge ? '<span class="nav-badge"></span>' : ''}
-      </button>
-    `).join('');
-    nav.querySelectorAll('.nav-btn[data-nav-tab]').forEach(btn => {
-      const tId = btn.dataset.navTab;
-      let held = false;
-      btn.addEventListener('pointerdown', () => {
-        held = false;
-        clearTimeout(navTipTimer);
-        navTipTimer = setTimeout(() => {
-          held = true;
-          showNavTooltip(TAB_GRAPH_NAMES[tId] || tId);
-        }, 260);
+    if (!nav.dataset.initialized) {
+      nav.dataset.initialized = '1';
+      const items = [
+        { id: 'budget', icon: ICONS.pie, label: 'Budget Donut' },
+        { id: 'grid', icon: ICONS.grid, label: 'Budget Grid' },
+        { id: 'pending', icon: ICONS.clock, label: 'Borrowed & Pending', hasBadgeSlot: true },
+        { id: 'wallets', icon: ICONS.wallet, label: 'Wallets' },
+        { id: 'settings', icon: ICONS.settings, label: 'Settings' }
+      ];
+      nav.innerHTML = `<div class="nav-indicator" id="nav-indicator"></div>` + items.map(it => `
+        <button class="nav-btn ${activeTab === it.id ? 'active' : ''}" data-nav-tab="${it.id}" aria-label="${it.label}">
+          ${it.icon}
+          ${it.hasBadgeSlot ? `<span class="nav-badge" id="nav-pending-badge" style="display:${hasPending ? 'block' : 'none'}"></span>` : ''}
+        </button>
+      `).join('');
+      nav.querySelectorAll('.nav-btn[data-nav-tab]').forEach(btn => {
+        const tId = btn.dataset.navTab;
+        let held = false;
+        btn.addEventListener('pointerdown', () => {
+          held = false;
+          clearTimeout(navTipTimer);
+          navTipTimer = setTimeout(() => {
+            held = true;
+            showNavTooltip(TAB_GRAPH_NAMES[tId] || tId);
+          }, 260);
+        });
+        const finish = () => {
+          clearTimeout(navTipTimer);
+          if (held) setTimeout(hideNavTooltip, 260);
+        };
+        btn.addEventListener('pointerup', finish);
+        btn.addEventListener('pointerleave', finish);
+        btn.addEventListener('pointercancel', finish);
+        btn.addEventListener('click', () => {
+          if (held) { held = false; return; }
+          setTab(tId);
+        });
       });
-      const finish = () => {
-        clearTimeout(navTipTimer);
-        if (held) setTimeout(hideNavTooltip, 260);
-      };
-      btn.addEventListener('pointerup', finish);
-      btn.addEventListener('pointerleave', finish);
-      btn.addEventListener('pointercancel', finish);
-      btn.addEventListener('click', () => {
-        if (held) { held = false; return; }
-        setTab(tId);
+    } else {
+      nav.querySelectorAll('.nav-btn[data-nav-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.navTab === activeTab);
       });
-    });
-    document.getElementById('fab-add').style.display = (activeTab === 'budget' || activeTab === 'grid') ? 'grid' : 'none';
+      const badge = document.getElementById('nav-pending-badge');
+      if (badge) badge.style.display = hasPending ? 'block' : 'none';
+    }
+    updateNavIndicatorPosition(instantIndicator, 0);
+    updateFabVisibility();
   }
 
   window.setTab = (tab, instant = false) => {
     if (!TAB_ORDER.includes(tab)) return;
     const changed = activeTab !== tab;
+    if (changed && gridSelectMode) exitGridSelectMode(false);
     activeTab = tab;
     splitMenuOpen = false;
     unallocMenuOpen = false;
     ensurePaneRendered(tab);
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + tab));
-    renderBottomNav();
+    renderBottomNav(instant);
     updateTabTrackPosition(instant);
     if (changed) {
       const pane = document.getElementById('pane-' + tab);
@@ -2580,7 +2774,7 @@
 
   function renderActiveTab() {
     document.getElementById('fab-add').innerHTML = ICONS.plus;
-    renderBottomNav();
+    renderBottomNav(true);
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + activeTab));
     const pane = document.getElementById('pane-' + activeTab);
     if (pane) {
@@ -2588,6 +2782,9 @@
       dirtyTabs.delete(activeTab);
     }
     updateTabTrackPosition(true);
+    if (activeSettingsSubView && document.getElementById('settings-sub')?.classList.contains('open')) {
+      renderSettingsSubViewContent(activeSettingsSubView);
+    }
   }
 
   function renderTabInto(tab, container) {
@@ -2596,7 +2793,10 @@
     else if (tab === 'grid') renderGridTab(container);
     else if (tab === 'pending') renderPendingTab(container);
     else if (tab === 'wallets') renderWalletsTab(container);
-    else if (tab === 'settings') renderSettingsTab(container);
+    else if (tab === 'settings') {
+      renderSettingsTab(container);
+      if (activeSettingsSubView && document.getElementById('settings-sub')?.classList.contains('open')) renderSettingsSubViewContent(activeSettingsSubView);
+    }
 
     if (tab === 'budget') {
       const shouldAnimBars = animateMetersNext;
@@ -2692,9 +2892,19 @@
   }
 
   /* ================= SUMMARY GRAPH ENGINE (Shared by Grid Tab & Budget Donut Tab) ================= */
+  function getUserStartAnchorISO() {
+    const curWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
+    if (state.includePastCycleDays) return curWin.start;
+    return state.budgetStartDate || state.todayDate;
+  }
+
   function getGridDateStats(d, cats) {
+    const curCycWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
     const dWin = getCycleWindowForDate(d, state.cycleType, state.cycleStartDate);
     const active = isDateBudgetActive(d, dWin);
+    const inCurrentCycle = d >= curCycWin.start && d <= curCycWin.end;
+    const isFutureOut = d > curCycWin.end;
+    const isWaived = !!(state.waivedPastDays && state.waivedPastDays[d]);
     let lim = 0, sp = 0, banked = 0, baseLim = 0, lockedCount = 0;
     const segs = [];
     for (const c of cats) {
@@ -2712,7 +2922,7 @@
     const over = Math.max(0, sp - lim);
     const isBanked = banked > 0 && rem === 0 && over === 0;
     const isFinished = d < state.todayDate && active;
-    return { date: d, active, lim, sp, banked, baseLim, rem, over, netRem: lim - sp, segs, isBanked, isFinished, locked: lockedCount > 0 };
+    return { date: d, active, inCurrentCycle, isFutureOut, isWaived, lim, sp, banked, baseLim, rem, over, netRem: lim - sp, segs, isBanked, isFinished, locked: lockedCount > 0 };
   }
 
   function getRangeAggregateStats(dates, cats, scopeMode = 'weekly', winForScope = null) {
@@ -3187,7 +3397,7 @@
 
     const secTitle = budgetViewMode === 'daily' ? 'Daily Budget' : (budgetViewMode === 'weekly' ? 'Weekly Budget' : (budgetViewMode === 'monthly' ? 'Monthly Budget' : 'This Cycle'));
     const cardDateLbl = budgetViewMode === 'daily' ? 'Daily' : (budgetViewMode === 'weekly' ? 'Weekly' : (budgetViewMode === 'monthly' ? 'Monthly' : 'This Cycle'));
-    const cardDescLbl = budgetViewMode === 'daily' ? fmtDateFull(selectedDate) : (budgetViewMode === 'weekly' ? weekWin.label : (budgetViewMode === 'monthly' ? monthWin.label : win.label));
+    const cardDescLbl = budgetViewMode === 'daily' ? 'Budget split' : (budgetViewMode === 'weekly' ? weekWin.label : (budgetViewMode === 'monthly' ? monthWin.label : win.label));
     const sumTitle = budgetViewMode === 'daily' ? "Day's Summary" : (budgetViewMode === 'weekly' ? 'Week Summary' : (budgetViewMode === 'monthly' ? 'Month Summary' : 'Cycle Summary'));
 
     // Summary graph for Weekly / Cycle / Monthly (NOT Daily!)
@@ -3239,7 +3449,7 @@
               </div>
               <button type="button" class="int-swap-btn ${splitMenuOpen ? 'open' : ''}" onclick="event.stopPropagation();toggleSplitMenu()" title="Choose budget view">${ICONS.swap}</button>
               ${splitMenuOpen ? `
-                <div class="anchor-popover" onclick="event.stopPropagation()">
+                <div class="anchor-popover ${splitJustOpened ? 'just-opened' : ''}" onclick="event.stopPropagation()">
                   <button type="button" class="pop-item ${budgetViewMode === 'daily' ? 'active' : ''}" onclick="setBudgetViewMode('daily')">
                     <span>Daily</span>${budgetViewMode === 'daily' ? ICONS.check : ''}
                   </button>
@@ -3287,9 +3497,13 @@
 
       <div class="tx-section" style="margin-top:16px">
         <div class="budget-sec-header">
-          <span class="sec-label">Transactions · ${escHtml(cardDescLbl)} (${viewTxs.length})</span>
+          <span class="sec-label">Transactions (${viewTxs.length})</span>
         </div>
-        ${renderDateGroupedTxList(viewTxs, `No transactions for ${cardDescLbl}.`)}
+        ${budgetViewMode === 'daily'
+          ? (viewTxs.length === 0
+              ? '<div class="empty-box">No transactions logged for this day.</div>'
+              : `<div class="tx-list">${viewTxs.slice().sort((a, b) => b.id.localeCompare(a.id)).map(tx => renderTxRow(tx, false)).join('')}</div>`)
+          : renderDateGroupedTxList(viewTxs, `No transactions for ${cardDescLbl}.`)}
       </div>
     `;
 
@@ -3305,7 +3519,9 @@
 
   window.toggleSplitMenu = () => {
     splitMenuOpen = !splitMenuOpen;
+    splitJustOpened = splitMenuOpen;
     renderTabInto('budget', document.getElementById('pane-budget'));
+    splitJustOpened = false;
   };
   window.setBudgetViewMode = (mode) => {
     budgetViewMode = mode;
@@ -3396,8 +3612,171 @@
     });
   }
 
-  /* ================= TAB 2: BUDGET GRID (Daily Default + Distinct Weekly / Per Cycle / Monthly Grids + Summary Graph) ================= */
+  /* ================= TAB 2: BUDGET GRID (Strict Cycle Rules + Waived + Grayed Past/Future + Hold Multi-Select Edit) ================= */
+  function renderGridSelectBar() {
+    const bar = document.getElementById('grid-select-bar');
+    if (!bar) return;
+    if (!gridSelectMode || activeTab !== 'grid' || gridViewMode !== 'daily') {
+      bar.classList.remove('show');
+      bar.innerHTML = '';
+      updateFabVisibility();
+      return;
+    }
+    const cnt = gridSelectedDates.size;
+    bar.innerHTML = `
+      <div style="min-width:0">
+        <div style="font-size:12.5px;font-weight:800;color:var(--text-primary)">${cnt} ${cnt === 1 ? 'day' : 'days'} selected</div>
+        <div style="font-size:10.5px;color:var(--text-muted)">Tap dates to toggle selection</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="exitGridSelectMode(true)">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" ${cnt === 0 ? 'disabled style="opacity:0.45"' : ''} onclick="openMultiDayBudgetModal()">Edit Budget</button>
+      </div>
+    `;
+    bar.classList.add('show');
+    updateFabVisibility();
+  }
+
+  window.exitGridSelectMode = (rerender = true) => {
+    gridSelectMode = false;
+    gridSelectedDates.clear();
+    renderGridSelectBar();
+    if (rerender && activeTab === 'grid') renderTabInto('grid', document.getElementById('pane-grid'));
+  };
+
+  let multiDayMode = 'cycle';
+  window.openMultiDayBudgetModal = () => {
+    const dates = Array.from(gridSelectedDates).sort();
+    if (dates.length === 0) return;
+    const dailyCats = getSortedCategories(isCatInDaily);
+    if (dailyCats.length === 0) { showToast('No daily categories available'); return; }
+    const defaultCat = (gridCatFilter !== 'all' && dailyCats.some(c => c.id === gridCatFilter)) ? gridCatFilter : dailyCats[0].id;
+    const catObj = dailyCats.find(c => c.id === defaultCat) || dailyCats[0];
+    const firstWin = getCycleWindowForDate(dates[0], state.cycleType, state.cycleStartDate);
+    const sampleBase = computeCategoryCycleSchedule(catObj, firstWin).days[dates[0]]?.base || 0;
+    const catOpts = dailyCats.map(c => ({ value: c.id, label: c.name }));
+    multiDayMode = 'cycle';
+
+    const previewDates = dates.length <= 4
+      ? dates.map(fmtDateShort).join(', ')
+      : `${dates.slice(0, 3).map(fmtDateShort).join(', ')} +${dates.length - 3} more`;
+
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">Edit ${dates.length} Selected ${dates.length === 1 ? 'Day' : 'Days'}</div>
+          <div style="font-size:11px;color:var(--text-muted)">${escHtml(previewDates)}</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
+      <div class="field">
+        <label>Subcategory Budget</label>
+        ${renderInlineSelect('multi-day-cat', catOpts, defaultCat, (v) => {
+          const c = dailyCats.find(x => x.id === v);
+          if (c) {
+            const b = computeCategoryCycleSchedule(c, firstWin).days[dates[0]]?.base || 0;
+            const inp = document.getElementById('multi-day-val');
+            if (inp) inp.value = centsToInput(b);
+          }
+        })}
+      </div>
+      <div class="field">
+        <label>Set Daily Budget Limit Per Selected Day (${curSym()})</label>
+        <input class="input" id="multi-day-val" type="number" step="0.01" value="${centsToInput(sampleBase)}" />
+      </div>
+      <div class="sec-label" style="margin-bottom:6px">When applying to these dates:</div>
+      <button type="button" class="choice-card active" id="multi-mode-cycle" onclick="setMultiDayMode('cycle')">
+        <div class="choice-title">Adjust Cycle Budget</div>
+        <div class="choice-sub">Updates the category's cycle budget by the total difference. Unselected days stay untouched.</div>
+      </button>
+      <button type="button" class="choice-card" id="multi-mode-redist" onclick="setMultiDayMode('redistribute')">
+        <div class="choice-title">Keep Cycle Budget Fixed</div>
+        <div class="choice-sub">Applies your limits to selected days and redistributes the remaining cycle pool across unlocked future days.</div>
+      </button>
+      <div class="btn-row" style="margin-top:8px;margin-bottom:0">
+        <button class="btn btn-primary btn-full" onclick="saveMultiDayBudgetEdit()">Apply to ${dates.length} ${dates.length === 1 ? 'Day' : 'Days'}</button>
+        <button class="btn btn-secondary" onclick="clearMultiDayOverrides()">Reset</button>
+      </div>
+    `);
+  };
+
+  window.setMultiDayMode = (m) => {
+    multiDayMode = m;
+    document.getElementById('multi-mode-cycle')?.classList.toggle('active', m === 'cycle');
+    document.getElementById('multi-mode-redist')?.classList.toggle('active', m === 'redistribute');
+  };
+
+  window.saveMultiDayBudgetEdit = () => {
+    const catId = document.getElementById('multi-day-cat')?.value;
+    const cat = state.categories.find(c => c.id === catId);
+    const val = parseFloat(document.getElementById('multi-day-val')?.value);
+    const dates = Array.from(gridSelectedDates).sort();
+    if (!cat || !Number.isFinite(val) || val < 0 || dates.length === 0) return;
+
+    const newBase = Math.round(val * 100);
+    pushUndo(`Set ${cat.name} to ${fmt(newBase)} on ${dates.length} day(s)`, 'Budgets');
+
+    let totalDelta = 0;
+    const firstWin = getCycleWindowForDate(dates[0], state.cycleType, state.cycleStartDate);
+    const preSched = computeCategoryCycleSchedule(cat, firstWin);
+
+    for (const d of dates) {
+      state.enabledPastDays[d] = true;
+      const oldB = (preSched.days[d] && preSched.days[d].base) || 0;
+      totalDelta += (newBase - oldB);
+      cat.dayOverrides[d] = newBase;
+    }
+
+    if (multiDayMode === 'cycle') {
+      cat.cycleBudget = Math.max(0, cat.cycleBudget + totalDelta);
+    } else if (totalDelta !== 0) {
+      const selSet = new Set(dates);
+      const lastSel = dates[dates.length - 1];
+      const futureUnlocked = firstWin.dates.filter(d => d > lastSel && !selSet.has(d) && isDateBudgetActive(d, firstWin) && !(cat.lockedDays && cat.lockedDays[d]));
+      if (futureUnlocked.length === 0) {
+        cat.cycleBudget = Math.max(0, cat.cycleBudget + totalDelta);
+      } else {
+        for (const d of firstWin.dates) {
+          if (d < lastSel && !selSet.has(d) && cat.dayOverrides[d] == null && isDateBudgetActive(d, firstWin)) {
+            cat.dayOverrides[d] = preSched.days[d].base;
+          }
+        }
+        const sign = -totalDelta;
+        const per = Math.trunc(sign / futureUnlocked.length);
+        let rem = sign - per * futureUnlocked.length;
+        futureUnlocked.forEach(d => {
+          const step = per + (rem !== 0 ? (rem > 0 ? 1 : -1) : 0);
+          if (rem !== 0) rem += (rem > 0 ? -1 : 1);
+          cat.dayOverrides[d] = Math.max(0, preSched.days[d].base + step);
+        });
+      }
+    }
+
+    saveState();
+    animateMetersNext = true;
+    closeSheet();
+    exitGridSelectMode(false);
+    renderActiveTab();
+  };
+
+  window.clearMultiDayOverrides = () => {
+    const catId = document.getElementById('multi-day-cat')?.value;
+    const cat = state.categories.find(c => c.id === catId);
+    const dates = Array.from(gridSelectedDates).sort();
+    if (!cat || dates.length === 0) return;
+    pushUndo(`Reset ${cat.name} limits on ${dates.length} day(s)`, 'Budgets');
+    for (const d of dates) delete cat.dayOverrides[d];
+    saveState();
+    animateMetersNext = true;
+    closeSheet();
+    exitGridSelectMode(false);
+    renderActiveTab();
+  };
+
   function renderGridTab(container) {
+    const curCycWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
+    const startAnchor = getUserStartAnchorISO();
     const win = getCycleWindowForDate(gridCycleAnchorDate, state.cycleType, state.cycleStartDate);
     const weekWin = getWeekWindowForDate(gridCycleAnchorDate);
     const monthWin = getMonthWindowForDate(gridCycleAnchorDate);
@@ -3413,7 +3792,9 @@
     `;
 
     let headerMain = win.label;
-    let headerSub = `${win.dates.length}-day ${state.cycleType} grid · Tap day to adjust/lock`;
+    let headerSub = gridSelectMode
+      ? 'Select mode active · Tap days to pick multiple'
+      : `${win.dates.length}-day ${state.cycleType} grid · Hold day to multi-select`;
     let gridColsCls = '';
     let tilesHtml = '';
 
@@ -3421,98 +3802,178 @@
       const targetCats = activeCat ? [activeCat] : dailyCats;
       tilesHtml = win.dates.map(d => {
         const st = getGridDateStats(d, targetCats);
-        const denom = Math.max(st.baseLim, st.lim, st.sp, 1);
+        const isPastDay = d < state.todayDate;
+        const isUnincluded = !st.active || st.isFutureOut;
+        const isMultiSel = gridSelectMode && gridSelectedDates.has(d);
+
+        let amtText = '';
+        let spentText = '';
         let indicatorHtml = '';
-        if (st.isBanked) {
-          indicatorHtml = `<div class="banked-pill">Banked ${fmt(st.banked, true)}</div>`;
-        } else if (activeCat) {
-          const info = computeCategoryCycleSchedule(activeCat, win).days[d];
-          const fullRef = Math.max(info.grossBudget, info.spent, 1);
-          const remPct = info.active ? Math.max(0, Math.min(100, (info.remaining / fullRef) * 100)) : 0;
-          const clawPct = Math.max(0, Math.min(100, (info.clawedBack / fullRef) * 100));
-          indicatorHtml = `<div class="bar-track"><div class="bar-fill" style="width:${remPct.toFixed(1)}%;background:${info.overspend > 0 ? 'var(--danger)' : activeCat.color}"></div>${clawPct > 0 ? `<div class="bar-claw" style="width:${clawPct.toFixed(1)}%"></div>` : ''}</div>`;
+
+        if (isUnincluded) {
+          amtText = st.isFutureOut ? '—' : 'Not in cycle';
+          spentText = st.sp > 0 ? `Spent ${fmt(st.sp, true)}` : '—';
+          indicatorHtml = ''; // Strict rule: NO bars for days not yet included in the cycle!
         } else {
-          const barInner = st.segs.map(s => `<div style="width:${((s.val / denom) * 100).toFixed(1)}%;background:${s.color}"></div>`).join('');
-          indicatorHtml = `<div class="split-bar">${barInner}</div>`;
+          amtText = fmt(st.netRem, true);
+          spentText = `Spent ${fmt(st.sp, true)}`;
+          if (st.isWaived) {
+            indicatorHtml = `<div class="waived-pill">Waived</div>`;
+          } else if (st.isBanked) {
+            indicatorHtml = `<div class="banked-pill">Banked ${fmt(st.banked, true)}</div>`;
+          } else if (st.inCurrentCycle) {
+            const denom = Math.max(st.baseLim, st.lim, st.sp, 1);
+            if (activeCat) {
+              const info = computeCategoryCycleSchedule(activeCat, win).days[d];
+              const fullRef = Math.max(info.grossBudget, info.spent, 1);
+              const remPct = info.active ? Math.max(0, Math.min(100, (info.remaining / fullRef) * 100)) : 0;
+              const clawPct = Math.max(0, Math.min(100, (info.clawedBack / fullRef) * 100));
+              indicatorHtml = `<div class="bar-track"><div class="bar-fill" style="width:${remPct.toFixed(1)}%;background:${info.overspend > 0 ? 'var(--danger)' : activeCat.color}"></div>${clawPct > 0 ? `<div class="bar-claw" style="width:${clawPct.toFixed(1)}%"></div>` : ''}</div>`;
+            } else {
+              const barInner = st.segs.map(s => `<div style="width:${((s.val / denom) * 100).toFixed(1)}%;background:${s.color}"></div>`).join('');
+              indicatorHtml = `<div class="split-bar">${barInner}</div>`;
+            }
+          }
         }
+
+        const clsList = [
+          'grid-day-tile',
+          d === state.todayDate ? 'today' : '',
+          isPastDay ? 'day-over' : '',
+          st.isFinished ? 'finished-day' : '',
+          activeCat && st.locked ? 'locked' : '',
+          st.isFutureOut ? 'future-out' : (!st.active ? 'inactive-day' : ''),
+          isMultiSel ? 'multi-selected' : ''
+        ].filter(Boolean).join(' ');
+
         return `
-          <button class="grid-day-tile ${d === state.todayDate ? 'today' : ''} ${st.isFinished ? 'finished-day' : ''} ${activeCat && st.locked ? 'locked' : ''} ${!st.active ? 'inactive-day' : ''}" data-grid-date="${d}" ${activeCat ? `data-grid-cat="${activeCat.id}"` : ''}>
-            <div class="gdt-head"><span>${fmtWeekday(d)}</span><span>${parseISO(d).getDate()}${activeCat && st.locked ? ' ' + ICONS.lock : ''}</span></div>
-            <div class="gdt-amt ${st.netRem < 0 ? 'over' : ''}">${st.active ? fmt(st.netRem, true) : 'Skipped'}</div>
-            <div class="gdt-spent">Spent ${fmt(st.sp, true)}</div>
+          <button class="${clsList}" data-grid-date="${d}" ${activeCat ? `data-grid-cat="${activeCat.id}"` : ''}>
+            <div class="gdt-head">
+              <span>${fmtWeekday(d)}</span>
+              ${gridSelectMode
+                ? `<span class="gdt-sel-badge">${isMultiSel ? ICONS.check : ''}</span>`
+                : `<span>${parseISO(d).getDate()}${activeCat && st.locked ? ' ' + ICONS.lock : ''}</span>`}
+            </div>
+            <div class="gdt-amt ${(!isUnincluded && st.netRem < 0) ? 'over' : ''}">${amtText}</div>
+            <div class="gdt-spent">${spentText}</div>
             ${indicatorHtml}
           </button>
         `;
       }).join('');
     } else if (gridViewMode === 'weekly') {
-      headerMain = weekWin.label;
-      headerSub = `${state.weekMode === 'payday' ? 'Payday Weeks' : 'Mon – Sun Weeks'} · Tap week to inspect`;
+      const startWeekWin = getWeekWindowForDate(startAnchor);
+      const baseWeekStart = weekWin.start < startWeekWin.start ? startWeekWin.start : weekWin.start;
+      const baseWeek = getWeekWindowForDate(baseWeekStart);
+      headerMain = baseWeek.label;
+      headerSub = `${state.weekMode === 'payday' ? 'Payday Weeks' : 'Mon – Sun Weeks'} · From start into future`;
       gridColsCls = 'cols-2';
       const targetCats = activeCat ? [activeCat] : getSortedCategories(isCatInWeekly);
       const weeks = [];
-      for (let off = -3; off <= 2; off++) weeks.push(getWeekWindowForDate(addDays(weekWin.start, off * 7)));
+      for (let off = 0; off < 6; off++) weeks.push(getWeekWindowForDate(addDays(baseWeek.start, off * 7)));
       tilesHtml = weeks.map(ww => {
-        const st = getRangeAggregateStats(ww.dates, targetCats, 'weekly', ww);
+        const overlapsCurCycle = ww.start <= curCycWin.end && ww.end >= curCycWin.start;
+        const isFutureOut = ww.start > curCycWin.end;
+        const isPast = ww.end < state.todayDate;
         const isCurrent = state.todayDate >= ww.start && state.todayDate <= ww.end;
         const isSelected = ww.start === weekWin.start;
-        const denom = Math.max(st.lim, st.sp, 1);
-        const indicatorHtml = st.isBanked
-          ? `<div class="banked-pill">Banked ${fmt(st.banked, true)}</div>`
-          : `<div class="split-bar">${st.segs.map(s => `<div style="width:${((s.val / denom) * 100).toFixed(1)}%;background:${s.color}"></div>`).join('')}</div>`;
+
+        let amtText = '—', spentText = 'Not in cycle', indicatorHtml = '';
+        if (overlapsCurCycle) {
+          const st = getRangeAggregateStats(ww.dates, targetCats, 'weekly', ww);
+          const denom = Math.max(st.lim, st.sp, 1);
+          amtText = `${fmt(st.netRem, true)} left`;
+          spentText = `Spent ${fmt(st.sp, true)} / ${fmt(st.lim, true)}`;
+          indicatorHtml = st.isBanked
+            ? `<div class="banked-pill">Banked ${fmt(st.banked, true)}</div>`
+            : `<div class="split-bar">${st.segs.map(s => `<div style="width:${((s.val / denom) * 100).toFixed(1)}%;background:${s.color}"></div>`).join('')}</div>`;
+        } else if (!isFutureOut) {
+          const st = getRangeAggregateStats(ww.dates, targetCats, 'weekly', ww);
+          amtText = `Spent ${fmt(st.sp, true)}`;
+          spentText = 'Past week';
+        }
         return `
-          <button class="grid-day-tile ${isCurrent ? 'today' : ''} ${st.isFinished ? 'finished-day' : ''} ${isSelected ? 'selected-tile' : ''}" onclick="selectGridScopeAnchor('${ww.start}', 'weekly')">
-            <div class="gdt-head"><span>${escHtml(ww.label)}</span><span>${isCurrent ? 'Now' : ''}</span></div>
-            <div class="gdt-amt ${st.netRem < 0 ? 'over' : ''}">${fmt(st.netRem, true)} left</div>
-            <div class="gdt-spent">Spent ${fmt(st.sp, true)} / ${fmt(st.lim, true)}</div>
+          <button class="grid-day-tile ${isCurrent ? 'today' : ''} ${isPast ? 'day-over finished-day' : ''} ${isFutureOut ? 'future-out' : ''} ${isSelected && !isFutureOut ? 'selected-tile' : ''}" onclick="selectGridScopeAnchor('${ww.start}', 'weekly')">
+            <div class="gdt-head"><span>${escHtml(ww.label)}</span><span>${isCurrent ? 'Now' : (isFutureOut ? 'Future' : '')}</span></div>
+            <div class="gdt-amt">${amtText}</div>
+            <div class="gdt-spent">${spentText}</div>
             ${indicatorHtml}
           </button>
         `;
       }).join('');
     } else if (gridViewMode === 'cycle') {
-      headerMain = win.label;
-      headerSub = `Cycles (${state.cycleType}) · Tap cycle to inspect`;
+      const startCycWin = getCycleWindowForDate(startAnchor, state.cycleType, state.cycleStartDate);
+      const baseCyc = win.start < startCycWin.start ? startCycWin : win;
+      headerMain = baseCyc.label;
+      headerSub = `Cycles (${state.cycleType}) · Current & upcoming`;
       gridColsCls = 'cols-2';
       const targetCats = activeCat ? [activeCat] : allCats;
       const cycles = [];
-      for (let off = -3; off <= 2; off++) cycles.push(shiftCycleWindow(win, state.cycleType, state.cycleStartDate, off));
+      for (let off = 0; off < 6; off++) cycles.push(shiftCycleWindow(baseCyc, state.cycleType, state.cycleStartDate, off));
       tilesHtml = cycles.map(cw => {
-        const st = getRangeAggregateStats(cw.dates, targetCats, 'cycle', cw);
-        const isCurrent = state.todayDate >= cw.start && state.todayDate <= cw.end;
+        const isCurCycle = cw.start === curCycWin.start;
+        const isFutureOut = cw.start > curCycWin.end;
+        const isPast = cw.end < curCycWin.start;
         const isSelected = cw.start === win.start;
-        const denom = Math.max(st.lim, st.sp, 1);
-        const indicatorHtml = st.isBanked
-          ? `<div class="banked-pill">Banked ${fmt(st.banked, true)}</div>`
-          : `<div class="split-bar">${st.segs.map(s => `<div style="width:${((s.val / denom) * 100).toFixed(1)}%;background:${s.color}"></div>`).join('')}</div>`;
+
+        let amtText = '—', spentText = 'Not in cycle', indicatorHtml = '';
+        if (isCurCycle) {
+          const st = getRangeAggregateStats(cw.dates, targetCats, 'cycle', cw);
+          const denom = Math.max(st.lim, st.sp, 1);
+          amtText = `${fmt(st.netRem, true)} left`;
+          spentText = `Spent ${fmt(st.sp, true)} / ${fmt(st.lim, true)}`;
+          indicatorHtml = st.isBanked
+            ? `<div class="banked-pill">Banked ${fmt(st.banked, true)}</div>`
+            : `<div class="split-bar">${st.segs.map(s => `<div style="width:${((s.val / denom) * 100).toFixed(1)}%;background:${s.color}"></div>`).join('')}</div>`;
+        } else if (isPast) {
+          const st = getRangeAggregateStats(cw.dates, targetCats, 'cycle', cw);
+          amtText = `Spent ${fmt(st.sp, true)}`;
+          spentText = 'Finished cycle';
+        }
         return `
-          <button class="grid-day-tile ${isCurrent ? 'today' : ''} ${st.isFinished ? 'finished-day' : ''} ${isSelected ? 'selected-tile' : ''}" onclick="selectGridScopeAnchor('${cw.start}', 'cycle')">
-            <div class="gdt-head"><span>${escHtml(cw.label)}</span><span>${isCurrent ? 'Now' : ''}</span></div>
-            <div class="gdt-amt ${st.netRem < 0 ? 'over' : ''}">${fmt(st.netRem, true)} left</div>
-            <div class="gdt-spent">Spent ${fmt(st.sp, true)} / ${fmt(st.lim, true)}</div>
+          <button class="grid-day-tile ${isCurCycle ? 'today' : ''} ${isPast ? 'day-over finished-day' : ''} ${isFutureOut ? 'future-out' : ''} ${isSelected && !isFutureOut ? 'selected-tile' : ''}" onclick="selectGridScopeAnchor('${cw.start}', 'cycle')">
+            <div class="gdt-head"><span>${escHtml(cw.label)}</span><span>${isCurCycle ? 'Now' : (isFutureOut ? 'Future' : '')}</span></div>
+            <div class="gdt-amt">${amtText}</div>
+            <div class="gdt-spent">${spentText}</div>
             ${indicatorHtml}
           </button>
         `;
       }).join('');
     } else if (gridViewMode === 'monthly') {
-      const yr = monthWin.year;
-      headerMain = `${yr} Monthly Grid`;
-      headerSub = `12 calendar months · Active: ${monthWin.label}`;
+      const startMonthWin = getMonthWindowForDate(startAnchor);
+      const baseMonth = monthWin.start < startMonthWin.start ? startMonthWin : monthWin;
+      const endMonth = shiftMonthWindow(baseMonth, 11);
+      headerMain = `${baseMonth.shortLabel} ${baseMonth.year} – ${endMonth.shortLabel} ${endMonth.year}`;
+      headerSub = `Present & upcoming months · Active cycle highlighted`;
       gridColsCls = 'cols-3';
       const targetCats = activeCat ? [activeCat] : allCats;
       const months = [];
-      for (let m = 0; m < 12; m++) months.push(getMonthWindowForDate(`${yr}-${pad2(m + 1)}-01`));
+      for (let off = 0; off < 12; off++) months.push(shiftMonthWindow(baseMonth, off));
       tilesHtml = months.map(mw => {
-        const st = getRangeAggregateStats(mw.dates, targetCats, 'monthly', mw);
+        const overlapsCurCycle = mw.start <= curCycWin.end && mw.end >= curCycWin.start;
+        const isFutureOut = mw.start > curCycWin.end;
+        const isPast = mw.end < state.todayDate;
         const isCurrent = state.todayDate >= mw.start && state.todayDate <= mw.end;
         const isSelected = mw.start === monthWin.start;
-        const denom = Math.max(st.lim, st.sp, 1);
-        const indicatorHtml = st.isBanked
-          ? `<div class="banked-pill">Banked ${fmt(st.banked, true)}</div>`
-          : `<div class="split-bar">${st.segs.map(s => `<div style="width:${((s.val / denom) * 100).toFixed(1)}%;background:${s.color}"></div>`).join('')}</div>`;
+
+        let amtText = '—', spentText = 'Not in cycle', indicatorHtml = '';
+        if (overlapsCurCycle) {
+          const st = getRangeAggregateStats(mw.dates, targetCats, 'monthly', mw);
+          const denom = Math.max(st.lim, st.sp, 1);
+          amtText = fmt(st.netRem, true);
+          spentText = `Spent ${fmt(st.sp, true)}`;
+          indicatorHtml = st.isBanked
+            ? `<div class="banked-pill">Banked ${fmt(st.banked, true)}</div>`
+            : `<div class="split-bar">${st.segs.map(s => `<div style="width:${((s.val / denom) * 100).toFixed(1)}%;background:${s.color}"></div>`).join('')}</div>`;
+        } else if (isPast) {
+          const st = getRangeAggregateStats(mw.dates, targetCats, 'monthly', mw);
+          amtText = fmt(st.sp, true);
+          spentText = 'Past month';
+        }
         return `
-          <button class="grid-day-tile ${isCurrent ? 'today' : ''} ${st.isFinished ? 'finished-day' : ''} ${isSelected ? 'selected-tile' : ''}" onclick="selectGridScopeAnchor('${mw.start}', 'monthly')">
-            <div class="gdt-head"><span>${escHtml(mw.shortLabel)}</span><span>${isCurrent ? 'Now' : mw.dates.length + 'd'}</span></div>
-            <div class="gdt-amt ${st.netRem < 0 ? 'over' : ''}">${fmt(st.netRem, true)}</div>
-            <div class="gdt-spent">Spent ${fmt(st.sp, true)}</div>
+          <button class="grid-day-tile ${isCurrent ? 'today' : ''} ${isPast ? 'day-over finished-day' : ''} ${isFutureOut ? 'future-out' : ''} ${isSelected && !isFutureOut ? 'selected-tile' : ''}" onclick="selectGridScopeAnchor('${mw.start}', 'monthly')">
+            <div class="gdt-head"><span>${escHtml(mw.shortLabel)} '${String(mw.year).slice(-2)}</span><span>${isCurrent ? 'Now' : ''}</span></div>
+            <div class="gdt-amt">${amtText}</div>
+            <div class="gdt-spent">${spentText}</div>
             ${indicatorHtml}
           </button>
         `;
@@ -3545,12 +4006,48 @@
       container.querySelectorAll('.grid-day-tile[data-grid-date]').forEach(tile => {
         const d = tile.dataset.gridDate;
         const cId = tile.dataset.gridCat || null;
+        let pressTimer = null, longPressed = false, sx = 0, sy = 0;
+
+        tile.addEventListener('pointerdown', (e) => {
+          longPressed = false;
+          sx = e.clientX; sy = e.clientY;
+          if (gridSelectMode) return;
+          pressTimer = setTimeout(() => {
+            longPressed = true;
+            try { navigator.vibrate?.(22); } catch (_) {}
+            gridSelectMode = true;
+            gridSelectedDates = new Set([d]);
+            renderTabInto('grid', document.getElementById('pane-grid'));
+          }, 420);
+        });
+        tile.addEventListener('pointermove', (e) => {
+          if (pressTimer && (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10)) {
+            clearTimeout(pressTimer);
+            pressTimer = null;
+          }
+        });
+        const clearHold = () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } };
+        tile.addEventListener('pointerup', clearHold);
+        tile.addEventListener('pointercancel', clearHold);
+        tile.addEventListener('contextmenu', (e) => e.preventDefault());
+
         tile.addEventListener('click', () => {
+          if (longPressed) { longPressed = false; return; }
+          if (gridSelectMode) {
+            if (gridSelectedDates.has(d)) gridSelectedDates.delete(d);
+            else gridSelectedDates.add(d);
+            tile.classList.toggle('multi-selected', gridSelectedDates.has(d));
+            const badge = tile.querySelector('.gdt-sel-badge');
+            if (badge) badge.innerHTML = gridSelectedDates.has(d) ? ICONS.check : '';
+            renderGridSelectBar();
+            return;
+          }
           if (cId) openAdjustDayLimitModal(cId, d);
           else openGridLongPressPicker(d);
         });
       });
     }
+    renderGridSelectBar();
   }
 
   window.selectGridScopeAnchor = (startIso, mode) => {
@@ -3617,13 +4114,27 @@
   }
 
   window.setGridFilter = (id) => { gridCatFilter = id; renderTabInto('grid', document.getElementById('pane-grid')); };
-  window.setGridViewMode = (m) => { gridViewMode = m; renderTabInto('grid', document.getElementById('pane-grid')); };
+  window.setGridViewMode = (m) => {
+    if (gridSelectMode && m !== 'daily') exitGridSelectMode(false);
+    gridViewMode = m;
+    renderTabInto('grid', document.getElementById('pane-grid'));
+  };
   window.stepGridCycle = (dir) => {
+    const startAnchor = getUserStartAnchorISO();
     if (gridViewMode === 'weekly') {
-      gridCycleAnchorDate = addDays(gridCycleAnchorDate, dir * 7);
+      const nextIso = addDays(gridCycleAnchorDate, dir * 7);
+      const minWeekStart = getWeekWindowForDate(startAnchor).start;
+      gridCycleAnchorDate = nextIso < minWeekStart ? minWeekStart : nextIso;
     } else if (gridViewMode === 'monthly') {
       const mw = getMonthWindowForDate(gridCycleAnchorDate);
-      gridCycleAnchorDate = `${mw.year + dir}-${pad2(mw.month + 1)}-01`;
+      const nextM = shiftMonthWindow(mw, dir * 6);
+      const minMonthStart = getMonthWindowForDate(startAnchor).start;
+      gridCycleAnchorDate = nextM.start < minMonthStart ? minMonthStart : nextM.start;
+    } else if (gridViewMode === 'cycle') {
+      const win = getCycleWindowForDate(gridCycleAnchorDate, state.cycleType, state.cycleStartDate);
+      const nextC = shiftCycleWindow(win, state.cycleType, state.cycleStartDate, dir);
+      const minCycStart = getCycleWindowForDate(startAnchor, state.cycleType, state.cycleStartDate).start;
+      gridCycleAnchorDate = nextC.start < minCycStart ? minCycStart : nextC.start;
     } else {
       const win = getCycleWindowForDate(gridCycleAnchorDate, state.cycleType, state.cycleStartDate);
       gridCycleAnchorDate = shiftCycleWindow(win, state.cycleType, state.cycleStartDate, dir).start;
@@ -3647,7 +4158,7 @@
             <div>
               <div style="font-size:13px;font-weight:700">${escHtml(sc.cat.name)}</div>
               <div style="font-size:11px;color:var(--text-muted)">
-                ${info.active ? `Rem ${fmt(info.remaining)} / ${fmt(info.effectiveLimit)}` : 'Skipped (before start)'}
+                ${info.active ? `Rem ${fmt(info.remaining)} / ${fmt(info.effectiveLimit)}` : 'Not in cycle'}
                 ${info.clawedBack > 0 ? ` · -${fmt(info.clawedBack)} clawback` : ''}
                 ${info.locked ? ' · Locked' : ''}
               </div>
@@ -3807,8 +4318,8 @@
 
     container.innerHTML = `
       <div class="seg-tabs">
-        <button class="seg-tab ${pendingSubTab === 'pending' ? 'active' : ''}" onclick="setPendingSubTab('pending')">Pending (${fmt(totalPending, true)})</button>
         <button class="seg-tab ${pendingSubTab === 'borrowed' ? 'active' : ''}" onclick="setPendingSubTab('borrowed')">Borrowed (${fmt(totalOwed, true)})</button>
+        <button class="seg-tab ${pendingSubTab === 'pending' ? 'active' : ''}" onclick="setPendingSubTab('pending')">Pending (${fmt(totalPending, true)})</button>
       </div>
       ${bodyHtml}
     `;
@@ -3816,8 +4327,8 @@
 
   window.setPendingSubTab = (t) => { pendingSubTab = t; renderTabInto('pending', document.getElementById('pane-pending')); };
 
-  /* ================= TAB 4: WALLETS (Collapsible Groups + Floating Filter Popover + Date-Grouped All History) ================= */
-  function renderWalletsTab(container) {
+  /* ================= TAB 4: WALLETS (Zero-Flicker In-Place Filter & Group Updates) ================= */
+  function buildProjectedHeroInnerHTML() {
     const totalLiquid = state.wallets.reduce((s, w) => s + w.balance, 0);
     const subF = Object.assign({ daily: true, weekly: true, cycle: true, monthly: true }, state.unallocSubDeduct || {});
     const budgetBd = getProjectedBudgetBreakdown();
@@ -3830,7 +4341,6 @@
     const f = state.unallocFilters || { deductBudget: true, deductBorrowed: true, deductLoan: false, deductSavings: true, includePending: false };
     const isNoneSelected = !f.deductBudget && !f.deductBorrowed && !f.deductLoan && !f.deductSavings && !f.includePending;
 
-    // Unallocated Money calculation (Include None truly shows raw total wallets without budget!)
     let unallocated = totalLiquid;
     if (f.deductBudget) unallocated -= budgetedRem;
     if (f.deductBorrowed) unallocated -= totalBorrowedOwed;
@@ -3845,7 +4355,6 @@
     if (f.deductSavings) activeTags.push('− Savings');
     if (f.includePending) activeTags.push('+ Pending');
 
-    // Allocation Graph
     const graphParts = [{ label: 'Projected', val: Math.max(0, unallocated), color: 'var(--accent)' }];
     if (f.deductBudget && budgetedRem > 0) graphParts.push({ label: 'Budgeted', val: budgetedRem, color: 'var(--orange)' });
     if (f.deductSavings && totalSavings > 0) graphParts.push({ label: 'Savings', val: totalSavings, color: 'var(--cyan)' });
@@ -3860,20 +4369,101 @@
       return `<div class="alloc-leg-item"><div class="alloc-leg-left"><span class="sum-dot" style="background:${p.color}"></span><span class="sum-name">${p.label} (${pct}%)</span></div><span class="alloc-leg-val">${fmt(p.val, true)}</span></div>`;
     }).join('');
 
-    // Collapsible Wallet Groups by Type (Cash, E-Wallet, Bank, Credit)
+    return `
+      <div class="hero-top-row">
+        <div>
+          <div class="hero-lbl">Projected Amount</div>
+          <div class="hero-amount ${unallocated < 0 ? 'neg' : ''}">${fmt(unallocated)}</div>
+        </div>
+        <div class="hero-filter-anchor">
+          <button class="v-drop-btn ${unallocMenuOpen ? 'open' : ''}" onclick="event.stopPropagation();toggleUnallocMenu()">
+            <span>Filter</span>${ICONS.chevDown}
+          </button>
+          ${unallocMenuOpen ? `
+            <div class="anchor-popover wide ${unallocJustOpened ? 'just-opened' : ''}" onclick="event.stopPropagation()">
+              <div class="alloc-opt-row" onclick="toggleUnallocOption('none')">
+                <div class="alloc-opt-left">
+                  <div class="alloc-check ${isNoneSelected ? 'checked' : ''}">${isNoneSelected ? ICONS.check : ''}</div>
+                  <span>Include None (Raw Wallets)</span>
+                </div>
+              </div>
+              <div class="alloc-sep"></div>
+              <div class="alloc-opt-row" onclick="toggleUnallocOption('deductBudget')">
+                <div class="alloc-opt-left">
+                  <div class="alloc-check ${f.deductBudget ? 'checked' : ''}">${f.deductBudget ? ICONS.check : ''}</div>
+                  <span>Deduct Remaining Budget</span>
+                </div>
+                <span style="color:var(--orange);font-weight:700">-${fmt(budgetedRem, true)}</span>
+              </div>
+              ${f.deductBudget ? [
+                { k: 'daily', label: 'Daily (+ Flex)', val: budgetBd.daily },
+                { k: 'weekly', label: 'Weekly', val: budgetBd.weekly },
+                { k: 'cycle', label: 'Cycle', val: budgetBd.cycle },
+                { k: 'monthly', label: 'Monthly', val: budgetBd.monthly }
+              ].map(item => `
+                <div class="alloc-opt-row" style="padding:5px 8px 5px 24px;font-size:11px" onclick="toggleUnallocSub('${item.k}')">
+                  <div class="alloc-opt-left">
+                    <div class="alloc-check ${subF[item.k] ? 'checked' : ''}" style="width:13px;height:13px">${subF[item.k] ? ICONS.check : ''}</div>
+                    <span style="color:var(--text-secondary)">${item.label}</span>
+                  </div>
+                  <span style="color:var(--text-muted);font-weight:600">-${fmt(item.val, true)}</span>
+                </div>
+              `).join('') : ''}
+              <div class="alloc-opt-row" onclick="toggleUnallocOption('deductBorrowed')">
+                <div class="alloc-opt-left">
+                  <div class="alloc-check ${f.deductBorrowed ? 'checked' : ''}">${f.deductBorrowed ? ICONS.check : ''}</div>
+                  <span>Deducted by Borrowed</span>
+                </div>
+                <span style="color:var(--danger);font-weight:700">-${fmt(totalBorrowedOwed, true)}</span>
+              </div>
+              <div class="alloc-opt-row" onclick="toggleUnallocOption('deductLoan')">
+                <div class="alloc-opt-left">
+                  <div class="alloc-check ${f.deductLoan ? 'checked' : ''}">${f.deductLoan ? ICONS.check : ''}</div>
+                  <span>Deducted by Loan (Lent Out)</span>
+                </div>
+                <span style="color:var(--warn);font-weight:700">-${fmt(totalLoanLent, true)}</span>
+              </div>
+              <div class="alloc-opt-row" onclick="toggleUnallocOption('deductSavings')">
+                <div class="alloc-opt-left">
+                  <div class="alloc-check ${f.deductSavings ? 'checked' : ''}">${f.deductSavings ? ICONS.check : ''}</div>
+                  <span>Deduct Savings</span>
+                </div>
+                <span style="color:var(--cyan);font-weight:700">-${fmt(totalSavings, true)}</span>
+              </div>
+              <div class="alloc-opt-row" onclick="toggleUnallocOption('includePending')">
+                <div class="alloc-opt-left">
+                  <div class="alloc-check ${f.includePending ? 'checked' : ''}">${f.includePending ? ICONS.check : ''}</div>
+                  <span>Include Pending Money</span>
+                </div>
+                <span style="color:var(--accent-text);font-weight:700">+${fmt(totalPendingAll, true)}</span>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      </div>
+      <div class="hero-formula-sub">Wallets (${fmt(totalLiquid, true)})${activeTags.length ? ' ' + activeTags.join(' ') : ' (raw balance)'}</div>
+      <div class="alloc-graph-wrap">
+        <div class="alloc-bar">${graphBarHtml}</div>
+        <div class="alloc-legend">${graphLegendHtml}</div>
+      </div>
+    `;
+  }
+
+  function buildWalletGroupsHTML() {
     const groupDefs = [
       { key: 'cash', label: 'Cash' },
       { key: 'ewallet', label: 'E-Wallets' },
       { key: 'bank', label: 'Banks' },
       { key: 'credit', label: 'Credit' }
     ];
-    const groupsHtml = groupDefs.map(g => {
+    return groupDefs.map(g => {
       const walletsInG = state.wallets.filter(w => w.type === g.key);
       if (walletsInG.length === 0) return '';
       const groupTotal = walletsInG.reduce((s, w) => s + w.balance, 0);
       const collapsed = !!(state.collapsedWalletGroups && state.collapsedWalletGroups[g.key]);
+      const animCls = (!collapsed && lastOpenedWalletGroup === g.key) ? 'just-opened' : '';
       return `
-        <div class="wgroup">
+        <div class="wgroup" data-wgroup="${g.key}">
           <button type="button" class="wgroup-hdr ${collapsed ? 'collapsed' : ''}" onclick="toggleWalletGroup('${g.key}')">
             <div class="wgroup-left">
               ${ICONS.chevDown}
@@ -3883,7 +4473,7 @@
             <span class="wgroup-total">${fmt(groupTotal)}</span>
           </button>
           ${!collapsed ? `
-            <div class="wallet-boxes-grid">
+            <div class="wallet-boxes-grid ${animCls}">
               ${walletsInG.map(w => {
                 const wSav = getSavingsForWallet(w.id);
                 const wBor = getBorrowedUnspentForWallet(w.id);
@@ -3912,8 +4502,38 @@
         </div>
       `;
     }).join('');
+  }
 
+  function buildWalletTxSectionHTML() {
+    const filteredTxs = state.transactions.filter(tx => !walletTxFilterDate || tx.date === walletTxFilterDate);
+    const txHistoryHtml = renderDateGroupedTxList(filteredTxs, walletTxFilterDate ? `No transactions on ${fmtDateFull(walletTxFilterDate)}.` : 'No transactions logged yet.');
+    return `
+      <div class="budget-sec-header">
+        <span class="sec-label">All Transactions (${filteredTxs.length})</span>
+      </div>
+      <div class="date-filter-bar">
+        <input class="input" type="date" style="padding:7px 10px;font-size:12px" value="${walletTxFilterDate}" onchange="setWalletTxFilterDate(this.value)" />
+        ${walletTxFilterDate ? `<button class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="setWalletTxFilterDate('')">All Dates</button>` : `<button class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="setWalletTxFilterDate('${state.todayDate}')">Today</button>`}
+      </div>
+      ${txHistoryHtml}
+    `;
+  }
+
+  function refreshWalletHeroInPlace() {
+    const card = document.getElementById('wallet-hero-card');
+    if (card) {
+      card.innerHTML = buildProjectedHeroInnerHTML();
+      unallocJustOpened = false;
+    } else {
+      renderTabInto('wallets', document.getElementById('pane-wallets'));
+    }
+  }
+
+  function renderWalletsTab(container) {
+    const totalBorrowedOwed = getTotalBorrowedOwed();
+    const totalSavings = getTotalSavings();
     const totalBorrowedUnspent = getTotalBorrowedUnspent();
+
     const specialBoxesHtml = `
       <div class="wallet-boxes-grid" style="margin-top:2px">
         <div class="wallet-box savings-box" onclick="openSavingsManagerSheet()">
@@ -3931,88 +4551,9 @@
       </div>
     `;
 
-    // ALL Transactions grouped by date (default shows ALL dates!)
-    const filteredTxs = state.transactions.filter(tx => !walletTxFilterDate || tx.date === walletTxFilterDate);
-    const txHistoryHtml = renderDateGroupedTxList(filteredTxs, walletTxFilterDate ? `No transactions on ${fmtDateFull(walletTxFilterDate)}.` : 'No transactions logged yet.');
-
     container.innerHTML = `
-      <div class="hero-wallet-card">
-        <div class="hero-top-row">
-          <div>
-            <div class="hero-lbl">Projected Amount</div>
-            <div class="hero-amount ${unallocated < 0 ? 'neg' : ''}">${fmt(unallocated)}</div>
-          </div>
-          <div class="hero-filter-anchor">
-            <button class="v-drop-btn ${unallocMenuOpen ? 'open' : ''}" onclick="event.stopPropagation();toggleUnallocMenu()">
-              <span>Filter</span>${ICONS.chevDown}
-            </button>
-            ${unallocMenuOpen ? `
-              <div class="anchor-popover wide" onclick="event.stopPropagation()">
-                <div class="alloc-opt-row" onclick="toggleUnallocOption('none')">
-                  <div class="alloc-opt-left">
-                    <div class="alloc-check ${isNoneSelected ? 'checked' : ''}">${isNoneSelected ? ICONS.check : ''}</div>
-                    <span>Include None (Raw Wallets)</span>
-                  </div>
-                </div>
-                <div class="alloc-sep"></div>
-                <div class="alloc-opt-row" onclick="toggleUnallocOption('deductBudget')">
-                  <div class="alloc-opt-left">
-                    <div class="alloc-check ${f.deductBudget ? 'checked' : ''}">${f.deductBudget ? ICONS.check : ''}</div>
-                    <span>Deduct Remaining Budget</span>
-                  </div>
-                  <span style="color:var(--orange);font-weight:700">-${fmt(budgetedRem, true)}</span>
-                </div>
-                ${f.deductBudget ? [
-                  { k: 'daily', label: 'Daily (+ Flex)', val: budgetBd.daily },
-                  { k: 'weekly', label: 'Weekly', val: budgetBd.weekly },
-                  { k: 'cycle', label: 'Cycle', val: budgetBd.cycle },
-                  { k: 'monthly', label: 'Monthly', val: budgetBd.monthly }
-                ].map(item => `
-                  <div class="alloc-opt-row" style="padding:5px 8px 5px 24px;font-size:11px" onclick="toggleUnallocSub('${item.k}')">
-                    <div class="alloc-opt-left">
-                      <div class="alloc-check ${subF[item.k] ? 'checked' : ''}" style="width:13px;height:13px">${subF[item.k] ? ICONS.check : ''}</div>
-                      <span style="color:var(--text-secondary)">${item.label}</span>
-                    </div>
-                    <span style="color:var(--text-muted);font-weight:600">-${fmt(item.val, true)}</span>
-                  </div>
-                `).join('') : ''}
-                <div class="alloc-opt-row" onclick="toggleUnallocOption('deductBorrowed')">
-                  <div class="alloc-opt-left">
-                    <div class="alloc-check ${f.deductBorrowed ? 'checked' : ''}">${f.deductBorrowed ? ICONS.check : ''}</div>
-                    <span>Deducted by Borrowed</span>
-                  </div>
-                  <span style="color:var(--danger);font-weight:700">-${fmt(totalBorrowedOwed, true)}</span>
-                </div>
-                <div class="alloc-opt-row" onclick="toggleUnallocOption('deductLoan')">
-                  <div class="alloc-opt-left">
-                    <div class="alloc-check ${f.deductLoan ? 'checked' : ''}">${f.deductLoan ? ICONS.check : ''}</div>
-                    <span>Deducted by Loan (Lent Out)</span>
-                  </div>
-                  <span style="color:var(--warn);font-weight:700">-${fmt(totalLoanLent, true)}</span>
-                </div>
-                <div class="alloc-opt-row" onclick="toggleUnallocOption('deductSavings')">
-                  <div class="alloc-opt-left">
-                    <div class="alloc-check ${f.deductSavings ? 'checked' : ''}">${f.deductSavings ? ICONS.check : ''}</div>
-                    <span>Deduct Savings</span>
-                  </div>
-                  <span style="color:var(--cyan);font-weight:700">-${fmt(totalSavings, true)}</span>
-                </div>
-                <div class="alloc-opt-row" onclick="toggleUnallocOption('includePending')">
-                  <div class="alloc-opt-left">
-                    <div class="alloc-check ${f.includePending ? 'checked' : ''}">${f.includePending ? ICONS.check : ''}</div>
-                    <span>Include Pending Money</span>
-                  </div>
-                  <span style="color:var(--accent-text);font-weight:700">+${fmt(totalPendingAll, true)}</span>
-                </div>
-              </div>
-            ` : ''}
-          </div>
-        </div>
-        <div class="hero-formula-sub">Wallets (${fmt(totalLiquid, true)})${activeTags.length ? ' ' + activeTags.join(' ') : ' (raw balance)'}</div>
-        <div class="alloc-graph-wrap">
-          <div class="alloc-bar">${graphBarHtml}</div>
-          <div class="alloc-legend">${graphLegendHtml}</div>
-        </div>
+      <div class="hero-wallet-card" id="wallet-hero-card">
+        ${buildProjectedHeroInnerHTML()}
       </div>
 
       <div class="btn-row">
@@ -4025,28 +4566,28 @@
         <button class="btn-tiny-add" onclick="openWalletEditorModal()" title="Add Wallet">${ICONS.plusSm}</button>
       </div>
 
-      ${groupsHtml}
+      <div id="wallet-groups-wrap">${buildWalletGroupsHTML()}</div>
       ${specialBoxesHtml}
 
-      <div class="tx-section" style="margin-top:16px">
-        <div class="budget-sec-header">
-          <span class="sec-label">All Transactions (${filteredTxs.length})</span>
-        </div>
-        <div class="date-filter-bar">
-          <input class="input" type="date" style="padding:7px 10px;font-size:12px" value="${walletTxFilterDate}" onchange="setWalletTxFilterDate(this.value)" />
-          ${walletTxFilterDate ? `<button class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="setWalletTxFilterDate('')">All Dates</button>` : `<button class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="setWalletTxFilterDate('${state.todayDate}')">Today</button>`}
-        </div>
-        ${txHistoryHtml}
+      <div class="tx-section" id="wallet-tx-sec" style="margin-top:16px">
+        ${buildWalletTxSectionHTML()}
       </div>
     `;
+    unallocJustOpened = false;
+    lastOpenedWalletGroup = null;
   }
 
-  window.toggleUnallocMenu = () => { unallocMenuOpen = !unallocMenuOpen; renderTabInto('wallets', document.getElementById('pane-wallets')); };
+  window.toggleUnallocMenu = () => {
+    unallocMenuOpen = !unallocMenuOpen;
+    unallocJustOpened = unallocMenuOpen;
+    refreshWalletHeroInPlace();
+  };
   window.toggleUnallocSub = (sc) => {
     if (!state.unallocSubDeduct) state.unallocSubDeduct = { daily: true, weekly: true, cycle: true, monthly: true };
     state.unallocSubDeduct[sc] = !state.unallocSubDeduct[sc];
-    saveState(['wallets']);
-    renderTabInto('wallets', document.getElementById('pane-wallets'));
+    saveState([]);
+    unallocJustOpened = false;
+    refreshWalletHeroInPlace();
   };
   window.toggleUnallocOption = (key) => {
     if (!state.unallocFilters) state.unallocFilters = { deductBudget: true, deductBorrowed: true, deductLoan: false, deductSavings: true, includePending: false };
@@ -4055,17 +4596,29 @@
     } else {
       state.unallocFilters[key] = !state.unallocFilters[key];
     }
-    saveState(['wallets']);
-    renderTabInto('wallets', document.getElementById('pane-wallets'));
+    saveState([]);
+    unallocJustOpened = false;
+    refreshWalletHeroInPlace();
   };
   window.toggleWalletGroup = (gKey) => {
     if (!state.collapsedWalletGroups) state.collapsedWalletGroups = {};
     state.collapsedWalletGroups[gKey] = !state.collapsedWalletGroups[gKey];
-    saveState(['wallets']);
-    renderTabInto('wallets', document.getElementById('pane-wallets'));
+    lastOpenedWalletGroup = state.collapsedWalletGroups[gKey] ? null : gKey;
+    saveState([]);
+    const wrap = document.getElementById('wallet-groups-wrap');
+    if (wrap) {
+      wrap.innerHTML = buildWalletGroupsHTML();
+      lastOpenedWalletGroup = null;
+    } else {
+      renderTabInto('wallets', document.getElementById('pane-wallets'));
+    }
   };
-  window.setWalletTxFilterDate = (d) => { walletTxFilterDate = d || ''; renderTabInto('wallets', document.getElementById('pane-wallets')); };
-
+  window.setWalletTxFilterDate = (d) => {
+    walletTxFilterDate = d || '';
+    const sec = document.getElementById('wallet-tx-sec');
+    if (sec) sec.innerHTML = buildWalletTxSectionHTML();
+    else renderTabInto('wallets', document.getElementById('pane-wallets'));
+  };
 
   /* --- Wallet Detail Sheet (Date-grouped history + Savings & Borrowed tags) --- */
   window.openWalletDetailSheet = (walletId, filterDate = '') => {
@@ -4233,209 +4786,105 @@
     renderActiveTab();
   };
 
-  /* ================= TAB 5: SETTINGS (Weekly Mode + Automatic 12AM PHT + App Updates) ================= */
+  /* ================= TAB 5: SETTINGS HUB (Big BuddG Header + Grouped Section Sub-Interfaces) ================= */
   function renderSettingsTab(container) {
-    const allCats = getSortedCategories();
-    const cycleOpts = [
-      { value: 'weekly', label: 'Weekly (7 days)' },
-      { value: 'biweekly', label: 'Bi-Weekly (14 days)' },
-      { value: 'semimonthly', label: 'Semi-Monthly (15 days)' },
-      { value: 'monthly', label: 'Monthly' }
-    ];
-    const weekOpts = [
-      { value: 'mon-sun', label: 'Monday – Sunday (Default)' },
-      { value: 'payday', label: 'From Payday Cycle Start' }
-    ];
-    const currOpts = [
-      { value: 'PHP', label: 'PHP (₱)' },
-      { value: 'USD', label: 'USD ($)' },
-      { value: 'EUR', label: 'EUR (€)' },
-      { value: 'JPY', label: 'JPY (¥)' }
-    ];
-    const curWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
-    const isMidCycle = curWin.start < state.todayDate;
-    const savedRepo = StorageAdapter.get(UPDATE_REPO_KEY) || DEFAULT_UPDATE_REPO;
-    const savedTok = StorageAdapter.get(UPDATE_TOKEN_KEY) || '';
-
-    let updateBoxHtml = '';
-    if (updateState.checking) {
-      updateBoxHtml = `<div style="font-size:12px;color:var(--text-secondary);padding:6px 0">Scanning GitHub Releases for updates...</div>`;
-    } else if (updateState.error) {
-      updateBoxHtml = `<div style="font-size:11.5px;color:var(--danger);padding:6px 0;line-height:1.4">${escHtml(updateState.error)}</div>`;
-    } else if (updateState.latest) {
-      const lu = updateState.latest;
-      if (lu.hasUpdate) {
-        updateBoxHtml = `
-          <div class="card" style="background:var(--accent-dim);border-color:rgba(16,185,129,0.4);margin:8px 0 0 0">
-            <div style="font-size:13px;font-weight:800;color:var(--accent-text)">Update Available: ${escHtml(lu.tag)}</div>
-            <div style="font-size:11px;color:var(--text-secondary);margin-top:2px">${escHtml(lu.name || '')}${lu.sizeLabel ? ' · ' + escHtml(lu.sizeLabel) : ''}</div>
-            ${lu.notes ? `<div style="font-size:11px;color:var(--text-secondary);margin-top:6px;line-height:1.4">${escHtml(lu.notes.slice(0, 260))}</div>` : ''}
-            ${updateState.downloading
-              ? `<div style="margin-top:10px">
-                  <div style="font-size:11px;color:var(--text-primary);margin-bottom:4px;font-weight:600">Downloading APK... ${updateState.progress}%</div>
-                  <div class="bar-track"><div class="bar-fill" style="width:${updateState.progress}%;background:var(--accent)"></div></div>
-                </div>`
-              : `<button class="btn btn-primary btn-full btn-sm" style="margin-top:10px" onclick="installLatestUpdate()">${ICONS.download} Download & Install Update</button>`}
-          </div>
-        `;
-      } else {
-        updateBoxHtml = `<div style="font-size:11.5px;color:var(--accent-text);padding:6px 0;font-weight:600">You are on the latest version (v${APP_VERSION}).</div>`;
-      }
-    }
+    const cycleLabelMap = { weekly: 'Weekly (7d)', biweekly: 'Bi-Weekly (14d)', semimonthly: 'Semi-Monthly (15d)', monthly: 'Monthly' };
+    const weekLabel = state.weekMode === 'payday' ? 'Payday Week' : 'Mon–Sun';
+    const hasUpdate = !!(updateState.latest && updateState.latest.hasUpdate);
 
     container.innerHTML = `
-      <div class="sec-label" style="margin:2px 2px 7px">Payday Cycle</div>
+      <div class="settings-brand-hero">
+        <div>
+          <div class="settings-brand-title">Budd<span>G</span></div>
+          <div class="settings-brand-sub">Your Budget Buddie</div>
+        </div>
+        <span class="settings-ver-pill">v${APP_VERSION}</span>
+      </div>
+
+      <div class="sec-label" style="margin:12px 2px 7px">Budgeting & Schedule</div>
       <div class="card">
-        <div class="field">
-          <label>Cycle Length</label>
-          ${renderInlineSelect('set-cycle-type', cycleOpts, state.cycleType, (v) => updateSetting('cycleType', v))}
-        </div>
-        <div class="field">
-          <label>Cycle Start / Payday Anchor Date</label>
-          <input class="input" type="date" value="${state.cycleStartDate}" onchange="onCycleStartChange(this.value)" />
-        </div>
-        <div class="field" style="margin-bottom:${isMidCycle ? '8px' : '8px'}">
-          <label>Weekly View Alignment</label>
-          ${renderInlineSelect('set-week-mode', weekOpts, state.weekMode || 'mon-sun', (v) => updateSetting('weekMode', v))}
-        </div>
-        ${isMidCycle ? `
-          <div class="list-row" style="border-top:1px solid var(--border);padding-top:10px;margin-top:4px">
-            <div>
-              <div style="font-size:12.5px;font-weight:700">Include Past Cycle Days</div>
-              <div style="font-size:11px;color:var(--text-muted)">${state.includePastCycleDays ? 'Budget splits from cycle day 1' : 'Starts from ' + fmtDateShort(state.budgetStartDate)}</div>
+        <button type="button" class="settings-menu-row" onclick="openSettingsSubView('cycle')">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <div class="settings-ico">${ICONS.calendar}</div>
+            <div style="min-width:0">
+              <div style="font-size:13.5px;font-weight:700">Payday & Cycle</div>
+              <div style="font-size:11px;color:var(--text-muted)">${escHtml(cycleLabelMap[state.cycleType] || state.cycleType)} · ${weekLabel} · 12AM PHT</div>
             </div>
-            <button class="switch ${state.includePastCycleDays ? 'on' : ''}" onclick="toggleIncludePastDays()"></button>
-          </div>
-        ` : ''}
-        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid var(--border)">
-          <span style="font-size:11.5px;color:var(--text-muted)">Daily reset: <strong style="color:var(--text-secondary)">12:00 AM PHT</strong></span>
-          <span style="font-size:11.5px;font-weight:700;color:var(--text-primary)">${fmtDateFull(state.todayDate)}</span>
-        </div>
-      </div>
-
-      <div class="sec-label" style="margin:12px 2px 7px">Preferences</div>
-      <div class="card">
-        <div class="list-row" style="padding-top:0">
-          <div>
-            <div style="font-size:13px;font-weight:700">Dark Mode</div>
-            <div style="font-size:11px;color:var(--text-muted)">Neutral charcoal dark interface</div>
-          </div>
-          <button class="switch ${state.theme === 'dark' ? 'on' : ''}" onclick="toggleTheme()" aria-label="Toggle Dark Mode"></button>
-        </div>
-        <div class="list-row">
-          <div>
-            <div style="font-size:13px;font-weight:700">Remove Animations</div>
-            <div style="font-size:11px;color:var(--text-muted)">Disable slides, pop-expands, and transitions</div>
-          </div>
-          <button class="switch ${state.reduceAnimations ? 'on' : ''}" onclick="toggleReduceAnimations()" aria-label="Toggle Animations"></button>
-        </div>
-        <div class="field" style="margin:10px 0 0 0">
-          <label>Currency</label>
-          ${renderInlineSelect('set-currency', currOpts, state.currency, (v) => updateSetting('currency', v))}
-        </div>
-      </div>
-
-      <div class="budget-sec-header" style="margin-top:12px">
-        <span class="sec-label">Budgets (Categories)</span>
-        <button class="btn-tiny-add" onclick="openCategoryEditorModal()">${ICONS.plusSm}</button>
-      </div>
-      <div class="card">
-        ${allCats.map(c => {
-          const tags = [c.mode === 'daily' ? 'Daily' : c.mode === 'weekly' ? 'Weekly' : c.mode === 'monthly' ? 'Monthly' : 'Cycle'];
-          if (c.mode !== 'daily' && c.showInDaily) tags.push('→ Daily');
-          if ((c.mode === 'cycle' || c.mode === 'monthly') && c.showInWeekly) tags.push('→ Weekly');
-          return `
-            <div class="list-row" style="cursor:pointer" onclick="openCategoryEditorModal('${c.id}')">
-              <div style="display:flex;align-items:center;gap:9px">
-                <div class="cat-icon-box" style="color:${c.color}">${ICONS[c.icon] || ICONS.dots}</div>
-                <div>
-                  <div style="font-size:13px;font-weight:700">${escHtml(c.name)}</div>
-                  <div style="font-size:11px;color:var(--text-muted)">${tags.join(' ')} · ${fmt(c.cycleBudget)} / ${c.mode === 'monthly' ? 'month' : 'cycle'}</div>
-                </div>
-              </div>
-              <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
-            </div>
-          `;
-        }).join('')}
-      </div>
-
-      <div class="budget-sec-header" style="margin-top:12px">
-        <span class="sec-label">Presets</span>
-        <button class="btn-tiny-add" onclick="openPresetEditorModal()">${ICONS.plusSm}</button>
-      </div>
-      <div class="card">
-        ${state.presets.length === 0 ? `<div style="font-size:12px;color:var(--text-muted);padding:4px 0">No presets yet. Tap + to create one-tap transactions.</div>` : state.presets.map(pr => {
-          const cat = state.categories.find(c => c.id === pr.categoryId);
-          return `
-            <div class="list-row">
-              <div style="cursor:pointer;flex:1" onclick="openPresetEditorModal('${pr.id}')">
-                <div style="font-size:13px;font-weight:700">${escHtml(pr.label)}</div>
-                <div style="font-size:11px;color:var(--text-muted)">${fmt(pr.amount)} · ${cat ? escHtml(cat.name) : ''}</div>
-              </div>
-              <button class="btn btn-secondary btn-sm" onclick="deletePreset('${pr.id}')">${ICONS.trash}</button>
-            </div>
-          `;
-        }).join('')}
-      </div>
-
-      <div class="sec-label" style="margin:14px 2px 7px">App Updates</div>
-      <div class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-          <div>
-            <div style="font-size:13px;font-weight:700">Budd v${APP_VERSION}</div>
-            <div style="font-size:10.5px;color:var(--text-muted)">Build ${APP_VERSION_CODE} · Your budget buddy</div>
-          </div>
-          <button class="btn btn-primary btn-sm" onclick="checkForAppUpdates()">${ICONS.refresh} Scan</button>
-        </div>
-        ${updateBoxHtml}
-        ${lastDownloadedApk ? `
-          <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border)">
-            <div style="min-width:0;flex:1">
-              <div style="font-size:11px;font-weight:700;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(lastDownloadedApk.fileName)}</div>
-              <div style="font-size:10px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(lastDownloadedApk.savedPath)}</div>
-            </div>
-            <button class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="openDownloadedApkFolder()">Open Folder</button>
-          </div>
-        ` : ''}
-        <div class="field" style="margin:10px 0 6px 0">
-          <label>GitHub Repo (owner/repo)</label>
-          <input class="input" style="padding:7px 10px;font-size:12px" value="${escHtml(savedRepo)}" onchange="saveUpdateRepo(this.value)" placeholder="nymfhleet/creditvan" />
-        </div>
-        <div class="field" style="margin-bottom:0">
-          <label>GitHub Token (only needed if repo is Private)</label>
-          <input class="input" type="password" style="padding:7px 10px;font-size:12px" value="${escHtml(savedTok)}" onchange="saveUpdateToken(this.value)" placeholder="github_pat_..." />
-        </div>
-      </div>
-
-      <div class="sec-label" style="margin:14px 2px 7px">History</div>
-      <div class="card">
-        <div class="list-row" style="cursor:pointer" onclick="openSettingsSubView('history')">
-          <div>
-            <div style="font-size:13px;font-weight:700">Change History</div>
-            <div style="font-size:11px;color:var(--text-muted)">${(state.changeHistory || []).length} recorded edits · View & modify</div>
           </div>
           <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
-        </div>
+        </button>
+        <button type="button" class="settings-menu-row" onclick="openSettingsSubView('categories')">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <div class="settings-ico">${ICONS.pie}</div>
+            <div style="min-width:0">
+              <div style="font-size:13.5px;font-weight:700">Budget Categories</div>
+              <div style="font-size:11px;color:var(--text-muted)">${state.categories.length} ${state.categories.length === 1 ? 'category' : 'categories'} · Cadences & limits</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
+        </button>
+        <button type="button" class="settings-menu-row" onclick="openSettingsSubView('presets')">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <div class="settings-ico">${ICONS.bolt}</div>
+            <div style="min-width:0">
+              <div style="font-size:13.5px;font-weight:700">Quick Presets</div>
+              <div style="font-size:11px;color:var(--text-muted)">${state.presets.length} one-tap transaction ${state.presets.length === 1 ? 'preset' : 'presets'}</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
+        </button>
       </div>
 
-      <div class="sec-label" style="margin:14px 2px 7px">Data & Backup</div>
+      <div class="sec-label" style="margin:12px 2px 7px">Appearance & Preferences</div>
       <div class="card">
-        <div class="btn-row" style="margin-bottom:6px">
-          <button class="btn btn-primary btn-full btn-sm" onclick="exportBackupJSON()">${ICONS.download} Export JSON</button>
-          <button class="btn btn-secondary btn-full btn-sm" onclick="document.getElementById('import-json-input').click()">${ICONS.upload} Import JSON</button>
-          <input type="file" id="import-json-input" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importBackupJSON(event)" />
-        </div>
-        <div style="font-size:10.5px;color:var(--text-muted);margin-bottom:9px;line-height:1.35">
-          On Android, exports save directly to <strong>Documents/Budd/</strong> (plus Share / Copy options).
-        </div>
-        <div class="btn-row" style="margin-bottom:8px">
-          <button class="btn btn-secondary btn-full btn-sm" onclick="openPasteImportModal()">Paste JSON Backup</button>
-          <button class="btn btn-secondary btn-full btn-sm" onclick="switchWorkspace('${activeWorkspace === 'demo' ? 'personal' : 'demo'}')">${activeWorkspace === 'demo' ? 'Back to My App' : 'Preview Demo'}</button>
-        </div>
-        <div class="btn-row" style="margin-bottom:0">
-          <button class="btn btn-secondary btn-full btn-sm" onclick="openSetupWizard(true)">Re-run Setup</button>
-          <button class="btn btn-danger btn-full btn-sm" onclick="resetCurrentWorkspace()">Reset Workspace</button>
-        </div>
+        <button type="button" class="settings-menu-row" onclick="openSettingsSubView('preferences')">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <div class="settings-ico">${ICONS.sparkles}</div>
+            <div style="min-width:0">
+              <div style="font-size:13.5px;font-weight:700">Appearance & Currency</div>
+              <div style="font-size:11px;color:var(--text-muted)">${state.theme === 'dark' ? 'Dark' : 'Light'} Mode · ${escHtml(state.currency)} (${curSym()})${state.reduceAnimations ? ' · No Anim' : ''}</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
+        </button>
+      </div>
+
+      <div class="sec-label" style="margin:12px 2px 7px">Activity & Data</div>
+      <div class="card">
+        <button type="button" class="settings-menu-row" onclick="openSettingsSubView('history')">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <div class="settings-ico">${ICONS.clock}</div>
+            <div style="min-width:0">
+              <div style="font-size:13.5px;font-weight:700">Change History</div>
+              <div style="font-size:11px;color:var(--text-muted)">${(state.changeHistory || []).length} recorded actions · Edit or undo</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
+        </button>
+        <button type="button" class="settings-menu-row" onclick="openSettingsSubView('backup')">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <div class="settings-ico">${ICONS.download}</div>
+            <div style="min-width:0">
+              <div style="font-size:13.5px;font-weight:700">Data & Backup</div>
+              <div style="font-size:11px;color:var(--text-muted)">Export, import JSON, demo mode & reset</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
+        </button>
+      </div>
+
+      <div class="sec-label" style="margin:12px 2px 7px">About & Updates</div>
+      <div class="card">
+        <button type="button" class="settings-menu-row" onclick="openSettingsSubView('updates')">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <div class="settings-ico">${ICONS.refresh}</div>
+            <div style="min-width:0">
+              <div style="font-size:13.5px;font-weight:700">App Updates</div>
+              <div style="font-size:11px;color:${hasUpdate ? 'var(--accent-text)' : 'var(--text-muted)'}">${hasUpdate ? `Update ${escHtml(updateState.latest.tag)} available!` : `BuddG v${APP_VERSION} · Build ${APP_VERSION_CODE}`}</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
+        </button>
       </div>
     `;
   }
@@ -4491,7 +4940,7 @@
           hasUpdate, htmlUrl: rel.html_url || '',
           apkUrl: apkAsset ? (token ? apkAsset.url : apkAsset.browser_download_url) : '',
           apkBrowserUrl: apkAsset ? apkAsset.browser_download_url : rel.html_url,
-          apkName: apkAsset ? apkAsset.name : `Budd-${rel.tag_name}.apk`,
+          apkName: apkAsset ? apkAsset.name : `BuddG-${rel.tag_name}.apk`,
           sizeLabel: apkAsset && apkAsset.size ? `${(apkAsset.size / 1048576).toFixed(1)} MB` : '',
           useToken: !!token
         }
@@ -4503,7 +4952,7 @@
   };
 
   window.openApkDownloadedSheet = () => {
-    const info = lastDownloadedApk || { fileName: 'budd-update.apk', savedPath: 'Downloads/Budd/' };
+    const info = lastDownloadedApk || { fileName: 'buddg-update.apk', savedPath: 'Downloads/BuddG/' };
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head"><div class="sheet-title">Update APK Saved</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
@@ -4521,14 +4970,14 @@
     const updater = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.BuddUpdater;
     if (updater && typeof updater.openDownloadFolder === 'function') {
       try {
-        await updater.openDownloadFolder({ path: lastDownloadedApk?.savedPath || 'Downloads/Budd' });
+        await updater.openDownloadFolder({ path: lastDownloadedApk?.savedPath || 'Downloads/BuddG' });
         return;
       } catch (e) {
         showToast(e?.message || 'Open Files → Downloads → Budd');
         return;
       }
     }
-    showToast(`Saved at: ${lastDownloadedApk?.savedPath || 'Downloads/Budd/'}`);
+    showToast(`Saved at: ${lastDownloadedApk?.savedPath || 'Downloads/BuddG/'}`);
   };
   window.installLatestUpdate = async () => {
     const lu = updateState.latest;
@@ -4557,11 +5006,11 @@
         });
         updateState.downloading = false;
         if (res && res.needsPermission) {
-          showToast('Enable "Install unknown apps" for Budd, then tap Install again');
+          showToast('Enable "Install unknown apps" for BuddG, then tap Install again');
         } else {
           lastDownloadedApk = {
             fileName: lu.apkName,
-            savedPath: (res && res.savedPath) || `Downloads/Budd/${lu.apkName}`,
+            savedPath: (res && res.savedPath) || `Downloads/BuddG/${lu.apkName}`,
             cachePath: (res && res.cachePath) || `cache/updates/${lu.apkName}`
           };
           showToast('Installer launched — APK saved');
@@ -4610,16 +5059,256 @@
   let settingsSubCloseTimer = null;
   window.closeSettingsSubView = () => {
     const sub = document.getElementById('settings-sub');
+    activeSettingsSubView = null;
     if (!sub || !sub.classList.contains('open')) return;
     if (state?.reduceAnimations) { sub.classList.remove('open', 'closing'); return; }
     sub.classList.add('closing');
     clearTimeout(settingsSubCloseTimer);
     settingsSubCloseTimer = setTimeout(() => { sub.classList.remove('open', 'closing'); }, 160);
   };
-  window.openSettingsSubView = (view) => {
+
+  function renderSettingsSubViewContent(view) {
     const sub = document.getElementById('settings-sub');
     if (!sub) return;
-    if (view === 'history') {
+
+    if (view === 'cycle') {
+      const cycleOpts = [
+        { value: 'weekly', label: 'Weekly (7 days)' },
+        { value: 'biweekly', label: 'Bi-Weekly (14 days)' },
+        { value: 'semimonthly', label: 'Semi-Monthly (15 days)' },
+        { value: 'monthly', label: 'Monthly' }
+      ];
+      const weekOpts = [
+        { value: 'mon-sun', label: 'Monday – Sunday (Default)' },
+        { value: 'payday', label: 'From Payday Cycle Start' }
+      ];
+      const curWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
+      const isMidCycle = curWin.start < state.todayDate;
+      sub.innerHTML = `
+        <div class="txf-top">
+          <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
+          <div class="txf-title">Payday & Cycle</div>
+          <div style="width:32px"></div>
+        </div>
+        <div class="settings-sub-body">
+          <div class="card">
+            <div class="field">
+              <label>Cycle Length</label>
+              ${renderInlineSelect('set-cycle-type', cycleOpts, state.cycleType, (v) => updateSetting('cycleType', v))}
+            </div>
+            <div class="field">
+              <label>Cycle Start / Payday Anchor Date</label>
+              <input class="input" type="date" value="${state.cycleStartDate}" onchange="onCycleStartChange(this.value)" />
+            </div>
+            <div class="field" style="margin-bottom:8px">
+              <label>Weekly View Alignment</label>
+              ${renderInlineSelect('set-week-mode', weekOpts, state.weekMode || 'mon-sun', (v) => updateSetting('weekMode', v))}
+            </div>
+            ${isMidCycle ? `
+              <div class="list-row" style="border-top:1px solid var(--border);padding-top:10px;margin-top:4px">
+                <div>
+                  <div style="font-size:12.5px;font-weight:700">Include Past Cycle Days</div>
+                  <div style="font-size:11px;color:var(--text-muted)">${state.includePastCycleDays ? 'Budget splits from cycle day 1' : 'Starts from ' + fmtDateShort(state.budgetStartDate)}</div>
+                </div>
+                <button class="switch ${state.includePastCycleDays ? 'on' : ''}" onclick="toggleIncludePastDays()"></button>
+              </div>
+            ` : ''}
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid var(--border)">
+              <span style="font-size:11.5px;color:var(--text-muted)">Daily reset: <strong style="color:var(--text-secondary)">12:00 AM PHT</strong></span>
+              <span style="font-size:11.5px;font-weight:700;color:var(--text-primary)">${fmtDateFull(state.todayDate)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (view === 'categories') {
+      const allCats = getSortedCategories();
+      sub.innerHTML = `
+        <div class="txf-top">
+          <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
+          <div class="txf-title">Budget Categories</div>
+          <button type="button" class="icon-btn" onclick="openCategoryEditorModal()" title="Add Category">${ICONS.plusSm}</button>
+        </div>
+        <div class="settings-sub-body">
+          <div class="card">
+            ${allCats.map(c => {
+              const tags = [c.mode === 'daily' ? 'Daily' : c.mode === 'weekly' ? 'Weekly' : c.mode === 'monthly' ? 'Monthly' : 'Cycle'];
+              if (c.mode !== 'daily' && c.showInDaily) tags.push('→ Daily');
+              if ((c.mode === 'cycle' || c.mode === 'monthly') && c.showInWeekly) tags.push('→ Weekly');
+              return `
+                <div class="list-row" style="cursor:pointer" onclick="openCategoryEditorModal('${c.id}')">
+                  <div style="display:flex;align-items:center;gap:9px">
+                    <div class="cat-icon-box" style="color:${c.color}">${ICONS[c.icon] || ICONS.dots}</div>
+                    <div>
+                      <div style="font-size:13px;font-weight:700">${escHtml(c.name)}</div>
+                      <div style="font-size:11px;color:var(--text-muted)">${tags.join(' ')} · ${fmt(c.cycleBudget)} / ${c.mode === 'monthly' ? 'month' : 'cycle'}</div>
+                    </div>
+                  </div>
+                  <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <button class="btn btn-primary btn-full" onclick="openCategoryEditorModal()">${ICONS.plusSm} Add Category</button>
+        </div>
+      `;
+    } else if (view === 'presets') {
+      sub.innerHTML = `
+        <div class="txf-top">
+          <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
+          <div class="txf-title">Quick Presets</div>
+          <button type="button" class="icon-btn" onclick="openPresetEditorModal()" title="Add Preset">${ICONS.plusSm}</button>
+        </div>
+        <div class="settings-sub-body">
+          <div class="card">
+            ${state.presets.length === 0 ? `<div style="font-size:12px;color:var(--text-muted);padding:6px 0">No presets yet. Tap + to create one-tap transactions.</div>` : state.presets.map(pr => {
+              const cat = state.categories.find(c => c.id === pr.categoryId);
+              return `
+                <div class="list-row">
+                  <div style="cursor:pointer;flex:1" onclick="openPresetEditorModal('${pr.id}')">
+                    <div style="font-size:13px;font-weight:700">${escHtml(pr.label)}</div>
+                    <div style="font-size:11px;color:var(--text-muted)">${fmt(pr.amount)} · ${cat ? escHtml(cat.name) : ''}</div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" onclick="deletePreset('${pr.id}')">${ICONS.trash}</button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <button class="btn btn-primary btn-full" onclick="openPresetEditorModal()">${ICONS.plusSm} New Preset</button>
+        </div>
+      `;
+    } else if (view === 'preferences') {
+      const currOpts = [
+        { value: 'PHP', label: 'PHP (₱)' },
+        { value: 'USD', label: 'USD ($)' },
+        { value: 'EUR', label: 'EUR (€)' },
+        { value: 'JPY', label: 'JPY (¥)' }
+      ];
+      sub.innerHTML = `
+        <div class="txf-top">
+          <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
+          <div class="txf-title">Appearance & Currency</div>
+          <div style="width:32px"></div>
+        </div>
+        <div class="settings-sub-body">
+          <div class="card">
+            <div class="list-row" style="padding-top:0">
+              <div>
+                <div style="font-size:13px;font-weight:700">Dark Mode</div>
+                <div style="font-size:11px;color:var(--text-muted)">Neutral charcoal dark interface</div>
+              </div>
+              <button class="switch ${state.theme === 'dark' ? 'on' : ''}" onclick="toggleTheme()" aria-label="Toggle Dark Mode"></button>
+            </div>
+            <div class="list-row">
+              <div>
+                <div style="font-size:13px;font-weight:700">Remove Animations</div>
+                <div style="font-size:11px;color:var(--text-muted)">Disable slides, pop-expands, and transitions</div>
+              </div>
+              <button class="switch ${state.reduceAnimations ? 'on' : ''}" onclick="toggleReduceAnimations()" aria-label="Toggle Animations"></button>
+            </div>
+            <div class="field" style="margin:10px 0 0 0">
+              <label>Currency</label>
+              ${renderInlineSelect('set-currency', currOpts, state.currency, (v) => updateSetting('currency', v))}
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (view === 'updates') {
+      const savedRepo = StorageAdapter.get(UPDATE_REPO_KEY) || DEFAULT_UPDATE_REPO;
+      const savedTok = StorageAdapter.get(UPDATE_TOKEN_KEY) || '';
+      let updateBoxHtml = '';
+      if (updateState.checking) {
+        updateBoxHtml = `<div style="font-size:12px;color:var(--text-secondary);padding:6px 0">Scanning GitHub Releases for updates...</div>`;
+      } else if (updateState.error) {
+        updateBoxHtml = `<div style="font-size:11.5px;color:var(--danger);padding:6px 0;line-height:1.4">${escHtml(updateState.error)}</div>`;
+      } else if (updateState.latest) {
+        const lu = updateState.latest;
+        if (lu.hasUpdate) {
+          updateBoxHtml = `
+            <div class="card" style="background:var(--accent-dim);border-color:rgba(16,185,129,0.4);margin:8px 0 0 0">
+              <div style="font-size:13px;font-weight:800;color:var(--accent-text)">Update Available: ${escHtml(lu.tag)}</div>
+              <div style="font-size:11px;color:var(--text-secondary);margin-top:2px">${escHtml(lu.name || '')}${lu.sizeLabel ? ' · ' + escHtml(lu.sizeLabel) : ''}</div>
+              ${lu.notes ? `<div style="font-size:11px;color:var(--text-secondary);margin-top:6px;line-height:1.4">${escHtml(lu.notes.slice(0, 260))}</div>` : ''}
+              ${updateState.downloading
+                ? `<div style="margin-top:10px">
+                    <div style="font-size:11px;color:var(--text-primary);margin-bottom:4px;font-weight:600">Downloading APK... ${updateState.progress}%</div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${updateState.progress}%;background:var(--accent)"></div></div>
+                  </div>`
+                : `<button class="btn btn-primary btn-full btn-sm" style="margin-top:10px" onclick="installLatestUpdate()">${ICONS.download} Download & Install Update</button>`}
+            </div>
+          `;
+        } else {
+          updateBoxHtml = `<div style="font-size:11.5px;color:var(--accent-text);padding:6px 0;font-weight:600">You are on the latest version (v${APP_VERSION}).</div>`;
+        }
+      }
+      sub.innerHTML = `
+        <div class="txf-top">
+          <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
+          <div class="txf-title">App Updates</div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="checkForAppUpdates()">${ICONS.refresh} Scan</button>
+        </div>
+        <div class="settings-sub-body">
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+              <div>
+                <div style="font-size:14px;font-weight:800">BuddG v${APP_VERSION}</div>
+                <div style="font-size:11px;color:var(--text-muted)">Build ${APP_VERSION_CODE} · Your Budget Buddie</div>
+              </div>
+            </div>
+            ${updateBoxHtml}
+            ${lastDownloadedApk ? `
+              <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border)">
+                <div style="min-width:0;flex:1">
+                  <div style="font-size:11px;font-weight:700;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(lastDownloadedApk.fileName)}</div>
+                  <div style="font-size:10px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(lastDownloadedApk.savedPath)}</div>
+                </div>
+                <button class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="openDownloadedApkFolder()">Open Folder</button>
+              </div>
+            ` : ''}
+          </div>
+          <div class="sec-label" style="margin:12px 2px 7px">Release Source</div>
+          <div class="card">
+            <div class="field" style="margin:0 0 8px 0">
+              <label>GitHub Repo (owner/repo)</label>
+              <input class="input" style="padding:8px 10px;font-size:12px" value="${escHtml(savedRepo)}" onchange="saveUpdateRepo(this.value)" placeholder="nymfhleet/creditvan" />
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label>GitHub Token (only needed if repo is Private)</label>
+              <input class="input" type="password" style="padding:8px 10px;font-size:12px" value="${escHtml(savedTok)}" onchange="saveUpdateToken(this.value)" placeholder="github_pat_..." />
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (view === 'backup') {
+      sub.innerHTML = `
+        <div class="txf-top">
+          <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
+          <div class="txf-title">Data & Backup</div>
+          <div style="width:32px"></div>
+        </div>
+        <div class="settings-sub-body">
+          <div class="sec-label" style="margin:2px 2px 7px">Backup & Restore</div>
+          <div class="card">
+            <div class="btn-row" style="margin-bottom:8px">
+              <button class="btn btn-primary btn-full btn-sm" onclick="exportBackupJSON()">${ICONS.download} Export JSON</button>
+              <button class="btn btn-secondary btn-full btn-sm" onclick="document.getElementById('import-json-input').click()">${ICONS.upload} Import JSON</button>
+              <input type="file" id="import-json-input" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importBackupJSON(event)" />
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;line-height:1.4">
+              On Android, exports save directly to <strong>Documents/BuddG/</strong> (plus Share / Copy options).
+            </div>
+            <button class="btn btn-secondary btn-full btn-sm" onclick="openPasteImportModal()">Paste JSON Backup</button>
+          </div>
+          <div class="sec-label" style="margin:12px 2px 7px">Workspace & Onboarding</div>
+          <div class="card">
+            <div class="btn-row" style="margin-bottom:8px">
+              <button class="btn btn-secondary btn-full btn-sm" onclick="closeSettingsSubView();switchWorkspace('${activeWorkspace === 'demo' ? 'personal' : 'demo'}')">${activeWorkspace === 'demo' ? 'Back to My App' : 'Preview Demo'}</button>
+              <button class="btn btn-secondary btn-full btn-sm" onclick="closeSettingsSubView();openSetupWizard(true)">Re-run Setup</button>
+            </div>
+            <button class="btn btn-danger btn-full btn-sm" onclick="closeSettingsSubView();resetCurrentWorkspace()">Reset Current Workspace</button>
+          </div>
+        </div>
+      `;
+    } else if (view === 'history') {
       const hist = state.changeHistory || [];
       const grouped = new Map();
       for (const h of hist) {
@@ -4654,10 +5343,18 @@
           ${blocks || '<div class="empty-box">No recorded changes yet.</div>'}
         </div>
       `;
-      clearTimeout(settingsSubCloseTimer);
-      sub.classList.remove('closing');
-      sub.classList.add('open');
     }
+    attachCalcButtons(sub);
+  }
+
+  window.openSettingsSubView = (view) => {
+    const sub = document.getElementById('settings-sub');
+    if (!sub) return;
+    activeSettingsSubView = view;
+    renderSettingsSubViewContent(view);
+    clearTimeout(settingsSubCloseTimer);
+    sub.classList.remove('closing');
+    sub.classList.add('open');
   };
   window.editHistoryEntry = (id) => {
     const h = (state.changeHistory || []).find(x => x.id === id); if (!h) return;
@@ -4736,7 +5433,8 @@
     }
     if (unallocMenuOpen && !e.target.closest('.hero-filter-anchor')) {
       unallocMenuOpen = false;
-      renderTabInto('wallets', document.getElementById('pane-wallets'));
+      unallocJustOpened = false;
+      refreshWalletHeroInPlace();
     }
   });
 
@@ -6318,7 +7016,7 @@
   };
   window.deletePreset = (id) => { state.presets = state.presets.filter(p => p.id !== id); saveState(['settings']); renderActiveTab(); };
 
-  /* ================= BACKUP / RESTORE (Documents/Budd/ + Share + Copy + Paste) ================= */
+  /* ================= BACKUP / RESTORE (Documents/BuddG/ + Share + Copy + Paste) ================= */
   let lastExportedBackup = { json: '', fileName: '', locationLabel: '' };
   function applyRestoredJsonString(rawJsonStr) {
     const parsed = migrateState(JSON.parse(rawJsonStr));
@@ -6332,8 +7030,8 @@
     const jsonStr = JSON.stringify(state, null, 2);
     const now = new Date();
     const ts = `${pad2(now.getHours())}${pad2(now.getMinutes())}${pad2(now.getSeconds())}`;
-    const baseName = `budd-backup-${state.todayDate}.json`;
-    const altName = `budd-backup-${state.todayDate}-${ts}.json`;
+    const baseName = `buddg-backup-${state.todayDate}.json`;
+    const altName = `buddg-backup-${state.todayDate}-${ts}.json`;
     const fsPlugin = window.Capacitor?.Plugins?.Filesystem;
 
     if (fsPlugin?.writeFile) {
@@ -6344,8 +7042,8 @@
         }
       } catch (_) {}
       let savedName = baseName, locationLabel = '', ok = false;
-      for (const candidate of [{ dir: 'DOCUMENTS', path: `Budd/${baseName}`, label: `Documents/Budd/${baseName}`, name: baseName },
-                               { dir: 'DOCUMENTS', path: `Budd/${altName}`, label: `Documents/Budd/${altName}`, name: altName },
+      for (const candidate of [{ dir: 'DOCUMENTS', path: `BuddG/${baseName}`, label: `Documents/BuddG/${baseName}`, name: baseName },
+                               { dir: 'DOCUMENTS', path: `BuddG/${altName}`, label: `Documents/BuddG/${altName}`, name: altName },
                                { dir: 'DATA', path: altName, label: 'App storage (use Save / Share below)', name: altName }]) {
         try {
           await fsPlugin.writeFile({ path: candidate.path, data: jsonStr, directory: candidate.dir, encoding: 'utf8', recursive: true });
@@ -6375,7 +7073,7 @@
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head"><div class="sheet-title">${fileSaved ? 'Backup Saved to Phone' : 'Backup JSON Ready'}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-      <div class="desc-box" style="word-break:break-word">${fileSaved ? `<strong>Saved at:</strong><br/>${escHtml(lastExportedBackup.locationLabel)}<br/><br/>Open your phone's <strong>Files</strong> app → <strong>Documents</strong> → <strong>Budd</strong>.` : `Use <strong>Save / Share</strong> or <strong>Copy JSON</strong> below.`}</div>
+      <div class="desc-box" style="word-break:break-word">${fileSaved ? `<strong>Saved at:</strong><br/>${escHtml(lastExportedBackup.locationLabel)}<br/><br/>Open your phone's <strong>Files</strong> app → <strong>Documents</strong> → <strong>BuddG</strong>.` : `Use <strong>Save / Share</strong> or <strong>Copy JSON</strong> below.`}</div>
       <div class="btn-row" style="margin-bottom:8px">${hasShare ? `<button class="btn btn-primary btn-full" onclick="shareLastBackup()">${ICONS.upload} Save / Share</button>` : ''}<button class="btn ${hasShare ? 'btn-secondary' : 'btn-primary'} btn-full" onclick="copyLastBackup()">Copy JSON</button></div>
       <button class="btn btn-secondary btn-sm btn-full" onclick="toggleBackupPreview()">View JSON Text</button>
       <textarea id="backup-json-preview" readonly style="display:none;width:100%;height:140px;margin-top:8px;padding:10px;border-radius:10px;background:var(--bg-input);border:1px solid var(--border);color:var(--text-primary);font-size:11px;font-family:monospace;resize:none">${escHtml(lastExportedBackup.json)}</textarea>
@@ -6389,11 +7087,11 @@
     const fsPlugin = window.Capacitor?.Plugins?.Filesystem, sharePlugin = window.Capacitor?.Plugins?.Share;
     try {
       if (sharePlugin && fsPlugin) {
-        const res = await fsPlugin.writeFile({ path: lastExportedBackup.fileName || `budd-backup-${state.todayDate}.json`, data: lastExportedBackup.json, directory: 'CACHE', encoding: 'utf8', recursive: true });
-        await sharePlugin.share({ title: 'Budd Backup', text: `Budd backup (${state.todayDate})`, url: res.uri, dialogTitle: 'Save or share backup JSON' });
+        const res = await fsPlugin.writeFile({ path: lastExportedBackup.fileName || `buddg-backup-${state.todayDate}.json`, data: lastExportedBackup.json, directory: 'CACHE', encoding: 'utf8', recursive: true });
+        await sharePlugin.share({ title: 'BuddG Backup', text: `BuddG backup (${state.todayDate})`, url: res.uri, dialogTitle: 'Save or share backup JSON' });
         return;
       }
-      if (navigator.share) await navigator.share({ title: 'Budd Backup', text: lastExportedBackup.json });
+      if (navigator.share) await navigator.share({ title: 'BuddG Backup', text: lastExportedBackup.json });
     } catch (e) { if (!String(e?.message || e).toLowerCase().includes('cancel')) showToast('Share unavailable — try Copy JSON'); }
   };
   window.copyLastBackup = async () => {
@@ -6472,9 +7170,9 @@
     let body = '';
     if (setupStep === 0) {
       body = `
-        <div class="setup-brand-tag">Budd · Your budget buddy</div>
-        <div class="setup-h1">Meet Budd</div>
-        <div class="setup-p">Your calm, fast budget buddy that resets automatically at 12:00 AM Philippine Time. Set up your cycle, wallets, and budgets in under a minute.</div>
+        <div class="setup-brand-tag">BuddG · Your Budget Buddie</div>
+        <div class="setup-h1">Meet BuddG</div>
+        <div class="setup-p">Your calm, fast Budget Buddie that resets automatically at 12:00 AM Philippine Time. Set up your cycle, wallets, and budgets in under a minute.</div>
         <div class="card" style="margin-bottom:10px">
           <div style="font-size:12.5px;font-weight:700;margin-bottom:4px">Already have a backup?</div>
           <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px">Import your JSON backup now to skip setup steps.</div>
@@ -6540,7 +7238,7 @@
       const totalW = setupDraft.wallets.reduce((s, w) => s + w.balance, 0);
       const totalB = setupDraft.categories.reduce((s, c) => s + c.cycleBudget, 0);
       body = `
-        <div class="setup-brand-tag">Budd · Your budget buddy</div>
+        <div class="setup-brand-tag">BuddG · Your Budget Buddie</div>
         <div class="setup-h1">Ready to Track</div>
         <div class="setup-p">Everything can be changed anytime in Settings. Existing data stays safe across updates.</div>
         <div class="card">
@@ -6552,7 +7250,7 @@
       `;
     }
 
-    ov.innerHTML = `<div class="setup-steps-bar">${pips}</div><div class="setup-body">${body}</div><div class="setup-foot">${setupStep > 0 ? `<button class="btn btn-secondary" onclick="setupPrev()">Back</button>` : ''}<button class="btn btn-primary btn-full" onclick="setupNext()">${setupStep === 4 ? 'Start with Budd' : 'Continue'}</button></div>`;
+    ov.innerHTML = `<div class="setup-steps-bar">${pips}</div><div class="setup-body">${body}</div><div class="setup-foot">${setupStep > 0 ? `<button class="btn btn-secondary" onclick="setupPrev()">Back</button>` : ''}<button class="btn btn-primary btn-full" onclick="setupNext()">${setupStep === 4 ? 'Start with BuddG' : 'Continue'}</button></div>`;
   }
 
   window.setupTogglePresetCat = (key) => {
@@ -6648,6 +7346,8 @@
         }
         lastDx = effDx;
         track.style.transform = `translate3d(calc(${-baseIdx * 100}% + ${effDx}px), 0, 0)`;
+        const wNow = main.clientWidth || 360;
+        updateNavIndicatorPosition(true, -effDx / wNow);
       }
     }, { passive: true });
 
@@ -6810,6 +7510,7 @@
         if (document.getElementById('sheet-overlay')?.classList.contains('open')) { closeSheet(); return; }
         if (document.getElementById('tx-fullscreen')?.classList.contains('open')) { closeFullscreenTx(); return; }
         if (document.getElementById('settings-sub')?.classList.contains('open')) { closeSettingsSubView(); return; }
+        if (gridSelectMode) { exitGridSelectMode(true); return; }
         if (canGoBack) window.history.back(); else capApp.exitApp();
       });
     }
