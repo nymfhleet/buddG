@@ -1,7 +1,7 @@
 {
   "name": "pesopulse-android",
-  "version": "2.1.0",
-  "versionCode": 5,
+  "version": "2.2.0",
+  "versionCode": 6,
   "description": "Budd \u2014 Your budget buddy (Android APK builder)",
   "private": true,
   "scripts": {

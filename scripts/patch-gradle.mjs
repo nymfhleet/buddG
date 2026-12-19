@@ -109,12 +109,19 @@ const javaPkgDir = path.resolve('android/app/src/main/java/com/pesopulse/app');
 if (fs.existsSync(javaPkgDir)) {
   const updaterJava = `package com.pesopulse.app;
 
+import android.app.DownloadManager;
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Environment;
+import android.provider.MediaStore;
 import android.provider.Settings;
 import androidx.core.content.FileProvider;
+import java.io.FileInputStream;
+import java.io.OutputStream;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -259,6 +266,43 @@ public class BuddUpdaterPlugin extends Plugin {
                 doneProg.put("percent", 100);
                 notifyListeners("progress", doneProg);
 
+                // Also copy APK into public Downloads/Budd/ so the user can open & install it manually if needed
+                String savedPath = "cache/updates/" + finalFileName;
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        ContentValues cv = new ContentValues();
+                        cv.put(MediaStore.Downloads.DISPLAY_NAME, finalFileName);
+                        cv.put(MediaStore.Downloads.MIME_TYPE, "application/vnd.android.package-archive");
+                        cv.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Budd");
+                        ContentResolver resolver = ctx.getContentResolver();
+                        Uri dlUri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                        if (dlUri != null) {
+                            try (InputStream fis = new FileInputStream(apkFile);
+                                 OutputStream os = resolver.openOutputStream(dlUri)) {
+                                if (os != null) {
+                                    byte[] cpBuf = new byte[16384];
+                                    int nRead;
+                                    while ((nRead = fis.read(cpBuf)) != -1) os.write(cpBuf, 0, nRead);
+                                    os.flush();
+                                    savedPath = "Downloads/Budd/" + finalFileName;
+                                }
+                            }
+                        }
+                    } else {
+                        File dlDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Budd");
+                        if (!dlDir.exists()) dlDir.mkdirs();
+                        File pubApk = new File(dlDir, finalFileName);
+                        try (InputStream fis = new FileInputStream(apkFile);
+                             FileOutputStream fos = new FileOutputStream(pubApk)) {
+                            byte[] cpBuf = new byte[16384];
+                            int nRead;
+                            while ((nRead = fis.read(cpBuf)) != -1) fos.write(cpBuf, 0, nRead);
+                            fos.flush();
+                            savedPath = "Downloads/Budd/" + finalFileName;
+                        }
+                    }
+                } catch (Exception ignored) {}
+
                 Uri apkUri = FileProvider.getUriForFile(
                     ctx,
                     ctx.getPackageName() + ".fileprovider",
@@ -273,6 +317,8 @@ public class BuddUpdaterPlugin extends Plugin {
                 JSObject res = new JSObject();
                 res.put("launched", true);
                 res.put("bytes", apkFile.length());
+                res.put("savedPath", savedPath);
+                res.put("cachePath", apkFile.getAbsolutePath());
                 call.resolve(res);
             } catch (Exception e) {
                 call.reject(e.getMessage() != null ? e.getMessage() : "APK download failed.");
@@ -282,6 +328,33 @@ public class BuddUpdaterPlugin extends Plugin {
                 if (conn != null) conn.disconnect();
             }
         }).start();
+    }
+
+    @PluginMethod
+    public void openDownloadFolder(PluginCall call) {
+        final Context ctx = getContext();
+        try {
+            Intent intent = new Intent(DownloadManager.ACTION_VIEW_DOWNLOADS);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(intent);
+            JSObject res = new JSObject();
+            res.put("opened", true);
+            call.resolve(res);
+            return;
+        } catch (Exception ignored) {}
+
+        try {
+            Uri uri = Uri.parse("content://com.android.externalstorage.documents/document/primary%3ADownload%2FBudd");
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setDataAndType(uri, "vnd.android.document/directory");
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(intent);
+            JSObject res = new JSObject();
+            res.put("opened", true);
+            call.resolve(res);
+        } catch (Exception e) {
+            call.reject("Could not open Downloads folder automatically. Open Files -> Downloads -> Budd.");
+        }
     }
 }
 `;
