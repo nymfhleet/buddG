@@ -457,7 +457,7 @@
     cursor: pointer;
   }
   .integrated-card:active { border-color: var(--border-strong); }
-  .int-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 8px; position: relative; }
+  .int-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 8px; position: relative; z-index: 10; }
   .int-date { font-size: 11.5px; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .int-swap-btn {
     width: 26px;
@@ -839,6 +839,7 @@
   }
   .hero-wallet-card {
     position: relative;
+    z-index: 1;
     background: var(--hero-card-bg);
     border: 1px solid var(--hero-card-border);
     border-radius: 22px;
@@ -846,6 +847,7 @@
     margin-bottom: 14px;
     color: var(--hero-card-text);
   }
+  .hero-wallet-card.filter-open { z-index: 30; }
   .hero-card-bg-art {
     position: absolute;
     inset: 0;
@@ -875,8 +877,8 @@
     background: var(--hero-card-circle-fill);
   }
   .hero-wallet-card > *:not(.hero-card-bg-art) { position: relative; z-index: 1; }
-  .hero-top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-  .hero-filter-anchor { position: relative; z-index: 4; }
+  .hero-wallet-card > .hero-top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; z-index: 12; }
+  .hero-filter-anchor { position: relative; z-index: 20; }
   .hero-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--hero-card-muted); }
   .hero-amount { font-size: 30px; font-weight: 900; letter-spacing: -0.03em; color: var(--hero-card-text); margin: 4px 0 4px 0; }
   .hero-amount.neg { color: var(--danger); }
@@ -1936,12 +1938,12 @@
 
   /* Quick Access Heading + Mini Projected Amount Overview Card at Top of Sidebar */
   .sb-top-heading {
-    font-size: 11px;
+    font-size: 24px;
     font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin: 2px 2px 9px 2px;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    line-height: 1.12;
+    margin: 2px 2px 12px 2px;
   }
   .sb-proj-card {
     position: relative;
@@ -2265,8 +2267,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 7;
-  const APP_VERSION = '2.4.9';
-  const APP_VERSION_CODE = 17;
+  const APP_VERSION = '2.4.10';
+  const APP_VERSION_CODE = 18;
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
   // Keep original storage keys so existing user data upgrades with zero loss!
@@ -5658,6 +5660,7 @@
   function refreshWalletHeroInPlace() {
     const card = document.getElementById('wallet-hero-card');
     if (card) {
+      card.classList.toggle('filter-open', !!unallocMenuOpen);
       card.innerHTML = buildProjectedHeroInnerHTML();
       unallocJustOpened = false;
     } else {
@@ -5689,13 +5692,8 @@
 
     container.innerHTML = `
       <div class="dashboard-title">Dashboard</div>
-      <div class="hero-wallet-card" id="wallet-hero-card">
+      <div class="hero-wallet-card ${unallocMenuOpen ? 'filter-open' : ''}" id="wallet-hero-card">
         ${buildProjectedHeroInnerHTML()}
-      </div>
-
-      <div class="btn-row">
-        <button class="btn btn-primary btn-full" onclick="openTxModal({ mode: 'income' })">${ICONS.arrowDown} Income</button>
-        <button class="btn btn-secondary btn-full" onclick="openTxModal({ mode: 'transfer' })">${ICONS.swap} Transfer</button>
       </div>
 
       <div class="budget-sec-header">
@@ -6758,6 +6756,32 @@
   };
   window.onOverlayClick = (e) => { if (e.target.id === 'sheet-overlay') closeSheet(); };
 
+  function closeFloatingPopovers() {
+    if (splitMenuOpen) {
+      splitMenuOpen = false;
+      splitJustOpened = false;
+      renderTabInto('budget', document.getElementById('pane-budget'));
+    }
+    if (unallocMenuOpen) {
+      unallocMenuOpen = false;
+      unallocJustOpened = false;
+      refreshWalletHeroInPlace();
+    }
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    if (splitMenuOpen && !e.target.closest('.int-swap-btn') && !e.target.closest('.anchor-popover')) {
+      splitMenuOpen = false;
+      splitJustOpened = false;
+      renderTabInto('budget', document.getElementById('pane-budget'));
+    }
+    if (unallocMenuOpen && !e.target.closest('.hero-filter-anchor')) {
+      unallocMenuOpen = false;
+      unallocJustOpened = false;
+      refreshWalletHeroInPlace();
+    }
+  }, true);
+
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.cselect-wrap')) {
       document.querySelectorAll('.cselect-menu').forEach(m => { m.style.display = 'none'; m.classList.remove('flip-up'); });
@@ -6773,6 +6797,21 @@
       unallocJustOpened = false;
       refreshWalletHeroInPlace();
     }
+  });
+
+  ['pane-wallets', 'pane-budget'].forEach(pid => {
+    const p = document.getElementById(pid);
+    if (p) p.addEventListener('scroll', () => {
+      if (pid === 'pane-wallets' && unallocMenuOpen) {
+        unallocMenuOpen = false;
+        unallocJustOpened = false;
+        refreshWalletHeroInPlace();
+      } else if (pid === 'pane-budget' && splitMenuOpen) {
+        splitMenuOpen = false;
+        splitJustOpened = false;
+        renderTabInto('budget', document.getElementById('pane-budget'));
+      }
+    }, { passive: true });
   });
 
   /* --- Date / Week / Cycle Picker Modal --- */
@@ -9805,6 +9844,7 @@
   }
 
   window.openSidebar = (rerender = true) => {
+    closeFloatingPopovers();
     const drawer = document.getElementById('sidebar-drawer');
     const app = document.getElementById('app');
     if (rerender && !sidebarOpen) renderSidebarContent();
