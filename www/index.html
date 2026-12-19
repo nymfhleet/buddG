@@ -1048,6 +1048,8 @@
     padding: 14px 16px calc(18px + env(safe-area-inset-bottom, 0px)) 16px;
     overflow-y: auto;
     transform: translate3d(0, 0, 0);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
     animation: sheetSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .sheet-overlay.closing .sheet {
@@ -1068,6 +1070,8 @@
     display: none;
     flex-direction: column;
     padding-top: env(safe-area-inset-top, 0px);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
   }
   .tx-fullscreen.open { display: flex; }
   .txf-top {
@@ -1460,6 +1464,8 @@
     display: none;
     flex-direction: column;
     padding-top: env(safe-area-inset-top, 0px);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
   }
   .settings-sub.open { display: flex; }
   .settings-sub-body { flex: 1; overflow-y: auto; padding: 12px 14px 28px 14px; }
@@ -1512,8 +1518,10 @@
   /* Remove Animations preference & Instant Theme-Switch Paint Lock */
   html.no-anim *, html.no-anim *::before, html.no-anim *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
   html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
@@ -1526,6 +1534,34 @@
   .sheet-overlay.open.instant-open .sheet {
     animation: none !important;
     transition: none !important;
+  }
+
+  /* Synchronized GPU-only Sidebar Slide-Out + Destination Rise-Up */
+  @keyframes sbDestRiseUp {
+    from { transform: translate3d(0, 26px, 0); opacity: 0; }
+    to { transform: translate3d(0, 0, 0); opacity: 1; }
+  }
+  @keyframes sbPaneRiseUp {
+    from { transform: translate3d(0, 20px, 0); opacity: 0.35; }
+    to { transform: translate3d(0, 0, 0); opacity: 1; }
+  }
+  @keyframes sbFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .settings-sub.open.sb-rise,
+  .tx-fullscreen.open.sb-rise {
+    animation: sbDestRiseUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+  }
+  .sheet-overlay.open.sb-rise {
+    animation: sbFadeIn 0.18s ease 0.03s both;
+  }
+  .sheet-overlay.open.sb-rise .sheet {
+    animation: sbDestRiseUp 0.23s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+  }
+  .tab-pane.pane-rise-in {
+    will-change: transform, opacity;
+    animation: sbPaneRiseUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
   }
 
   /* Consistent Donut Card + Center Nav Height */
@@ -1805,8 +1841,9 @@
     z-index: 50;
     transform: translate3d(0, 0, 0);
     will-change: transform;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    transition: transform 0.23s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  .app-stage.sb-fast-close { transition: transform 0.19s cubic-bezier(0.32, 0, 0.2, 1); }
   .app-stage.dragging { transition: none; box-shadow: -10px 0 28px rgba(0, 0, 0, 0.45); }
   .app-shell.sidebar-open .app-stage { box-shadow: -10px 0 28px rgba(0, 0, 0, 0.45); }
   .sidebar-backdrop {
@@ -1816,8 +1853,9 @@
     z-index: 60;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.24s ease;
+    transition: opacity 0.2s ease;
   }
+  .sidebar-backdrop.sb-fast-close { transition: opacity 0.17s ease; }
   .sidebar-backdrop.open { opacity: 1; pointer-events: auto; }
   .sidebar-drawer {
     position: absolute;
@@ -1834,10 +1872,11 @@
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
     transform: translate3d(-100%, 0, 0);
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.23s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
     pointer-events: none;
   }
+  .sidebar-drawer.sb-fast-close { transition: transform 0.19s cubic-bezier(0.32, 0, 0.2, 1); }
   .sidebar-drawer.open { transform: translate3d(0, 0, 0); pointer-events: auto; }
   .sidebar-drawer.dragging { transition: none; pointer-events: auto; }
   .sidebar-body {
@@ -1848,36 +1887,77 @@
     padding: 12px 14px 28px 14px;
   }
 
-  /* Facebook-style Top Profile Pill Card */
-  .sb-profile-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+  /* Mini Projected Amount Overview Card at Top of Sidebar */
+  .sb-proj-card {
+    position: relative;
+    width: 100%;
+    text-align: left;
+    background: var(--hero-card-bg);
+    border: 1px solid var(--hero-card-border);
     border-radius: 18px;
-    padding: 12px;
+    padding: 14px 14px 13px 14px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    display: block;
+    transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+  }
+  .sb-proj-card:active { transform: scale(0.985); border-color: var(--border-strong); }
+  .sb-proj-art {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .sb-proj-art::before {
+    content: "";
+    position: absolute;
+    right: -10px;
+    top: -12px;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    border: 1.5px solid var(--hero-card-circle-stroke);
+  }
+  .sb-proj-art::after {
+    content: "";
+    position: absolute;
+    right: 36px;
+    bottom: -14px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--hero-card-circle-fill);
+  }
+  .sb-proj-card > *:not(.sb-proj-art) { position: relative; z-index: 1; }
+  .sb-proj-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 16px;
+    gap: 8px;
   }
-  .sb-profile-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
-  .sb-avatar {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: var(--bg-elevated);
-    border: 1.5px solid var(--accent);
-    display: grid;
-    place-items: center;
-    font-size: 18px;
+  .sb-proj-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--hero-card-muted);
+  }
+  .sb-proj-chev { color: var(--text-muted); display: flex; }
+  .sb-proj-amt {
+    font-size: 25px;
     font-weight: 900;
-    color: var(--accent-text);
-    letter-spacing: -0.04em;
-    flex-shrink: 0;
+    letter-spacing: -0.03em;
+    color: var(--hero-card-text);
+    line-height: 1.15;
+    margin: 4px 0 5px 0;
   }
-  .sb-brand { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary); line-height: 1.15; }
-  .sb-brand span { color: var(--accent-text); }
-  .sb-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sb-proj-amt.neg { color: var(--danger); }
+  .sb-proj-sub {
+    font-size: 11px;
+    color: var(--hero-card-muted);
+    line-height: 1.35;
+    font-weight: 500;
+  }
   /* "Your shortcuts" 3-Column Quick Action Tiles (Expense · Income · Transfer) */
   .sb-sec-label {
     font-size: 13px;
@@ -2130,8 +2210,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 7;
-  const APP_VERSION = '2.4.6';
-  const APP_VERSION_CODE = 14;
+  const APP_VERSION = '2.4.8';
+  const APP_VERSION_CODE = 16;
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
   // Keep original storage keys so existing user data upgrades with zero loss!
@@ -5220,7 +5300,7 @@
   window.setPendingSubTab = (t) => { pendingSubTab = t; renderTabInto('pending', document.getElementById('pane-pending')); };
 
   /* ================= TAB 4: WALLETS (Zero-Flicker In-Place Filter & Group Updates) ================= */
-  function buildProjectedHeroInnerHTML() {
+  function computeProjectedOverview() {
     const totalLiquid = state.wallets.reduce((s, w) => s + w.balance, 0);
     const subF = Object.assign({ daily: true, weekly: true, cycle: true, monthly: true }, state.unallocSubDeduct || {});
     const budgetBd = getProjectedBudgetBreakdown();
@@ -5246,6 +5326,20 @@
     if (f.deductLoan) activeTags.push('− Loan');
     if (f.deductSavings) activeTags.push('− Savings');
     if (f.includePending) activeTags.push('+ Pending');
+
+    return {
+      totalLiquid, subF, budgetBd, budgetedRem, totalBorrowedOwed,
+      totalLoanLent, totalPendingAll, totalSavings, f, isNoneSelected,
+      unallocated, activeTags
+    };
+  }
+
+  function buildProjectedHeroInnerHTML() {
+    const {
+      totalLiquid, subF, budgetBd, budgetedRem, totalBorrowedOwed,
+      totalLoanLent, totalPendingAll, totalSavings, f, isNoneSelected,
+      unallocated, activeTags
+    } = computeProjectedOverview();
 
     const graphParts = [{ label: 'Projected', val: Math.max(0, unallocated), color: 'var(--accent)' }];
     if (f.deductBudget && budgetedRem > 0) graphParts.push({ label: 'Budgeted', val: budgetedRem, color: 'var(--orange)' });
@@ -6029,7 +6123,7 @@
     const sub = document.getElementById('settings-sub');
     activeSettingsSubView = null;
     if (!sub || !sub.classList.contains('open')) return;
-    sub.classList.remove('instant-open');
+    sub.classList.remove('instant-open', 'sb-rise');
     if (state?.reduceAnimations) { sub.classList.remove('open', 'closing'); return; }
     sub.classList.add('closing');
     clearTimeout(settingsSubCloseTimer);
@@ -6422,16 +6516,27 @@
     });
   }
 
-  window.openSettingsSubView = (view, instant = false) => {
+  window.openSettingsSubView = (view, mode = false) => {
     const sub = document.getElementById('settings-sub');
     if (!sub) return;
+    const prevView = activeSettingsSubView;
     const alreadyOpen = sub.classList.contains('open');
+    const fromSidebar = mode === 'from-sidebar';
+    const isInstant = mode === true || (alreadyOpen && prevView === view && !fromSidebar);
     activeSettingsSubView = view;
     renderSettingsSubViewContent(view);
     clearTimeout(settingsSubCloseTimer);
-    sub.classList.remove('closing');
-    sub.classList.toggle('instant-open', !!(instant || alreadyOpen));
-    sub.classList.add('open');
+    sub.classList.remove('closing', 'sb-rise', 'instant-open');
+    if (isInstant) {
+      sub.classList.add('instant-open', 'open');
+    } else {
+      if (alreadyOpen) {
+        sub.classList.remove('open');
+        void sub.offsetWidth;
+      }
+      if (fromSidebar) sub.classList.add('sb-rise');
+      sub.classList.add('open');
+    }
   };
   window.editHistoryEntry = (id) => {
     const h = (state.changeHistory || []).find(x => x.id === id); if (!h) return;
@@ -6480,18 +6585,23 @@
 
   /* ================= SHEETS & POPOVERS ================= */
   let sheetCloseTimer = null;
+  let nextSheetFromSidebar = false;
   function openSheet(html) {
     const ov = document.getElementById('sheet-overlay');
     const body = document.getElementById('sheet-body');
+    const fromSb = nextSheetFromSidebar;
+    nextSheetFromSidebar = false;
     clearTimeout(sheetCloseTimer);
-    ov.classList.remove('closing');
+    ov.classList.remove('closing', 'sb-rise', 'instant-open');
     body.innerHTML = html;
+    if (fromSb) ov.classList.add('sb-rise');
     ov.classList.add('open');
     attachCalcButtons(body);
   }
   window.closeSheet = () => {
     const ov = document.getElementById('sheet-overlay');
     if (!ov || !ov.classList.contains('open')) return;
+    ov.classList.remove('sb-rise', 'instant-open');
     if (state?.reduceAnimations) { ov.classList.remove('open', 'closing'); return; }
     ov.classList.add('closing');
     clearTimeout(sheetCloseTimer);
@@ -7272,6 +7382,7 @@
       isEdit: false,
       editId: null,
       instantOpen: !!opts.instant,
+      fromSidebar: !!opts.fromSidebar,
       lockedCat: isLockedCat,
       type: opts.mode === 'income' ? 'income' : (opts.mode === 'transfer' ? 'transfer' : 'expense'),
       amountStr: '',
@@ -7388,7 +7499,7 @@
     const el = document.getElementById('tx-fullscreen');
     txForm = null;
     if (!el || !el.classList.contains('open')) return;
-    el.classList.remove('instant-open');
+    el.classList.remove('instant-open', 'sb-rise');
     if (state?.reduceAnimations) { el.classList.remove('open', 'closing'); return; }
     el.classList.add('closing');
     clearTimeout(txfCloseTimer);
@@ -7563,8 +7674,13 @@
       </div>
     `;
     clearTimeout(txfCloseTimer);
+    const wasOpen = el.classList.contains('open');
     el.classList.remove('closing');
-    el.classList.toggle('instant-open', !!(txForm && txForm.instantOpen));
+    if (!wasOpen) {
+      el.classList.toggle('instant-open', !!(txForm && txForm.instantOpen));
+      el.classList.toggle('sb-rise', !!(txForm && txForm.fromSidebar));
+      if (txForm) { txForm.fromSidebar = false; txForm.instantOpen = false; }
+    }
     el.classList.add('open');
     attachCalcButtons(el);
   }
@@ -9037,54 +9153,82 @@
     if (grp) grp.classList.toggle('expanded', !!sidebarExpanded[key]);
   };
 
+  let paneRiseTimers = {};
+  function animatePaneRiseIn(tab) {
+    if (state?.reduceAnimations) return;
+    const pane = document.getElementById('pane-' + tab);
+    if (!pane) return;
+    clearTimeout(paneRiseTimers[tab]);
+    pane.classList.remove('pane-rise-in');
+    void pane.offsetWidth;
+    pane.classList.add('pane-rise-in');
+    const clean = () => {
+      pane.classList.remove('pane-rise-in');
+      pane.removeEventListener('animationend', clean);
+    };
+    pane.addEventListener('animationend', clean);
+    paneRiseTimers[tab] = setTimeout(clean, 320);
+  }
+
   window.sidebarJump = (action, arg = '') => {
-    // Jump directly to destination with zero sidebar slide-close lag
-    closeSidebar(true);
+    // Prepare destination DOM before paint so sidebar slide-out & destination slide-up run 100% on GPU with zero stutter
     if (action === 'tx-modal') {
-      openTxModal({ mode: arg === 'expense' ? 'global' : arg, instant: true });
+      openTxModal({ mode: arg === 'expense' ? 'global' : arg, fromSidebar: true });
     } else if (action === 'budget-mode') {
       budgetViewMode = arg;
       shouldScrollDateStrip = true;
       dirtyTabs.add('budget');
       setTab('budget', true);
+      animatePaneRiseIn('budget');
     } else if (action === 'flex') {
       setTab('budget', true);
+      nextSheetFromSidebar = true;
       openFlexBufferModal();
     } else if (action === 'unmanaged') {
       setTab('budget', true);
+      nextSheetFromSidebar = true;
       openUnmanagedModal();
     } else if (action === 'grid-mode') {
       gridViewMode = arg;
       dirtyTabs.add('grid');
       setTab('grid', true);
+      animatePaneRiseIn('grid');
     } else if (action === 'pending-sub') {
       pendingSubTab = arg;
       dirtyTabs.add('pending');
       setTab('pending', true);
+      animatePaneRiseIn('pending');
     } else if (action === 'borrow-modal') {
       pendingSubTab = 'borrowed';
       dirtyTabs.add('pending');
       setTab('pending', true);
+      nextSheetFromSidebar = true;
       openBorrowModal();
     } else if (action === 'pend-modal') {
       pendingSubTab = 'pending';
       dirtyTabs.add('pending');
       setTab('pending', true);
+      nextSheetFromSidebar = true;
       openAddPendingModal(arg);
     } else if (action === 'wallets') {
       setTab('wallets', true);
+      animatePaneRiseIn('wallets');
     } else if (action === 'wallet-detail') {
       setTab('wallets', true);
+      nextSheetFromSidebar = true;
       openWalletDetailSheet(arg);
     } else if (action === 'savings') {
       setTab('wallets', true);
+      nextSheetFromSidebar = true;
       openSavingsManagerSheet();
     } else if (action === 'add-wallet') {
       setTab('wallets', true);
+      nextSheetFromSidebar = true;
       openWalletEditorModal();
     } else if (action === 'settings-sub') {
-      openSettingsSubView(arg, true);
+      openSettingsSubView(arg, 'from-sidebar');
     }
+    closeSidebar(false, true);
   };
 
   function renderSidebarContent() {
@@ -9125,21 +9269,22 @@
       </div>
     `;
 
+    const proj = computeProjectedOverview();
     const walletsSpreadHtml = state.wallets.length > 0
       ? state.wallets.map(w => row(getWalletTypeIcon(w.type), w.name, 'wallet-detail', w.id, fmt(w.balance, true))).join('')
       : `<div style="font-size:12px;color:var(--text-muted);padding:6px 8px">No wallets yet</div>`;
 
     drawer.innerHTML = `
       <div class="sidebar-body">
-        <div class="sb-profile-card">
-          <div class="sb-profile-left">
-            <div class="sb-avatar">B</div>
-            <div style="min-width:0">
-              <div class="sb-brand">Budd<span>G</span></div>
-              <div class="sb-sub">Your Budget Buddie · v${APP_VERSION}</div>
-            </div>
+        <button type="button" class="sb-proj-card" onclick="sidebarJump('wallets')" aria-label="Open Projected Amount dashboard">
+          <div class="sb-proj-art" aria-hidden="true"></div>
+          <div class="sb-proj-top">
+            <span class="sb-proj-lbl">Projected Amount</span>
+            <span class="sb-proj-chev">${ICONS.chevRight}</span>
           </div>
-        </div>
+          <div class="sb-proj-amt ${proj.unallocated < 0 ? 'neg' : ''}">${fmt(proj.unallocated)}</div>
+          <div class="sb-proj-sub">Wallets (${fmt(proj.totalLiquid, true)})${proj.activeTags.length ? ' ' + proj.activeTags.join(' ') : ' (raw balance)'}</div>
+        </button>
 
         <div class="sb-sec-label">Your shortcuts</div>
         <div class="sb-shortcuts-strip">
@@ -9217,15 +9362,18 @@
     if (newBody && prevScroll > 0) newBody.scrollTop = prevScroll;
   }
 
+  let sidebarCloseAnimTimer = null;
   function applySidebarOpenPosition(drawerW) {
     const app = document.getElementById('app');
     const drawer = document.getElementById('sidebar-drawer');
     const stage = document.getElementById('app-stage');
     const bd = document.getElementById('sidebar-backdrop');
     if (!app || !drawer || !stage || !bd) return;
+    clearTimeout(sidebarCloseAnimTimer);
     const w = drawerW || drawer.offsetWidth || Math.round(app.clientWidth * 0.86);
-    drawer.classList.remove('dragging');
-    stage.classList.remove('dragging');
+    drawer.classList.remove('dragging', 'sb-fast-close');
+    stage.classList.remove('dragging', 'sb-fast-close');
+    bd.classList.remove('sb-fast-close');
     bd.style.transition = '';
     drawer.style.transform = '';
     drawer.classList.add('open');
@@ -9244,30 +9392,42 @@
     applySidebarOpenPosition(w);
   };
 
-  window.closeSidebar = (instant = false) => {
+  window.closeSidebar = (instant = false, fast = false) => {
     sidebarOpen = false;
+    clearTimeout(sidebarCloseAnimTimer);
     const app = document.getElementById('app');
     const drawer = document.getElementById('sidebar-drawer');
     const stage = document.getElementById('app-stage');
     const bd = document.getElementById('sidebar-backdrop');
-    if (instant) {
+    const useInstant = !!(instant || state?.reduceAnimations);
+    if (useInstant) {
       if (drawer) drawer.classList.add('dragging');
       if (stage) stage.classList.add('dragging');
       if (bd) bd.style.transition = 'none';
+    } else if (fast) {
+      if (drawer) { drawer.classList.remove('dragging'); drawer.classList.add('sb-fast-close'); }
+      if (stage) { stage.classList.remove('dragging'); stage.classList.add('sb-fast-close'); }
+      if (bd) { bd.style.transition = ''; bd.classList.add('sb-fast-close'); }
+    } else {
+      if (drawer) drawer.classList.remove('dragging', 'sb-fast-close');
+      if (stage) stage.classList.remove('dragging', 'sb-fast-close');
+      if (bd) { bd.style.transition = ''; bd.classList.remove('sb-fast-close'); }
     }
     if (app) app.classList.remove('sidebar-open');
     if (drawer) { drawer.style.transform = ''; drawer.classList.remove('open'); }
     if (stage) { stage.style.transform = ''; }
     if (bd) { bd.style.opacity = ''; bd.classList.remove('open'); }
-    if (instant) {
+    if (useInstant) {
       if (stage) void stage.offsetWidth;
-      if (drawer) drawer.classList.remove('dragging');
-      if (stage) stage.classList.remove('dragging');
-      if (bd) bd.style.transition = '';
-    } else {
-      if (drawer) drawer.classList.remove('dragging');
-      if (stage) stage.classList.remove('dragging');
-      if (bd) bd.style.transition = '';
+      if (drawer) drawer.classList.remove('dragging', 'sb-fast-close');
+      if (stage) stage.classList.remove('dragging', 'sb-fast-close');
+      if (bd) { bd.style.transition = ''; bd.classList.remove('sb-fast-close'); }
+    } else if (fast) {
+      sidebarCloseAnimTimer = setTimeout(() => {
+        if (drawer) drawer.classList.remove('sb-fast-close');
+        if (stage) stage.classList.remove('sb-fast-close');
+        if (bd) bd.classList.remove('sb-fast-close');
+      }, 220);
     }
   };
 
