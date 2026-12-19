@@ -38,6 +38,11 @@
     --stripe-a: #3f3f46;
     --stripe-b: #1c1c1f;
     --shadow: 0 12px 32px rgba(0, 0, 0, 0.68);
+    --sidebar-bg: #151515;
+    --sidebar-card-bg: #1e1e1e;
+    --sidebar-card-hover: #262626;
+    --sidebar-card-border: #2c2c2c;
+    --sidebar-backdrop-bg: rgba(0, 0, 0, 0.52);
     color-scheme: dark;
   }
 
@@ -68,6 +73,11 @@
     --stripe-a: #a1a1aa;
     --stripe-b: #e4e4e7;
     --shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    --sidebar-bg: #ffffff;
+    --sidebar-card-bg: #f4f4f5;
+    --sidebar-card-hover: #ececef;
+    --sidebar-card-border: #e4e4e7;
+    --sidebar-backdrop-bg: rgba(63, 63, 70, 0.28);
     color-scheme: light;
   }
 
@@ -653,6 +663,40 @@
   .tx-amt.savings { color: var(--cyan); }
   .tx-amt.borrowed { color: var(--warn); }
   .tx-amt.repay { color: var(--danger); }
+  .tx-amt.bank { color: var(--accent-text); }
+  .tx-amt.waive { color: var(--text-muted); }
+
+  /* Daily Donut Below-Meter Waived/Banked Action Button */
+  .day-status-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 8px 9px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    text-align: left;
+    transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+  }
+  .day-status-btn:active { transform: scale(0.97); }
+  .day-status-btn.banked {
+    background: var(--accent-dim);
+    border-color: rgba(16, 185, 129, 0.36);
+  }
+  .day-status-btn.waived {
+    background: var(--bg-elevated);
+    border-color: var(--border-strong);
+  }
+  .dsb-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
+  .dsb-ico { display: grid; place-items: center; flex-shrink: 0; color: var(--text-secondary); }
+  .day-status-btn.banked .dsb-ico { color: var(--accent-text); }
+  .dsb-text { min-width: 0; }
+  .dsb-title { font-size: 11px; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+  .day-status-btn.banked .dsb-title { color: var(--accent-text); }
+  .dsb-sub { font-size: 9.5px; color: var(--text-muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dsb-chev { color: var(--text-muted); display: flex; flex-shrink: 0; }
 
   /* Floating Pill Bottom Nav (Reference Photo 1) — 4 Tabs + Raised Center White-Circle + Button */
   :root, [data-theme="dark"] {
@@ -1849,7 +1893,7 @@
   .sidebar-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, 0.48);
+    background: var(--sidebar-backdrop-bg);
     z-index: 60;
     opacity: 0;
     pointer-events: none;
@@ -1857,6 +1901,9 @@
   }
   .sidebar-backdrop.sb-fast-close { transition: opacity 0.17s ease; }
   .sidebar-backdrop.open { opacity: 1; pointer-events: auto; }
+  [data-theme="light"] .app-shell.sidebar-open .app-stage {
+    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.14);
+  }
   .sidebar-drawer {
     position: absolute;
     top: 0;
@@ -1864,8 +1911,8 @@
     left: 0;
     width: 86%;
     max-width: 368px;
-    background: var(--bg-primary);
-    border-right: 1px solid var(--border);
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--sidebar-card-border);
     z-index: 52;
     display: flex;
     flex-direction: column;
@@ -1887,13 +1934,21 @@
     padding: 12px 14px 28px 14px;
   }
 
-  /* Mini Projected Amount Overview Card at Top of Sidebar */
+  /* Quick Access Heading + Mini Projected Amount Overview Card at Top of Sidebar */
+  .sb-top-heading {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 2px 2px 9px 2px;
+  }
   .sb-proj-card {
     position: relative;
     width: 100%;
     text-align: left;
-    background: var(--hero-card-bg);
-    border: 1px solid var(--hero-card-border);
+    background: var(--sidebar-card-bg);
+    border: 1px solid var(--sidebar-card-border);
     border-radius: 18px;
     padding: 14px 14px 13px 14px;
     margin-bottom: 15px;
@@ -1981,14 +2036,14 @@
     text-align: center;
     min-width: 0;
   }
-  .sb-shortcut-tile:active .sb-shortcut-box { transform: scale(0.94); background: var(--bg-hover); }
+  .sb-shortcut-tile:active .sb-shortcut-box { transform: scale(0.94); background: var(--sidebar-card-hover); }
   .sb-shortcut-box {
     position: relative;
     width: 100%;
     height: 60px;
     border-radius: 16px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    background: var(--sidebar-card-bg);
+    border: 1px solid var(--sidebar-card-border);
     display: grid;
     place-items: center;
     color: var(--text-primary);
@@ -2020,7 +2075,7 @@
     color: var(--text-primary);
     transition: background 0.12s ease;
   }
-  .sb-row:active, .sb-row:hover { background: var(--bg-card); }
+  .sb-row:active, .sb-row:hover { background: var(--sidebar-card-bg); }
   .sb-row-left { display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1; }
   .sb-row-ico {
     width: 24px;
@@ -2067,8 +2122,8 @@
     color: var(--text-secondary);
     padding: 3px 8px;
     border-radius: 99px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    background: var(--sidebar-card-bg);
+    border: 1px solid var(--sidebar-card-border);
   }
   .sb-mini-link:active { background: var(--bg-hover); color: var(--text-primary); }
 
@@ -2086,7 +2141,7 @@
     gap: 10px;
     text-align: left;
   }
-  .sb-sub-group-hdr:active, .sb-sub-group-hdr:hover { background: var(--bg-card); }
+  .sb-sub-group-hdr:active, .sb-sub-group-hdr:hover { background: var(--sidebar-card-bg); }
   .sb-sub-group-title { font-size: 14.5px; font-weight: 700; color: var(--text-primary); }
   .sb-sub-group-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .sb-sub-group-chev { color: var(--text-secondary); display: flex; transition: transform 0.18s ease; }
@@ -2210,8 +2265,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 7;
-  const APP_VERSION = '2.4.8';
-  const APP_VERSION_CODE = 16;
+  const APP_VERSION = '2.4.9';
+  const APP_VERSION_CODE = 17;
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
   // Keep original storage keys so existing user data upgrades with zero loss!
@@ -3030,6 +3085,67 @@
     return !!(state.configuredCycles && state.configuredCycles[win.start]);
   }
 
+  function getDayBankWaiveStatus(dateIso) {
+    const win = getCycleWindowForDate(dateIso, state.cycleType, state.cycleStartDate);
+    const dailyCats = getSortedCategories(isCatInDaily);
+    const isWaived = !!(state.waivedPastDays && state.waivedPastDays[dateIso]);
+    let bankedTotal = 0, remainingTotal = 0;
+    const bankedBreakdown = [];
+    const remainingBreakdown = [];
+    for (const c of dailyCats) {
+      const banked = (c.bankedDays && c.bankedDays[dateIso]) || 0;
+      if (banked > 0) {
+        bankedTotal += banked;
+        bankedBreakdown.push({ cat: c, catId: c.id, amount: banked });
+      }
+      const info = computeCategoryCycleSchedule(c, win).days[dateIso];
+      if (info && info.active && info.remaining > 0) {
+        remainingTotal += info.remaining;
+        remainingBreakdown.push({ cat: c, catId: c.id, amount: info.remaining });
+      }
+    }
+    return { date: dateIso, isWaived, bankedTotal, bankedBreakdown, remainingTotal, remainingBreakdown };
+  }
+
+  function getWaivedAndBankedHistory() {
+    const dateSet = new Set();
+    if (state.waivedPastDays) {
+      Object.keys(state.waivedPastDays).forEach(d => { if (state.waivedPastDays[d]) dateSet.add(d); });
+    }
+    for (const c of state.categories) {
+      if (c.bankedDays) {
+        Object.keys(c.bankedDays).forEach(d => { if (c.bankedDays[d] > 0) dateSet.add(d); });
+      }
+    }
+    const items = [];
+    for (const d of dateSet) {
+      const st = getDayBankWaiveStatus(d);
+      if (st.bankedTotal > 0) {
+        items.push({
+          date: d,
+          status: 'banked',
+          amount: st.bankedTotal,
+          breakdown: st.bankedBreakdown,
+          remainingTotal: st.remainingTotal
+        });
+      } else if (st.isWaived) {
+        const wTx = state.transactions.find(t => t.type === 'waive' && t.date === d);
+        items.push({
+          date: d,
+          status: 'waived',
+          amount: wTx && wTx.amount > 0 ? wTx.amount : st.remainingTotal,
+          breakdown: st.remainingBreakdown,
+          remainingTotal: st.remainingTotal
+        });
+      }
+    }
+    return items.sort((a, b) => b.date.localeCompare(a.date));
+  }
+
+  function removeDayBankWaiveTxs(dateIso, types = ['bank', 'waive']) {
+    state.transactions = state.transactions.filter(t => !(types.includes(t.type) && t.date === dateIso));
+  }
+
   function clearAndFlagPastDayStatus(dateIso) {
     if (!dateIso || dateIso >= state.todayDate) return false;
     let wasWaivedOrBanked = false;
@@ -3046,6 +3162,7 @@
       }
     }
     if (wasWaivedOrBanked) {
+      removeDayBankWaiveTxs(dateIso, ['bank', 'waive']);
       pendingReManageDate = dateIso;
     }
     return wasWaivedOrBanked;
@@ -3087,9 +3204,20 @@
   }
 
   window.waivePastDateDirect = (dateIso) => {
-    pushUndo(`Waived ${fmtDateShort(dateIso)}`, 'Budgets');
+    const st = getDayBankWaiveStatus(dateIso);
+    pushUndo(`Waived ${st.remainingTotal > 0 ? fmt(st.remainingTotal) + ' unused on ' : ''}${fmtDateShort(dateIso)}`, 'Budgets');
     if (!state.waivedPastDays) state.waivedPastDays = {};
     state.waivedPastDays[dateIso] = true;
+    removeDayBankWaiveTxs(dateIso, ['waive']);
+    state.transactions.push({
+      id: uid('tx'),
+      type: 'waive',
+      amount: st.remainingTotal,
+      categoryId: null,
+      walletId: null,
+      date: dateIso,
+      note: st.remainingTotal > 0 ? `Waived ${fmt(st.remainingTotal)} unused budget` : 'Waived daily budget'
+    });
     saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
   };
 
@@ -3651,14 +3779,14 @@
     const wallet = tx.walletId === 'borrowed' ? { name: 'Borrowed Wallet' } : state.wallets.find(w => w.id === tx.walletId);
     const toWallet = state.wallets.find(w => w.id === tx.toWalletId);
 
-    const defaultTitles = { income: 'Income', savings: 'Savings Allocation', borrowed: 'Borrowed Inflow', repay: 'Loan Repayment', transfer: 'Transfer', adjustment: 'Wallet Balance Adjustment' };
+    const defaultTitles = { income: 'Income', savings: 'Savings Allocation', borrowed: 'Borrowed Inflow', repay: 'Loan Repayment', transfer: 'Transfer', adjustment: 'Wallet Balance Adjustment', bank: 'Banked to Flex Buffer', waive: 'Waived Daily Budget' };
     const titleText = tx.note || (cat ? cat.name : (defaultTitles[tx.type] || 'Transaction'));
     const datePart = showDate ? ` · ${fmtDateShort(tx.date)}` : '';
 
     let sub = '';
-    let iconHtml = cat ? (ICONS[cat.icon] || ICONS.dots) : (tx.type === 'income' ? ICONS.arrowDown : tx.type === 'savings' ? ICONS.piggy : tx.type === 'borrowed' ? ICONS.loan : tx.type === 'repay' ? ICONS.arrowUp : tx.type === 'adjustment' ? getWalletTypeIcon(wallet?.type) : ICONS.swap);
-    let iconColor = cat ? cat.color : (tx.type === 'income' ? 'var(--accent-text)' : tx.type === 'savings' ? 'var(--cyan)' : tx.type === 'borrowed' ? 'var(--warn)' : tx.type === 'repay' ? 'var(--danger)' : tx.type === 'adjustment' ? 'var(--text-primary)' : 'var(--text-secondary)');
-    let amtPrefix = (tx.type === 'expense' || tx.type === 'repay' || (tx.type === 'adjustment' && tx.direction === 'sub')) ? '-' : ((tx.type === 'income' || tx.type === 'borrowed' || (tx.type === 'adjustment' && tx.direction !== 'sub')) ? '+' : '');
+    let iconHtml = cat ? (ICONS[cat.icon] || ICONS.dots) : (tx.type === 'income' ? ICONS.arrowDown : tx.type === 'savings' ? ICONS.piggy : tx.type === 'borrowed' ? ICONS.loan : tx.type === 'repay' ? ICONS.arrowUp : tx.type === 'adjustment' ? getWalletTypeIcon(wallet?.type) : tx.type === 'bank' ? ICONS.bank : tx.type === 'waive' ? ICONS.calendar : ICONS.swap);
+    let iconColor = cat ? cat.color : (tx.type === 'income' || tx.type === 'bank' ? 'var(--accent-text)' : tx.type === 'savings' ? 'var(--cyan)' : tx.type === 'borrowed' ? 'var(--warn)' : tx.type === 'repay' ? 'var(--danger)' : tx.type === 'adjustment' ? 'var(--text-primary)' : 'var(--text-secondary)');
+    let amtPrefix = (tx.type === 'expense' || tx.type === 'repay' || (tx.type === 'adjustment' && tx.direction === 'sub')) ? '-' : ((tx.type === 'income' || tx.type === 'borrowed' || tx.type === 'bank' || (tx.type === 'adjustment' && tx.direction !== 'sub')) ? '+' : '');
     let amtCls = tx.type === 'adjustment' ? (tx.direction === 'sub' ? 'adjustment-sub' : 'adjustment-add') : tx.type;
 
     if (tx.type === 'expense') sub = `${cat ? cat.name : 'Expense'} · ${wallet ? wallet.name : ''}${datePart}`;
@@ -3667,12 +3795,15 @@
     else if (tx.type === 'borrowed') sub = `Borrowed · ${wallet ? wallet.name : ''}${datePart}`;
     else if (tx.type === 'repay') sub = `Repayment · ${wallet ? wallet.name : ''}${datePart}`;
     else if (tx.type === 'adjustment') sub = `Direct Edit · ${wallet ? wallet.name : ''}${datePart}`;
+    else if (tx.type === 'bank') sub = `Flex Buffer · ${cat ? cat.name : 'Banked unused budget'}${datePart}`;
+    else if (tx.type === 'waive') sub = `Budget Waived · Tap to reverse or bank${datePart}`;
     else {
       const tFee = getTransferFee(tx);
       sub = `${wallet ? wallet.name : ''} → ${toWallet ? toWallet.name : ''}${tFee > 0 ? ` · Fee ${fmt(tFee)}` : ''}${datePart}`;
     }
 
     const borrowedTag = tx.isBorrowed ? `<span class="mini-tag borrowed">Borrowed</span>` : '';
+    const amtText = (tx.type === 'waive' && !(tx.amount > 0)) ? 'Waived' : `${amtPrefix}${fmt(tx.amount)}`;
 
     return `
       <div class="tx-item" onclick="openTxDetailModal('${tx.id}')">
@@ -3683,7 +3814,7 @@
             <div class="tx-meta">${escHtml(sub)}</div>
           </div>
         </div>
-        <div class="tx-amt ${amtCls}">${amtPrefix}${fmt(tx.amount)}</div>
+        <div class="tx-amt ${amtCls}">${amtText}</div>
       </div>
     `;
   }
@@ -4290,6 +4421,24 @@
             </div>
             <div class="int-spent">Spent <strong>${fmt(totalSpent)}</strong></div>
           </div>
+
+          ${budgetViewMode === 'daily' ? (() => {
+            const ds = getDayBankWaiveStatus(selectedDate);
+            if (!ds.isWaived && ds.bankedTotal <= 0) return '';
+            const isB = ds.bankedTotal > 0;
+            return `
+              <button type="button" class="day-status-btn ${isB ? 'banked' : 'waived'}" onclick="openDayStatusActionSheet('${selectedDate}')">
+                <div class="dsb-left">
+                  <span class="dsb-ico">${isB ? ICONS.bank : ICONS.calendar}</span>
+                  <div class="dsb-text">
+                    <div class="dsb-title">${isB ? `Banked ${fmt(ds.bankedTotal, true)}` : 'Day Waived'}</div>
+                    <div class="dsb-sub">Undo or switch</div>
+                  </div>
+                </div>
+                <span class="dsb-chev">${ICONS.chevRight}</span>
+              </button>
+            `;
+          })() : ''}
 
           <div class="side-card" onclick="openFlexBufferModal()" style="cursor:pointer">
             <div class="side-card-head">
@@ -6716,14 +6865,32 @@
       ${list.length > 1 ? `<button class="btn btn-secondary btn-full" onclick="bankAllUnmanaged()">Bank All (${fmt(list.reduce((s, u) => s + u.totalRem, 0))})</button>` : ''}
     `);
   };
-  window.bankDayUnused = (dateIso) => {
-    const item = getUnmanagedPastDays().find(u => u.date === dateIso);
-    if (!item) return;
-    pushUndo(`Banked ${fmt(item.totalRem)} from ${fmtDateShort(dateIso)} to Flex Buffer`);
-    for (const b of item.breakdown) b.cat.bankedDays[dateIso] = (b.cat.bankedDays[dateIso] || 0) + b.remaining;
-    state.flexBuffer += item.totalRem;
+  window.bankDayUnused = (dateIso, returnToFlex = false) => {
+    const st = getDayBankWaiveStatus(dateIso);
+    if (st.remainingTotal <= 0) return;
+    pushUndo(`Banked ${fmt(st.remainingTotal)} from ${fmtDateShort(dateIso)} to Flex Buffer`, 'Budgets');
+    if (state.waivedPastDays && state.waivedPastDays[dateIso]) {
+      delete state.waivedPastDays[dateIso];
+      removeDayBankWaiveTxs(dateIso, ['waive']);
+    }
+    for (const b of st.remainingBreakdown) {
+      b.cat.bankedDays[dateIso] = (b.cat.bankedDays[dateIso] || 0) + b.amount;
+    }
+    state.flexBuffer += st.remainingTotal;
+    state.transactions.push({
+      id: uid('tx'),
+      type: 'bank',
+      amount: st.remainingTotal,
+      categoryId: null,
+      walletId: null,
+      date: dateIso,
+      breakdown: st.remainingBreakdown.map(b => ({ catId: b.catId, amount: b.amount })),
+      note: 'Banked unused budget to Flex Buffer'
+    });
     saveState(); animateMetersNext = true; renderActiveTab();
-    if (getUnmanagedPastDays().length > 0) openUnmanagedModal(); else closeSheet();
+    if (returnToFlex) openFlexBufferModal();
+    else if (getUnmanagedPastDays().length > 0) openUnmanagedModal();
+    else closeSheet();
   };
 
   window.waiveDayUnused = (dateIso) => {
@@ -6732,15 +6899,183 @@
     pushUndo(`Waived ${fmt(item.totalRem)} unused on ${fmtDateShort(dateIso)}`, 'Budgets');
     if (!state.waivedPastDays) state.waivedPastDays = {};
     state.waivedPastDays[dateIso] = true;
+    removeDayBankWaiveTxs(dateIso, ['waive']);
+    state.transactions.push({
+      id: uid('tx'),
+      type: 'waive',
+      amount: item.totalRem,
+      categoryId: null,
+      walletId: null,
+      date: dateIso,
+      note: `Waived ${fmt(item.totalRem)} unused budget`
+    });
     saveState(); animateMetersNext = true; renderActiveTab();
     if (getUnmanagedPastDays().length > 0) openUnmanagedModal(); else closeSheet();
   };
 
   window.bankAllUnmanaged = () => {
     const list = getUnmanagedPastDays(); if (!list.length) return;
-    let total = 0; pushUndo('Banked all unmanaged unused budgets');
-    for (const u of list) { for (const b of u.breakdown) b.cat.bankedDays[u.date] = (b.cat.bankedDays[u.date] || 0) + b.remaining; total += u.totalRem; }
-    state.flexBuffer += total; saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
+    let total = 0;
+    pushUndo('Banked all unmanaged unused budgets', 'Budgets');
+    for (const u of list) {
+      for (const b of u.breakdown) b.cat.bankedDays[u.date] = (b.cat.bankedDays[u.date] || 0) + b.remaining;
+      state.transactions.push({
+        id: uid('tx'),
+        type: 'bank',
+        amount: u.totalRem,
+        categoryId: null,
+        walletId: null,
+        date: u.date,
+        breakdown: u.breakdown.map(b => ({ catId: b.cat.id, amount: b.remaining })),
+        note: 'Banked unused budget to Flex Buffer'
+      });
+      total += u.totalRem;
+    }
+    state.flexBuffer += total;
+    saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
+  };
+
+  window.openDayStatusActionSheet = (dateIso, returnToFlex = false) => {
+    const st = getDayBankWaiveStatus(dateIso);
+    const isBanked = st.bankedTotal > 0;
+    const isWaived = st.isWaived;
+    const retFlag = returnToFlex ? 'true' : 'false';
+    const breakdownHtml = isBanked && st.bankedBreakdown.length > 0
+      ? `<div class="card" style="margin-bottom:10px">${st.bankedBreakdown.map(b => `
+          <div class="list-row">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div class="cat-icon-box" style="color:${b.cat.color}">${ICONS[b.cat.icon] || ICONS.dots}</div>
+              <span style="font-size:12.5px;font-weight:700">${escHtml(b.cat.name)}</span>
+            </div>
+            <strong style="color:var(--accent-text)">+${fmt(b.amount)}</strong>
+          </div>
+        `).join('')}</div>`
+      : '';
+
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">${fmtDateFull(dateIso)}</div>
+          <div style="font-size:11px;color:var(--text-muted)">${isBanked ? `Banked ${fmt(st.bankedTotal)} to Flex Buffer` : (isWaived ? 'Marked as Waived' : 'Not waived or banked')}</div>
+        </div>
+        <button class="icon-btn" onclick="${returnToFlex ? 'openFlexBufferModal()' : 'closeSheet()'}">${ICONS.close}</button>
+      </div>
+
+      ${breakdownHtml}
+
+      <div class="desc-box">
+        ${isBanked
+          ? `<strong>${fmt(st.bankedTotal)}</strong> from this day is currently banked in your Flex Buffer. Undo to restore it back to this day's categories, or switch it to Waived.`
+          : isWaived
+            ? `This day is currently <strong>Waived</strong>${st.remainingTotal > 0 ? ` (${fmt(st.remainingTotal)} unused)` : ''}. Undo to mark it unmanaged again, or change it to Banked to add the leftover to your Flex Buffer.`
+            : `No waive or bank action is active for this day.`}
+      </div>
+
+      ${(isBanked || isWaived) ? `
+        <button class="btn btn-danger btn-full" style="margin-bottom:8px" onclick="undoDayBankOrWaive('${dateIso}', ${retFlag})">
+          ${ICONS.refresh} ${isBanked ? `Undo Bank (−${fmt(st.bankedTotal)} from Flex Buffer)` : 'Undo Waive'}
+        </button>
+      ` : ''}
+
+      ${isBanked ? `
+        ${st.remainingTotal > 0 ? `<button class="btn btn-primary btn-full" style="margin-bottom:8px" onclick="bankDayUnused('${dateIso}', ${retFlag})">${ICONS.bank} Bank Remaining (${fmt(st.remainingTotal)})</button>` : ''}
+        <button class="btn btn-secondary btn-full" style="margin-bottom:8px" onclick="switchDayToWaive('${dateIso}', ${retFlag})">${ICONS.calendar} Change to Waive</button>
+      ` : ''}
+
+      ${isWaived ? `
+        <button class="btn btn-primary btn-full" style="margin-bottom:8px" ${st.remainingTotal <= 0 ? 'disabled style="opacity:0.45;margin-bottom:8px"' : ''} onclick="switchDayToBank('${dateIso}', ${retFlag})">
+          ${ICONS.bank} ${st.remainingTotal > 0 ? `Change to Bank (+${fmt(st.remainingTotal)} to Flex)` : 'Change to Bank (No unused left)'}
+        </button>
+      ` : ''}
+
+      <button class="btn btn-secondary btn-full" onclick="jumpToBudgetDate('${dateIso}')">Open Day in Budget Tab</button>
+    `);
+  };
+
+  window.undoDayBankOrWaive = (dateIso, returnToFlex = false) => {
+    const st = getDayBankWaiveStatus(dateIso);
+    if (!st.isWaived && st.bankedTotal <= 0) { closeSheet(); return; }
+    pushUndo(
+      st.bankedTotal > 0
+        ? `Reversed banked ${fmt(st.bankedTotal)} on ${fmtDateShort(dateIso)}`
+        : `Reversed waive on ${fmtDateShort(dateIso)}`,
+      'Budgets'
+    );
+    if (state.waivedPastDays && state.waivedPastDays[dateIso]) delete state.waivedPastDays[dateIso];
+    for (const c of state.categories) {
+      if (c.bankedDays && c.bankedDays[dateIso] > 0) {
+        state.flexBuffer = Math.max(0, (state.flexBuffer || 0) - c.bankedDays[dateIso]);
+        delete c.bankedDays[dateIso];
+      }
+    }
+    removeDayBankWaiveTxs(dateIso, ['bank', 'waive']);
+    saveState();
+    animateMetersNext = true;
+    renderActiveTab();
+    if (returnToFlex) openFlexBufferModal();
+    else closeSheet();
+  };
+
+  window.switchDayToWaive = (dateIso, returnToFlex = false) => {
+    const prev = getDayBankWaiveStatus(dateIso);
+    pushUndo(`Changed ${fmtDateShort(dateIso)} from Banked to Waived`, 'Budgets');
+    for (const c of state.categories) {
+      if (c.bankedDays && c.bankedDays[dateIso] > 0) {
+        state.flexBuffer = Math.max(0, (state.flexBuffer || 0) - c.bankedDays[dateIso]);
+        delete c.bankedDays[dateIso];
+      }
+    }
+    removeDayBankWaiveTxs(dateIso, ['bank', 'waive']);
+    scheduleCache.clear();
+    const after = getDayBankWaiveStatus(dateIso);
+    if (!state.waivedPastDays) state.waivedPastDays = {};
+    state.waivedPastDays[dateIso] = true;
+    const waiveAmt = after.remainingTotal || prev.bankedTotal;
+    state.transactions.push({
+      id: uid('tx'),
+      type: 'waive',
+      amount: waiveAmt,
+      categoryId: null,
+      walletId: null,
+      date: dateIso,
+      note: waiveAmt > 0 ? `Waived ${fmt(waiveAmt)} unused budget` : 'Waived daily budget'
+    });
+    saveState();
+    animateMetersNext = true;
+    renderActiveTab();
+    if (returnToFlex) openFlexBufferModal();
+    else closeSheet();
+  };
+
+  window.switchDayToBank = (dateIso, returnToFlex = false) => {
+    const st = getDayBankWaiveStatus(dateIso);
+    if (st.remainingTotal <= 0) {
+      showToast('No unused budget left on this day to bank');
+      return;
+    }
+    pushUndo(`Changed ${fmtDateShort(dateIso)} from Waived to Banked (${fmt(st.remainingTotal)})`, 'Budgets');
+    if (state.waivedPastDays && state.waivedPastDays[dateIso]) delete state.waivedPastDays[dateIso];
+    removeDayBankWaiveTxs(dateIso, ['waive']);
+    for (const b of st.remainingBreakdown) {
+      b.cat.bankedDays[dateIso] = (b.cat.bankedDays[dateIso] || 0) + b.amount;
+    }
+    state.flexBuffer += st.remainingTotal;
+    state.transactions.push({
+      id: uid('tx'),
+      type: 'bank',
+      amount: st.remainingTotal,
+      categoryId: null,
+      walletId: null,
+      date: dateIso,
+      breakdown: st.remainingBreakdown.map(b => ({ catId: b.catId, amount: b.amount })),
+      note: 'Banked unused budget to Flex Buffer'
+    });
+    saveState();
+    animateMetersNext = true;
+    renderActiveTab();
+    if (returnToFlex) openFlexBufferModal();
+    else closeSheet();
   };
 
   /* --- Category Cut Sheets (ONLY related expense transactions for this category!) --- */
@@ -6891,9 +7226,23 @@
     const win = getCycleWindowForDate(selectedDate, state.cycleType, state.cycleStartDate);
     const info = computeCategoryCycleSchedule(cat, win).days[selectedDate];
     if (!info || info.remaining <= 0) return;
-    pushUndo(`Banked ${fmt(info.remaining)} from ${cat.name} to Flex Buffer`);
+    pushUndo(`Banked ${fmt(info.remaining)} from ${cat.name} (${fmtDateShort(selectedDate)}) to Flex Buffer`, 'Budgets');
+    if (state.waivedPastDays && state.waivedPastDays[selectedDate]) {
+      delete state.waivedPastDays[selectedDate];
+      removeDayBankWaiveTxs(selectedDate, ['waive']);
+    }
     cat.bankedDays[selectedDate] = (cat.bankedDays[selectedDate] || 0) + info.remaining;
     state.flexBuffer += info.remaining;
+    state.transactions.push({
+      id: uid('tx'),
+      type: 'bank',
+      amount: info.remaining,
+      categoryId: cat.id,
+      walletId: null,
+      date: selectedDate,
+      breakdown: [{ catId: cat.id, amount: info.remaining }],
+      note: `Banked ${cat.name} to Flex Buffer`
+    });
     saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
   };
 
@@ -7329,6 +7678,33 @@
     } else if (tx.type === 'adjustment') {
       const w = state.wallets.find(x => x.id === tx.walletId);
       if (w) w.balance += (tx.direction === 'sub' ? tx.amount : -tx.amount);
+    } else if (tx.type === 'bank') {
+      state.flexBuffer = Math.max(0, (state.flexBuffer || 0) - (tx.amount || 0));
+      if (Array.isArray(tx.breakdown) && tx.breakdown.length > 0) {
+        for (const item of tx.breakdown) {
+          const c = state.categories.find(x => x.id === item.catId);
+          if (c && c.bankedDays && c.bankedDays[tx.date] != null) {
+            const nextVal = Math.max(0, c.bankedDays[tx.date] - (item.amount || 0));
+            if (nextVal <= 0) delete c.bankedDays[tx.date];
+            else c.bankedDays[tx.date] = nextVal;
+          }
+        }
+      } else if (tx.categoryId) {
+        const c = state.categories.find(x => x.id === tx.categoryId);
+        if (c && c.bankedDays && c.bankedDays[tx.date] != null) {
+          const nextVal = Math.max(0, c.bankedDays[tx.date] - (tx.amount || 0));
+          if (nextVal <= 0) delete c.bankedDays[tx.date];
+          else c.bankedDays[tx.date] = nextVal;
+        }
+      } else {
+        for (const c of state.categories) {
+          if (c.bankedDays && c.bankedDays[tx.date] != null) delete c.bankedDays[tx.date];
+        }
+      }
+    } else if (tx.type === 'waive') {
+      if (state.waivedPastDays && state.waivedPastDays[tx.date]) {
+        delete state.waivedPastDays[tx.date];
+      }
     }
   }
 
@@ -7417,18 +7793,27 @@
     const fee = getTransferFee(tx);
     const savInfo = resolveSavingsLink(tx);
     const borRec = tx.borrowedId ? state.borrowedItems.find(b => b.id === tx.borrowedId) : null;
+    const isBudgetAction = tx.type === 'bank' || tx.type === 'waive';
+    const typeLabel = tx.type === 'bank' ? 'Banked to Flex Buffer' : (tx.type === 'waive' ? 'Waived Daily Budget' : tx.type);
+    const bdRows = (tx.type === 'bank' && Array.isArray(tx.breakdown) && tx.breakdown.length > 0)
+      ? tx.breakdown.map(b => {
+          const bc = state.categories.find(x => x.id === b.catId);
+          return `<div class="list-row"><span style="color:var(--text-muted)">${escHtml(bc ? bc.name : 'Category')}</span><strong style="color:var(--accent-text)">+${fmt(b.amount)}</strong></div>`;
+        }).join('')
+      : '';
+
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <div class="sheet-title">Transaction Details</div>
+        <div class="sheet-title">${isBudgetAction ? 'Budget Action Details' : 'Transaction Details'}</div>
         <div style="display:flex;gap:6px">
-          <button class="icon-btn" onclick="openEditTxModal('${tx.id}')" title="Edit">${ICONS.edit}</button>
+          ${!isBudgetAction ? `<button class="icon-btn" onclick="openEditTxModal('${tx.id}')" title="Edit">${ICONS.edit}</button>` : ''}
           <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
         </div>
       </div>
       <div class="card">
-        <div class="list-row"><span style="color:var(--text-muted)">Type</span><strong style="text-transform:capitalize">${tx.type}${tx.isBorrowed ? ' (Borrowed)' : ''}</strong></div>
-        <div class="list-row"><span style="color:var(--text-muted)">Amount</span><strong>${fmt(tx.amount)}</strong></div>
+        <div class="list-row"><span style="color:var(--text-muted)">Type</span><strong style="text-transform:capitalize">${escHtml(typeLabel)}${tx.isBorrowed ? ' (Borrowed)' : ''}</strong></div>
+        <div class="list-row"><span style="color:var(--text-muted)">Amount</span><strong>${(tx.type === 'waive' && !(tx.amount > 0)) ? 'Waived' : fmt(tx.amount)}</strong></div>
         ${fee > 0 ? `<div class="list-row"><span style="color:var(--text-muted)">Transfer Fee</span><strong>${fmt(fee)}</strong></div>` : ''}
         <div class="list-row"><span style="color:var(--text-muted)">Date</span><strong>${fmtDateFull(tx.date)}</strong></div>
         ${cat ? `<div class="list-row"><span style="color:var(--text-muted)">Category</span><strong>${escHtml(cat.name)}</strong></div>` : ''}
@@ -7437,16 +7822,21 @@
         ${borRec ? `<div class="list-row"><span style="color:var(--text-muted)">Borrowed Record</span><strong>${escHtml(borRec.lender)}</strong></div>` : ''}
         ${tx.type === 'savings' ? `<div class="list-row"><span style="color:var(--text-muted)">Action</span><strong>${savInfo.action === 'withdraw' ? 'Withdraw' : 'Deposit'}${savInfo.bucket ? ' · ' + escHtml(savInfo.bucket.name) : ''}</strong></div>` : ''}
         ${tx.note ? `<div class="list-row"><span style="color:var(--text-muted)">Note</span><strong>${escHtml(tx.note)}</strong></div>` : ''}
+        ${bdRows}
       </div>
       <div class="btn-row" style="margin-bottom:0">
-        <button class="btn btn-primary btn-full" onclick="openEditTxModal('${tx.id}')">${ICONS.edit} Edit</button>
-        <button class="btn btn-danger btn-full" onclick="deleteTransaction('${tx.id}')">${ICONS.trash} Delete</button>
+        ${isBudgetAction
+          ? `<button class="btn btn-primary btn-full" onclick="openDayStatusActionSheet('${tx.date}')">${ICONS.swap} Manage / Switch</button>
+             <button class="btn btn-danger btn-full" onclick="deleteTransaction('${tx.id}')">${ICONS.refresh} Reverse</button>`
+          : `<button class="btn btn-primary btn-full" onclick="openEditTxModal('${tx.id}')">${ICONS.edit} Edit</button>
+             <button class="btn btn-danger btn-full" onclick="deleteTransaction('${tx.id}')">${ICONS.trash} Delete</button>`}
       </div>
     `);
   };
 
   window.openEditTxModal = (txId) => {
     const tx = state.transactions.find(t => t.id === txId); if (!tx) return;
+    if (tx.type === 'bank' || tx.type === 'waive') { openDayStatusActionSheet(tx.date); return; }
     closeSheet();
     const isLegacyTransfer = tx.type === 'transfer' && typeof tx.fee !== 'number';
     const feeVal = getTransferFee(tx);
@@ -7979,7 +8369,10 @@
   window.deleteTransaction = (txId) => {
     const idx = state.transactions.findIndex(t => t.id === txId); if (idx < 0) return;
     const delTx = state.transactions[idx];
-    pushUndo('Transaction deleted');
+    const delMsg = delTx.type === 'bank'
+      ? `Reversed banked ${fmt(delTx.amount)} on ${fmtDateShort(delTx.date)}`
+      : (delTx.type === 'waive' ? `Reversed waive on ${fmtDateShort(delTx.date)}` : 'Transaction deleted');
+    pushUndo(delMsg, (delTx.type === 'bank' || delTx.type === 'waive') ? 'Budgets' : 'General');
     reverseTxEffect(delTx);
     state.transactions.splice(idx, 1);
     if (delTx.type === 'expense') clearAndFlagPastDayStatus(delTx.date);
@@ -7989,6 +8382,31 @@
 
   /* --- Flex Buffer Modal --- */
   window.openFlexBufferModal = () => {
+    const bwHist = getWaivedAndBankedHistory();
+    const histHtml = bwHist.length === 0
+      ? `<div class="empty-box" style="padding:14px">No waived or banked days yet.</div>`
+      : `<div class="card" style="margin-bottom:0">${bwHist.map(it => {
+          const isB = it.status === 'banked';
+          const detail = isB
+            ? `+${fmt(it.amount)} added to Flex Buffer`
+            : (it.amount > 0 ? `${fmt(it.amount)} unused budget waived` : 'Unused budget waived');
+          return `
+            <div class="list-row" style="cursor:pointer" onclick="openDayStatusActionSheet('${it.date}', true)">
+              <div style="display:flex;align-items:center;gap:9px;min-width:0;flex:1">
+                <div class="tx-ico" style="width:28px;height:28px;color:${isB ? 'var(--accent-text)' : 'var(--text-secondary)'}">${isB ? ICONS.bank : ICONS.calendar}</div>
+                <div style="min-width:0">
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <span style="font-size:12.5px;font-weight:700">${fmtDateFull(it.date)}</span>
+                    <span class="mini-tag ${isB ? 'siphon' : ''}">${isB ? 'Banked' : 'Waived'}</span>
+                  </div>
+                  <div style="font-size:10.5px;color:var(--text-muted);margin-top:1px">${escHtml(detail)}</div>
+                </div>
+              </div>
+              <span style="color:var(--text-muted);display:flex">${ICONS.chevRight}</span>
+            </div>
+          `;
+        }).join('')}</div>`;
+
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head"><div style="display:flex;align-items:center;gap:7px"><span style="color:var(--text-primary)">${ICONS.shield}</span><div class="sheet-title">Flex Buffer</div></div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
@@ -7996,6 +8414,8 @@
       <div class="card" style="text-align:center"><div style="font-size:10px;color:var(--text-muted);font-weight:600">Current Balance</div><div style="font-size:24px;font-weight:800;color:var(--accent-text);margin-top:4px">${fmt(state.flexBuffer)}</div></div>
       <div class="field"><label>Add or Set Flex Buffer Amount (${curSym()})</label><input class="input" id="flex-adj-amt" type="number" step="0.01" placeholder="e.g. 500" /></div>
       <div class="btn-row"><button class="btn btn-primary btn-full" onclick="adjustFlexBuffer('add')">+ Add to Buffer</button><button class="btn btn-secondary btn-full" onclick="adjustFlexBuffer('set')">Set Exact</button></div>
+      <div class="sec-label" style="margin:14px 2px 7px">Waived &amp; Banked Days (${bwHist.length})</div>
+      ${histHtml}
     `);
   };
   window.adjustFlexBuffer = (mode) => {
@@ -9276,6 +9696,7 @@
 
     drawer.innerHTML = `
       <div class="sidebar-body">
+        <div class="sb-top-heading">Quick Access</div>
         <button type="button" class="sb-proj-card" onclick="sidebarJump('wallets')" aria-label="Open Projected Amount dashboard">
           <div class="sb-proj-art" aria-hidden="true"></div>
           <div class="sb-proj-top">
