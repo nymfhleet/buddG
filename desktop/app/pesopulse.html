@@ -687,15 +687,15 @@
     --nav-plus-fg: #090909;
     --nav-plus-border: rgba(255, 255, 255, 0.15);
     --nav-plus-shadow: 0 6px 18px rgba(0, 0, 0, 0.46), 0 0 0 5px var(--bg-primary);
-    --hero-card-bg: #f5f5f7;
-    --hero-card-text: #111113;
-    --hero-card-sub: #52525b;
-    --hero-card-muted: #71717a;
-    --hero-card-border: rgba(0, 0, 0, 0.08);
-    --hero-card-track: rgba(0, 0, 0, 0.1);
-    --hero-card-btn-bg: rgba(0, 0, 0, 0.06);
-    --hero-card-circle-stroke: rgba(0, 0, 0, 0.13);
-    --hero-card-circle-fill: rgba(0, 0, 0, 0.075);
+    --hero-card-bg: var(--bg-card);
+    --hero-card-text: var(--text-primary);
+    --hero-card-sub: var(--text-secondary);
+    --hero-card-muted: var(--text-muted);
+    --hero-card-border: var(--border);
+    --hero-card-track: var(--track);
+    --hero-card-btn-bg: var(--bg-elevated);
+    --hero-card-circle-stroke: rgba(255, 255, 255, 0.08);
+    --hero-card-circle-fill: rgba(255, 255, 255, 0.045);
   }
   [data-theme="light"] {
     --nav-pill-bg: #ffffff;
@@ -704,15 +704,15 @@
     --nav-plus-fg: #111113;
     --nav-plus-border: rgba(0, 0, 0, 0.14);
     --nav-plus-shadow: 0 6px 18px rgba(0, 0, 0, 0.16), 0 0 0 5px var(--bg-primary);
-    --hero-card-bg: #141416;
-    --hero-card-text: #f4f4f5;
-    --hero-card-sub: #a1a1aa;
-    --hero-card-muted: #a1a1aa;
-    --hero-card-border: rgba(255, 255, 255, 0.12);
-    --hero-card-track: rgba(255, 255, 255, 0.16);
-    --hero-card-btn-bg: rgba(255, 255, 255, 0.1);
-    --hero-card-circle-stroke: rgba(255, 255, 255, 0.16);
-    --hero-card-circle-fill: rgba(255, 255, 255, 0.09);
+    --hero-card-bg: var(--bg-card);
+    --hero-card-text: var(--text-primary);
+    --hero-card-sub: var(--text-secondary);
+    --hero-card-muted: var(--text-muted);
+    --hero-card-border: var(--border);
+    --hero-card-track: var(--track);
+    --hero-card-btn-bg: var(--bg-elevated);
+    --hero-card-circle-stroke: rgba(0, 0, 0, 0.07);
+    --hero-card-circle-fill: rgba(0, 0, 0, 0.04);
   }
   .bottom-nav {
     position: absolute;
@@ -858,14 +858,14 @@
   .hero-wallet-card > *:not(.hero-card-bg-art) { position: relative; z-index: 1; }
   .hero-top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
   .hero-filter-anchor { position: relative; z-index: 4; }
-  .hero-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--hero-card-sub); }
+  .hero-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--hero-card-muted); }
   .hero-amount { font-size: 30px; font-weight: 900; letter-spacing: -0.03em; color: var(--hero-card-text); margin: 4px 0 4px 0; }
   .hero-amount.neg { color: var(--danger); }
-  .hero-formula-sub { font-size: 11.5px; color: var(--hero-card-sub); margin-bottom: 12px; line-height: 1.38; font-weight: 500; }
+  .hero-formula-sub { font-size: 11.5px; color: var(--hero-card-muted); margin-bottom: 12px; line-height: 1.38; font-weight: 500; }
   .hero-wallet-card .v-drop-btn {
     background: var(--hero-card-btn-bg);
     border: 1px solid var(--hero-card-border);
-    color: var(--hero-card-text);
+    color: var(--hero-card-sub);
   }
   .hero-wallet-card .v-drop-btn.open { border-color: var(--accent); color: var(--hero-card-text); }
   .hero-wallet-card .alloc-graph-wrap { border-top-color: var(--hero-card-border); }
@@ -1871,8 +1871,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 7;
-  const APP_VERSION = '2.4.2';
-  const APP_VERSION_CODE = 10;
+  const APP_VERSION = '2.4.3';
+  const APP_VERSION_CODE = 11;
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
   // Keep original storage keys so existing user data upgrades with zero loss!
