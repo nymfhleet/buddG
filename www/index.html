@@ -9,6 +9,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/png" href="./icon-192.png" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
 <title>BuddG — Your Budget Buddie</title>
 <style>
   :root, [data-theme="dark"] {
@@ -1645,9 +1647,19 @@
     transform-origin: top center;
     animation: menuExpandDown 0.15s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  @keyframes subPushIn {
+    from { transform: translate3d(24px, 0, 0); opacity: 0.35; }
+    to { transform: translate3d(0, 0, 0); opacity: 1; }
+  }
+  @keyframes subPopBack {
+    from { transform: translate3d(-20px, 0, 0); opacity: 0.35; }
+    to { transform: translate3d(0, 0, 0); opacity: 1; }
+  }
   .tx-fullscreen.open { animation: modalRiseUp 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
   .tx-fullscreen.closing { animation: modalDropDown 0.16s cubic-bezier(0.4, 0, 1, 1) forwards; }
   .settings-sub.open { animation: modalRiseUp 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+  .settings-sub.open.sub-push { animation: subPushIn 0.19s cubic-bezier(0.22, 1, 0.36, 1); }
+  .settings-sub.open.sub-pop { animation: subPopBack 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
   .settings-sub.closing { animation: modalDropDown 0.16s cubic-bezier(0.4, 0, 1, 1) forwards; }
   .calc-overlay { opacity: 0; transition: opacity 0.18s ease; }
   .calc-overlay.open { opacity: 1; }
@@ -1818,10 +1830,32 @@
     padding: 10px 4px 16px 4px;
     margin-bottom: 4px;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: 10px;
     border-bottom: 1px solid var(--border);
+  }
+  .brand-hero-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .brand-app-mark {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    flex-shrink: 0;
+    background: #fafafa;
+  }
+  .setup-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
   }
   .settings-brand-title {
     font-size: 34px;
@@ -2267,8 +2301,9 @@
   'use strict';
 
   const SCHEMA_VERSION = 7;
-  const APP_VERSION = '2.4.10';
-  const APP_VERSION_CODE = 18;
+  const APP_VERSION = '2.4.11';
+  const APP_VERSION_CODE = 19;
+  const BRAND_ICON_URI = 'data:image/png;base64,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';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
   // Keep original storage keys so existing user data upgrades with zero loss!
@@ -2813,6 +2848,8 @@
   let gridSelectMode = false;
   let gridSelectedDates = new Set();
   let activeSettingsSubView = null;
+  let settingsReturnToHub = false;
+  let siphonModalState = null;
   let dateStripExpanded = false;
   let sidebarOpen = false;
   let sidebarExpanded = { budget: false, grid: false, pending: false, settings: false };
@@ -3348,11 +3385,13 @@
       }
     }
     const effCycleB = getCatBudgetForWin(cat, win);
+    const cycleSiphons = win.dates.reduce((s, d) => s + ((cat.siphons && cat.siphons[d]) || 0), 0);
+    const effLimit = Math.max(0, effCycleB + cycleSiphons);
     const res = {
       cat, win, days: {}, byDate, totalSpent, totalBorrowedSpent, totalBanked: 0,
-      cycleLimit: effCycleB,
-      cycleRemaining: Math.max(0, effCycleB - totalSpent),
-      cycleOverspend: Math.max(0, totalSpent - effCycleB),
+      cycleLimit: effLimit,
+      cycleRemaining: Math.max(0, effLimit - totalSpent),
+      cycleOverspend: Math.max(0, totalSpent - effLimit),
       unresolvedDeficit: 0
     };
     scheduleCache.set(ck, res);
@@ -3374,7 +3413,8 @@
       }
     } else {
       const weeksInCycle = getWeekCountInCycle(cycWin);
-      weekLimit = Math.round(cat.cycleBudget / weeksInCycle);
+      const weekSiphons = weekWin.dates.reduce((s, d) => s + ((cat.siphons && cat.siphons[d]) || 0), 0);
+      weekLimit = Math.max(0, Math.round(cat.cycleBudget / weeksInCycle) + weekSiphons);
       for (const tx of state.transactions) {
         if (tx.type === 'expense' && tx.categoryId === cat.id && tx.date >= weekWin.start && tx.date <= weekWin.end) {
           weekSpent += tx.amount;
@@ -3394,7 +3434,8 @@
     if (scheduleCache.has(ck)) return scheduleCache.get(ck);
     let monthLimit = 0, monthSpent = 0, monthBorrowedSpent = 0, monthBanked = 0;
     if (cat.mode === 'monthly') {
-      monthLimit = cat.cycleBudget;
+      const monthSiphons = monthWin.dates.reduce((s, d) => s + ((cat.siphons && cat.siphons[d]) || 0), 0);
+      monthLimit = Math.max(0, cat.cycleBudget + monthSiphons);
       for (const tx of state.transactions) {
         if (tx.type === 'expense' && tx.categoryId === cat.id && tx.date >= monthWin.start && tx.date <= monthWin.end) {
           monthSpent += tx.amount;
@@ -3417,9 +3458,11 @@
       }
     } else {
       const cycDays = getCycleLengthDays(state.cycleType);
-      monthLimit = state.cycleType === 'monthly'
+      const monthSiphons = monthWin.dates.reduce((s, d) => s + ((cat.siphons && cat.siphons[d]) || 0), 0);
+      const baseM = state.cycleType === 'monthly'
         ? cat.cycleBudget
         : Math.round(cat.cycleBudget * (monthWin.dates.length / Math.max(1, cycDays)));
+      monthLimit = Math.max(0, baseM + monthSiphons);
       for (const tx of state.transactions) {
         if (tx.type === 'expense' && tx.categoryId === cat.id && tx.date >= monthWin.start && tx.date <= monthWin.end) {
           monthSpent += tx.amount;
@@ -5929,9 +5972,12 @@
 
     container.innerHTML = `
       <div class="settings-brand-hero">
-        <div>
-          <div class="settings-brand-title">Budd<span>G</span></div>
-          <div class="settings-brand-sub">Your Budget Buddie</div>
+        <div class="brand-hero-left">
+          <img class="brand-app-mark" src="${BRAND_ICON_URI}" alt="BuddG" />
+          <div>
+            <div class="settings-brand-title">Budd<span>G</span></div>
+            <div class="settings-brand-sub">Your Budget Buddie</div>
+          </div>
         </div>
         <span class="settings-ver-pill">v${APP_VERSION}</span>
       </div>
@@ -6266,11 +6312,17 @@
 
 
   let settingsSubCloseTimer = null;
-  window.closeSettingsSubView = () => {
+  window.closeSettingsSubView = (forceClose = false) => {
     const sub = document.getElementById('settings-sub');
+    if (!forceClose && settingsReturnToHub && activeSettingsSubView && activeSettingsSubView !== 'hub') {
+      settingsReturnToHub = false;
+      openSettingsSubView('hub', 'back-to-hub');
+      return;
+    }
     activeSettingsSubView = null;
+    settingsReturnToHub = false;
     if (!sub || !sub.classList.contains('open')) return;
-    sub.classList.remove('instant-open', 'sb-rise');
+    sub.classList.remove('instant-open', 'sb-rise', 'sub-push', 'sub-pop');
     if (state?.reduceAnimations) { sub.classList.remove('open', 'closing'); return; }
     sub.classList.add('closing');
     clearTimeout(settingsSubCloseTimer);
@@ -6568,10 +6620,10 @@
           <div class="sec-label" style="margin:12px 2px 7px">Workspace & Onboarding</div>
           <div class="card">
             <div class="btn-row" style="margin-bottom:8px">
-              <button class="btn btn-secondary btn-full btn-sm" onclick="closeSettingsSubView();switchWorkspace('${activeWorkspace === 'demo' ? 'personal' : 'demo'}')">${activeWorkspace === 'demo' ? 'Back to My App' : 'Preview Demo'}</button>
-              <button class="btn btn-secondary btn-full btn-sm" onclick="closeSettingsSubView();openSetupWizard(true)">Re-run Setup</button>
+              <button class="btn btn-secondary btn-full btn-sm" onclick="closeSettingsSubView(true);switchWorkspace('${activeWorkspace === 'demo' ? 'personal' : 'demo'}')">${activeWorkspace === 'demo' ? 'Back to My App' : 'Preview Demo'}</button>
+              <button class="btn btn-secondary btn-full btn-sm" onclick="closeSettingsSubView(true);openSetupWizard(true)">Re-run Setup</button>
             </div>
-            <button class="btn btn-danger btn-full btn-sm" onclick="closeSettingsSubView();resetCurrentWorkspace()">Reset Current Workspace</button>
+            <button class="btn btn-danger btn-full btn-sm" onclick="closeSettingsSubView(true);resetCurrentWorkspace()">Reset Current Workspace</button>
           </div>
         </div>
       `;
@@ -6669,11 +6721,22 @@
     const prevView = activeSettingsSubView;
     const alreadyOpen = sub.classList.contains('open');
     const fromSidebar = mode === 'from-sidebar';
+    const backToHub = mode === 'back-to-hub';
+    const drillFromHub = !fromSidebar && !backToHub && alreadyOpen && prevView === 'hub' && view !== 'hub';
     const isInstant = mode === true || (alreadyOpen && prevView === view && !fromSidebar);
+
+    if (fromSidebar || view === 'hub') {
+      settingsReturnToHub = false;
+    } else if (drillFromHub) {
+      settingsReturnToHub = true;
+    } else if (!alreadyOpen) {
+      settingsReturnToHub = false;
+    }
+
     activeSettingsSubView = view;
     renderSettingsSubViewContent(view);
     clearTimeout(settingsSubCloseTimer);
-    sub.classList.remove('closing', 'sb-rise', 'instant-open');
+    sub.classList.remove('closing', 'sb-rise', 'instant-open', 'sub-push', 'sub-pop');
     if (isInstant) {
       sub.classList.add('instant-open', 'open');
     } else {
@@ -6682,6 +6745,8 @@
         void sub.offsetWidth;
       }
       if (fromSidebar) sub.classList.add('sb-rise');
+      else if (drillFromHub) sub.classList.add('sub-push');
+      else if (backToHub) sub.classList.add('sub-pop');
       sub.classList.add('open');
     }
   };
@@ -7232,7 +7297,8 @@
       </div>
       <div class="btn-row">
         <button class="btn btn-primary btn-full btn-sm" onclick="openTxModal({ mode: 'category-spend', categoryId: '${cat.id}' })">${ICONS.plusSm} Spend</button>
-        ${isCatInDaily(cat) ? `<button class="btn btn-secondary btn-full btn-sm" onclick="seeMoreInGrid('${cat.id}', '${win.start}')">Cycle Daily Grid</button>` : ''}
+        <button class="btn btn-secondary btn-full btn-sm" onclick="openSiphonModal('${cat.id}', { defaultScope: 'total' })">${ICONS.swap} Siphon</button>
+        ${isCatInDaily(cat) ? `<button class="btn btn-secondary btn-full btn-sm" onclick="seeMoreInGrid('${cat.id}', '${win.start}')">Grid</button>` : ''}
       </div>
       <div class="sec-label" style="margin:10px 0 6px">${escHtml(cat.name)} Expenses This Cycle (${cycTxs.length})</div>
       ${renderDateGroupedTxList(cycTxs, `No ${cat.name} expenses in this cycle.`)}
@@ -7547,65 +7613,306 @@
   };
 
   /* --- Siphon & Clawback Popup --- */
-  window.openSiphonModal = (catId) => {
-    const targetCat = state.categories.find(c => c.id === catId);
-    const others = getSortedCategories(isCatInDaily).filter(c => c.id !== catId);
-    const win = getCycleWindowForDate(selectedDate, state.cycleType, state.cycleStartDate);
-    const avail = computeCategoryCycleSchedule(targetCat, win).days[selectedDate]?.remaining || 0;
-    if (others.length === 0) return;
-    if (avail <= 0) {
-      const donors = others.filter(c => (computeCategoryCycleSchedule(c, win).days[selectedDate]?.remaining || 0) > 0);
-      if (donors.length === 0) { showToast('No other category has remaining funds today'); return; }
-      const dOpts = donors.map(c => {
-        const rem = computeCategoryCycleSchedule(c, win).days[selectedDate]?.remaining || 0;
-        return { value: c.id, label: `${c.name} (${fmt(rem, true)})` };
-      });
-      const firstRem = computeCategoryCycleSchedule(donors[0], win).days[selectedDate]?.remaining || 0;
-      openSheet(`
-        <div class="sheet-handle"></div>
-        <div class="sheet-head"><div class="sheet-title">Pull Into ${escHtml(targetCat.name)}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-        <div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px">${escHtml(targetCat.name)} has 0 left today. Pull funds from another available category.</div>
-        <div class="field"><label>Pull From Category</label>${renderInlineSelect('siphon-from', dOpts, donors[0].id)}</div>
-        <div class="field"><label>Amount (${curSym()})</label><input class="input" id="siphon-amt" type="number" step="0.01" value="${centsToInput(firstRem)}" /></div>
-        <button class="btn btn-primary btn-full" onclick="executePullSiphon('${catId}')">Pull Funds</button>
-      `);
-      return;
+  function getCategorySiphonPool(fromCat, toCat, win, dateIso, scope) {
+    if (!fromCat) return { max: 0, days: [], isDaily: false };
+    const sameCat = !!(toCat && fromCat.id === toCat.id);
+    if (isCatInDaily(fromCat)) {
+      const sched = computeCategoryCycleSchedule(fromCat, win);
+      if (scope === 'day') {
+        if (sameCat) return { max: 0, days: [], isDaily: true };
+        const rem = sched.days[dateIso]?.remaining || 0;
+        return { max: rem, days: rem > 0 ? [{ date: dateIso, cap: rem }] : [], isDaily: true };
+      }
+      const donorDays = [];
+      for (const d of win.dates) {
+        if (sameCat ? (d <= dateIso) : (d < dateIso)) continue;
+        const info = sched.days[d];
+        if (!info || !info.active || info.locked || info.remaining <= 0) continue;
+        donorDays.push({ date: d, cap: info.remaining });
+      }
+      if (donorDays.length === 0 && !sameCat) {
+        for (const d of win.dates) {
+          const info = sched.days[d];
+          if (!info || !info.active || info.locked || info.remaining <= 0) continue;
+          donorDays.push({ date: d, cap: info.remaining });
+        }
+      }
+      const max = donorDays.reduce((s, x) => s + x.cap, 0);
+      return { max, days: donorDays, isDaily: true };
+    } else {
+      if (scope === 'day' || sameCat) return { max: 0, days: [], isDaily: false };
+      const sc = computeAllCategoryCycleSpent(fromCat, win);
+      return { max: sc.cycleRemaining, days: [], isDaily: false };
     }
+  }
+
+  function distributeDeductionAcrossDays(donorDays, totalAmt) {
+    const result = new Map();
+    let rem = Math.max(0, Math.round(totalAmt));
+    const pool = donorDays.map(x => ({ date: x.date, cap: x.cap, used: 0 }));
+    while (rem > 0) {
+      const avail = pool.filter(x => x.cap - x.used > 0);
+      if (avail.length === 0) break;
+      const share = Math.floor(rem / avail.length);
+      if (share === 0) {
+        for (const item of avail) {
+          if (rem <= 0) break;
+          item.used += 1;
+          rem -= 1;
+        }
+        break;
+      }
+      let progressed = 0;
+      for (const item of avail) {
+        const take = Math.min(share, item.cap - item.used);
+        item.used += take;
+        rem -= take;
+        progressed += take;
+      }
+      if (progressed === 0) break;
+    }
+    for (const item of pool) {
+      if (item.used > 0) result.set(item.date, item.used);
+    }
+    return result;
+  }
+
+  function getSiphonModalContext() {
+    if (!siphonModalState) return null;
+    const anchorCat = state.categories.find(c => c.id === siphonModalState.anchorCatId);
+    if (!anchorCat) return null;
+    const win = getCycleWindowForDate(selectedDate, state.cycleType, state.cycleStartDate);
+    const allCats = getSortedCategories();
+    const dailyCats = getSortedCategories(isCatInDaily);
+    const { direction, scope } = siphonModalState;
+
+    let options = [];
+    if (direction === 'pull') {
+      const candidates = scope === 'total' ? allCats : dailyCats.filter(c => c.id !== anchorCat.id);
+      const list = [];
+      for (const c of candidates) {
+        if (c.id === anchorCat.id && (!isCatInDaily(c) || scope !== 'total')) continue;
+        const p = getCategorySiphonPool(c, anchorCat, win, selectedDate, scope);
+        if (p.max > 0) list.push({ cat: c, pool: p });
+      }
+      // Put self (other days) first when pulling from total budget if available
+      list.sort((a, b) => (a.cat.id === anchorCat.id ? -1 : b.cat.id === anchorCat.id ? 1 : 0));
+      options = list.map(x => ({
+        value: x.cat.id,
+        label: x.cat.id === anchorCat.id
+          ? `${x.cat.name} — Other Days (${fmt(x.pool.max, true)})`
+          : `${x.cat.name} (${fmt(x.pool.max, true)})`,
+        cat: x.cat,
+        pool: x.pool
+      }));
+    } else {
+      const targets = scope === 'total'
+        ? allCats.filter(c => c.id !== anchorCat.id)
+        : dailyCats.filter(c => c.id !== anchorCat.id);
+      options = targets.map(c => ({ value: c.id, label: c.name, cat: c, pool: null }));
+    }
+
+    if (!options.some(o => o.value === siphonModalState.otherCatId)) {
+      siphonModalState.otherCatId = options[0]?.value || '';
+    }
+
+    const fromCat = direction === 'pull'
+      ? state.categories.find(c => c.id === siphonModalState.otherCatId)
+      : anchorCat;
+    const toCat = direction === 'pull'
+      ? anchorCat
+      : state.categories.find(c => c.id === siphonModalState.otherCatId);
+    const pool = fromCat && toCat
+      ? getCategorySiphonPool(fromCat, toCat, win, selectedDate, scope)
+      : { max: 0, days: [], isDaily: false };
+
+    return { anchorCat, win, options, fromCat, toCat, pool };
+  }
+
+  function buildSiphonImpactHTML(ctx, rawAmt) {
+    const { fromCat, toCat, pool } = ctx;
+    const scope = siphonModalState.scope;
+    if (!fromCat || !toCat || pool.max <= 0) {
+      return `No available funds to transfer under this option. Try switching to <strong>Total Category Budget</strong> or another category.`;
+    }
+    const amt = Math.min(pool.max, Math.max(0, rawAmt || 0));
+    if (amt <= 0) {
+      return `Enter an amount up to <strong>${fmt(pool.max)}</strong>.`;
+    }
+    if (scope === 'day') {
+      return `Moves <strong>${fmt(amt)}</strong> from <strong>${escHtml(fromCat.name)}</strong> to <strong>${escHtml(toCat.name)}</strong> on <strong>${fmtDateShort(selectedDate)}</strong> only. Other days stay untouched.`;
+    }
+    if (pool.isDaily) {
+      const plan = distributeDeductionAcrossDays(pool.days, amt);
+      const dayCnt = plan.size;
+      const avg = dayCnt > 0 ? Math.round(amt / dayCnt) : amt;
+      if (fromCat.id === toCat.id) {
+        return `Pulls <strong>${fmt(amt)}</strong> into <strong>${fmtDateShort(selectedDate)}</strong> by spreading <strong>~−${fmt(avg)}/day</strong> across <strong>${dayCnt} unlocked future ${dayCnt === 1 ? 'day' : 'days'}</strong> of ${escHtml(fromCat.name)}. Locked days stay protected.`;
+      }
+      return `Deducts <strong>${fmt(amt)}</strong> from <strong>${escHtml(fromCat.name)}</strong>'s total cycle pool (<strong>~−${fmt(avg)}/day</strong> across <strong>${dayCnt} unlocked ${dayCnt === 1 ? 'day' : 'days'}</strong>) and adds it to <strong>${escHtml(toCat.name)}</strong> on ${fmtDateShort(selectedDate)}.`;
+    }
+    return `Deducts <strong>${fmt(amt)}</strong> from <strong>${escHtml(fromCat.name)}</strong>'s current cycle budget (remaining ${fmt(pool.max)} → ${fmt(Math.max(0, pool.max - amt))}) into <strong>${escHtml(toCat.name)}</strong>.`;
+  }
+
+  function renderSiphonModal() {
+    const ctx = getSiphonModalContext();
+    if (!ctx) return;
+    const { anchorCat, options, fromCat, toCat, pool } = ctx;
+    const { direction, scope } = siphonModalState;
+    const anchorIsDaily = isCatInDaily(anchorCat);
+    const defaultAmt = pool.max > 0
+      ? (scope === 'total' ? Math.min(pool.max, Math.round(pool.max / Math.max(1, pool.days.length || 1))) : pool.max)
+      : 0;
+    const curVal = siphonModalState.amountStr !== null ? siphonModalState.amountStr : (defaultAmt > 0 ? centsToInput(defaultAmt) : '');
+    const parsedCents = toCents(curVal);
+
     openSheet(`
       <div class="sheet-handle"></div>
-      <div class="sheet-head"><div class="sheet-title">Siphon from ${escHtml(targetCat.name)}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-      <div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px">Available today: <strong>${fmt(avail)}</strong>. Zero-sum transfer between cycle pools.</div>
-      <div class="field"><label>Transfer To Category</label>${renderInlineSelect('siphon-to', others.map(c => ({ value: c.id, label: c.name })), others[0].id)}</div>
-      <div class="field"><label>Amount (${curSym()})</label><input class="input" id="siphon-amt" type="number" step="0.01" value="${centsToInput(avail)}" /></div>
-      <button class="btn btn-primary btn-full" onclick="executeSiphon('${catId}', ${avail})">Siphon Funds</button>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">${direction === 'pull' ? `Pull Into ${escHtml(anchorCat.name)}` : `Siphon from ${escHtml(anchorCat.name)}`}</div>
+          <div style="font-size:11px;color:var(--text-muted)">${fmtDateFull(selectedDate)} · Zero-sum transfer</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
+
+      <div class="seg-tabs" style="margin-bottom:10px">
+        <button type="button" class="seg-tab ${direction === 'send' ? 'active' : ''}" onclick="setSiphonDirection('send')">Send Out</button>
+        <button type="button" class="seg-tab ${direction === 'pull' ? 'active' : ''}" onclick="setSiphonDirection('pull')">Pull Into</button>
+      </div>
+
+      <div class="sec-label" style="margin-bottom:6px">Siphon From</div>
+      ${anchorIsDaily || direction === 'pull' ? `
+        <button type="button" class="choice-card ${scope === 'day' ? 'active' : ''}" onclick="setSiphonScope('day')">
+          <div class="choice-title">Today's Budget Only (${fmtDateShort(selectedDate)})</div>
+          <div class="choice-sub">Uses only ${direction === 'pull' ? "another category's" : escHtml(anchorCat.name) + "'s"} leftover for this single day. Other days stay untouched.</div>
+        </button>
+      ` : ''}
+      <button type="button" class="choice-card ${scope === 'total' ? 'active' : ''}" onclick="setSiphonScope('total')">
+        <div class="choice-title">Total Category Budget (Affects Other Days)</div>
+        <div class="choice-sub">${direction === 'pull'
+          ? `Pull from any category's full remaining cycle pool—including ${escHtml(anchorCat.name)}'s own future unlocked days.`
+          : `Deduct across ${escHtml(anchorCat.name)}'s remaining unlocked days in this cycle instead of just today.`}</div>
+      </button>
+
+      ${options.length > 0 ? `
+        <div class="field" style="margin-top:8px">
+          <label>${direction === 'pull' ? 'Pull From Category' : 'Transfer To Category'}</label>
+          ${renderInlineSelect('siphon-other-cat', options.map(o => ({ value: o.value, label: o.label })), siphonModalState.otherCatId, (v) => {
+            siphonModalState.otherCatId = v;
+            siphonModalState.amountStr = null;
+            renderSiphonModal();
+          })}
+        </div>
+        <div class="field">
+          <label>Amount (${curSym()}) · Max ${fmt(pool.max)}</label>
+          <input class="input" id="siphon-amt" type="number" step="0.01" value="${escHtml(curVal)}" placeholder="0.00" oninput="onSiphonAmountInput(this.value)" />
+        </div>
+      ` : ''}
+
+      <div class="desc-box" id="siphon-impact-box" style="margin-bottom:12px">${buildSiphonImpactHTML(ctx, parsedCents)}</div>
+
+      <button class="btn btn-primary btn-full" ${pool.max <= 0 || !fromCat || !toCat ? 'disabled style="opacity:0.45"' : ''} onclick="executeSiphonV2()">
+        ${direction === 'pull' ? 'Pull Funds' : 'Siphon Funds'}
+      </button>
     `);
-  };
-  window.executePullSiphon = (toCatId) => {
-    const fromCatId = document.getElementById('siphon-from')?.value;
-    const fromCat = state.categories.find(c => c.id === fromCatId);
-    const toCat = state.categories.find(c => c.id === toCatId);
+  }
+
+  window.openSiphonModal = (catId, opts = {}) => {
+    const anchorCat = state.categories.find(c => c.id === catId);
+    if (!anchorCat) return;
     const win = getCycleWindowForDate(selectedDate, state.cycleType, state.cycleStartDate);
-    const maxAvail = computeCategoryCycleSchedule(fromCat, win).days[selectedDate]?.remaining || 0;
-    const amt = Math.min(maxAvail, toCents(document.getElementById('siphon-amt')?.value));
-    if (!fromCat || !toCat || amt <= 0) return;
-    pushUndo(`Pulled ${fmt(amt)} from ${fromCat.name} → ${toCat.name}`, 'Budgets');
-    fromCat.siphons[selectedDate] = (fromCat.siphons[selectedDate] || 0) - amt;
-    toCat.siphons[selectedDate] = (toCat.siphons[selectedDate] || 0) + amt;
-    clearAndFlagPastDayStatus(selectedDate);
-    saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
-    maybePromptReManagePastDay();
+    const isDaily = isCatInDaily(anchorCat);
+    const dayRem = isDaily ? (computeCategoryCycleSchedule(anchorCat, win).days[selectedDate]?.remaining || 0) : 0;
+    const cycRem = isDaily ? computeCategoryCycleSchedule(anchorCat, win).cycleRemaining : computeAllCategoryCycleSpent(anchorCat, win).cycleRemaining;
+    const defaultDir = opts.defaultDirection || (isDaily ? (dayRem > 0 ? 'send' : 'pull') : (cycRem > 0 ? 'send' : 'pull'));
+    const defaultScope = opts.defaultScope || (isDaily ? 'day' : 'total');
+
+    siphonModalState = {
+      anchorCatId: catId,
+      direction: defaultDir,
+      scope: defaultScope,
+      otherCatId: '',
+      amountStr: null
+    };
+    // If default 'day' scope has 0 options available, auto-switch to 'total' scope so user immediately sees available funds!
+    const ctx = getSiphonModalContext();
+    if (ctx && ctx.pool.max <= 0 && siphonModalState.scope === 'day') {
+      siphonModalState.scope = 'total';
+    }
+    renderSiphonModal();
   };
-  window.executeSiphon = (fromCatId, maxAvail) => {
-    const toCatId = document.getElementById('siphon-to').value;
-    const amt = Math.min(maxAvail, toCents(document.getElementById('siphon-amt').value));
-    if (amt <= 0) return;
-    const fromCat = state.categories.find(c => c.id === fromCatId);
-    const toCat = state.categories.find(c => c.id === toCatId);
-    pushUndo(`Siphoned ${fmt(amt)} from ${fromCat.name} → ${toCat.name}`);
-    fromCat.siphons[selectedDate] = (fromCat.siphons[selectedDate] || 0) - amt;
-    toCat.siphons[selectedDate] = (toCat.siphons[selectedDate] || 0) + amt;
-    clearAndFlagPastDayStatus(selectedDate);
-    saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
+
+  window.setSiphonDirection = (dir) => {
+    if (!siphonModalState) return;
+    siphonModalState.direction = dir;
+    siphonModalState.otherCatId = '';
+    siphonModalState.amountStr = null;
+    if (dir === 'send' && !isCatInDaily(state.categories.find(c => c.id === siphonModalState.anchorCatId))) {
+      siphonModalState.scope = 'total';
+    }
+    renderSiphonModal();
+  };
+
+  window.setSiphonScope = (sc) => {
+    if (!siphonModalState) return;
+    siphonModalState.scope = sc;
+    siphonModalState.otherCatId = '';
+    siphonModalState.amountStr = null;
+    renderSiphonModal();
+  };
+
+  window.onSiphonAmountInput = (val) => {
+    if (!siphonModalState) return;
+    siphonModalState.amountStr = val;
+    const ctx = getSiphonModalContext();
+    const box = document.getElementById('siphon-impact-box');
+    if (ctx && box) box.innerHTML = buildSiphonImpactHTML(ctx, toCents(val));
+  };
+
+  window.executeSiphonV2 = () => {
+    const ctx = getSiphonModalContext();
+    if (!ctx) return;
+    const { fromCat, toCat, pool } = ctx;
+    const scope = siphonModalState.scope;
+    const rawAmt = toCents(document.getElementById('siphon-amt')?.value);
+    const amt = Math.min(pool.max, rawAmt);
+    if (!fromCat || !toCat || amt <= 0) { showToast('Enter a valid amount'); return; }
+
+    if (!fromCat.siphons) fromCat.siphons = {};
+    if (!toCat.siphons) toCat.siphons = {};
+
+    const actionWord = siphonModalState.direction === 'pull' ? 'Pulled' : 'Siphoned';
+    if (scope === 'day') {
+      pushUndo(`${actionWord} ${fmt(amt)} from ${fromCat.name} → ${toCat.name}`, 'Budgets');
+      fromCat.siphons[selectedDate] = (fromCat.siphons[selectedDate] || 0) - amt;
+      toCat.siphons[selectedDate] = (toCat.siphons[selectedDate] || 0) + amt;
+      clearAndFlagPastDayStatus(selectedDate);
+    } else if (pool.isDaily) {
+      const plan = distributeDeductionAcrossDays(pool.days, amt);
+      const dayCnt = plan.size;
+      const summary = fromCat.id === toCat.id
+        ? `Pulled ${fmt(amt)} from ${fromCat.name}'s other days (${dayCnt}d) → ${fmtDateShort(selectedDate)}`
+        : `${actionWord} ${fmt(amt)} from ${fromCat.name}'s total (${dayCnt}d) → ${toCat.name}`;
+      pushUndo(summary, 'Budgets');
+      for (const [d, cut] of plan.entries()) {
+        fromCat.siphons[d] = (fromCat.siphons[d] || 0) - cut;
+        clearAndFlagPastDayStatus(d);
+      }
+      toCat.siphons[selectedDate] = (toCat.siphons[selectedDate] || 0) + amt;
+      clearAndFlagPastDayStatus(selectedDate);
+    } else {
+      pushUndo(`${actionWord} ${fmt(amt)} from ${fromCat.name} (cycle pool) → ${toCat.name}`, 'Budgets');
+      fromCat.siphons[selectedDate] = (fromCat.siphons[selectedDate] || 0) - amt;
+      toCat.siphons[selectedDate] = (toCat.siphons[selectedDate] || 0) + amt;
+      clearAndFlagPastDayStatus(selectedDate);
+    }
+
+    siphonModalState = null;
+    saveState();
+    animateMetersNext = true;
+    closeSheet();
+    renderActiveTab();
     maybePromptReManagePastDay();
   };
 
@@ -9200,8 +9507,13 @@
       body = `
         <div class="setup-hero-card">
           <div class="hero-card-bg-art" aria-hidden="true"></div>
-          <div class="setup-brand-tag">BuddG · Your Budget Buddie</div>
-          <div class="setup-h1">Meet BuddG</div>
+          <div class="setup-brand-row">
+            <img class="brand-app-mark" src="${BRAND_ICON_URI}" alt="BuddG" style="width:44px;height:44px;border-radius:12px" />
+            <div>
+              <div class="setup-brand-tag" style="margin-bottom:2px">BuddG · Your Budget Buddie</div>
+              <div class="setup-h1" style="margin-bottom:0">Meet BuddG</div>
+            </div>
+          </div>
           <div class="setup-p" style="margin-bottom:0">Simple daily, weekly, and cycle budgeting that resets automatically at 12:00 AM Philippine Time. Every field starts blank—anything left empty is saved as <strong>${sym}0</strong>.</div>
         </div>
 
