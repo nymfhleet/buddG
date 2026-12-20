@@ -214,6 +214,7 @@
     overscroll-behavior-y: contain;
     padding: 8px 12px 116px 12px;
     -webkit-overflow-scrolling: touch;
+    contain: layout style;
   }
 
   .icon-btn {
@@ -430,8 +431,8 @@
   .cat-limit { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; }
 
   .bar-track { position: relative; height: 6px; width: 100%; border-radius: 99px; background: var(--track); overflow: hidden; }
-  .bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; }
-  .bar-fill.anim { transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; transform-origin: left center; }
+  .bar-fill.anim { transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
   .bar-claw {
     position: absolute;
     right: 0;
@@ -651,7 +652,7 @@
   /* Transactions List & Date-Grouped Headers */
   .tx-section { margin-top: 14px; }
   .tx-list { display: flex; flex-direction: column; gap: 6px; }
-  .tx-date-group { margin-bottom: 10px; }
+  .tx-date-group { margin-bottom: 10px; content-visibility: auto; contain-intrinsic-size: auto 160px; }
   .tx-date-hdr {
     display: flex;
     align-items: center;
@@ -734,7 +735,9 @@
   /* Floating Pill Bottom Nav (Reference Photo 1) — 4 Tabs + Raised Center White-Circle + Button */
   :root, [data-theme="dark"] {
     --nav-pill-bg: #161618;
-    --nav-pill-border: rgba(255, 255, 255, 0.09);
+    --nav-pill-border: rgba(255, 255, 255, 0.16);
+    --nav-dock-bg: linear-gradient(180deg, rgba(56, 58, 64, 0.70) 0%, rgba(30, 32, 36, 0.78) 52%, rgba(16, 17, 20, 0.86) 100%);
+    --nav-dock-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 10px 28px rgba(0, 0, 0, 0.44);
     --nav-plus-bg: #ffffff;
     --nav-plus-fg: #090909;
     --nav-plus-border: rgba(255, 255, 255, 0.15);
@@ -751,7 +754,9 @@
   }
   [data-theme="light"] {
     --nav-pill-bg: #ffffff;
-    --nav-pill-border: rgba(0, 0, 0, 0.1);
+    --nav-pill-border: rgba(15, 23, 42, 0.11);
+    --nav-dock-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(244, 246, 250, 0.74) 55%, rgba(231, 235, 242, 0.80) 100%);
+    --nav-dock-shadow: inset 0 1.25px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(15, 23, 42, 0.06), 0 10px 26px rgba(15, 23, 42, 0.13);
     --nav-plus-bg: #ffffff;
     --nav-plus-fg: #111113;
     --nav-plus-border: rgba(0, 0, 0, 0.14);
@@ -772,14 +777,17 @@
     right: 16px;
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     height: 60px;
-    background: var(--nav-pill-bg);
+    background: var(--nav-dock-bg);
     border: 1px solid var(--nav-pill-border);
     border-radius: 999px;
     display: grid;
     grid-template-columns: 1fr 1fr 72px 1fr 1fr;
     align-items: center;
     padding: 0 8px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+    box-shadow: var(--nav-dock-shadow);
+    backdrop-filter: blur(14px) saturate(165%);
+    -webkit-backdrop-filter: blur(14px) saturate(165%);
+    transform: translateZ(0);
     overflow: visible;
     z-index: 25;
   }
@@ -1480,10 +1488,11 @@
     border-radius: 14px;
     background: var(--bg-elevated);
     border: 1.5px solid var(--accent);
-    box-shadow: 0 20px 42px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(16, 185, 129, 0.25);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.44);
     opacity: 0.97;
     transform-origin: center center;
     will-change: transform;
+    backface-visibility: hidden;
     animation: dragCardTremble 0.28s ease-in-out infinite;
   }
   .drag-ghost-inner .cat-card {
@@ -2360,6 +2369,7 @@
     overscroll-behavior-y: contain;
     -webkit-overflow-scrolling: touch;
     padding: 12px 14px 28px 14px;
+    contain: layout style;
   }
 
   /* Quick Access Heading + Mini Projected Amount Overview Card at Top of Sidebar */
@@ -2693,8 +2703,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 8;
-  const APP_VERSION = '2.4.14';
-  const APP_VERSION_CODE = 22;
+  const APP_VERSION = '2.4.15';
+  const APP_VERSION_CODE = 23;
   const BRAND_ICON_URI = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAANhklEQVR42u1cbawc51k953ln9uPuvdefN3Va0qSx3cSJnSYOkAhSWkFCGkQLipoqKbQSIAQqUkGUj1AqEEJQUSEEiagKJUIg0iARVIuIlAJS3dJGLXESEqX5KLVdmzRp7Dh27Ot7d2fmfQ8/Znd29suOk7lhU3Y0utrduzu775nnPc95zvPOMEkSzLbJm80gmAE0A2gG0AygGUAzgGYAzQCabTOAZgDNAJoBNANoBtAMoP9XW7RGxw0KQTIaCQkCARhEnuOBBECQAIEGEuDrG6AgAajX6r3nATQwQMrkMg0HLXMQJsFDsvyBLIPPQIL2ugTIh9Co1wF8bf/T9z2276HDB46vnK5F8dZa5z1zx2+svTCnTqLIDcOi7h8OvwZzrLXC/BYtvRVv3K0tO1lvQkDS7gXU2m6s0JPO0Xn62Wd+/d6/vu/px5B2ENgdAwniMr70B+sP/eTCiZDRIEAQACKfh0VEAd05VSAlD0DxXNi4NVzyLr3t/VzaCh+QJTD3+gAoR2fvN77+3k/90bGXXmRrwdEkdeNCAuCDg/EPNx7+reb+zNOxh1xvNnahFAbiq8s7hDzSVWTt0DrPv+02XfcrXFhCp72mGFUDUFCoxbXH/+fgdX/yOyd9Eke1NM0GZ0tO0iDhM/fn65780OK3vWI3TMhnZCQANNDgU7RP+E3b/U2f4KU3IumsHXlXQ3VG897//N1/cXL5ZBTFg+j0p02AJJllv7a8dX9YZwyhN4VKuLD0d4SSFBAy0NBacqeeje65TV+6Q7X6wJScNoB8CHEc//PjD3/t4NNRayEbRqcMlAJk1Crrf7p6AYkcoWEgNBJH4iBigs/gmlZrxf96O/794+hiNMVC8TP7vtxNKZoU6oQMQCCJsGd58XQWRzY0LOU4vjyJ5AFxbnO89/fxwKdQqyP4qQNIQORcp9N55PBBuSggTKACFbpGgBS+ncb/ndXBkRgai87oi13OERTY3OD+7WM68BXUG5Vj9KojSHK0U53VE0kbMEkTAGJ3nJQgYxDtCGugJkfcyz5HdAa5z/2G2stwrloyqmKKEUEKEGyUYQe5U4bA7v+NHlbNWORRW3DPPcL/vAtRPI7YpqhYZU/+DaWwMhP1GFfj89UrEhoZ6vP20F1aPoYorpCw16Ki4WR0CkbpaT+YYF11U+wDrziYm4iiSo+ipnvxAJ+6H85BlQVRVDE0IpgX3zwbcQA+QXoaioqBqiece8RM+AwQaougdaX2pFJXAiN76v5w9QcqrNEqr+Y1UnROEMTt1fDO38b2t2RJKuYDUpGuWATfyjE8eb89scdcDHMDBRoHs5sCooZ959Fw8ggWlpCllcAUVTeteMZpNTIJfcbzr8SFO/OhatLUAbTrZv/ke6N/+pBLV8EeRhx3bqIYp4/g2Dew7jwgAG6qOEj9wvJshZHyCj5dgTw6K0jaE/dOm+0V2/Eu/86PqXPqLDYQiZDgxKFhjKeGpDU+Bsa+zQgz0J1lNweLkGXYdUvYuA1Z+8wThxBPH0V1CFm18VOcybGjKAoqQudQf5MIHs0FLF0Kn0ysZnsvWroyhY6iBk6axp8+MZTeq3PjOAEhGZSg43+GWGXmqSyCWORajQhoFBlHoGAQiKCXi1HwcA4nnsFzjyJq9j+lUW4nYGFuY3UCtHId1D+RHFNqssh36pYIIUPIznKeXE3O8YE7bPkomutz+3VCWStZhMU3TeEUK/1YDvmIgwlO3ZoeRjbXwSI2ozOQigC0T9jeO91jf4O5xQnFenFiMsXz2LgVQlVaMao4eHL7nT03XiV27v5oQYCEWn35wbvbB1un0jSijeMkguSp79i3vuhOHHCt9REV9ZoAA5Or+6WGdFVbLtHGi5ilVfWFKiNpTYwAlpAqcp1gUfLg3R0920bXNeMg1efamjTETUXreSqQMKIWoRmjEWOQ75mLoLD9RxnXKnTyK+SgMkTsUvJQPamCbYggNhcs2gTFzAsFWqnQAHPUKIRAeJJBSMW0g5VENadWnXMxUSiGkIX6Blx2M6TprcVYrjvLzjLH1BIKQT5Avgdk6H2mh1BfLrBXwokmiEnKToqVGtY3EUUQI5w+7nfegi2XIOlU2HetNM33euhQfmQO6yQOCIBcTapnxfaJByMP+w4rgxhAGJ0hyXR0GasJoCSrL+rtH0Go2Lpfg1KDhWbWwOxjyRIZEnskIRKkBIl5+EwSSuwJQpDywJEVpsun4+s/qjdejrRTbdu+0lJDmFBql7UPxmjIgT4qJtbrLKWt3oEycDPTe9tv+LPO9jpQeVsjqpiB+l129QW0ekInlNUjy6lLIBBK+qV3HI7BiHmUASlsk+nxMP/LftcL9/zl9oXFH9t9bbvTcTZ9HDSsngdGFSD10SFGHOkcDuvVuIWmLLAuMO7XFym4if4JLrzP735BDTP9zP1/99zJ41EUhSn1pKWBjC4CoEjZ+Fayus5QN3BYkkmShv3JPjQZaMAS08+lG969sutwaETI3OaNR8Lqb35hT+ScppWki2H31G5gGbRxJbj6bfXuZ3vcXBj4IgSBAchAARuYwbnfy7bf2rniaBpFIck2zGetmqs17n7kK/sOfbMex1UFUXVpnoMzrf9UKksjqt/zocEiuIgugjmao0Vdh6z3gDQzI82gOWqzZQDuSd5ww+ruT2RbYXQN8xvmUY8VAoWQdu7ct5ekKgJoDYrVgp8Hiqa8rVh6lxHJsjpHA2p5hKiAsk9WyidfVGtk0fxjvrHXNt+bLH293YQxqvuw2ArNmqC8WegRMDd336Ennz95Yqm1mPmMr1pSV1issmdIC2X6oMY1CImQ1a+5rbbUaqYh4nCpUsKVR9Pwj986/OknDh62BTQWEcOtEyLn6zVFlvNdV6ZSLoqPn3rxC4eevnXXNSGTmx6AupOrv5aOJU3H4VLDiPZq6/t+qnnpDnfG5oOA9cCHPd6878sf/vxnVhAUucy6i40QPAo5XrQLMv/FA0/duusaTdMU05gsX0wYYmTpGAGE1ZMIWeh0eDbZ0qR98Jrrljatf/ff3ynlK2dLiqlc8inI3ONHn0WQVVGyWmUzbLi5pT475fuIE0tX8PHZdtpKu33Ttp03XrgjJKtdHaiSjMqtkPykOPdc+/Rq0nFmmhqAMLgodYJr37f+ztmRICnohm2Xw0QCQRObjc6d8slKlrjy4tn/a4BGfmw3nXNAH+UBpYKfeK5f0ojryFcQg2M/nZe8XvJSJb59hSTNvhrkWLu+K37IIoPrXEhOJB96Zj+8xxmqGkhSg1Y3J+jVQ1Rhb15n+N0jziMhhSCv4BXOCpQPodVoHnzhyD88sY9x3Q+vOh+YiQh+U6M1X2v4EIhpSfMjOrFvcWiCbcRWre5orXrz5Yzi0ItH37fn0y9lHYtroSj0xy1dhM+2rt/s4ihNOu5Ve0NV2x3DMaWJcEbxV58/pLl6p5OYG0nYvZXAJFez9KuH99/18JeOdpat3gjdzg/HRFCe+334/vMvLLz8qQGIQ9CEMRHWe0+QGMUf3bsH/+HgA6xnRat8rQZ6Jr+QecQ1F9e994Vb1uuYlLSp4H2wWuP6t+wAYJwqktZQqh9dmqiS9ywFORniuuJuH415+mahmfqSnDWG4H2+sG7ISCslciND0t79pq1Xnf/mJE2nDCD2FFC3OXGmkj8ffgCgIPlhc61vDKnIhMOLhUev65BopjT9hSt+0EVR0ulEVfiKFUcQSZ1hpX2ZLZhbPSW9162qNKLFxzHZyJeYmU86l5x/0fuvuDbLsqpc16qOQleYopOb7OOUpCZEWanfSIx/5yBMBshnf/zDN881Gpn3VXUOXzVApA9hsTm3qdWCAieNZCxkNjhJuiRVXsfH0m6DT/vtHwCxi7LTJ3/uqnf8+I6r2sk0mfYEUu9rtdr3XrSNPrMzW44FGoEwB3J4YW+/IuGYvuNQ4PRIPDaXrp76gYsvv+Om25IstUovHLNK2BnAbVdeqxA0ubehcociiI0azDhaDOhss3PQFYjNpcsvXXXehXtu+aVGXFMQOWUAObMkTW+87Mrrtu3MVpZjF/fS2VA1XjrzzjDfHFq3NxmP8Xg7mpmlKyd/5OJdn//ARza3FtKKUnv1JC0Fmv3VT//ixvUb06Qdu3jkyFLBtyFwcU6R5V1m8Wz5aeTfzszM/MppdTq3/9BP/MsHf3VTaz7JErPqr6yo+KLeB/Y/dfMnP/788WNcWHRmyo3RYoWZBygutjTf7LqCAza9BhbCDkYTwe5lRT5DlsK567/nrb/7jvdcd/GlaZoGydbmEvHqLwvf//yzt3/2bz/7xH/51RUgJ+PQHWoUYd08GnX4rOQWjas4NfQv9fpltrm5eP3FO35299tv2Ho5iHanY2Zrd/k8q72Xqw+hUauBfPjQN+979MGHDh881l6Rkc5UjxHHIvJLcQRMCpUh44RkI463tNZdunnL1eddcPWWC7as3wggSZIAuTW+BQMrv9ltkAD1b03RvXSegF7h4p1C+HS/ILSzFIB7Te5OwTW6G3CQggLJAVXySmeC1O3WM1/hwNfu/iZrdfcXI42V3RCBBPia3vSl4jT/XbzNAJoBNANoBtAMoBlAM4BmAM0Amm0zgGYAzQCaATQDaAbQd9n2v+gqdkuzROGcAAAAAElFTkSuQmCC';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -2858,14 +2868,62 @@
     return Math.max(2000, nextUtcMs - nowMs);
   }
 
-  function fmtDateFull(iso) { return parseISO(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
-  function fmtDateShort(iso) { return parseISO(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
-  function fmtWeekday(iso) { return parseISO(iso).toLocaleDateString('en-US', { weekday: 'short' }); }
-  function fmtWeekdayTiny(iso) { return parseISO(iso).toLocaleDateString('en-US', { weekday: 'short' }).slice(0, 2); }
+  const _dateFmtFullCache = new Map();
+  const _dateFmtShortCache = new Map();
+  const _dateWeekdayCache = new Map();
+  const _dateWeekdayTinyCache = new Map();
+  const _cycleWinCache = new Map();
+  const _weekWinCache = new Map();
+  const _monthWinCache = new Map();
+  const _MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const _WEEKDAY_NAMES = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const _WEEKDAY_TINY = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+
+  function _cachePut(map, k, v, max = 420) {
+    if (map.size >= max) map.clear();
+    map.set(k, v);
+    return v;
+  }
+  function fmtDateFull(iso) {
+    let v = _dateFmtFullCache.get(iso);
+    if (v !== undefined) return v;
+    const d = parseISO(iso);
+    v = `${_MONTH_NAMES[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+    return _cachePut(_dateFmtFullCache, iso, v);
+  }
+  function fmtDateShort(iso) {
+    let v = _dateFmtShortCache.get(iso);
+    if (v !== undefined) return v;
+    const d = parseISO(iso);
+    v = `${_MONTH_NAMES[d.getMonth()]} ${d.getDate()}`;
+    return _cachePut(_dateFmtShortCache, iso, v);
+  }
+  function fmtWeekday(iso) {
+    let v = _dateWeekdayCache.get(iso);
+    if (v !== undefined) return v;
+    v = _WEEKDAY_NAMES[parseISO(iso).getDay()];
+    return _cachePut(_dateWeekdayCache, iso, v);
+  }
+  function fmtWeekdayTiny(iso) {
+    let v = _dateWeekdayTinyCache.get(iso);
+    if (v !== undefined) return v;
+    v = _WEEKDAY_TINY[parseISO(iso).getDay()];
+    return _cachePut(_dateWeekdayTinyCache, iso, v);
+  }
   function uid(prefix = 'id') { return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`; }
 
-  /* ================= INLINE DROPDOWN ENGINE ================= */
+  /* ================= INLINE DROPDOWN ENGINE (O(1) open tracking) ================= */
   const cSelectHandlers = {};
+  let openCSelectId = null;
+  function closeOpenCSelect() {
+    if (!openCSelectId) return;
+    const id = openCSelectId;
+    openCSelectId = null;
+    const menu = document.getElementById(id + '_menu');
+    const btn = document.getElementById(id + '_btn');
+    if (menu) { menu.style.display = 'none'; menu.classList.remove('flip-up'); }
+    if (btn) { btn.classList.remove('open'); btn.closest('.cselect-wrap')?.classList.remove('open-wrap'); }
+  }
   function renderInlineSelect(id, options, selectedVal, onChangeFn) {
     cSelectHandlers[id] = onChangeFn;
     const current = options.find(o => String(o.value) === String(selectedVal)) || options[0] || { value: '', label: 'Select...' };
@@ -2895,18 +2953,17 @@
     const menu = document.getElementById(id + '_menu');
     const btn = document.getElementById(id + '_btn');
     if (!menu || !btn) return;
-    const wrap = btn.closest('.cselect-wrap');
-    const isOpen = menu.style.display === 'block';
-    document.querySelectorAll('.cselect-menu').forEach(m => { m.style.display = 'none'; m.classList.remove('flip-up'); });
-    document.querySelectorAll('.cselect-btn').forEach(b => { b.classList.remove('open'); });
-    document.querySelectorAll('.cselect-wrap').forEach(w => { w.classList.remove('open-wrap'); });
+    const isOpen = (openCSelectId === id && menu.style.display === 'block');
+    closeOpenCSelect();
     if (!isOpen) {
+      const wrap = btn.closest('.cselect-wrap');
       if (wrap) wrap.classList.add('open-wrap');
       const rect = btn.getBoundingClientRect();
       const spaceBelow = window.innerHeight - rect.bottom;
       if (spaceBelow < 215 && rect.top > 220) menu.classList.add('flip-up');
       menu.style.display = 'block';
       btn.classList.add('open');
+      openCSelectId = id;
     }
   };
 
@@ -2914,22 +2971,19 @@
     const inp = document.getElementById(id);
     const lblEl = document.getElementById(id + '_lbl');
     const menu = document.getElementById(id + '_menu');
-    const btn = document.getElementById(id + '_btn');
     if (inp) inp.value = val;
     if (lblEl) lblEl.textContent = lbl;
     if (menu) {
       menu.querySelectorAll('.cselect-opt').forEach(o => {
         const match = o.dataset.val === val;
-        o.classList.toggle('selected', match);
-        o.innerHTML = `<span>${escHtml(o.dataset.lbl)}</span>${match ? ICONS.check : ''}`;
+        if (o.classList.contains('selected') !== match) {
+          o.classList.toggle('selected', match);
+          o.innerHTML = `<span>${escHtml(o.dataset.lbl)}</span>${match ? ICONS.check : ''}`;
+        }
       });
-      menu.style.display = 'none';
-      menu.classList.remove('flip-up');
     }
-    if (btn) {
-      btn.classList.remove('open');
-      btn.closest('.cselect-wrap')?.classList.remove('open-wrap');
-    }
+    openCSelectId = id;
+    closeOpenCSelect();
     if (typeof cSelectHandlers[id] === 'function') cSelectHandlers[id](val);
   };
 
@@ -2942,8 +2996,13 @@
   }
 
   function getCycleWindowForDate(targetISO, cycleType, anchorISO) {
-    const anchor = parseISO(anchorISO || phtTodayISO());
+    const anch = anchorISO || phtTodayISO();
+    const ck = `${targetISO}|${cycleType}|${anch}`;
+    const cached = _cycleWinCache.get(ck);
+    if (cached) return cached;
+    const anchor = parseISO(anch);
     const target = parseISO(targetISO);
+    let res;
     if (cycleType === 'monthly') {
       const startDay = anchor.getDate();
       let y = target.getFullYear(), m = target.getMonth();
@@ -2957,23 +3016,23 @@
       const eDate = new Date(nextStart.getTime() - 86400000);
       const dates = [];
       for (let cur = new Date(sDate); cur <= eDate; cur.setDate(cur.getDate() + 1)) dates.push(toISO(cur));
+      const sIso = dates[0], eIso = dates[dates.length - 1];
       const label = startDay === 1
-        ? sDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
-        : `${fmtDateShort(toISO(sDate))} – ${fmtDateShort(toISO(eDate))}`;
-      const shortLabel = startDay === 1
-        ? sDate.toLocaleDateString('en-US', { month: 'short' })
-        : fmtDateShort(toISO(sDate));
-      return { start: toISO(sDate), end: toISO(eDate), dates, label, shortLabel };
+        ? `${_MONTH_NAMES[sDate.getMonth()]} ${sDate.getFullYear()}`
+        : `${fmtDateShort(sIso)} – ${fmtDateShort(eIso)}`;
+      const shortLabel = startDay === 1 ? _MONTH_NAMES[sDate.getMonth()] : fmtDateShort(sIso);
+      res = { start: sIso, end: eIso, dates, label, shortLabel };
     } else {
       const len = getCycleLengthDays(cycleType);
-      const delta = diffDays(anchorISO, targetISO);
+      const delta = diffDays(anch, targetISO);
       const idx = Math.floor(delta / len);
-      const start = addDays(anchorISO, idx * len);
+      const start = addDays(anch, idx * len);
       const end = addDays(start, len - 1);
       const dates = [];
       for (let i = 0; i < len; i++) dates.push(addDays(start, i));
-      return { start, end, dates, label: `${fmtDateShort(start)} – ${fmtDateShort(end)}`, shortLabel: fmtDateShort(start) };
+      res = { start, end, dates, label: `${fmtDateShort(start)} – ${fmtDateShort(end)}`, shortLabel: fmtDateShort(start) };
     }
+    return _cachePut(_cycleWinCache, ck, res, 160);
   }
 
   function shiftCycleWindow(win, cycleType, anchorISO, step) {
@@ -2988,25 +3047,28 @@
 
   // Weekly window: Monday-Sunday by default, or 7-day chunks anchored to Payday Cycle start
   function getWeekWindowForDate(targetISO) {
-    if (state.weekMode === 'payday') {
+    const wm = state?.weekMode || 'mon-sun';
+    const ck = wm === 'payday'
+      ? `p|${targetISO}|${state.cycleType}|${state.cycleStartDate}`
+      : `m|${targetISO}`;
+    const cached = _weekWinCache.get(ck);
+    if (cached) return cached;
+    let start;
+    if (wm === 'payday') {
       const cycWin = getCycleWindowForDate(targetISO, state.cycleType, state.cycleStartDate);
       const idx = Math.max(0, diffDays(cycWin.start, targetISO));
-      const weekIdx = Math.floor(idx / 7);
-      const start = addDays(cycWin.start, weekIdx * 7);
-      const dates = [];
-      for (let i = 0; i < 7; i++) dates.push(addDays(start, i));
-      const end = dates[6];
-      return { start, end, dates, label: `${fmtDateShort(start)} – ${fmtDateShort(end)}`, shortLabel: `${fmtDateShort(start)}` };
+      start = addDays(cycWin.start, Math.floor(idx / 7) * 7);
+    } else {
+      const d = parseISO(targetISO);
+      const day = d.getDay();
+      start = addDays(targetISO, day === 0 ? -6 : 1 - day);
     }
-    // Monday to Sunday
-    const d = parseISO(targetISO);
-    const day = d.getDay(); // 0=Sun..6=Sat
-    const diffToMon = day === 0 ? -6 : 1 - day;
-    const start = addDays(targetISO, diffToMon);
     const dates = [];
     for (let i = 0; i < 7; i++) dates.push(addDays(start, i));
     const end = dates[6];
-    return { start, end, dates, label: `${fmtDateShort(start)} – ${fmtDateShort(end)}`, shortLabel: `${fmtDateShort(start)}` };
+    const sLbl = fmtDateShort(start);
+    const res = { start, end, dates, label: `${sLbl} – ${fmtDateShort(end)}`, shortLabel: sLbl };
+    return _cachePut(_weekWinCache, ck, res, 160);
   }
 
   function getWeekCountInCycle(win) {
@@ -3014,15 +3076,19 @@
   }
 
   function getMonthWindowForDate(targetISO) {
-    const d = parseISO(targetISO || phtTodayISO());
+    const iso = targetISO || phtTodayISO();
+    const ym = String(iso).slice(0, 7);
+    const cached = _monthWinCache.get(ym);
+    if (cached) return cached;
+    const d = parseISO(iso);
     const y = d.getFullYear(), m = d.getMonth();
     const sDate = new Date(y, m, 1);
     const eDate = new Date(y, m + 1, 0);
     const dates = [];
     for (let cur = new Date(sDate); cur <= eDate; cur.setDate(cur.getDate() + 1)) dates.push(toISO(cur));
-    const label = sDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-    const shortLabel = sDate.toLocaleDateString('en-US', { month: 'short' });
-    return { start: toISO(sDate), end: toISO(eDate), dates, label, shortLabel, year: y, month: m };
+    const shortLabel = _MONTH_NAMES[m];
+    const res = { start: dates[0], end: dates[dates.length - 1], dates, label: `${shortLabel} ${y}`, shortLabel, year: y, month: m };
+    return _cachePut(_monthWinCache, ym, res, 80);
   }
 
   function shiftMonthWindow(monthWin, step) {
@@ -3193,7 +3259,10 @@
     merged.configuredCycles = raw.configuredCycles && typeof raw.configuredCycles === 'object' ? raw.configuredCycles : {};
     merged.cycleBudgetOverrides = raw.cycleBudgetOverrides && typeof raw.cycleBudgetOverrides === 'object' ? raw.cycleBudgetOverrides : {};
     merged.deletedLiabilities = Array.isArray(raw.deletedLiabilities) ? raw.deletedLiabilities : [];
-    merged.changeHistory = Array.isArray(raw.changeHistory) ? raw.changeHistory : [];
+    merged.changeHistory = Array.isArray(raw.changeHistory) ? raw.changeHistory.slice(0, 120) : [];
+    for (let hi = 15; hi < merged.changeHistory.length; hi++) {
+      if (merged.changeHistory[hi]?.meta?.snapshot) delete merged.changeHistory[hi].meta.snapshot;
+    }
     merged.monthlyBudgets = raw.monthlyBudgets && typeof raw.monthlyBudgets === 'object' ? raw.monthlyBudgets : {};
     merged.reduceAnimations = !!raw.reduceAnimations;
     merged.defaultTab = ['wallets', 'budget', 'grid', 'pending'].includes(raw.defaultTab) ? raw.defaultTab : 'wallets';
@@ -3281,17 +3350,118 @@
   let setupSelectedPresetKeys = null;
   let updateState = { checking: false, latest: null, error: '', downloading: false, progress: 0, needsPermission: false, statusMsg: '' };
 
+  let _stateIndexRev = -1;
+  let _stateIndexCache = null;
+  let _unmanagedRev = -1;
+  let _unmanagedCache = null;
+  let _saveTimer = null;
+  let _pendingSaveKey = null;
+  let _idleWarmTimer = null;
+  let _lastSidebarSig = '';
+  let _cachedAppLeft = 0;
+  let _cachedDrawerW = 310;
+  const _txListLimits = {};
+
+  function refreshCachedShellMetrics() {
+    const app = document.getElementById('app');
+    const drawer = document.getElementById('sidebar-drawer');
+    if (app) {
+      _cachedAppLeft = app.getBoundingClientRect().left;
+      _cachedDrawerW = (drawer && drawer.offsetWidth) || Math.round(app.clientWidth * 0.86) || 310;
+    }
+  }
+
+  function getStateIndex() {
+    if (_stateIndexRev === stateRev && _stateIndexCache) return _stateIndexCache;
+    const catById = new Map();
+    for (const c of state.categories) catById.set(c.id, c);
+    const walById = new Map();
+    for (const w of state.wallets) walById.set(w.id, w);
+    const expByCatDate = new Map();
+    const txsByDate = new Map();
+    const unbExpByDate = new Map();
+    for (const tx of state.transactions) {
+      let arr = txsByDate.get(tx.date);
+      if (!arr) { arr = []; txsByDate.set(tx.date, arr); }
+      arr.push(tx);
+      if (tx.type === 'expense' && tx.categoryId) {
+        let cmap = expByCatDate.get(tx.categoryId);
+        if (!cmap) { cmap = new Map(); expByCatDate.set(tx.categoryId, cmap); }
+        let rec = cmap.get(tx.date);
+        if (!rec) { rec = { spent: 0, borrowed: 0 }; cmap.set(tx.date, rec); }
+        rec.spent += tx.amount;
+        if (tx.isBorrowed) rec.borrowed += tx.amount;
+        const c = catById.get(tx.categoryId);
+        if (c && c.mode === 'unbudgeted') {
+          unbExpByDate.set(tx.date, (unbExpByDate.get(tx.date) || 0) + tx.amount);
+        }
+      }
+    }
+    _stateIndexRev = stateRev;
+    _stateIndexCache = { catById, walById, expByCatDate, txsByDate, unbExpByDate };
+    return _stateIndexCache;
+  }
+
+  function flushPendingSave() {
+    if (_saveTimer) {
+      clearTimeout(_saveTimer);
+      _saveTimer = null;
+    }
+    if (_pendingSaveKey && state) {
+      const k = _pendingSaveKey;
+      _pendingSaveKey = null;
+      state.schemaVersion = SCHEMA_VERSION;
+      state.appVersion = APP_VERSION;
+      StorageAdapter.set(k, JSON.stringify(state));
+    }
+  }
+
+  function scheduleIdleWarmup() {
+    if (_idleWarmTimer) clearTimeout(_idleWarmTimer);
+    _idleWarmTimer = setTimeout(() => {
+      _idleWarmTimer = null;
+      if (!state || window.__buddgDragging) return;
+      if (document.getElementById('setup-overlay')?.classList.contains('open')) return;
+      const runSlice = () => {
+        if (!state || window.__buddgDragging) return;
+        const curIdx = Math.max(0, TAB_ORDER.indexOf(activeTab));
+        const neighbors = [TAB_ORDER[curIdx + 1], TAB_ORDER[curIdx - 1], ...TAB_ORDER].filter(Boolean);
+        for (const t of neighbors) {
+          if (dirtyTabs.has(t)) {
+            ensurePaneRendered(t);
+            scheduleIdleWarmup();
+            return;
+          }
+        }
+        const drawer = document.getElementById('sidebar-drawer');
+        if (drawer && _lastSidebarSig !== getSidebarSig()) {
+          renderSidebarContent();
+        }
+      };
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(runSlice, { timeout: 450 });
+      } else {
+        runSlice();
+      }
+    }, 180);
+  }
+
   function markStateMutated(tabs = ['budget', 'grid', 'pending', 'wallets']) {
     stateRev++;
     scheduleCache.clear();
+    _stateIndexRev = -1;
+    _unmanagedRev = -1;
     tabs.forEach(t => dirtyTabs.add(t));
+    scheduleIdleWarmup();
   }
 
   function saveState(tabs = ['budget', 'grid', 'pending', 'wallets']) {
     const key = activeWorkspace === 'demo' ? WS_KEY_DEMO : WS_KEY_PERSONAL;
     state.schemaVersion = SCHEMA_VERSION;
     state.appVersion = APP_VERSION;
-    StorageAdapter.set(key, JSON.stringify(state));
+    _pendingSaveKey = key;
+    if (_saveTimer) clearTimeout(_saveTimer);
+    _saveTimer = setTimeout(flushPendingSave, 80);
     markStateMutated(tabs);
   }
 
@@ -3317,6 +3487,8 @@
   }
 
   function loadWorkspace(ws) {
+    flushPendingSave();
+    _lastSidebarSig = '';
     activeWorkspace = ws;
     StorageAdapter.set(WS_KEY_ACTIVE, ws);
     const key = ws === 'demo' ? WS_KEY_DEMO : WS_KEY_PERSONAL;
@@ -3692,13 +3864,17 @@
     const extraDays = poolForRest - baseEach * unoverriddenCount;
     let unovRank = 0;
 
-    // Spent map (also tracks borrowed spent per day!)
+    const catDateMap = getStateIndex().expByCatDate.get(cat.id);
     const spentMap = {};
     const borrowedSpentMap = {};
-    for (const tx of state.transactions) {
-      if (tx.type === 'expense' && tx.categoryId === cat.id && tx.date >= win.start && tx.date <= win.end) {
-        spentMap[tx.date] = (spentMap[tx.date] || 0) + tx.amount;
-        if (tx.isBorrowed) borrowedSpentMap[tx.date] = (borrowedSpentMap[tx.date] || 0) + tx.amount;
+    if (catDateMap) {
+      for (let i = 0; i < win.dates.length; i++) {
+        const d = win.dates[i];
+        const rec = catDateMap.get(d);
+        if (rec) {
+          spentMap[d] = rec.spent;
+          if (rec.borrowed) borrowedSpentMap[d] = rec.borrowed;
+        }
       }
     }
 
@@ -3786,11 +3962,16 @@
     if (scheduleCache.has(ck)) return scheduleCache.get(ck);
     let totalSpent = 0, totalBorrowedSpent = 0;
     const byDate = {};
-    for (const tx of state.transactions) {
-      if (tx.type === 'expense' && tx.categoryId === cat.id && tx.date >= win.start && tx.date <= win.end) {
-        totalSpent += tx.amount;
-        if (tx.isBorrowed) totalBorrowedSpent += tx.amount;
-        byDate[tx.date] = (byDate[tx.date] || 0) + tx.amount;
+    const catDateMap = getStateIndex().expByCatDate.get(cat.id);
+    if (catDateMap) {
+      for (let i = 0; i < win.dates.length; i++) {
+        const d = win.dates[i];
+        const rec = catDateMap.get(d);
+        if (rec) {
+          totalSpent += rec.spent;
+          totalBorrowedSpent += rec.borrowed;
+          byDate[d] = rec.spent;
+        }
       }
     }
     const effCycleB = getCatBudgetForWin(cat, win);
@@ -3808,6 +3989,8 @@
   }
 
   function computeCategoryWeekMetrics(cat, weekWin) {
+    const ck = `${stateRev}|wk|${cat.id}|${weekWin.start}|${weekWin.end}`;
+    if (scheduleCache.has(ck)) return scheduleCache.get(ck);
     const cycWin = getCycleWindowForDate(weekWin.start, state.cycleType, state.cycleStartDate);
     let weekLimit = 0, weekSpent = 0, weekBorrowedSpent = 0;
     if (isCatInDaily(cat)) {
@@ -3824,31 +4007,35 @@
       const weeksInCycle = getWeekCountInCycle(cycWin);
       const weekSiphons = weekWin.dates.reduce((s, d) => s + ((cat.siphons && cat.siphons[d]) || 0), 0);
       weekLimit = Math.max(0, Math.round(cat.cycleBudget / weeksInCycle) + weekSiphons);
-      for (const tx of state.transactions) {
-        if (tx.type === 'expense' && tx.categoryId === cat.id && tx.date >= weekWin.start && tx.date <= weekWin.end) {
-          weekSpent += tx.amount;
-          if (tx.isBorrowed) weekBorrowedSpent += tx.amount;
+      const catDateMap = getStateIndex().expByCatDate.get(cat.id);
+      if (catDateMap) {
+        for (const d of weekWin.dates) {
+          const rec = catDateMap.get(d);
+          if (rec) { weekSpent += rec.spent; weekBorrowedSpent += rec.borrowed; }
         }
       }
     }
-    return {
+    const res = {
       cat, weekWin, weekLimit, weekSpent, weekBorrowedSpent,
       weekRemaining: Math.max(0, weekLimit - weekSpent),
       weekOverspend: Math.max(0, weekSpent - weekLimit)
     };
+    scheduleCache.set(ck, res);
+    return res;
   }
 
   function computeCategoryMonthMetrics(cat, monthWin) {
     const ck = `${stateRev}|mon|${cat.id}|${monthWin.start}|${monthWin.end}`;
     if (scheduleCache.has(ck)) return scheduleCache.get(ck);
     let monthLimit = 0, monthSpent = 0, monthBorrowedSpent = 0, monthBanked = 0;
+    const catDateMap = getStateIndex().expByCatDate.get(cat.id);
     if (cat.mode === 'monthly') {
       const monthSiphons = monthWin.dates.reduce((s, d) => s + ((cat.siphons && cat.siphons[d]) || 0), 0);
       monthLimit = Math.max(0, cat.cycleBudget + monthSiphons);
-      for (const tx of state.transactions) {
-        if (tx.type === 'expense' && tx.categoryId === cat.id && tx.date >= monthWin.start && tx.date <= monthWin.end) {
-          monthSpent += tx.amount;
-          if (tx.isBorrowed) monthBorrowedSpent += tx.amount;
+      if (catDateMap) {
+        for (const d of monthWin.dates) {
+          const rec = catDateMap.get(d);
+          if (rec) { monthSpent += rec.spent; monthBorrowedSpent += rec.borrowed; }
         }
       }
     } else if (isCatInDaily(cat)) {
@@ -3872,10 +4059,10 @@
         ? cat.cycleBudget
         : Math.round(cat.cycleBudget * (monthWin.dates.length / Math.max(1, cycDays)));
       monthLimit = Math.max(0, baseM + monthSiphons);
-      for (const tx of state.transactions) {
-        if (tx.type === 'expense' && tx.categoryId === cat.id && tx.date >= monthWin.start && tx.date <= monthWin.end) {
-          monthSpent += tx.amount;
-          if (tx.isBorrowed) monthBorrowedSpent += tx.amount;
+      if (catDateMap) {
+        for (const d of monthWin.dates) {
+          const rec = catDateMap.get(d);
+          if (rec) { monthSpent += rec.spent; monthBorrowedSpent += rec.borrowed; }
         }
       }
     }
@@ -3888,8 +4075,8 @@
     return res;
   }
 
-
   function getUnmanagedPastDays() {
+    if (_unmanagedRev === stateRev && _unmanagedCache) return _unmanagedCache;
     const win = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
     const dailyCats = getSortedCategories(isCatInDaily);
     const schedules = dailyCats.map(c => computeCategoryCycleSchedule(c, win));
@@ -3909,7 +4096,10 @@
       }
       if (totalRem > 0) list.push({ date: d, totalRem, breakdown });
     }
-    return list.reverse();
+    list.reverse();
+    _unmanagedRev = stateRev;
+    _unmanagedCache = list;
+    return list;
   }
 
 
@@ -3924,7 +4114,10 @@
       at: Date.now(),
       meta
     });
-    if (state.changeHistory.length > 160) state.changeHistory.length = 160;
+    if (state.changeHistory.length > 120) state.changeHistory.length = 120;
+    for (let i = 15; i < state.changeHistory.length; i++) {
+      if (state.changeHistory[i]?.meta?.snapshot) delete state.changeHistory[i].meta.snapshot;
+    }
   }
 
   function getMonthKey(iso) { return String(iso || phtTodayISO()).slice(0, 7); }
@@ -4128,9 +4321,13 @@
       nav.querySelectorAll('.nav-btn[data-nav-tab]').forEach(btn => {
         const tId = btn.dataset.navTab;
         const isAct = tId === activeTab;
-        btn.classList.toggle('active', isAct);
-        const slot = btn.querySelector('.nav-ico-slot');
-        if (slot) slot.innerHTML = getNavIcon(tId, isAct);
+        const wasAct = btn.dataset.isActive === '1';
+        if (wasAct !== isAct || !btn.dataset.isActive) {
+          btn.dataset.isActive = isAct ? '1' : '0';
+          btn.classList.toggle('active', isAct);
+          const slot = btn.querySelector('.nav-ico-slot');
+          if (slot) slot.innerHTML = getNavIcon(tId, isAct);
+        }
       });
       const badge = document.getElementById('nav-pending-badge');
       if (badge) badge.style.display = hasPending ? 'block' : 'none';
@@ -4151,6 +4348,7 @@
     if (changed) {
       const pane = document.getElementById('pane-' + tab);
       if (pane) pane.scrollTop = 0;
+      scheduleIdleWarmup();
     }
   };
 
@@ -4166,6 +4364,7 @@
     }
     updateTabTrackPosition(true);
     refreshSettingsSubViewIfOpen();
+    scheduleIdleWarmup();
   }
 
   function renderTabInto(tab, container) {
@@ -4176,7 +4375,7 @@
     else if (tab === 'wallets') renderWalletsTab(container);
 
     if (tab === 'budget') {
-      const shouldAnimBars = animateMetersNext;
+      const shouldAnimBars = animateMetersNext && !state?.reduceAnimations;
       animateMetersNext = false;
       requestAnimationFrame(() => {
         container.querySelectorAll('.donut-seg[data-dash]').forEach(el => {
@@ -4185,9 +4384,9 @@
           el.setAttribute('stroke-dashoffset', el.dataset.offset);
         });
         if (shouldAnimBars) {
-          container.querySelectorAll('.bar-fill[data-w]').forEach(el => {
+          container.querySelectorAll('.bar-fill[data-anim-bar="1"]').forEach(el => {
             el.classList.add('anim');
-            el.style.width = el.dataset.w;
+            el.style.transform = 'scaleX(1)';
           });
         }
       });
@@ -4195,24 +4394,40 @@
   }
 
   /* ================= HELPER: DATE-GROUPED TRANSACTION LIST ================= */
-  function renderDateGroupedTxList(txs, emptyText = 'No transactions yet.') {
+  window.expandTxListLimit = (listKey) => {
+    _txListLimits[listKey] = (_txListLimits[listKey] || 45) + 60;
+    if (listKey === 'wallets') {
+      const sec = document.getElementById('wallet-tx-sec');
+      if (sec) sec.innerHTML = buildWalletTxSectionHTML();
+    } else if (listKey === 'budget') {
+      renderTabInto('budget', document.getElementById('pane-budget'));
+    } else if (listKey.startsWith('wallet_sheet:')) {
+      openWalletDetailSheet(listKey.slice('wallet_sheet:'.length), walletSheetFilterDate);
+    }
+  };
+
+  function renderDateGroupedTxList(txs, emptyText = 'No transactions yet.', listKey = '') {
     if (!txs || txs.length === 0) return `<div class="empty-box">${escHtml(emptyText)}</div>`;
     const sorted = txs.slice().sort((a, b) => (b.date.localeCompare(a.date) || b.id.localeCompare(a.id)));
+    const limit = listKey ? (_txListLimits[listKey] || 45) : sorted.length;
+    const sliced = sorted.length > limit ? sorted.slice(0, limit) : sorted;
+    const moreCount = sorted.length - sliced.length;
+
     const groups = [];
     const map = new Map();
-    for (const tx of sorted) {
-      if (!map.has(tx.date)) {
-        const g = { date: tx.date, items: [], spent: 0, earned: 0 };
+    for (const tx of sliced) {
+      let g = map.get(tx.date);
+      if (!g) {
+        g = { date: tx.date, items: [], spent: 0, earned: 0 };
         map.set(tx.date, g);
         groups.push(g);
       }
-      const g = map.get(tx.date);
       g.items.push(tx);
       if (tx.type === 'expense') g.spent += tx.amount;
       if (tx.type === 'income') g.earned += tx.amount;
     }
 
-    return groups.map(g => {
+    const htmlParts = groups.map(g => {
       const hdrRight = g.date === state.todayDate
         ? `Today${g.spent > 0 ? ' · −' + fmt(g.spent, true) : ''}`
         : `${g.spent > 0 ? '−' + fmt(g.spent, true) : ''}${g.earned > 0 ? (g.spent > 0 ? ' · ' : '') + '+' + fmt(g.earned, true) : ''}`;
@@ -4225,13 +4440,18 @@
           <div class="tx-list">${g.items.map(tx => renderTxRow(tx, false)).join('')}</div>
         </div>
       `;
-    }).join('');
+    });
+    if (moreCount > 0 && listKey) {
+      htmlParts.push(`<button type="button" class="btn btn-secondary btn-sm btn-full" style="margin-top:4px" onclick="expandTxListLimit('${escHtml(listKey)}')">Show ${Math.min(60, moreCount)} more (${moreCount} remaining)</button>`);
+    }
+    return htmlParts.join('');
   }
 
   function renderTxRow(tx, showDate = true) {
-    const cat = state.categories.find(c => c.id === tx.categoryId);
-    const wallet = tx.walletId === 'borrowed' ? { name: 'Borrowed Wallet' } : state.wallets.find(w => w.id === tx.walletId);
-    const toWallet = state.wallets.find(w => w.id === tx.toWalletId);
+    const idx = getStateIndex();
+    const cat = tx.categoryId ? idx.catById.get(tx.categoryId) : null;
+    const wallet = tx.walletId === 'borrowed' ? { name: 'Borrowed Wallet' } : (tx.walletId ? idx.walById.get(tx.walletId) : null);
+    const toWallet = tx.toWalletId ? idx.walById.get(tx.toWalletId) : null;
 
     const defaultTitles = { income: 'Income', savings: 'Savings Allocation', borrowed: 'Borrowed Inflow', repay: 'Loan Repayment', transfer: 'Transfer', adjustment: 'Wallet Balance Adjustment', bank: 'Banked to Flex Buffer', waive: 'Waived Daily Budget' };
     const titleText = tx.note || (cat ? cat.name : (defaultTitles[tx.type] || 'Transaction'));
@@ -4490,18 +4710,14 @@
   /* ================= TAB 1: BUDGET (Daily / Weekly / This Cycle / Monthly + Summary Graph + Transactions Below) ================= */
   function renderBudgetTab(container) {
     const win = getCycleWindowForDate(selectedDate, state.cycleType, state.cycleStartDate);
-    const weekWin = getWeekWindowForDate(selectedDate);
-    const monthWin = getMonthWindowForDate(selectedDate);
+    const weekWin = budgetViewMode === 'weekly' ? getWeekWindowForDate(selectedDate) : null;
+    const monthWin = budgetViewMode === 'monthly' ? getMonthWindowForDate(selectedDate) : null;
     const unmanaged = getUnmanagedPastDays();
-    const dailyCats = getSortedCategories(isCatInDaily);
-    const weeklyCats = getSortedCategories(isCatInWeekly);
-    const allCats = getSortedCategories(isCatBudgeted);
-
-    const dailySchedules = dailyCats.map(c => computeCategoryCycleSchedule(c, win));
-    const weeklyMetrics = weeklyCats.map(c => computeCategoryWeekMetrics(c, weekWin));
-    const allSchedules = allCats.map(c => computeAllCategoryCycleSpent(c, win));
-    const monthMetrics = allCats.map(c => computeCategoryMonthMetrics(c, monthWin));
-    const selectedDayActive = isDateBudgetActive(selectedDate, win);
+    const dailySchedules = budgetViewMode === 'daily' ? getSortedCategories(isCatInDaily).map(c => computeCategoryCycleSchedule(c, win)) : null;
+    const weeklyMetrics = budgetViewMode === 'weekly' ? getSortedCategories(isCatInWeekly).map(c => computeCategoryWeekMetrics(c, weekWin)) : null;
+    const allSchedules = budgetViewMode === 'cycle' ? getSortedCategories(isCatBudgeted).map(c => computeAllCategoryCycleSpent(c, win)) : null;
+    const monthMetrics = budgetViewMode === 'monthly' ? getSortedCategories(isCatBudgeted).map(c => computeCategoryMonthMetrics(c, monthWin)) : null;
+    const selectedDayActive = budgetViewMode === 'daily' ? isDateBudgetActive(selectedDate, win) : true;
 
     // Center Navigator Title & Subtitle (consistent height across all 4 modes)
     let centerMain = fmtDateFull(selectedDate);
@@ -4657,7 +4873,7 @@
             const remPct = info.active ? Math.max(0, Math.min(100, (info.remaining / fullRef) * 100)) : 0;
             const clawPct = Math.max(0, Math.min(100, (info.clawedBack / fullRef) * 100));
             const isOver = info.overspend > 0;
-            const initW = animateMetersNext ? '0%' : `${remPct.toFixed(1)}%`;
+            const animBar = animateMetersNext && !state?.reduceAnimations;
             return `
               <div class="cat-card" data-cat-id="${sc.cat.id}" onclick="openCategoryDaySheet('${sc.cat.id}')" style="${!info.active ? 'opacity:0.65' : ''}">
                 <div class="cat-top">
@@ -4675,7 +4891,7 @@
                   <span class="cat-limit">/ ${fmt(info.effectiveLimit)}</span>
                 </div>
                 <div class="bar-track">
-                  <div class="bar-fill" style="width:${initW};background:${isOver ? 'var(--danger)' : sc.cat.color}" data-w="${remPct.toFixed(1)}%"></div>
+                  <div class="bar-fill" style="width:${remPct.toFixed(1)}%;background:${isOver ? 'var(--danger)' : sc.cat.color}${animBar ? ';transform:scaleX(0)' : ''}" ${animBar ? 'data-anim-bar="1"' : ''}></div>
                   ${clawPct > 0 ? `<div class="bar-claw" style="width:${clawPct.toFixed(1)}%"></div>` : ''}
                 </div>
                 ${(info.clawedBack > 0 || info.siphon !== 0 || info.banked > 0 || info.borrowedSpent > 0) ? `
@@ -4697,7 +4913,7 @@
             const fullRef = Math.max(wm.weekLimit, wm.weekSpent, 1);
             const remPct = Math.max(0, Math.min(100, (wm.weekRemaining / fullRef) * 100));
             const isOver = wm.weekOverspend > 0;
-            const initW = animateMetersNext ? '0%' : `${remPct.toFixed(1)}%`;
+            const animBar = animateMetersNext && !state?.reduceAnimations;
             return `
               <div class="cat-card" data-cat-id="${wm.cat.id}" onclick="openCategoryWeekSheet('${wm.cat.id}')">
                 <div class="cat-top">
@@ -4714,7 +4930,7 @@
                   <span class="cat-rem ${isOver ? 'over' : ''}">${fmt(isOver ? -wm.weekOverspend : wm.weekRemaining)}</span>
                   <span class="cat-limit">/ ${fmt(wm.weekLimit)}</span>
                 </div>
-                <div class="bar-track"><div class="bar-fill" style="width:${initW};background:${isOver ? 'var(--danger)' : wm.cat.color}" data-w="${remPct.toFixed(1)}%"></div></div>
+                <div class="bar-track"><div class="bar-fill" style="width:${remPct.toFixed(1)}%;background:${isOver ? 'var(--danger)' : wm.cat.color}${animBar ? ';transform:scaleX(0)' : ''}" ${animBar ? 'data-anim-bar="1"' : ''}></div></div>
                 ${wm.weekBorrowedSpent > 0 ? `<div class="cat-foot-tags"><span class="mini-tag borrowed">Borrowed ${fmt(wm.weekBorrowedSpent, true)}</span></div>` : ''}
               </div>
             `;
@@ -4726,7 +4942,7 @@
             const fullRef = Math.max(mm.monthLimit, mm.monthSpent, 1);
             const remPct = Math.max(0, Math.min(100, (mm.monthRemaining / fullRef) * 100));
             const isOver = mm.monthOverspend > 0;
-            const initW = animateMetersNext ? '0%' : `${remPct.toFixed(1)}%`;
+            const animBar = animateMetersNext && !state?.reduceAnimations;
             const mTag = mm.cat.mode === 'monthly' ? 'Mo' : (mm.cat.mode === 'daily' ? 'Day' : mm.cat.mode === 'weekly' ? 'Wk' : 'Cyc');
             return `
               <div class="cat-card" data-cat-id="${mm.cat.id}" onclick="openCategoryMonthSheet('${mm.cat.id}')">
@@ -4744,7 +4960,7 @@
                   <span class="cat-rem ${isOver ? 'over' : ''}">${fmt(isOver ? -mm.monthOverspend : mm.monthRemaining)}</span>
                   <span class="cat-limit">/ ${fmt(mm.monthLimit)}</span>
                 </div>
-                <div class="bar-track"><div class="bar-fill" style="width:${initW};background:${isOver ? 'var(--danger)' : mm.cat.color}" data-w="${remPct.toFixed(1)}%"></div></div>
+                <div class="bar-track"><div class="bar-fill" style="width:${remPct.toFixed(1)}%;background:${isOver ? 'var(--danger)' : mm.cat.color}${animBar ? ';transform:scaleX(0)' : ''}" ${animBar ? 'data-anim-bar="1"' : ''}></div></div>
                 ${mm.monthBorrowedSpent > 0 ? `<div class="cat-foot-tags"><span class="mini-tag borrowed">Borrowed ${fmt(mm.monthBorrowedSpent, true)}</span></div>` : ''}
               </div>
             `;
@@ -4756,7 +4972,7 @@
             const fullRef = Math.max(sc.cycleLimit, sc.totalSpent, 1);
             const remPct = Math.max(0, Math.min(100, (sc.cycleRemaining / fullRef) * 100));
             const isOver = sc.cycleOverspend > 0;
-            const initW = animateMetersNext ? '0%' : `${remPct.toFixed(1)}%`;
+            const animBar = animateMetersNext && !state?.reduceAnimations;
             const cTag = sc.cat.mode === 'daily' ? 'Day' : sc.cat.mode === 'weekly' ? 'Wk' : sc.cat.mode === 'monthly' ? 'Mo' : 'Cyc';
             return `
               <div class="cat-card" data-cat-id="${sc.cat.id}" onclick="openCategoryCycleSheet('${sc.cat.id}')">
@@ -4774,7 +4990,7 @@
                   <span class="cat-rem ${isOver ? 'over' : ''}">${fmt(isOver ? -sc.cycleOverspend : sc.cycleRemaining)}</span>
                   <span class="cat-limit">/ ${fmt(sc.cycleLimit)}</span>
                 </div>
-                <div class="bar-track"><div class="bar-fill" style="width:${initW};background:${isOver ? 'var(--danger)' : sc.cat.color}" data-w="${remPct.toFixed(1)}%"></div></div>
+                <div class="bar-track"><div class="bar-fill" style="width:${remPct.toFixed(1)}%;background:${isOver ? 'var(--danger)' : sc.cat.color}${animBar ? ';transform:scaleX(0)' : ''}" ${animBar ? 'data-anim-bar="1"' : ''}></div></div>
                 ${sc.totalBorrowedSpent > 0 ? `<div class="cat-foot-tags"><span class="mini-tag borrowed">Borrowed ${fmt(sc.totalBorrowedSpent, true)}</span></div>` : ''}
               </div>
             `;
@@ -4790,16 +5006,14 @@
           : allSchedules.map(sc => ({ name: sc.cat.name, color: sc.cat.color, spent: sc.totalSpent }))
     ).filter(r => r.spent > 0);
 
-    const unbSpentInView = state.transactions.reduce((sum, tx) => {
-      if (tx.type !== 'expense') return sum;
-      const c = state.categories.find(x => x.id === tx.categoryId);
-      if (!c || !isCatUnbudgeted(c)) return sum;
-      if (budgetViewMode === 'daily' && tx.date !== selectedDate) return sum;
-      if (budgetViewMode === 'weekly' && (tx.date < weekWin.start || tx.date > weekWin.end)) return sum;
-      if (budgetViewMode === 'monthly' && (tx.date < monthWin.start || tx.date > monthWin.end)) return sum;
-      if (budgetViewMode === 'cycle' && (tx.date < win.start || tx.date > win.end)) return sum;
-      return sum + tx.amount;
-    }, 0);
+    const stateIdx = getStateIndex();
+    const activeDatesList = budgetViewMode === 'daily'
+      ? [selectedDate]
+      : (budgetViewMode === 'weekly' ? weekWin.dates : (budgetViewMode === 'monthly' ? monthWin.dates : win.dates));
+    let unbSpentInView = 0;
+    for (let i = 0; i < activeDatesList.length; i++) {
+      unbSpentInView += stateIdx.unbExpByDate.get(activeDatesList[i]) || 0;
+    }
     const unbFootnoteHtml = unbSpentInView > 0
       ? `<div class="summary-row" style="margin-top:2px;padding-top:5px;border-top:1px dashed var(--border)"><div class="sum-left"><span class="sum-dot" style="background:var(--text-muted)"></span><span class="sum-name" style="color:var(--text-muted)">Unbudgeted</span></div><span class="sum-val" style="color:var(--text-secondary)">${fmt(unbSpentInView)}</span></div>`
       : '';
@@ -4817,13 +5031,11 @@
       ? renderScopeSummaryGraph(budgetViewMode, selectedDate, 'all', 'selectDate')
       : '';
 
-    // Transactions below the budget donut!
-    const viewTxs = state.transactions.filter(tx => {
-      if (budgetViewMode === 'daily') return tx.date === selectedDate;
-      if (budgetViewMode === 'weekly') return tx.date >= weekWin.start && tx.date <= weekWin.end;
-      if (budgetViewMode === 'monthly') return tx.date >= monthWin.start && tx.date <= monthWin.end;
-      return tx.date >= win.start && tx.date <= win.end;
-    });
+    const viewTxs = [];
+    for (let i = 0; i < activeDatesList.length; i++) {
+      const dayList = stateIdx.txsByDate.get(activeDatesList[i]);
+      if (dayList) for (let j = 0; j < dayList.length; j++) viewTxs.push(dayList[j]);
+    }
 
     container.innerHTML = `
       <div class="date-nav-wrap ${dateStripExpanded ? 'strip-open' : ''}" id="budget-date-nav">
@@ -4874,23 +5086,8 @@
                 <div class="int-date">${escHtml(cardDateLbl)}</div>
                 <div class="side-card-sub" style="margin-top:0">${escHtml(cardDescLbl)}</div>
               </div>
-              <button type="button" class="int-swap-btn ${splitMenuOpen ? 'open' : ''}" onclick="event.stopPropagation();toggleSplitMenu()" title="Choose budget view">${ICONS.swap}</button>
-              ${splitMenuOpen ? `
-                <div class="anchor-popover ${splitJustOpened ? 'just-opened' : ''}" onclick="event.stopPropagation()">
-                  <button type="button" class="pop-item ${budgetViewMode === 'daily' ? 'active' : ''}" onclick="setBudgetViewMode('daily')">
-                    <span>Daily</span>${budgetViewMode === 'daily' ? ICONS.check : ''}
-                  </button>
-                  <button type="button" class="pop-item ${budgetViewMode === 'weekly' ? 'active' : ''}" onclick="setBudgetViewMode('weekly')">
-                    <span>Weekly</span>${budgetViewMode === 'weekly' ? ICONS.check : ''}
-                  </button>
-                  <button type="button" class="pop-item ${budgetViewMode === 'cycle' ? 'active' : ''}" onclick="setBudgetViewMode('cycle')">
-                    <span>This Cycle</span>${budgetViewMode === 'cycle' ? ICONS.check : ''}
-                  </button>
-                  <button type="button" class="pop-item ${budgetViewMode === 'monthly' ? 'active' : ''}" onclick="setBudgetViewMode('monthly')">
-                    <span>Monthly</span>${budgetViewMode === 'monthly' ? ICONS.check : ''}
-                  </button>
-                </div>
-              ` : ''}
+              <button type="button" class="int-swap-btn ${splitMenuOpen ? 'open' : ''}" id="budget-split-btn" onclick="event.stopPropagation();toggleSplitMenu()" title="Choose budget view">${ICONS.swap}</button>
+              <div id="budget-split-pop-slot" style="display:contents">${splitMenuOpen ? buildBudgetSplitPopoverHTML() : ''}</div>
             </div>
             <div class="donut-wrap">
               <svg class="donut-svg" viewBox="0 0 122 122">
@@ -4948,7 +5145,7 @@
           ? (viewTxs.length === 0
               ? '<div class="empty-box">No transactions logged for this day.</div>'
               : `<div class="tx-list">${viewTxs.slice().sort((a, b) => b.id.localeCompare(a.id)).map(tx => renderTxRow(tx, false)).join('')}</div>`)
-          : renderDateGroupedTxList(viewTxs, `No transactions for ${cardDescLbl}.`)}
+          : renderDateGroupedTxList(viewTxs, `No transactions for ${cardDescLbl}.`, 'budget')}
       </div>
     `;
 
@@ -5030,11 +5227,35 @@
     wrap.addEventListener('pointerup', () => { tracking = false; });
   }
 
+  function buildBudgetSplitPopoverHTML() {
+    return `
+      <div class="anchor-popover ${splitJustOpened ? 'just-opened' : ''}" onclick="event.stopPropagation()">
+        <button type="button" class="pop-item ${budgetViewMode === 'daily' ? 'active' : ''}" onclick="setBudgetViewMode('daily')">
+          <span>Daily</span>${budgetViewMode === 'daily' ? ICONS.check : ''}
+        </button>
+        <button type="button" class="pop-item ${budgetViewMode === 'weekly' ? 'active' : ''}" onclick="setBudgetViewMode('weekly')">
+          <span>Weekly</span>${budgetViewMode === 'weekly' ? ICONS.check : ''}
+        </button>
+        <button type="button" class="pop-item ${budgetViewMode === 'cycle' ? 'active' : ''}" onclick="setBudgetViewMode('cycle')">
+          <span>This Cycle</span>${budgetViewMode === 'cycle' ? ICONS.check : ''}
+        </button>
+        <button type="button" class="pop-item ${budgetViewMode === 'monthly' ? 'active' : ''}" onclick="setBudgetViewMode('monthly')">
+          <span>Monthly</span>${budgetViewMode === 'monthly' ? ICONS.check : ''}
+        </button>
+      </div>
+    `;
+  }
+  function refreshBudgetSplitMenuInPlace() {
+    const slot = document.getElementById('budget-split-pop-slot');
+    const btn = document.getElementById('budget-split-btn');
+    if (btn) btn.classList.toggle('open', !!splitMenuOpen);
+    if (slot) slot.innerHTML = splitMenuOpen ? buildBudgetSplitPopoverHTML() : '';
+    splitJustOpened = false;
+  }
   window.toggleSplitMenu = () => {
     splitMenuOpen = !splitMenuOpen;
     splitJustOpened = splitMenuOpen;
-    renderTabInto('budget', document.getElementById('pane-budget'));
-    splitJustOpened = false;
+    refreshBudgetSplitMenuInPlace();
   };
   window.setBudgetViewMode = (mode) => {
     budgetViewMode = mode;
@@ -5087,27 +5308,37 @@
       mutateFn();
       return;
     }
-    const first = new Map();
-    nodes.forEach(el => {
-      el.style.transition = '';
+    const n = nodes.length;
+    const firstRects = new Array(n);
+    for (let i = 0; i < n; i++) {
+      const el = nodes[i];
+      el.style.transition = 'none';
       el.style.transform = '';
-      first.set(el, el.getBoundingClientRect());
-    });
+      firstRects[i] = el.getBoundingClientRect();
+    }
     mutateFn();
-    nodes.forEach(el => {
-      const r0 = first.get(el);
-      if (!r0) return;
+    const moved = [];
+    for (let i = 0; i < n; i++) {
+      const el = nodes[i];
+      const r0 = firstRects[i];
       const r1 = el.getBoundingClientRect();
       const dx = r0.left - r1.left;
       const dy = r0.top - r1.top;
       if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
-        el.style.transition = 'none';
         el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-        void el.offsetWidth;
-        el.style.transition = 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)';
-        el.style.transform = 'translate3d(0, 0, 0)';
+        moved.push(el);
+      } else {
+        el.style.transition = '';
       }
-    });
+    }
+    if (moved.length > 0) {
+      requestAnimationFrame(() => {
+        for (let i = 0; i < moved.length; i++) {
+          moved[i].style.transition = 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1)';
+          moved[i].style.transform = 'translate3d(0, 0, 0)';
+        }
+      });
+    }
   }
 
   function bindBudgetCardDragReorder() {
@@ -5125,13 +5356,26 @@
       const offY = startY - rect.top;
       const siblings = Array.from(list.querySelectorAll('.cat-card[data-cat-id]')).filter(el => el !== card);
       let hasMoved = false;
-      let currentSlotIdx = -1; // -1 = not previewing placement yet / outside list
+      let currentSlotIdx = -1;
+      let pendingX = startX, pendingY = startY, rafId = 0;
+
+      let scrollRect = scrollPane ? scrollPane.getBoundingClientRect() : null;
+      let listRect = null;
+      let sibMids = [];
+
+      const snapshotDragGeometry = () => {
+        listRect = list.getBoundingClientRect();
+        sibMids = new Array(siblings.length);
+        for (let i = 0; i < siblings.length; i++) {
+          const sr = siblings[i].getBoundingClientRect();
+          sibMids[i] = sr.top + sr.height * 0.5;
+        }
+      };
 
       try { document.activeElement?.blur?.(); } catch (_) {}
       try { window.getSelection?.()?.removeAllRanges?.(); } catch (_) {}
       try { navigator.vibrate?.(18); } catch (_) {}
 
-      // Two-layer ghost: outer tracks finger at 60fps, inner runs tremble animation cleanly
       const ghost = document.createElement('div');
       ghost.className = 'drag-ghost';
       ghost.style.width = rect.width + 'px';
@@ -5146,7 +5390,6 @@
       ghost.appendChild(ghostInner);
       document.body.appendChild(ghost);
 
-      // Live temporary drop-slot preview element (matches card height)
       const dropSlot = document.createElement('div');
       dropSlot.className = 'drag-drop-slot';
       dropSlot.style.height = rect.height + 'px';
@@ -5154,45 +5397,43 @@
 
       card.dataset.justDragged = '1';
 
-      // Pop card out of flow immediately so remaining cards smoothly slide up as though it isn't there!
       animateFlipNodes(siblings, () => {
         card.classList.add('drag-source-hidden');
       });
+      snapshotDragGeometry();
 
       const preventDef = (ev) => { ev.preventDefault(); };
       window.addEventListener('selectstart', preventDef);
       window.addEventListener('contextmenu', preventDef);
 
-      const updateDragAt = (cx, cy) => {
+      const applyDragFrame = () => {
+        rafId = 0;
+        const cx = pendingX, cy = pendingY;
         ghost.style.transform = `translate3d(${cx - offX}px, ${cy - offY}px, 0)`;
-        try { window.getSelection?.()?.removeAllRanges?.(); } catch (_) {}
 
-        if (scrollPane) {
-          const pr = scrollPane.getBoundingClientRect();
-          if (cy < pr.top + 56) scrollPane.scrollTop -= 11;
-          else if (cy > pr.bottom - 76) scrollPane.scrollTop += 11;
+        if (scrollPane && scrollRect) {
+          const prevST = scrollPane.scrollTop;
+          if (cy < scrollRect.top + 56) scrollPane.scrollTop -= 11;
+          else if (cy > scrollRect.bottom - 76) scrollPane.scrollTop += 11;
+          if (scrollPane.scrollTop !== prevST) snapshotDragGeometry();
         }
 
         if (!hasMoved && Math.hypot(cx - startX, cy - startY) < 8) return;
         hasMoved = true;
 
-        const lr = list.getBoundingClientRect();
+        if (!listRect) snapshotDragGeometry();
         const insideList = (
-          cx >= lr.left - 24 &&
-          cx <= lr.right + 24 &&
-          cy >= lr.top - 28 &&
-          cy <= Math.max(lr.bottom, lr.top + rect.height) + 48
+          cx >= listRect.left - 24 &&
+          cx <= listRect.right + 24 &&
+          cy >= listRect.top - 28 &&
+          cy <= Math.max(listRect.bottom, listRect.top + rect.height) + 48
         );
 
         let nextIdx = -1;
         if (insideList) {
-          nextIdx = siblings.length;
-          for (let i = 0; i < siblings.length; i++) {
-            const sr = siblings[i].getBoundingClientRect();
-            if (cy < sr.top + sr.height / 2) {
-              nextIdx = i;
-              break;
-            }
+          nextIdx = sibMids.length;
+          for (let i = 0; i < sibMids.length; i++) {
+            if (cy < sibMids[i]) { nextIdx = i; break; }
           }
         }
 
@@ -5207,23 +5448,30 @@
               else list.appendChild(dropSlot);
             }
           });
+          snapshotDragGeometry();
         }
+      };
+
+      const scheduleDragFrame = (cx, cy) => {
+        pendingX = cx; pendingY = cy;
+        if (!rafId) rafId = requestAnimationFrame(applyDragFrame);
       };
 
       const onTouchMove = (ev) => {
         if (!ev.touches || !ev.touches.length) return;
         ev.preventDefault();
-        updateDragAt(ev.touches[0].clientX, ev.touches[0].clientY);
+        scheduleDragFrame(ev.touches[0].clientX, ev.touches[0].clientY);
       };
       const onMouseMove = (ev) => {
         ev.preventDefault();
-        updateDragAt(ev.clientX, ev.clientY);
+        scheduleDragFrame(ev.clientX, ev.clientY);
       };
 
       let cleaned = false;
       const finish = (committed = true) => {
         if (cleaned) return;
         cleaned = true;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
         window.__buddgDragging = false;
         document.body.classList.remove('is-card-dragging');
         window.removeEventListener('selectstart', preventDef);
@@ -5704,65 +5952,69 @@
       ${graphHtml}
     `;
 
-    if (gridViewMode === 'daily') {
-      container.querySelectorAll('.grid-day-tile[data-grid-date]').forEach(tile => {
+    if (!container.dataset.gridDelegated) {
+      container.dataset.gridDelegated = '1';
+      let gPressTimer = null, gLongPressed = false, gSx = 0, gSy = 0;
+      const clearGHold = () => { if (gPressTimer) { clearTimeout(gPressTimer); gPressTimer = null; } };
+
+      container.addEventListener('pointerdown', (e) => {
+        const tile = e.target.closest('.grid-day-tile[data-grid-date]');
+        if (!tile) return;
+        gLongPressed = false;
+        gSx = e.clientX; gSy = e.clientY;
+        clearGHold();
+        if (gridSelectMode) return;
+        const d = tile.dataset.gridDate;
+        gPressTimer = setTimeout(() => {
+          gPressTimer = null;
+          gLongPressed = true;
+          try { navigator.vibrate?.(22); } catch (_) {}
+          gridSelectMode = true;
+          gridSelectedDates = new Set([d]);
+          renderTabInto('grid', document.getElementById('pane-grid'));
+        }, 420);
+      });
+      container.addEventListener('pointermove', (e) => {
+        if (gPressTimer && (Math.abs(e.clientX - gSx) > 10 || Math.abs(e.clientY - gSy) > 10)) clearGHold();
+      });
+      container.addEventListener('pointerup', clearGHold);
+      container.addEventListener('pointercancel', clearGHold);
+      container.addEventListener('contextmenu', (e) => {
+        if (e.target.closest('.grid-day-tile[data-grid-date]')) e.preventDefault();
+      });
+      container.addEventListener('click', (e) => {
+        const tile = e.target.closest('.grid-day-tile[data-grid-date]');
+        if (!tile) return;
+        if (gLongPressed) { gLongPressed = false; return; }
         const d = tile.dataset.gridDate;
         const cId = tile.dataset.gridCat || null;
-        let pressTimer = null, longPressed = false, sx = 0, sy = 0;
-
-        tile.addEventListener('pointerdown', (e) => {
-          longPressed = false;
-          sx = e.clientX; sy = e.clientY;
-          if (gridSelectMode) return;
-          pressTimer = setTimeout(() => {
-            longPressed = true;
-            try { navigator.vibrate?.(22); } catch (_) {}
-            gridSelectMode = true;
-            gridSelectedDates = new Set([d]);
-            renderTabInto('grid', document.getElementById('pane-grid'));
-          }, 420);
-        });
-        tile.addEventListener('pointermove', (e) => {
-          if (pressTimer && (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10)) {
-            clearTimeout(pressTimer);
-            pressTimer = null;
-          }
-        });
-        const clearHold = () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } };
-        tile.addEventListener('pointerup', clearHold);
-        tile.addEventListener('pointercancel', clearHold);
-        tile.addEventListener('contextmenu', (e) => e.preventDefault());
-
-        tile.addEventListener('click', () => {
-          if (longPressed) { longPressed = false; return; }
-          if (gridSelectMode) {
-            if (gridSelectedDates.has(d)) gridSelectedDates.delete(d);
-            else gridSelectedDates.add(d);
-            tile.classList.toggle('multi-selected', gridSelectedDates.has(d));
-            const badge = tile.querySelector('.gdt-sel-badge');
-            if (badge) badge.innerHTML = gridSelectedDates.has(d) ? ICONS.check : '';
-            renderGridSelectBar();
-            return;
-          }
-          const dWinClick = getCycleWindowForDate(d, state.cycleType, state.cycleStartDate);
-          const curWinClick = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
-          if (d > curWinClick.end && !isFutureCycleConfigured(dWinClick)) {
+        if (gridSelectMode) {
+          if (gridSelectedDates.has(d)) gridSelectedDates.delete(d);
+          else gridSelectedDates.add(d);
+          tile.classList.toggle('multi-selected', gridSelectedDates.has(d));
+          const badge = tile.querySelector('.gdt-sel-badge');
+          if (badge) badge.innerHTML = gridSelectedDates.has(d) ? ICONS.check : '';
+          renderGridSelectBar();
+          return;
+        }
+        const dWinClick = getCycleWindowForDate(d, state.cycleType, state.cycleStartDate);
+        const curWinClick = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
+        if (d > curWinClick.end && !isFutureCycleConfigured(dWinClick)) {
+          openFutureLockedDateSheet(d, cId);
+          return;
+        }
+        if (cId) {
+          const catObj = getStateIndex().catById.get(cId);
+          if (catObj && d > state.todayDate && catObj.lockedDays && catObj.lockedDays[d]) {
             openFutureLockedDateSheet(d, cId);
             return;
           }
-          if (cId) {
-            const catObj = state.categories.find(x => x.id === cId);
-            if (catObj && d > state.todayDate && catObj.lockedDays && catObj.lockedDays[d]) {
-              openFutureLockedDateSheet(d, cId);
-              return;
-            }
-            openAdjustDayLimitModal(cId, d);
-          } else {
-            const anyLockedFuture = d > state.todayDate && getSortedCategories(isCatInDaily).some(c => c.lockedDays && c.lockedDays[d]);
-            if (anyLockedFuture) openFutureLockedDateSheet(d, null);
-            else openGridLongPressPicker(d);
-          }
-        });
+          openAdjustDayLimitModal(cId, d);
+        } else {
+          const anyLockedFuture = d > state.todayDate && getSortedCategories(isCatInDaily).some(c => c.lockedDays && c.lockedDays[d]);
+          if (anyLockedFuture) openFutureLockedDateSheet(d, null);
+          else openGridLongPressPicker(d);
+        }
       });
     }
     renderGridSelectBar();
@@ -6350,7 +6602,7 @@
 
   function buildWalletTxSectionHTML() {
     const filteredTxs = state.transactions.filter(tx => !walletTxFilterDate || tx.date === walletTxFilterDate);
-    const txHistoryHtml = renderDateGroupedTxList(filteredTxs, walletTxFilterDate ? `No transactions on ${fmtDateFull(walletTxFilterDate)}.` : 'No transactions logged yet.');
+    const txHistoryHtml = renderDateGroupedTxList(filteredTxs, walletTxFilterDate ? `No transactions on ${fmtDateFull(walletTxFilterDate)}.` : 'No transactions logged yet.', 'wallets');
     return `
       <div class="budget-sec-header">
         <span class="sec-label">All Transactions (${filteredTxs.length})</span>
@@ -6541,7 +6793,7 @@
         <input class="input" type="date" style="padding:7px 10px;font-size:12px" value="${walletSheetFilterDate}" onchange="openWalletDetailSheet('${w.id}', this.value)" />
         ${walletSheetFilterDate ? `<button class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="openWalletDetailSheet('${w.id}', '')">All Dates</button>` : `<button class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="openWalletDetailSheet('${w.id}', '${state.todayDate}')">Today</button>`}
       </div>
-      ${renderDateGroupedTxList(wTxs, `No transactions for ${w.name}${walletSheetFilterDate ? ' on ' + fmtDateShort(walletSheetFilterDate) : ''}.`)}
+      ${renderDateGroupedTxList(wTxs, `No transactions for ${w.name}${walletSheetFilterDate ? ' on ' + fmtDateShort(walletSheetFilterDate) : ''}.`, `wallet_sheet:${w.id}`)}
     `);
   };
 
@@ -7444,29 +7696,46 @@
       `;
 
       const groups = Array.from(root.querySelectorAll('.cat-sec-group'));
+      const groupZones = groups.map(g => ({ group: g, zone: g.querySelector('.cat-drop-zone[data-cat-section]') })).filter(x => x.zone);
 
-      // Collapse all category rows immediately so all 5 type drop zones are easily reachable
       root.classList.add('is-dragging-cat');
       if (scrollBox) scrollBox.scrollTop = 0;
 
+      let scrollRect = scrollBox ? scrollBox.getBoundingClientRect() : null;
+      let zoneRects = [];
+      const snapshotZoneRects = () => {
+        zoneRects = groupZones.map(item => ({
+          zone: item.zone,
+          rect: item.group.getBoundingClientRect()
+        }));
+      };
+      snapshotZoneRects();
+
+      let pendingX = startX, pendingY = startY, rafId = 0;
       const preventDef = (ev) => { ev.preventDefault(); };
       window.addEventListener('selectstart', preventDef);
       window.addEventListener('contextmenu', preventDef);
 
-      const updateTarget = (cx, cy) => {
+      const applySecFrame = () => {
+        rafId = 0;
+        const cx = pendingX, cy = pendingY;
         ghost.style.transform = `translate3d(${cx - offX}px, ${cy - offY}px, 0)`;
-        try { window.getSelection?.()?.removeAllRanges?.(); } catch (_) {}
 
-        if (scrollBox) {
-          const sr = scrollBox.getBoundingClientRect();
-          if (cy < sr.top + 48) scrollBox.scrollTop -= 10;
-          else if (cy > sr.bottom - 56) scrollBox.scrollTop += 10;
+        if (scrollBox && scrollRect) {
+          const prevST = scrollBox.scrollTop;
+          if (cy < scrollRect.top + 48) scrollBox.scrollTop -= 10;
+          else if (cy > scrollRect.bottom - 56) scrollBox.scrollTop += 10;
+          if (scrollBox.scrollTop !== prevST) snapshotZoneRects();
         }
 
-        const hitEl = document.elementFromPoint(cx, cy);
-        const zone = hitEl?.closest('.cat-drop-zone[data-cat-section]')
-          || hitEl?.closest('.cat-sec-group')?.querySelector('.cat-drop-zone[data-cat-section]')
-          || null;
+        let zone = null;
+        for (let i = 0; i < zoneRects.length; i++) {
+          const r = zoneRects[i].rect;
+          if (cx >= r.left - 16 && cx <= r.right + 16 && cy >= r.top - 4 && cy <= r.bottom + 4) {
+            zone = zoneRects[i].zone;
+            break;
+          }
+        }
 
         if (zone !== activeZoneEl) {
           animateFlipNodes(groups, () => {
@@ -7481,23 +7750,30 @@
               targetSection = null;
             }
           });
+          snapshotZoneRects();
         }
+      };
+
+      const scheduleSecFrame = (cx, cy) => {
+        pendingX = cx; pendingY = cy;
+        if (!rafId) rafId = requestAnimationFrame(applySecFrame);
       };
 
       const onTouchMove = (ev) => {
         if (!ev.touches || !ev.touches.length) return;
         ev.preventDefault();
-        updateTarget(ev.touches[0].clientX, ev.touches[0].clientY);
+        scheduleSecFrame(ev.touches[0].clientX, ev.touches[0].clientY);
       };
       const onMouseMove = (ev) => {
         ev.preventDefault();
-        updateTarget(ev.clientX, ev.clientY);
+        scheduleSecFrame(ev.clientX, ev.clientY);
       };
 
       let cleaned = false;
       const finish = (committed = true) => {
         if (cleaned) return;
         cleaned = true;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
         window.__buddgDragging = false;
         document.body.classList.remove('is-card-dragging');
         window.removeEventListener('selectstart', preventDef);
@@ -7809,7 +8085,7 @@
     if (splitMenuOpen) {
       splitMenuOpen = false;
       splitJustOpened = false;
-      renderTabInto('budget', document.getElementById('pane-budget'));
+      refreshBudgetSplitMenuInPlace();
     }
     if (unallocMenuOpen) {
       unallocMenuOpen = false;
@@ -7822,7 +8098,7 @@
     if (splitMenuOpen && !e.target.closest('.int-swap-btn') && !e.target.closest('.anchor-popover')) {
       splitMenuOpen = false;
       splitJustOpened = false;
-      renderTabInto('budget', document.getElementById('pane-budget'));
+      refreshBudgetSplitMenuInPlace();
     }
     if (unallocMenuOpen && !e.target.closest('.hero-filter-anchor')) {
       unallocMenuOpen = false;
@@ -7832,14 +8108,10 @@
   }, true);
 
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.cselect-wrap')) {
-      document.querySelectorAll('.cselect-menu').forEach(m => { m.style.display = 'none'; m.classList.remove('flip-up'); });
-      document.querySelectorAll('.cselect-btn').forEach(b => { b.classList.remove('open'); });
-      document.querySelectorAll('.cselect-wrap').forEach(w => { w.classList.remove('open-wrap'); });
-    }
+    if (openCSelectId && !e.target.closest('.cselect-wrap')) closeOpenCSelect();
     if (splitMenuOpen && !e.target.closest('.int-swap-btn') && !e.target.closest('.anchor-popover')) {
       splitMenuOpen = false;
-      renderTabInto('budget', document.getElementById('pane-budget'));
+      refreshBudgetSplitMenuInPlace();
     }
     if (unallocMenuOpen && !e.target.closest('.hero-filter-anchor')) {
       unallocMenuOpen = false;
@@ -7858,7 +8130,7 @@
       } else if (pid === 'pane-budget' && splitMenuOpen) {
         splitMenuOpen = false;
         splitJustOpened = false;
-        renderTabInto('budget', document.getElementById('pane-budget'));
+        refreshBudgetSplitMenuInPlace();
       }
     }, { passive: true });
   });
@@ -10503,6 +10775,7 @@
   }
 
   window.exportBackupJSON = async () => {
+    flushPendingSave();
     const jsonStr = JSON.stringify(state, null, 2);
     const now = new Date();
     const ts = `${pad2(now.getHours())}${pad2(now.getMinutes())}${pad2(now.getSeconds())}`;
@@ -11162,24 +11435,26 @@
     if (!pane) return;
     clearTimeout(paneRiseTimers[tab]);
     pane.classList.remove('pane-rise-in');
-    void pane.offsetWidth;
-    pane.classList.add('pane-rise-in');
-    const clean = () => {
-      pane.classList.remove('pane-rise-in');
-      pane.removeEventListener('animationend', clean);
-    };
-    pane.addEventListener('animationend', clean);
-    paneRiseTimers[tab] = setTimeout(clean, 320);
+    requestAnimationFrame(() => {
+      pane.classList.add('pane-rise-in');
+      const clean = () => {
+        pane.classList.remove('pane-rise-in');
+        pane.removeEventListener('animationend', clean);
+      };
+      pane.addEventListener('animationend', clean);
+      paneRiseTimers[tab] = setTimeout(clean, 320);
+    });
   }
 
   window.sidebarJump = (action, arg = '') => {
-    // Prepare destination DOM before paint so sidebar slide-out & destination slide-up run 100% on GPU with zero stutter
     if (action === 'tx-modal') {
       openTxModal({ mode: arg === 'expense' ? 'global' : arg, fromSidebar: true });
     } else if (action === 'budget-mode') {
-      budgetViewMode = arg;
-      shouldScrollDateStrip = true;
-      dirtyTabs.add('budget');
+      if (budgetViewMode !== arg) {
+        budgetViewMode = arg;
+        shouldScrollDateStrip = true;
+        dirtyTabs.add('budget');
+      }
       setTab('budget', true);
       animatePaneRiseIn('budget');
     } else if (action === 'flex') {
@@ -11191,24 +11466,26 @@
       nextSheetFromSidebar = true;
       openUnmanagedModal();
     } else if (action === 'grid-mode') {
-      gridViewMode = arg;
-      dirtyTabs.add('grid');
+      if (gridViewMode !== arg) {
+        gridViewMode = arg;
+        dirtyTabs.add('grid');
+      }
       setTab('grid', true);
       animatePaneRiseIn('grid');
     } else if (action === 'pending-sub') {
-      pendingSubTab = arg;
-      dirtyTabs.add('pending');
+      if (pendingSubTab !== arg) {
+        pendingSubTab = arg;
+        dirtyTabs.add('pending');
+      }
       setTab('pending', true);
       animatePaneRiseIn('pending');
     } else if (action === 'borrow-modal') {
-      pendingSubTab = 'borrowed';
-      dirtyTabs.add('pending');
+      if (pendingSubTab !== 'borrowed') { pendingSubTab = 'borrowed'; dirtyTabs.add('pending'); }
       setTab('pending', true);
       nextSheetFromSidebar = true;
       openBorrowModal();
     } else if (action === 'pend-modal') {
-      pendingSubTab = 'pending';
-      dirtyTabs.add('pending');
+      if (pendingSubTab !== 'pending') { pendingSubTab = 'pending'; dirtyTabs.add('pending'); }
       setTab('pending', true);
       nextSheetFromSidebar = true;
       openAddPendingModal(arg);
@@ -11228,10 +11505,12 @@
       nextSheetFromSidebar = true;
       openWalletEditorModal();
     } else if (action === 'budget-cat') {
-      const targetCat = state.categories.find(c => c.id === arg);
-      selectedDate = state.todayDate;
-      budgetViewMode = 'daily';
-      dirtyTabs.add('budget');
+      const targetCat = getStateIndex().catById.get(arg);
+      if (selectedDate !== state.todayDate || budgetViewMode !== 'daily') {
+        selectedDate = state.todayDate;
+        budgetViewMode = 'daily';
+        dirtyTabs.add('budget');
+      }
       setTab('budget', true);
       nextSheetFromSidebar = true;
       if (targetCat) {
@@ -11243,29 +11522,37 @@
     } else if (action === 'settings-sub') {
       openSettingsSubView(arg, 'from-sidebar');
     }
-    closeSidebar(false, true);
+    if (state?.reduceAnimations) closeSidebar(true, false);
+    else requestAnimationFrame(() => closeSidebar(false, true));
   };
+
+  function getSidebarSig() {
+    return `${stateRev}|${selectedDate}|${sidebarBudgetFilterOpen ? 1 : 0}|${updateState.latest?.tag || ''}|${updateState.latest?.hasUpdate ? 1 : 0}`;
+  }
 
   window.toggleSidebarBudgetFilter = () => {
     sidebarBudgetFilterOpen = !sidebarBudgetFilterOpen;
-    renderSidebarContent();
+    renderSidebarContent(true);
   };
   window.toggleSidebarCatVisibility = (catId) => {
     if (!state.sidebarHiddenCats) state.sidebarHiddenCats = {};
     if (state.sidebarHiddenCats[catId]) delete state.sidebarHiddenCats[catId];
     else state.sidebarHiddenCats[catId] = true;
     saveState([]);
-    renderSidebarContent();
+    renderSidebarContent(true);
   };
   window.resetSidebarCatFilter = () => {
     state.sidebarHiddenCats = {};
     saveState([]);
-    renderSidebarContent();
+    renderSidebarContent(true);
   };
 
-  function renderSidebarContent() {
+  function renderSidebarContent(force = false) {
     const drawer = document.getElementById('sidebar-drawer');
     if (!drawer || !state) return;
+    const sig = getSidebarSig();
+    if (!force && _lastSidebarSig === sig && drawer.firstElementChild) return;
+    _lastSidebarSig = sig;
     const prevBody = drawer.querySelector('.sidebar-body');
     const prevScroll = prevBody ? prevBody.scrollTop : 0;
 
@@ -11461,7 +11748,8 @@
     const bd = document.getElementById('sidebar-backdrop');
     if (!app || !drawer || !stage || !bd) return;
     clearTimeout(sidebarCloseAnimTimer);
-    const w = drawerW || drawer.offsetWidth || Math.round(app.clientWidth * 0.86);
+    if (!_cachedDrawerW) refreshCachedShellMetrics();
+    const w = drawerW || _cachedDrawerW || 310;
     drawer.classList.remove('dragging', 'sb-fast-close');
     stage.classList.remove('dragging', 'sb-fast-close');
     bd.classList.remove('sb-fast-close');
@@ -11476,12 +11764,9 @@
 
   window.openSidebar = (rerender = true) => {
     closeFloatingPopovers();
-    const drawer = document.getElementById('sidebar-drawer');
-    const app = document.getElementById('app');
     if (rerender && !sidebarOpen) renderSidebarContent();
     sidebarOpen = true;
-    const w = (drawer && drawer.offsetWidth) || Math.round((app?.clientWidth || 360) * 0.86);
-    applySidebarOpenPosition(w);
+    applySidebarOpenPosition(_cachedDrawerW);
   };
 
   window.closeSidebar = (instant = false, fast = false) => {
@@ -11539,6 +11824,35 @@
 
     let gesture = null;
     let sx = 0, sy = 0, lastDx = 0, startTime = 0, baseIdx = 0, drawerW = 310;
+    let swipeRaf = 0, curDx = 0, curDy = 0;
+
+    refreshCachedShellMetrics();
+
+    const applySwipeFrame = () => {
+      swipeRaf = 0;
+      if (!gesture) return;
+      const dx = curDx;
+      if (gesture === 'sidebar-open') {
+        const clamped = Math.max(0, Math.min(drawerW, dx));
+        lastDx = clamped;
+        drawer.style.transform = `translate3d(${clamped - drawerW}px, 0, 0)`;
+        stage.style.transform = `translate3d(${clamped}px, 0, 0)`;
+        bd.style.opacity = String(clamped / drawerW);
+      } else if (gesture === 'sidebar-close') {
+        const clamped = Math.max(-drawerW, Math.min(0, dx));
+        lastDx = clamped;
+        drawer.style.transform = `translate3d(${clamped}px, 0, 0)`;
+        stage.style.transform = `translate3d(${drawerW + clamped}px, 0, 0)`;
+        bd.style.opacity = String(1 + clamped / drawerW);
+      } else if (gesture === 'tab') {
+        let effDx = dx;
+        if ((baseIdx === 0 && dx > 0) || (baseIdx === TAB_ORDER.length - 1 && dx < 0)) {
+          effDx = dx * 0.22;
+        }
+        lastDx = effDx;
+        track.style.transform = `translate3d(calc(${-baseIdx * 100}% + ${effDx}px), 0, 0)`;
+      }
+    };
 
     app.addEventListener('touchstart', (e) => {
       if (window.__buddgDragging) { gesture = null; return; }
@@ -11550,9 +11864,9 @@
       if (document.getElementById('calc-overlay')?.classList.contains('open')) return;
 
       const t = e.touches[0];
-      const relX = t.clientX - app.getBoundingClientRect().left;
-      sx = t.clientX; sy = t.clientY; lastDx = 0; startTime = Date.now();
-      drawerW = drawer.offsetWidth || Math.round(app.clientWidth * 0.86);
+      const relX = t.clientX - _cachedAppLeft;
+      sx = t.clientX; sy = t.clientY; lastDx = 0; curDx = 0; curDy = 0; startTime = Date.now();
+      drawerW = _cachedDrawerW || 310;
 
       if (sidebarOpen) {
         if (e.target.closest('#sidebar-drawer') || e.target.closest('#sidebar-backdrop')) {
@@ -11583,10 +11897,10 @@
       if (!gesture || e.touches.length !== 1) return;
       const dx = e.touches[0].clientX - sx;
       const dy = e.touches[0].clientY - sy;
+      curDx = dx; curDy = dy;
 
       if (gesture.startsWith('pending')) {
         if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
-        // Let vertical scrolling win immediately without disturbing drawer DOM or clicks
         if (Math.abs(dy) >= Math.abs(dx) * 0.85) {
           gesture = null;
           return;
@@ -11608,7 +11922,6 @@
           bd.style.transition = 'none';
           bd.classList.add('open');
         } else if (gesture === 'pending-main') {
-          // On Budget Donut tab (index 0), swiping right from ANYWHERE reveals the sidebar with push slide!
           if (baseIdx === 0 && dx > 0) {
             gesture = 'sidebar-open';
             renderSidebarContent();
@@ -11618,40 +11931,26 @@
             bd.classList.add('open');
           } else {
             gesture = 'tab';
+            if (dx < 0 && baseIdx < TAB_ORDER.length - 1) ensurePaneRendered(TAB_ORDER[baseIdx + 1]);
+            else if (dx > 0 && baseIdx > 0) ensurePaneRendered(TAB_ORDER[baseIdx - 1]);
             track.classList.add('swiping');
           }
         }
       }
 
-      if (gesture === 'sidebar-open') {
-        const clamped = Math.max(0, Math.min(drawerW, dx));
-        lastDx = clamped;
-        drawer.style.transform = `translate3d(${clamped - drawerW}px, 0, 0)`;
-        stage.style.transform = `translate3d(${clamped}px, 0, 0)`;
-        bd.style.opacity = String(clamped / drawerW);
-      } else if (gesture === 'sidebar-close') {
-        const clamped = Math.max(-drawerW, Math.min(0, dx));
-        lastDx = clamped;
-        drawer.style.transform = `translate3d(${clamped}px, 0, 0)`;
-        stage.style.transform = `translate3d(${drawerW + clamped}px, 0, 0)`;
-        bd.style.opacity = String(1 + clamped / drawerW);
-      } else if (gesture === 'tab') {
-        if (dx < 0 && baseIdx < TAB_ORDER.length - 1) ensurePaneRendered(TAB_ORDER[baseIdx + 1]);
-        else if (dx > 0 && baseIdx > 0) ensurePaneRendered(TAB_ORDER[baseIdx - 1]);
-        let effDx = dx;
-        if ((baseIdx === 0 && dx > 0) || (baseIdx === TAB_ORDER.length - 1 && dx < 0)) {
-          effDx = dx * 0.22;
-        }
-        lastDx = effDx;
-        track.style.transform = `translate3d(calc(${-baseIdx * 100}% + ${effDx}px), 0, 0)`;
+      if (gesture === 'tab') {
+        if (dx < 0 && baseIdx < TAB_ORDER.length - 1 && dirtyTabs.has(TAB_ORDER[baseIdx + 1])) ensurePaneRendered(TAB_ORDER[baseIdx + 1]);
+        else if (dx > 0 && baseIdx > 0 && dirtyTabs.has(TAB_ORDER[baseIdx - 1])) ensurePaneRendered(TAB_ORDER[baseIdx - 1]);
       }
+
+      if (!swipeRaf) swipeRaf = requestAnimationFrame(applySwipeFrame);
     }, { passive: true });
 
     const finishGesture = () => {
+      if (swipeRaf) { cancelAnimationFrame(swipeRaf); swipeRaf = 0; applySwipeFrame(); }
       if (!gesture) return;
       const g = gesture;
       gesture = null;
-      // Critical fix: taps never call openSidebar() / renderSidebarContent(), preserving exact button clicks & scroll!
       if (g.startsWith('pending')) return;
 
       const dt = Math.max(1, Date.now() - startTime);
@@ -11667,7 +11966,6 @@
         if (lastDx < -drawerW * 0.22 || (vx > 0.35 && lastDx < -36)) {
           closeSidebar();
         } else {
-          // Snap back open without wiping drawer DOM or resetting scroll
           applySidebarOpenPosition(drawerW);
         }
       } else if (g === 'tab') {
@@ -11688,9 +11986,9 @@
     app.addEventListener('touchcancel', finishGesture, { passive: true });
 
     window.addEventListener('resize', () => {
+      refreshCachedShellMetrics();
       if (sidebarOpen) {
-        const w = drawer.offsetWidth || Math.round(app.clientWidth * 0.86);
-        stage.style.transform = `translate3d(${w}px, 0, 0)`;
+        stage.style.transform = `translate3d(${_cachedDrawerW}px, 0, 0)`;
       }
     });
   }
@@ -11739,20 +12037,27 @@
   }
   function renderCalcSheet() {
     const sheet = document.getElementById('calc-sheet'); if (!sheet) return;
-    const keys = ['C','÷','×','⌫','7','8','9','-','4','5','6','+','1','2','3','=','0','.','Done',''];
-    sheet.innerHTML = `
-      <div class="calc-display">
-        <div class="calc-expr">${escHtml(calcExpr)}</div>
-        <div class="calc-val">${escHtml(evalCalcExpr(calcExpr) || '0')}</div>
-      </div>
-      <div class="calc-grid">
-        ${keys.map(k => {
-          if (!k) return '<div></div>';
-          const cls = k === '=' || k === 'Done' ? 'eq' : (['÷','×','-','+','C','⌫'].includes(k) ? 'op' : '');
-          return `<button type="button" class="calc-key ${cls}" onclick="pressCalcKey('${k}')">${k}</button>`;
-        }).join('')}
-      </div>
-    `;
+    if (!sheet.dataset.built) {
+      sheet.dataset.built = '1';
+      const keys = ['C','÷','×','⌫','7','8','9','-','4','5','6','+','1','2','3','=','0','.','Done',''];
+      sheet.innerHTML = `
+        <div class="calc-display">
+          <div class="calc-expr" id="calc-expr-disp"></div>
+          <div class="calc-val" id="calc-val-disp">0</div>
+        </div>
+        <div class="calc-grid">
+          ${keys.map(k => {
+            if (!k) return '<div></div>';
+            const cls = k === '=' || k === 'Done' ? 'eq' : (['÷','×','-','+','C','⌫'].includes(k) ? 'op' : '');
+            return `<button type="button" class="calc-key ${cls}" onclick="pressCalcKey('${k}')">${k}</button>`;
+          }).join('')}
+        </div>
+      `;
+    }
+    const exprEl = document.getElementById('calc-expr-disp');
+    const valEl = document.getElementById('calc-val-disp');
+    if (exprEl) exprEl.textContent = calcExpr;
+    if (valEl) valEl.textContent = evalCalcExpr(calcExpr) || '0';
   }
   window.pressCalcKey = (k) => {
     if (k === 'C') calcExpr = '';
@@ -11803,22 +12108,9 @@
     });
   }
   function bindNumericCalculators() {
+    // Numeric-input surfaces (openSheet, renderFullscreenTx, renderSettingsSubViewContent, renderSetupWizard)
+    // attach calculator buttons directly without needing a global subtree observer.
     attachCalcButtons(document);
-    const appEl = document.getElementById('app') || document.body;
-    const obs = new MutationObserver((muts) => {
-      for (const m of muts) {
-        if (!m.addedNodes || !m.addedNodes.length) continue;
-        for (const node of m.addedNodes) {
-          if (node.nodeType !== 1) continue;
-          if (node.tagName === 'INPUT' && node.type === 'number') {
-            attachCalcButtons(node.parentElement || appEl);
-          } else if (node.querySelector && node.querySelector('input[type="number"]:not([data-calc-btn-attached])')) {
-            attachCalcButtons(node);
-          }
-        }
-      }
-    });
-    obs.observe(appEl, { childList: true, subtree: true });
   }
 
   /* pesopulse-mobile-runtime */
@@ -11826,8 +12118,11 @@
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
   }
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && activeWorkspace === 'personal') syncCurrentPhtDate(true);
+    if (document.hidden) flushPendingSave();
+    else if (activeWorkspace === 'personal') syncCurrentPhtDate(true);
   });
+  window.addEventListener('pagehide', flushPendingSave);
+  window.addEventListener('beforeunload', flushPendingSave);
   document.addEventListener('DOMContentLoaded', () => {
     bindToastSwipe();
     bindTabSwipe();
