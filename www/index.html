@@ -756,16 +756,16 @@
   .dsb-sub { font-size: 9.5px; color: var(--text-muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dsb-chev { color: var(--text-muted); display: flex; flex-shrink: 0; }
 
-  /* Floating Pill Bottom Nav (Reference Photo 1) — 4 Tabs + Raised Center White-Circle + Button */
+  /* Floating Pill Bottom Nav — Translucent Bg-Matched Dock + Thin Border */
   :root, [data-theme="dark"] {
-    --nav-pill-bg: #161618;
-    --nav-pill-border: rgba(255, 255, 255, 0.16);
-    --nav-dock-bg: linear-gradient(180deg, rgba(56, 58, 64, 0.70) 0%, rgba(30, 32, 36, 0.78) 52%, rgba(16, 17, 20, 0.86) 100%);
-    --nav-dock-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 10px 28px rgba(0, 0, 0, 0.44);
+    --nav-pill-bg: #090909;
+    --nav-pill-border: rgba(38, 38, 38, 0.72);
+    --nav-dock-bg: rgba(9, 9, 9, 0.54);
+    --nav-dock-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
     --nav-plus-bg: #ffffff;
     --nav-plus-fg: #090909;
-    --nav-plus-border: rgba(255, 255, 255, 0.15);
-    --nav-plus-shadow: 0 6px 18px rgba(0, 0, 0, 0.46), 0 0 0 5px var(--bg-primary);
+    --nav-plus-border: rgba(255, 255, 255, 0.14);
+    --nav-plus-shadow: 0 6px 18px rgba(0, 0, 0, 0.44), 0 0 0 4px var(--bg-primary);
     --hero-card-bg: var(--bg-card);
     --hero-card-text: var(--text-primary);
     --hero-card-sub: var(--text-secondary);
@@ -777,14 +777,14 @@
     --hero-card-circle-fill: rgba(255, 255, 255, 0.045);
   }
   [data-theme="light"] {
-    --nav-pill-bg: #ffffff;
-    --nav-pill-border: rgba(15, 23, 42, 0.11);
-    --nav-dock-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(244, 246, 250, 0.74) 55%, rgba(231, 235, 242, 0.80) 100%);
-    --nav-dock-shadow: inset 0 1.25px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(15, 23, 42, 0.06), 0 10px 26px rgba(15, 23, 42, 0.13);
+    --nav-pill-bg: #f7f7f8;
+    --nav-pill-border: rgba(17, 17, 19, 0.08);
+    --nav-dock-bg: rgba(247, 247, 248, 0.58);
+    --nav-dock-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
     --nav-plus-bg: #ffffff;
     --nav-plus-fg: #111113;
-    --nav-plus-border: rgba(0, 0, 0, 0.14);
-    --nav-plus-shadow: 0 6px 18px rgba(0, 0, 0, 0.16), 0 0 0 5px var(--bg-primary);
+    --nav-plus-border: rgba(0, 0, 0, 0.12);
+    --nav-plus-shadow: 0 6px 18px rgba(0, 0, 0, 0.14), 0 0 0 4px var(--bg-primary);
     --hero-card-bg: var(--bg-card);
     --hero-card-text: var(--text-primary);
     --hero-card-sub: var(--text-secondary);
@@ -802,15 +802,15 @@
     bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     height: 60px;
     background: var(--nav-dock-bg);
-    border: 1px solid var(--nav-pill-border);
+    border: 0.5px solid var(--nav-pill-border);
     border-radius: 999px;
     display: grid;
     grid-template-columns: 1fr 1fr 72px 1fr 1fr;
     align-items: center;
     padding: 0 8px;
     box-shadow: var(--nav-dock-shadow);
-    backdrop-filter: blur(14px) saturate(165%);
-    -webkit-backdrop-filter: blur(14px) saturate(165%);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
     transform: translateZ(0);
     overflow: visible;
     z-index: 25;
@@ -2668,6 +2668,151 @@
   .tx-amt.adjustment-add { color: var(--accent-text); }
   .tx-amt.adjustment-sub { color: var(--danger); }
 
+  /* Goals & Savings Section */
+  .goals-hero-card {
+    position: relative;
+    background: var(--hero-card-bg);
+    border: 1px solid rgba(6, 182, 212, 0.34);
+    border-radius: 20px;
+    padding: 16px 16px 14px 16px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .goals-hero-card > *:not(.hero-card-bg-art) { position: relative; z-index: 1; }
+  .goals-hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+  }
+  .goals-hero-stats strong { color: var(--text-primary); font-weight: 700; }
+  .goal-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 13px;
+    margin-bottom: 10px;
+  }
+  .goal-card.completed {
+    border-color: rgba(16, 185, 129, 0.42);
+  }
+  .goal-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .goal-card-id {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+  .goal-ico-box {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .goal-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .goal-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .goal-meter-wrap {
+    margin-bottom: 8px;
+  }
+  .goal-meter-track {
+    position: relative;
+    height: 9px;
+    width: 100%;
+    border-radius: 99px;
+    background: var(--track);
+    overflow: hidden;
+  }
+  .goal-meter-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 99px;
+    transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .goal-meter-tick {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.14);
+    pointer-events: none;
+  }
+  [data-theme="light"] .goal-meter-tick {
+    background: rgba(0, 0, 0, 0.12);
+  }
+  .goal-meter-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+  .goal-pct-badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: var(--cyan-dim);
+    color: var(--cyan);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    white-space: nowrap;
+  }
+  .goal-pct-badge.done {
+    background: var(--accent-dim);
+    color: var(--accent-text);
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+  .goal-pace-row {
+    font-size: 11px;
+    color: var(--text-secondary);
+    padding: 6px 9px;
+    border-radius: 9px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .goal-quick-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
 </style>
 </head>
 <body>
@@ -2709,6 +2854,7 @@
   </div>
 
   <div class="tx-fullscreen" id="tx-fullscreen"></div>
+  <div class="tx-fullscreen" id="goal-fullscreen"></div>
 
   <div class="toast" id="toast">
     <span id="toast-msg"></span>
@@ -2725,8 +2871,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 8;
-  const APP_VERSION = '2.4.16';
-  const APP_VERSION_CODE = 24;
+  const APP_VERSION = '2.4.17';
+  const APP_VERSION_CODE = 25;
   const BRAND_ICON_URI = 'data:image/png;base64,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';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -2737,6 +2883,8 @@
   const BACKUP_MIG_KEY = 'pesopulse_pre_migration_backup';
   const UPDATE_TOKEN_KEY = 'budd_gh_token';
   const UPDATE_REPO_KEY = 'budd_update_repo';
+  const AUTO_BACKUP_LAST_KEY = 'budd_last_auto_backup_ms';
+  const AUTO_BACKUP_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
   const PALETTE = ['#f97316', '#06b6d4', '#a855f7', '#10b981', '#ec4899', '#eab308', '#3b82f6', '#71717a'];
   const CURRENCIES = { PHP: '₱', USD: '$', EUR: '€', JPY: '¥' };
@@ -2782,6 +2930,7 @@
     calendar: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
     swap: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
     shield: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    target: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>`,
     piggy: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg>`,
     lock: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
     unlock: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`,
@@ -3221,8 +3370,9 @@
         { id: 'w_bank', name: 'BPI Savings', type: 'bank', balance: 1880000 }
       ],
       savingsItems: [
-        { id: 'sv_1', name: 'Emergency Fund', walletId: 'w_bank', amount: 500000, target: 1000000 },
-        { id: 'sv_2', name: 'PC Upgrade', walletId: 'w_gcash', amount: 150000, target: 400000 }
+        { id: 'sv_1', name: 'Emergency Fund', walletId: 'w_bank', amount: 500000, target: 1000000, isGoal: true, icon: 'shield', color: '#06b6d4', deadline: addDays(today, 90), note: '6-month safety cushion', createdAt: d3 },
+        { id: 'sv_2', name: 'PC Upgrade', walletId: 'w_gcash', amount: 150000, target: 400000, isGoal: true, icon: 'bolt', color: '#a855f7', deadline: addDays(today, 45), note: 'New GPU & RAM', createdAt: d2 },
+        { id: 'sv_3', name: 'Rainy Day Stash', walletId: 'w_bank', amount: 120000, target: 0, isGoal: false, icon: 'piggy', color: '#10b981', deadline: '', note: 'General unallocated savings', createdAt: d3 }
       ],
       categories: [
         { id: 'c_food', name: 'Food & Dining', color: '#f97316', icon: 'food', mode: 'daily', showInWeekly: true, showInDaily: true, cycleBudget: 510000, order: 0, dayOverrides: {}, lockedDays: { [addDays(today, 2)]: true }, siphons: {}, bankedDays: {}, replenishedDays: {} },
@@ -3291,11 +3441,28 @@
     merged.sidebarHiddenCats = raw.sidebarHiddenCats && typeof raw.sidebarHiddenCats === 'object' ? raw.sidebarHiddenCats : {};
     merged.unallocSubDeduct = Object.assign({ daily: true, weekly: true, cycle: true, monthly: true }, raw.unallocSubDeduct || {});
     merged.collapsedWalletGroups = raw.collapsedWalletGroups && typeof raw.collapsedWalletGroups === 'object' ? raw.collapsedWalletGroups : {};
-    merged.savingsItems = Array.isArray(raw.savingsItems) ? raw.savingsItems : [];
     merged.unallocFilters = Object.assign({}, base.unallocFilters, raw.unallocFilters || {});
     if (typeof merged.unallocFilters.deductBudget !== 'boolean') merged.unallocFilters.deductBudget = true;
 
     merged.wallets = Array.isArray(merged.wallets) ? merged.wallets : base.wallets;
+    merged.savingsItems = (Array.isArray(raw.savingsItems) ? raw.savingsItems : []).map((s) => {
+      const target = Math.max(0, Math.round(Number(s.target || 0)));
+      const amount = Math.max(0, Math.round(Number(s.amount || 0)));
+      const isGoal = typeof s.isGoal === 'boolean' ? s.isGoal : (target > 0);
+      return {
+        id: s.id || uid('sv'),
+        name: s.name || (isGoal ? 'Savings Goal' : 'General Savings'),
+        walletId: s.walletId || (merged.wallets[0]?.id || ''),
+        amount,
+        target: isGoal ? target : 0,
+        isGoal,
+        icon: s.icon || (isGoal ? 'target' : 'piggy'),
+        color: s.color || (isGoal ? '#06b6d4' : '#10b981'),
+        deadline: s.deadline || '',
+        note: s.note || '',
+        createdAt: s.createdAt || merged.todayDate || base.todayDate
+      };
+    });
     merged.categories = (Array.isArray(merged.categories) ? merged.categories : base.categories).map((c, idx) => {
       const mode = ['daily', 'weekly', 'cycle', 'monthly', 'unbudgeted'].includes(c.mode) ? c.mode : 'daily';
       const isUnb = mode === 'unbudgeted';
@@ -3357,7 +3524,7 @@
   let lastOpenedWalletGroup = null;
   let lastDownloadedApk = null;
   let gridCycleAnchorDate = null;
-  let pendingSubTab = 'borrowed';
+  let pendingSubTab = 'goals';
   let unallocMenuOpen = false;
   let splitMenuOpen = false;
   let walletTxFilterDate = ''; // '' = all dates grouped by date
@@ -4248,7 +4415,7 @@
   };
 
   const TAB_ORDER = ['wallets', 'budget', 'grid', 'pending'];
-  const TAB_GRAPH_NAMES = { wallets: 'Wallet Allocation', budget: 'Budget Interface', grid: 'Budget Grid', pending: 'Borrowed & Pending' };
+  const TAB_GRAPH_NAMES = { wallets: 'Wallet Allocation', budget: 'Budget Interface', grid: 'Budget Grid', pending: 'Goals, Borrowed & Incoming' };
   let navTipTimer = null;
 
   function showNavTooltip(label) {
@@ -4314,7 +4481,7 @@
           <button type="button" class="nav-plus-btn" id="nav-plus-btn" onclick="openTxModal({ mode: 'global' })" aria-label="Add Transaction">${ICONS.plus}</button>
         </div>` +
         renderTabBtn({ id: 'grid', label: 'Budget Grid' }) +
-        renderTabBtn({ id: 'pending', label: 'Borrowed & Pending', hasBadgeSlot: true });
+        renderTabBtn({ id: 'pending', label: 'Goals, Borrowed & Incoming', hasBadgeSlot: true });
 
       nav.querySelectorAll('.nav-btn[data-nav-tab]').forEach(btn => {
         const tId = btn.dataset.navTab;
@@ -4492,14 +4659,16 @@
     const datePart = showDate ? ` · ${fmtDateShort(tx.date)}` : '';
 
     let sub = '';
-    let iconHtml = cat ? (ICONS[cat.icon] || ICONS.dots) : (tx.type === 'income' ? ICONS.arrowDown : tx.type === 'savings' ? ICONS.piggy : tx.type === 'borrowed' ? ICONS.loan : tx.type === 'repay' ? ICONS.arrowUp : tx.type === 'adjustment' ? getWalletTypeIcon(wallet?.type) : tx.type === 'bank' ? ICONS.bank : tx.type === 'waive' ? ICONS.calendar : ICONS.swap);
-    let iconColor = cat ? cat.color : (tx.type === 'income' || tx.type === 'bank' ? 'var(--accent-text)' : tx.type === 'savings' ? 'var(--cyan)' : tx.type === 'borrowed' ? 'var(--warn)' : tx.type === 'repay' ? 'var(--danger)' : tx.type === 'adjustment' ? 'var(--text-primary)' : 'var(--text-secondary)');
-    let amtPrefix = (tx.type === 'expense' || tx.type === 'repay' || (tx.type === 'adjustment' && tx.direction === 'sub')) ? '-' : ((tx.type === 'income' || tx.type === 'borrowed' || tx.type === 'bank' || (tx.type === 'adjustment' && tx.direction !== 'sub')) ? '+' : '');
+    const savLink = tx.type === 'savings' ? resolveSavingsLink(tx) : null;
+    const isSavWithdraw = !!(savLink && savLink.action === 'withdraw');
+    let iconHtml = cat ? (ICONS[cat.icon] || ICONS.dots) : (tx.type === 'income' ? ICONS.arrowDown : tx.type === 'savings' ? (savLink?.bucket?.icon && ICONS[savLink.bucket.icon] ? ICONS[savLink.bucket.icon] : ICONS.piggy) : tx.type === 'borrowed' ? ICONS.loan : tx.type === 'repay' ? ICONS.arrowUp : tx.type === 'adjustment' ? getWalletTypeIcon(wallet?.type) : tx.type === 'bank' ? ICONS.bank : tx.type === 'waive' ? ICONS.calendar : ICONS.swap);
+    let iconColor = cat ? cat.color : (tx.type === 'income' || tx.type === 'bank' ? 'var(--accent-text)' : tx.type === 'savings' ? (savLink?.bucket?.color || 'var(--cyan)') : tx.type === 'borrowed' ? 'var(--warn)' : tx.type === 'repay' ? 'var(--danger)' : tx.type === 'adjustment' ? 'var(--text-primary)' : 'var(--text-secondary)');
+    let amtPrefix = (tx.type === 'expense' || tx.type === 'repay' || (tx.type === 'savings' && isSavWithdraw) || (tx.type === 'adjustment' && tx.direction === 'sub')) ? '-' : ((tx.type === 'income' || tx.type === 'borrowed' || tx.type === 'bank' || (tx.type === 'savings' && !isSavWithdraw) || (tx.type === 'adjustment' && tx.direction !== 'sub')) ? '+' : '');
     let amtCls = tx.type === 'adjustment' ? (tx.direction === 'sub' ? 'adjustment-sub' : 'adjustment-add') : tx.type;
 
     if (tx.type === 'expense') sub = `${cat ? cat.name : 'Expense'} · ${wallet ? wallet.name : ''}${datePart}`;
     else if (tx.type === 'income') sub = `Income · ${wallet ? wallet.name : ''}${datePart}`;
-    else if (tx.type === 'savings') sub = `Savings · ${wallet ? wallet.name : ''}${datePart}`;
+    else if (tx.type === 'savings') sub = `${savLink?.bucket?.isGoal ? 'Goal' : 'Savings'}${savLink?.bucket ? ' · ' + savLink.bucket.name : ''}${wallet ? ' · ' + wallet.name : ''}${datePart}`;
     else if (tx.type === 'borrowed') sub = `Borrowed · ${wallet ? wallet.name : ''}${datePart}`;
     else if (tx.type === 'repay') sub = `Repayment · ${wallet ? wallet.name : ''}${datePart}`;
     else if (tx.type === 'adjustment') sub = `Direct Edit · ${wallet ? wallet.name : ''}${datePart}`;
@@ -5345,10 +5514,11 @@
     const n = nodes.length;
     const firstRects = new Array(n);
     for (let i = 0; i < n; i++) {
-      const el = nodes[i];
-      el.style.transition = 'none';
-      el.style.transform = '';
-      firstRects[i] = el.getBoundingClientRect();
+      firstRects[i] = nodes[i].getBoundingClientRect();
+    }
+    for (let i = 0; i < n; i++) {
+      nodes[i].style.transition = 'none';
+      nodes[i].style.transform = '';
     }
     mutateFn();
     const moved = [];
@@ -5366,12 +5536,11 @@
       }
     }
     if (moved.length > 0) {
-      requestAnimationFrame(() => {
-        for (let i = 0; i < moved.length; i++) {
-          moved[i].style.transition = 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1)';
-          moved[i].style.transform = 'translate3d(0, 0, 0)';
-        }
-      });
+      void moved[0].offsetHeight;
+      for (let i = 0; i < moved.length; i++) {
+        moved[i].style.transition = 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1)';
+        moved[i].style.transform = 'translate3d(0, 0, 0)';
+      }
     }
   }
 
@@ -5399,10 +5568,11 @@
 
       const snapshotDragGeometry = () => {
         listRect = list.getBoundingClientRect();
+        const op = list.offsetParent;
+        const opTop = op ? (op.getBoundingClientRect().top - (op.scrollTop || 0)) : 0;
         sibMids = new Array(siblings.length);
         for (let i = 0; i < siblings.length; i++) {
-          const sr = siblings[i].getBoundingClientRect();
-          sibMids[i] = sr.top + sr.height * 0.5;
+          sibMids[i] = opTop + siblings[i].offsetTop + siblings[i].offsetHeight * 0.5;
         }
       };
 
@@ -5465,9 +5635,13 @@
 
         let nextIdx = -1;
         if (insideList) {
+          const HYST = 6;
           nextIdx = sibMids.length;
           for (let i = 0; i < sibMids.length; i++) {
-            if (cy < sibMids[i]) { nextIdx = i; break; }
+            const thresh = currentSlotIdx >= 0
+              ? (i < currentSlotIdx ? sibMids[i] - HYST : sibMids[i] + HYST)
+              : sibMids[i];
+            if (cy < thresh) { nextIdx = i; break; }
           }
         }
 
@@ -6309,12 +6483,186 @@
 
   /* ================= TAB 3: PENDING & BORROWED (With Synced Wallet + Edit/Delete Liability) ================= */
   function renderPendingTab(container) {
-    const totalPending = state.pendingItems.filter(p => !p.settled).reduce((s, p) => s + p.remaining, 0);
+    if (!['goals', 'borrowed', 'pending'].includes(pendingSubTab)) pendingSubTab = 'goals';
     const totalOwed = getTotalBorrowedOwed();
     const totalBorrowedAvail = getTotalBorrowedUnspent();
 
     let bodyHtml = '';
-    if (pendingSubTab === 'pending') {
+    if (pendingSubTab === 'goals') {
+      const allSav = state.savingsItems || [];
+      const goals = allSav.filter(s => s.isGoal);
+      const generalSav = allSav.filter(s => !s.isGoal);
+      const totalSavings = getTotalSavings();
+      const goalsSaved = goals.reduce((sum, s) => sum + (s.amount || 0), 0);
+      const goalsTarget = goals.reduce((sum, s) => sum + Math.max(0, s.target || 0), 0);
+      const generalSaved = generalSav.reduce((sum, s) => sum + (s.amount || 0), 0);
+      const completedCount = goals.filter(g => g.target > 0 && g.amount >= g.target).length;
+      const overallPct = goalsTarget > 0 ? Math.min(100, Math.round((goalsSaved / goalsTarget) * 100)) : 0;
+
+      const sortedGoals = goals.slice().sort((a, b) => {
+        const aDone = a.target > 0 && a.amount >= a.target ? 1 : 0;
+        const bDone = b.target > 0 && b.amount >= b.target ? 1 : 0;
+        if (aDone !== bDone) return aDone - bDone;
+        const aPct = a.target > 0 ? a.amount / a.target : 0;
+        const bPct = b.target > 0 ? b.amount / b.target : 0;
+        return bPct - aPct;
+      });
+
+      const goalsListHtml = sortedGoals.length === 0
+        ? `<div class="empty-box" style="margin-bottom:12px">No savings goals yet.<br>Create a goal to track milestones and progress.</div>`
+        : sortedGoals.map(g => {
+            const w = state.wallets.find(x => x.id === g.walletId);
+            const target = Math.max(0, g.target || 0);
+            const saved = Math.max(0, g.amount || 0);
+            const pctRaw = target > 0 ? Math.round((saved / target) * 100) : 100;
+            const pctBar = Math.max(0, Math.min(100, pctRaw));
+            const isDone = target > 0 && saved >= target;
+            const rem = Math.max(0, target - saved);
+            const extra = Math.max(0, saved - target);
+            const barColor = isDone ? 'var(--accent)' : (g.color || 'var(--cyan)');
+
+            let paceHtml = '';
+            if (g.deadline && !isDone && rem > 0) {
+              const daysLeft = diffDays(state.todayDate, g.deadline);
+              if (daysLeft > 0) {
+                const perDay = Math.ceil(rem / daysLeft);
+                const perWeek = Math.ceil(rem / Math.max(1, daysLeft / 7));
+                paceHtml = `
+                  <div class="goal-pace-row">
+                    <span>Target ${fmtDateShort(g.deadline)} · <strong>${daysLeft}d left</strong></span>
+                    <span style="color:var(--accent-text);font-weight:700">${daysLeft > 14 ? `${fmt(perWeek, true)}/wk` : `${fmt(perDay, true)}/day`}</span>
+                  </div>
+                `;
+              } else if (daysLeft === 0) {
+                paceHtml = `<div class="goal-pace-row"><span>Target date is <strong>Today</strong></span><span style="color:var(--warn);font-weight:700">${fmt(rem, true)} left</span></div>`;
+              } else {
+                paceHtml = `<div class="goal-pace-row"><span>Target ${fmtDateShort(g.deadline)}</span><span style="color:var(--danger);font-weight:700">${Math.abs(daysLeft)}d overdue</span></div>`;
+              }
+            } else if (g.deadline && isDone) {
+              paceHtml = `<div class="goal-pace-row"><span>Target ${fmtDateShort(g.deadline)}</span><span style="color:var(--accent-text);font-weight:700">Completed!</span></div>`;
+            }
+
+            return `
+              <div class="goal-card ${isDone ? 'completed' : ''}">
+                <div class="goal-card-top">
+                  <div class="goal-card-id">
+                    <div class="goal-ico-box" style="color:${barColor}">${ICONS[g.icon] || ICONS.target}</div>
+                    <div style="min-width:0;flex:1">
+                      <div class="goal-name">${escHtml(g.name)}</div>
+                      <div class="goal-sub">${w ? escHtml(w.name) : 'Unassigned wallet'}${g.note ? ' · ' + escHtml(g.note) : ''}</div>
+                    </div>
+                  </div>
+                  <span class="goal-pct-badge ${isDone ? 'done' : ''}">${isDone ? 'Done' : `${pctRaw}%`}</span>
+                </div>
+
+                <div class="goal-meter-wrap">
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px">
+                    <span style="font-size:17px;font-weight:800;letter-spacing:-0.02em;color:${isDone ? 'var(--accent-text)' : 'var(--text-primary)'}">${fmt(saved)}</span>
+                    <span style="font-size:11.5px;font-weight:600;color:var(--text-muted)">of ${fmt(target)}</span>
+                  </div>
+                  <div class="goal-meter-track">
+                    <div class="goal-meter-fill" style="width:${pctBar}%;background:${barColor}"></div>
+                    <div class="goal-meter-tick" style="left:25%"></div>
+                    <div class="goal-meter-tick" style="left:50%"></div>
+                    <div class="goal-meter-tick" style="left:75%"></div>
+                  </div>
+                  <div class="goal-meter-meta">
+                    <span>${isDone ? (extra > 0 ? `+${fmt(extra)} above target` : 'Goal reached!') : `${fmt(rem)} remaining`}</span>
+                    <span>${pctRaw}%</span>
+                  </div>
+                </div>
+
+                ${paceHtml}
+
+                <div style="display:flex;gap:6px">
+                  <button class="btn btn-primary btn-sm" style="flex:1" onclick="openSavingsAdjustModal('${g.id}', 'add')">+ Add Funds</button>
+                  <button class="btn btn-secondary btn-sm" style="flex:1" onclick="openSavingsAdjustModal('${g.id}', 'withdraw')">Withdraw</button>
+                  <button class="btn btn-secondary btn-sm" onclick="openGoalModal({ id: '${g.id}' })" title="Edit Goal">${ICONS.edit}</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      const generalHtml = generalSav.length === 0
+        ? `<div class="empty-box" style="padding:14px">No unspecified savings yet. Tap <strong>+ General Savings</strong> to earmark funds without a target.</div>`
+        : generalSav.map(s => {
+            const w = state.wallets.find(x => x.id === s.walletId);
+            return `
+              <div class="goal-card">
+                <div class="goal-card-top" style="margin-bottom:8px">
+                  <div class="goal-card-id">
+                    <div class="goal-ico-box" style="color:${s.color || 'var(--cyan)'}">${ICONS[s.icon] || ICONS.piggy}</div>
+                    <div style="min-width:0;flex:1">
+                      <div class="goal-name">${escHtml(s.name)}</div>
+                      <div class="goal-sub">${w ? escHtml(w.name) : 'Unassigned wallet'}${s.note ? ' · ' + escHtml(s.note) : ''}</div>
+                    </div>
+                  </div>
+                  <div style="font-size:16px;font-weight:800;color:var(--cyan);white-space:nowrap">${fmt(s.amount)}</div>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <button class="btn btn-primary btn-sm" style="flex:1" onclick="openSavingsAdjustModal('${s.id}', 'add')">+ Deposit</button>
+                  <button class="btn btn-secondary btn-sm" style="flex:1" onclick="openSavingsAdjustModal('${s.id}', 'withdraw')">Withdraw</button>
+                  <button class="btn btn-secondary btn-sm" onclick="openGoalModal({ id: '${s.id}' })" title="Edit Savings">${ICONS.edit}</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      const recentSavTxs = state.transactions
+        .filter(t => t.type === 'savings')
+        .slice()
+        .sort((a, b) => (b.date.localeCompare(a.date) || b.id.localeCompare(a.id)))
+        .slice(0, 5);
+
+      bodyHtml = `
+        <div class="goals-hero-card">
+          <div class="hero-card-bg-art" aria-hidden="true"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <div class="hero-lbl" style="color:var(--cyan)">Total Savings</div>
+            <span style="color:var(--cyan);display:flex">${ICONS.piggy}</span>
+          </div>
+          <div class="hero-amount" style="color:var(--cyan);margin:4px 0 2px 0">${fmt(totalSavings)}</div>
+          <div class="goals-hero-stats">
+            <span>Goals: <strong>${fmt(goalsSaved, true)}</strong></span>
+            <span>General: <strong>${fmt(generalSaved, true)}</strong></span>
+            ${completedCount > 0 ? `<span style="color:var(--accent-text);font-weight:700">${completedCount} completed</span>` : ''}
+          </div>
+          ${goalsTarget > 0 ? `
+            <div style="margin-top:11px;padding-top:10px;border-top:1px solid var(--border)">
+              <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted);margin-bottom:5px">
+                <span>Overall Goal Progress</span>
+                <strong style="color:var(--text-primary)">${overallPct}% (${fmt(goalsSaved, true)} / ${fmt(goalsTarget, true)})</strong>
+              </div>
+              <div class="goal-meter-track" style="height:7px">
+                <div class="goal-meter-fill" style="width:${overallPct}%;background:var(--cyan)"></div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary btn-full" onclick="openGoalModal({ isGoal: true })">${ICONS.plusSm} New Goal</button>
+          <button class="btn btn-secondary btn-full" onclick="openGoalModal({ isGoal: false })">${ICONS.plusSm} General Savings</button>
+        </div>
+
+        <div class="budget-sec-header" style="margin-top:4px">
+          <span class="sec-label">Savings Goals (${goals.length})</span>
+        </div>
+        ${goalsListHtml}
+
+        <div class="budget-sec-header" style="margin-top:14px">
+          <span class="sec-label">General Savings (${generalSav.length})</span>
+        </div>
+        ${generalHtml}
+
+        ${recentSavTxs.length > 0 ? `
+          <div class="budget-sec-header" style="margin-top:14px">
+            <span class="sec-label">Recent Savings Activity</span>
+          </div>
+          <div class="tx-list">${recentSavTxs.map(tx => renderTxRow(tx, true)).join('')}</div>
+        ` : ''}
+      `;
+    } else if (pendingSubTab === 'pending') {
       const active = state.pendingItems.filter(p => !p.settled);
       const settled = state.pendingItems.filter(p => p.settled);
       bodyHtml = `
@@ -6322,7 +6670,7 @@
           <button class="btn btn-primary btn-full" onclick="openAddPendingModal('lent')">${ICONS.plusSm} Lend Money</button>
           <button class="btn btn-secondary btn-full" onclick="openAddPendingModal('receivable')">${ICONS.plusSm} Future Payout</button>
         </div>
-        ${active.length === 0 ? `<div class="empty-box">No pending receivables right now.</div>` : active.map(p => {
+        ${active.length === 0 ? `<div class="empty-box">No incoming receivables right now.</div>` : active.map(p => {
           const overdue = p.dueDate && p.dueDate < state.todayDate;
           return `
             <div class="card">
@@ -6432,9 +6780,10 @@
     }
 
     container.innerHTML = `
-      <div class="seg-tabs">
-        <button class="seg-tab ${pendingSubTab === 'borrowed' ? 'active' : ''}" onclick="setPendingSubTab('borrowed')">Borrowed (${fmt(totalOwed, true)})</button>
-        <button class="seg-tab ${pendingSubTab === 'pending' ? 'active' : ''}" onclick="setPendingSubTab('pending')">Pending (${fmt(totalPending, true)})</button>
+      <div class="seg-tabs three">
+        <button class="seg-tab ${pendingSubTab === 'goals' ? 'active' : ''}" onclick="setPendingSubTab('goals')">Goals</button>
+        <button class="seg-tab ${pendingSubTab === 'borrowed' ? 'active' : ''}" onclick="setPendingSubTab('borrowed')">Borrowed</button>
+        <button class="seg-tab ${pendingSubTab === 'pending' ? 'active' : ''}" onclick="setPendingSubTab('pending')">Incoming</button>
       </div>
       ${bodyHtml}
     `;
@@ -6667,10 +7016,16 @@
 
     const specialBoxesHtml = `
       <div class="wallet-boxes-grid" style="margin-top:2px">
-        <div class="wallet-box savings-box" onclick="openSavingsManagerSheet()">
+        <div class="wallet-box savings-box" onclick="setPendingSubTab('goals');setTab('pending')">
           <div class="wb-head"><span class="wb-type" style="color:var(--cyan)">Savings</span><span style="color:var(--cyan)">${ICONS.piggy}</span></div>
           <div><div class="wb-name">Savings Wallet</div><div class="wb-bal" style="color:var(--cyan)">${fmt(totalSavings)}</div></div>
-          <div class="wb-sub">${state.savingsItems.length} ${state.savingsItems.length === 1 ? 'bucket' : 'buckets'} · Tap to manage</div>
+          <div class="wb-sub">${(() => {
+            const gCnt = state.savingsItems.filter(s => s.isGoal).length;
+            const nCnt = state.savingsItems.length - gCnt;
+            if (gCnt > 0 && nCnt > 0) return `${gCnt} ${gCnt === 1 ? 'goal' : 'goals'} · ${nCnt} general`;
+            if (gCnt > 0) return `${gCnt} ${gCnt === 1 ? 'goal' : 'goals'} · Tap to view`;
+            return `${nCnt} ${nCnt === 1 ? 'savings' : 'savings'} · Tap to manage`;
+          })()}</div>
         </div>
         ${(totalBorrowedUnspent > 0 || totalBorrowedOwed > 0) ? `
           <div class="wallet-box borrowed-box" onclick="setPendingSubTab('borrowed');setTab('pending')">
@@ -6831,128 +7186,411 @@
     `);
   };
 
-  /* --- Savings Manager --- */
+  /* --- Goals & Savings Full-Screen Interface + Deposit/Withdraw Manager --- */
+  let goalForm = null;
+  let goalCloseTimer = null;
+  const GOAL_ICON_OPTIONS = ['target', 'piggy', 'shield', 'home', 'car', 'phone', 'bag', 'book', 'bolt', 'heart', 'sparkles', 'paw'];
+  const GOAL_PRESETS = [
+    { name: 'Emergency Fund', icon: 'shield', color: '#06b6d4' },
+    { name: 'Travel Fund', icon: 'sparkles', color: '#3b82f6' },
+    { name: 'New Gadget', icon: 'bolt', color: '#a855f7' },
+    { name: 'Education', icon: 'book', color: '#eab308' },
+    { name: 'Home & Living', icon: 'home', color: '#10b981' },
+    { name: 'Special Gift', icon: 'heart', color: '#ec4899' }
+  ];
+
   window.openSavingsManagerSheet = () => {
-    const totalSav = getTotalSavings();
-    const listHtml = state.savingsItems.length === 0
-      ? `<div class="empty-box" style="margin-bottom:10px">No savings buckets yet. Add one and pick which wallet holds it.</div>`
-      : state.savingsItems.map(s => {
-          const w = state.wallets.find(x => x.id === s.walletId);
-          const pct = s.target > 0 ? Math.min(100, Math.round((s.amount / s.target) * 100)) : 100;
-          return `
-            <div class="card">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">
-                <div>
-                  <div style="font-size:13.5px;font-weight:700">${escHtml(s.name)}</div>
-                  <div style="font-size:11px;color:var(--text-muted)">Stored in: <strong style="color:var(--text-secondary)">${w ? escHtml(w.name) : 'Unassigned'}</strong></div>
-                </div>
-                <div style="text-align:right">
-                  <div style="font-size:14.5px;font-weight:800;color:var(--cyan)">${fmt(s.amount)}</div>
-                  ${s.target > 0 ? `<div style="font-size:10px;color:var(--text-muted)">of ${fmt(s.target)} (${pct}%)</div>` : ''}
-                </div>
-              </div>
-              ${s.target > 0 ? `<div class="bar-track" style="margin-bottom:8px"><div class="bar-fill" style="width:${pct}%;background:var(--cyan)"></div></div>` : ''}
-              <div style="display:flex;gap:6px">
-                <button class="btn btn-primary btn-sm" style="flex:1" onclick="openSavingsAdjustModal('${s.id}', 'add')">+ Deposit</button>
-                <button class="btn btn-secondary btn-sm" style="flex:1" onclick="openSavingsAdjustModal('${s.id}', 'withdraw')">Withdraw</button>
-                <button class="btn btn-secondary btn-sm" onclick="openSavingsBucketEditor('${s.id}')">${ICONS.edit}</button>
-              </div>
-            </div>
-          `;
-        }).join('');
+    pendingSubTab = 'goals';
+    dirtyTabs.add('pending');
+    setTab('pending');
+  };
 
-    openSheet(`
-      <div class="sheet-handle"></div>
-      <div class="sheet-head">
-        <div>
-          <div class="sheet-title">Savings Wallet</div>
-          <div style="font-size:11.5px;color:var(--cyan);font-weight:700">Total Saved: ${fmt(totalSav)}</div>
+  window.openGoalModal = (opts = {}) => {
+    const existing = opts.id ? (state.savingsItems || []).find(s => s.id === opts.id) : null;
+    const isGoal = existing ? !!existing.isGoal : (opts.isGoal !== undefined ? !!opts.isGoal : true);
+    goalForm = {
+      isEdit: !!existing,
+      editId: existing ? existing.id : null,
+      isGoal,
+      name: existing ? existing.name : '',
+      targetStr: existing && existing.target > 0 ? centsToInput(existing.target) : '',
+      amountStr: existing && existing.amount > 0 ? centsToInput(existing.amount) : '',
+      origAmount: existing ? (existing.amount || 0) : 0,
+      walletId: existing ? existing.walletId : (state.wallets[0]?.id || ''),
+      deadline: existing ? (existing.deadline || '') : '',
+      icon: existing ? (existing.icon || (isGoal ? 'target' : 'piggy')) : (isGoal ? 'target' : 'piggy'),
+      color: existing ? (existing.color || (isGoal ? '#06b6d4' : '#10b981')) : (isGoal ? '#06b6d4' : '#10b981'),
+      note: existing ? (existing.note || '') : '',
+      fromSidebar: !!opts.fromSidebar
+    };
+    renderFullscreenGoal();
+  };
+
+  function syncGoalFormFields() {
+    if (!goalForm) return;
+    const g = id => document.getElementById(id);
+    if (g('goal-name')) goalForm.name = g('goal-name').value;
+    if (g('goal-target')) goalForm.targetStr = g('goal-target').value;
+    if (g('goal-amount')) goalForm.amountStr = g('goal-amount').value;
+    if (g('goal-wallet')) goalForm.walletId = g('goal-wallet').value;
+    if (g('goal-deadline')) goalForm.deadline = g('goal-deadline').value;
+    if (g('goal-note')) goalForm.note = g('goal-note').value;
+  }
+
+  window.setGoalFormKind = (isGoal) => {
+    syncGoalFormFields();
+    if (!goalForm) return;
+    goalForm.isGoal = !!isGoal;
+    if (!goalForm.isEdit) {
+      goalForm.icon = isGoal ? 'target' : 'piggy';
+      goalForm.color = isGoal ? '#06b6d4' : '#10b981';
+    }
+    renderFullscreenGoal();
+  };
+
+  window.applyGoalPreset = (idx) => {
+    syncGoalFormFields();
+    const pr = GOAL_PRESETS[idx];
+    if (!goalForm || !pr) return;
+    goalForm.name = pr.name;
+    goalForm.icon = pr.icon;
+    goalForm.color = pr.color;
+    renderFullscreenGoal();
+  };
+
+  window.pickGoalIcon = (ico) => {
+    syncGoalFormFields();
+    if (!goalForm) return;
+    goalForm.icon = ico;
+    renderFullscreenGoal();
+  };
+
+  window.pickGoalColor = (col) => {
+    syncGoalFormFields();
+    if (!goalForm) return;
+    goalForm.color = col;
+    renderFullscreenGoal();
+  };
+
+  window.updateGoalPacePreview = () => {
+    const box = document.getElementById('goal-pace-preview');
+    if (!box || !goalForm || !goalForm.isGoal) return;
+    const tCents = toCents(document.getElementById('goal-target')?.value);
+    const aCents = toCents(document.getElementById('goal-amount')?.value);
+    const dl = document.getElementById('goal-deadline')?.value || '';
+    if (!dl || tCents <= aCents) { box.innerHTML = ''; return; }
+    const days = diffDays(state.todayDate, dl);
+    if (days <= 0) {
+      box.innerHTML = `<div style="font-size:11px;color:var(--warn);margin-top:6px">Pick a future date to calculate saving pace.</div>`;
+      return;
+    }
+    const rem = tCents - aCents;
+    const perDay = Math.ceil(rem / days);
+    const perWeek = Math.ceil(rem / Math.max(1, days / 7));
+    box.innerHTML = `<div class="goal-pace-row" style="margin-top:8px;margin-bottom:0"><span>${days} days away</span><span style="color:var(--accent-text);font-weight:700">~${fmt(perDay, true)}/day · ${fmt(perWeek, true)}/wk</span></div>`;
+  };
+
+  function renderFullscreenGoal() {
+    const el = document.getElementById('goal-fullscreen');
+    if (!el || !goalForm) return;
+    const walOpts = state.wallets.map(w => {
+      const own = w.balance - getSavingsForWallet(w.id) - getBorrowedUnspentForWallet(w.id);
+      return { value: w.id, label: `${w.name} (${fmt(w.balance, true)} · Own ${fmt(own, true)})` };
+    });
+    const title = goalForm.isEdit
+      ? (goalForm.isGoal ? 'Edit Savings Goal' : 'Edit General Savings')
+      : (goalForm.isGoal ? 'New Savings Goal' : 'New General Savings');
+
+    el.innerHTML = `
+      <div class="txf-top">
+        <button type="button" class="icon-btn" onclick="closeFullscreenGoal()">${ICONS.back}</button>
+        <div class="txf-title">${title}</div>
+        ${goalForm.isEdit
+          ? `<button type="button" class="icon-btn" style="color:var(--danger)" onclick="deleteGoalOrSavings('${goalForm.editId}')" title="Delete">${ICONS.trash}</button>`
+          : `<div style="width:32px"></div>`}
+      </div>
+      <div class="txf-scroll">
+        <div class="seg-tabs" style="margin-bottom:12px">
+          <button type="button" class="seg-tab ${goalForm.isGoal ? 'active' : ''}" onclick="setGoalFormKind(true)">Savings Goal</button>
+          <button type="button" class="seg-tab ${!goalForm.isGoal ? 'active' : ''}" onclick="setGoalFormKind(false)">General Savings</button>
         </div>
-        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+
+        ${goalForm.isGoal ? `
+          <div class="field" style="margin-bottom:6px"><label>Target Goal Amount (${curSym()})</label></div>
+          <div class="txf-hero-amt">
+            <span class="txf-sym">${curSym()}</span>
+            <input class="txf-amt-input" id="goal-target" type="number" step="0.01" inputmode="decimal" value="${escHtml(goalForm.targetStr)}" placeholder="0.00" oninput="updateGoalPacePreview()" />
+          </div>
+        ` : `
+          <div class="field" style="margin-bottom:6px"><label>${goalForm.isEdit ? 'Current Saved Amount' : 'Starting Savings Amount'} (${curSym()})</label></div>
+          <div class="txf-hero-amt">
+            <span class="txf-sym">${curSym()}</span>
+            <input class="txf-amt-input" id="goal-amount" type="number" step="0.01" inputmode="decimal" value="${escHtml(goalForm.amountStr)}" placeholder="0.00" />
+          </div>
+        `}
+
+        ${(!goalForm.isEdit && goalForm.isGoal) ? `
+          <div class="preset-row">
+            ${GOAL_PRESETS.map((pr, i) => `<button type="button" class="preset-chip ${goalForm.name === pr.name ? 'selected' : ''}" onclick="applyGoalPreset(${i})">${escHtml(pr.name)}</button>`).join('')}
+          </div>
+        ` : ''}
+
+        <div class="field">
+          <label>${goalForm.isGoal ? 'Goal Name' : 'Savings Name'}</label>
+          <input class="input" id="goal-name" type="text" value="${escHtml(goalForm.name)}" placeholder="${goalForm.isGoal ? 'e.g. Emergency Fund, Japan Trip, Laptop' : 'e.g. Rainy Day Stash, General Reserve'}" />
+        </div>
+
+        ${goalForm.isGoal ? `
+          <div class="field">
+            <label>${goalForm.isEdit ? 'Current Saved Amount' : 'Initial Deposit (Optional)'} (${curSym()})</label>
+            <input class="input" id="goal-amount" type="number" step="0.01" inputmode="decimal" value="${escHtml(goalForm.amountStr)}" placeholder="0.00" oninput="updateGoalPacePreview()" />
+            <div style="font-size:10.5px;color:var(--text-muted);margin-top:4px">Any change to saved funds is recorded in Transaction History.</div>
+          </div>
+        ` : `
+          <div style="font-size:10.5px;color:var(--text-muted);margin:-4px 0 11px 2px">Savings without a target stay tracked inside Total Savings and your Savings Wallet. Changes reflect in Transaction History.</div>
+        `}
+
+        <div class="field">
+          <label>Stored in Wallet</label>
+          ${renderInlineSelect('goal-wallet', walOpts, walOpts.some(o => o.value === goalForm.walletId) ? goalForm.walletId : (walOpts[0]?.value || ''), (v) => { if (goalForm) goalForm.walletId = v; })}
+        </div>
+
+        ${goalForm.isGoal ? `
+          <div class="field">
+            <label>Target Date (Optional)</label>
+            <div style="display:flex;gap:6px;align-items:center">
+              <input class="input" id="goal-deadline" type="date" value="${escHtml(goalForm.deadline)}" onchange="updateGoalPacePreview()" />
+              ${goalForm.deadline ? `<button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('goal-deadline').value='';goalForm.deadline='';updateGoalPacePreview()">Clear</button>` : ''}
+            </div>
+            <div id="goal-pace-preview"></div>
+          </div>
+        ` : ''}
+
+        <div class="field">
+          <label>Icon</label>
+          <div class="setup-icon-row">
+            ${GOAL_ICON_OPTIONS.map(ico => `<button type="button" class="setup-ico-chip ${goalForm.icon === ico ? 'active' : ''}" onclick="pickGoalIcon('${ico}')">${ICONS[ico] || ICONS.target}</button>`).join('')}
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Accent Color</label>
+          <div class="color-dot-row">
+            ${PALETTE.map(col => `<button type="button" class="color-swatch ${goalForm.color === col ? 'active' : ''}" style="background:${col}" onclick="pickGoalColor('${col}')"></button>`).join('')}
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Note (Optional)</label>
+          <input class="input" id="goal-note" type="text" value="${escHtml(goalForm.note)}" placeholder="Why this matters or saving rule..." />
+        </div>
       </div>
-      <div class="desc-box">Savings stay earmarked inside whichever liquid wallet you choose. That wallet's box displays its savings portion separately from your own spendable cash.</div>
-      ${listHtml}
-      <button class="btn btn-primary btn-full" onclick="openSavingsBucketEditor()">${ICONS.plusSm} New Savings Bucket</button>
-    `);
+      <div class="txf-foot">
+        <button type="button" class="btn btn-secondary" onclick="closeFullscreenGoal()">Cancel</button>
+        <button type="button" class="btn btn-primary btn-full" onclick="saveFullscreenGoal()">${goalForm.isEdit ? 'Save Changes' : (goalForm.isGoal ? 'Create Goal' : 'Add Savings')}</button>
+      </div>
+    `;
+
+    clearTimeout(goalCloseTimer);
+    const wasOpen = el.classList.contains('open');
+    el.classList.remove('closing', 'sb-rise', 'instant-open');
+    if (goalForm.fromSidebar && !wasOpen) el.classList.add('sb-rise');
+    goalForm.fromSidebar = false;
+    el.classList.add('open');
+    attachCalcButtons(el);
+    updateGoalPacePreview();
+  }
+
+  window.closeFullscreenGoal = () => {
+    const el = document.getElementById('goal-fullscreen');
+    goalForm = null;
+    if (!el || !el.classList.contains('open')) return;
+    el.classList.remove('instant-open', 'sb-rise');
+    if (state?.reduceAnimations) { el.classList.remove('open', 'closing'); return; }
+    el.classList.add('closing');
+    clearTimeout(goalCloseTimer);
+    goalCloseTimer = setTimeout(() => { el.classList.remove('open', 'closing'); }, 160);
   };
 
-  window.openSavingsBucketEditor = (savId = null) => {
-    const s = savId ? state.savingsItems.find(x => x.id === savId) : null;
-    const wOpts = state.wallets.map(w => ({ value: w.id, label: `${w.name} (${fmt(w.balance, true)})` }));
-    openSheet(`
-      <div class="sheet-handle"></div>
-      <div class="sheet-head">
-        <div class="sheet-title">${s ? 'Edit Savings Bucket' : 'New Savings Bucket'}</div>
-        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
-      </div>
-      <div class="field"><label>Savings Name</label><input class="input" id="sv-name" value="${s ? escHtml(s.name) : ''}" placeholder="e.g. Emergency Fund, Travel" /></div>
-      <div class="field"><label>Located in Wallet</label>${renderInlineSelect('sv-wallet', wOpts, s ? s.walletId : (state.wallets[0]?.id || ''))}</div>
-      <div class="field-grid">
-        <div class="field"><label>Current Saved (${curSym()})</label><input class="input" id="sv-amt" type="number" step="0.01" value="${s ? centsToInput(s.amount) : '0'}" /></div>
-        <div class="field"><label>Target Goal (Optional)</label><input class="input" id="sv-target" type="number" step="0.01" value="${s ? centsToInput(s.target) : ''}" placeholder="0" /></div>
-      </div>
-      <div class="btn-row">
-        <button class="btn btn-primary btn-full" onclick="saveSavingsBucket('${savId || ''}')">Save Bucket</button>
-        ${s ? `<button class="btn btn-danger" onclick="deleteSavingsBucket('${s.id}')">${ICONS.trash}</button>` : ''}
-      </div>
-    `);
-  };
+  window.saveFullscreenGoal = () => {
+    syncGoalFormFields();
+    if (!goalForm) return;
+    const name = (goalForm.name || '').trim();
+    const isGoal = !!goalForm.isGoal;
+    const target = isGoal ? toCents(goalForm.targetStr) : 0;
+    const amount = toCents(goalForm.amountStr);
+    const walletId = goalForm.walletId || state.wallets[0]?.id || '';
+    const deadline = isGoal ? (goalForm.deadline || '') : '';
+    const icon = goalForm.icon || (isGoal ? 'target' : 'piggy');
+    const color = goalForm.color || (isGoal ? '#06b6d4' : '#10b981');
+    const note = (goalForm.note || '').trim();
 
-  window.saveSavingsBucket = (savId) => {
-    const name = (document.getElementById('sv-name')?.value || '').trim();
-    const walletId = document.getElementById('sv-wallet')?.value || state.wallets[0]?.id;
-    const amount = Math.max(0, Math.round((parseFloat(document.getElementById('sv-amt')?.value) || 0) * 100));
-    const target = Math.max(0, Math.round((parseFloat(document.getElementById('sv-target')?.value) || 0) * 100));
-    if (!name) { showToast('Enter savings bucket name'); return; }
-    pushUndo(savId ? 'Updated savings bucket' : 'Created savings bucket');
-    if (savId) {
-      const s = state.savingsItems.find(x => x.id === savId);
-      if (s) Object.assign(s, { name, walletId, amount, target });
-    } else state.savingsItems.push({ id: uid('sv'), name, walletId, amount, target });
-    saveState(['wallets']);
-    openSavingsManagerSheet();
+    if (!name) { showToast(isGoal ? 'Enter a goal name' : 'Enter a savings name'); return; }
+    if (isGoal && target <= 0) { showToast('Enter a target amount greater than 0'); return; }
+
+    if (goalForm.isEdit) {
+      const s = state.savingsItems.find(x => x.id === goalForm.editId);
+      if (!s) { closeFullscreenGoal(); return; }
+      const oldAmt = s.amount || 0;
+      const delta = amount - oldAmt;
+      pushUndo(`Updated ${name}`, 'Savings');
+      Object.assign(s, { name, isGoal, target, amount, walletId, deadline, icon, color, note });
+      if (delta !== 0) {
+        state.transactions.push({
+          id: uid('tx'),
+          type: 'savings',
+          amount: Math.abs(delta),
+          categoryId: null,
+          walletId,
+          savingsId: s.id,
+          savingsAction: delta > 0 ? 'add' : 'withdraw',
+          date: state.todayDate,
+          note: delta > 0 ? `Saved to ${name}` : `Withdrew from ${name}`
+        });
+      }
+    } else {
+      const newId = uid('sv');
+      pushUndo(isGoal ? `Created goal: ${name}` : `Added savings: ${name}`, 'Savings');
+      state.savingsItems.push({
+        id: newId, name, isGoal, target, amount, walletId, deadline, icon, color, note,
+        createdAt: state.todayDate
+      });
+      if (amount > 0) {
+        state.transactions.push({
+          id: uid('tx'),
+          type: 'savings',
+          amount,
+          categoryId: null,
+          walletId,
+          savingsId: newId,
+          savingsAction: 'add',
+          date: state.todayDate,
+          note: isGoal ? `Initial deposit · ${name}` : `Saved to ${name}`
+        });
+      }
+    }
+    saveState(['wallets', 'pending', 'budget']);
+    closeFullscreenGoal();
     renderActiveTab();
   };
 
-  window.deleteSavingsBucket = (savId) => {
-    pushUndo('Deleted savings bucket');
-    state.savingsItems = state.savingsItems.filter(s => s.id !== savId);
-    saveState(['wallets']);
-    openSavingsManagerSheet();
+  window.deleteGoalOrSavings = (savId) => {
+    const s = state.savingsItems.find(x => x.id === savId);
+    if (!s) return;
+    pushUndo(`Deleted ${s.name}`, 'Savings');
+    if (s.amount > 0) {
+      state.transactions.push({
+        id: uid('tx'),
+        type: 'savings',
+        amount: s.amount,
+        categoryId: null,
+        walletId: s.walletId,
+        savingsId: s.id,
+        savingsAction: 'withdraw',
+        date: state.todayDate,
+        note: `Released from ${s.name}`
+      });
+    }
+    state.savingsItems = state.savingsItems.filter(x => x.id !== savId);
+    saveState(['wallets', 'pending', 'budget']);
+    closeFullscreenGoal();
+    closeSheet();
     renderActiveTab();
   };
+
+  window.openSavingsBucketEditor = (savId = null) => openGoalModal({ id: savId });
+  window.deleteSavingsBucket = (savId) => deleteGoalOrSavings(savId);
 
   window.openSavingsAdjustModal = (savId, action) => {
     const s = state.savingsItems.find(x => x.id === savId);
     if (!s) return;
     const w = state.wallets.find(x => x.id === s.walletId);
+    const remToGoal = s.isGoal && s.target > 0 ? Math.max(0, s.target - s.amount) : 0;
+    const isAdd = action === 'add';
+    const quickAmounts = [10000, 50000, 100000];
+
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <div class="sheet-title">${action === 'add' ? 'Add to' : 'Withdraw from'} ${escHtml(s.name)}</div>
+        <div>
+          <div class="sheet-title">${isAdd ? 'Add Funds to' : 'Withdraw from'} ${escHtml(s.name)}</div>
+          <div style="font-size:11px;color:var(--text-muted)">${w ? escHtml(w.name) : 'Unassigned'} · Saved ${fmt(s.amount)}${s.isGoal && s.target > 0 ? ` / ${fmt(s.target)}` : ''}</div>
+        </div>
         <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
       </div>
-      <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px">Host wallet: <strong>${w ? escHtml(w.name) : ''}</strong> · Currently saved: <strong>${fmt(s.amount)}</strong></div>
-      <div class="field"><label>Amount (${curSym()})</label><input class="input" id="sv-adj-amt" type="number" step="0.01" placeholder="0.00" autofocus /></div>
-      <button class="btn btn-primary btn-full" onclick="executeSavingsAdjust('${s.id}', '${action}')">${action === 'add' ? 'Earmark as Savings' : 'Release to Spendable'}</button>
+      ${isAdd ? `
+        <div class="goal-quick-chips">
+          ${quickAmounts.map(q => `<button type="button" class="preset-chip" onclick="setSavingsAdjQuick(${q})">+${fmt(q, true)}</button>`).join('')}
+          ${remToGoal > 0 ? `<button type="button" class="preset-chip selected" onclick="setSavingsAdjQuick(${remToGoal})">Complete Goal (${fmt(remToGoal, true)})</button>` : ''}
+        </div>
+      ` : (s.amount > 0 ? `
+        <div class="goal-quick-chips">
+          <button type="button" class="preset-chip" onclick="setSavingsAdjQuick(${Math.round(s.amount / 2)})">Half (${fmt(Math.round(s.amount / 2), true)})</button>
+          <button type="button" class="preset-chip" onclick="setSavingsAdjQuick(${s.amount})">All (${fmt(s.amount, true)})</button>
+        </div>
+      ` : '')}
+      <div class="field">
+        <label>Amount (${curSym()})</label>
+        <input class="input" id="sv-adj-amt" type="number" step="0.01" inputmode="decimal" placeholder="0.00" autofocus />
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label>Date</label>
+          <input class="input" id="sv-adj-date" type="date" value="${state.todayDate}" />
+        </div>
+        <div class="field">
+          <label>Note (Optional)</label>
+          <input class="input" id="sv-adj-note" type="text" placeholder="${isAdd ? 'Contribution...' : 'Reason...'}" />
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="executeSavingsAdjust('${s.id}', '${action}')">${isAdd ? (s.isGoal ? 'Add to Goal' : 'Deposit to Savings') : 'Withdraw to Spendable'}</button>
     `);
+  };
+
+  window.setSavingsAdjQuick = (cents) => {
+    const inp = document.getElementById('sv-adj-amt');
+    if (inp) inp.value = centsToInput(cents);
   };
 
   window.executeSavingsAdjust = (savId, action) => {
     const s = state.savingsItems.find(x => x.id === savId);
     const amt = toCents(document.getElementById('sv-adj-amt')?.value);
-    if (!s || amt <= 0) return;
-    pushUndo(action === 'add' ? `Added ${fmt(amt)} to ${s.name}` : `Withdrew ${fmt(amt)} from ${s.name}`);
+    const dt = document.getElementById('sv-adj-date')?.value || state.todayDate;
+    const customNote = (document.getElementById('sv-adj-note')?.value || '').trim();
+    if (!s || amt <= 0) { showToast('Enter an amount greater than 0'); return; }
     if (action === 'add') {
+      pushUndo(`Added ${fmt(amt)} to ${s.name}`, 'Savings');
       s.amount += amt;
-      state.transactions.push({ id: uid('tx'), type: 'savings', amount: amt, categoryId: null, walletId: s.walletId, savingsId: s.id, savingsAction: 'add', date: state.todayDate, note: `Saved to ${s.name}` });
+      state.transactions.push({
+        id: uid('tx'),
+        type: 'savings',
+        amount: amt,
+        categoryId: null,
+        walletId: s.walletId,
+        savingsId: s.id,
+        savingsAction: 'add',
+        date: dt,
+        note: customNote || `Saved to ${s.name}`
+      });
     } else {
       const dec = Math.min(s.amount, amt);
+      if (dec <= 0) { showToast('No savings left to withdraw'); return; }
+      pushUndo(`Withdrew ${fmt(dec)} from ${s.name}`, 'Savings');
       s.amount -= dec;
-      state.transactions.push({ id: uid('tx'), type: 'savings', amount: dec, categoryId: null, walletId: s.walletId, savingsId: s.id, savingsAction: 'withdraw', date: state.todayDate, note: `Withdrew from ${s.name}` });
+      state.transactions.push({
+        id: uid('tx'),
+        type: 'savings',
+        amount: dec,
+        categoryId: null,
+        walletId: s.walletId,
+        savingsId: s.id,
+        savingsAction: 'withdraw',
+        date: dt,
+        note: customNote || `Withdrew from ${s.name}`
+      });
     }
-    saveState(['wallets']);
-    openSavingsManagerSheet();
+    saveState(['wallets', 'pending', 'budget']);
+    closeSheet();
     renderActiveTab();
   };
 
@@ -7495,7 +8133,7 @@
         { value: 'wallets', label: 'Wallet Allocation (Default)' },
         { value: 'budget', label: 'Budget Interface' },
         { value: 'grid', label: 'Budget Grid' },
-        { value: 'pending', label: 'Borrowed & Pending' }
+        { value: 'pending', label: 'Goals, Borrowed & Incoming' }
       ];
       sub.innerHTML = `
         <div class="txf-top">
@@ -7738,10 +8376,18 @@
       let scrollRect = scrollBox ? scrollBox.getBoundingClientRect() : null;
       let zoneRects = [];
       const snapshotZoneRects = () => {
-        zoneRects = groupZones.map(item => ({
-          zone: item.zone,
-          rect: item.group.getBoundingClientRect()
-        }));
+        const op = groupZones[0]?.group?.offsetParent;
+        const opRect = op ? op.getBoundingClientRect() : { top: 0, left: 0 };
+        const opScrollT = op ? (op.scrollTop || 0) : 0;
+        const rootR = root.getBoundingClientRect();
+        zoneRects = groupZones.map(item => {
+          const top = opRect.top - opScrollT + item.group.offsetTop;
+          const h = item.group.offsetHeight;
+          return {
+            zone: item.zone,
+            rect: { left: rootR.left, right: rootR.right, top, bottom: top + h }
+          };
+        });
       };
       snapshotZoneRects();
 
@@ -10808,6 +11454,104 @@
     saveState(); applyTheme(); closeSheet(); showToast('Backup restored safely'); renderActiveTab();
   }
 
+  /* ================= SILENT 6-HOUR AUTO BACKUP (INDIVIDUAL FILES) ================= */
+  let _autoBackupInFlight = false;
+  let _autoBackupTimer = null;
+
+  function formatAutoBackupStamp() {
+    const phtMs = Date.now() + 8 * 3600000;
+    const d = new Date(phtMs);
+    return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}_${pad2(d.getUTCHours())}-${pad2(d.getUTCMinutes())}-${pad2(d.getUTCSeconds())}`;
+  }
+
+  function writeWebAutoBackupFile(fileName, jsonStr) {
+    return new Promise((resolve) => {
+      try {
+        if (!window.indexedDB) { resolve(false); return; }
+        const req = window.indexedDB.open('BuddGAutoBackups', 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains('files')) {
+            db.createObjectStore('files', { keyPath: 'fileName' });
+          }
+        };
+        req.onsuccess = () => {
+          try {
+            const db = req.result;
+            const tx = db.transaction('files', 'readwrite');
+            tx.objectStore('files').put({ fileName, createdAt: Date.now(), data: jsonStr });
+            tx.oncomplete = () => { try { db.close(); } catch (_) {} resolve(true); };
+            tx.onerror = () => { try { db.close(); } catch (_) {} resolve(false); };
+          } catch (_) { resolve(false); }
+        };
+        req.onerror = () => resolve(false);
+      } catch (_) { resolve(false); }
+    });
+  }
+
+  async function maybeRunAutoBackup() {
+    if (_autoBackupInFlight || !state) return;
+    const lastTs = Number(StorageAdapter.get(AUTO_BACKUP_LAST_KEY) || 0);
+    if (lastTs > 0 && (Date.now() - lastTs) < AUTO_BACKUP_INTERVAL_MS) return;
+
+    let backupObj = null;
+    if (activeWorkspace === 'personal') {
+      if (!state.setupCompleted) return;
+      flushPendingSave();
+      backupObj = state;
+    } else {
+      const rawPersonal = StorageAdapter.get(WS_KEY_PERSONAL);
+      if (!rawPersonal) return;
+      try {
+        const parsed = JSON.parse(rawPersonal);
+        if (!parsed || !parsed.setupCompleted) return;
+        backupObj = parsed;
+      } catch (_) { return; }
+    }
+
+    _autoBackupInFlight = true;
+    try {
+      const jsonStr = JSON.stringify(backupObj, null, 2);
+      const fileName = `buddg-auto-backup-${formatAutoBackupStamp()}.json`;
+      const fsPlugin = window.Capacitor?.Plugins?.Filesystem;
+      let saved = false;
+
+      if (fsPlugin?.writeFile) {
+        for (const target of [
+          { dir: 'DOCUMENTS', path: `BuddG/AutoBackups/${fileName}` },
+          { dir: 'DATA', path: `AutoBackups/${fileName}` }
+        ]) {
+          try {
+            await fsPlugin.writeFile({
+              path: target.path,
+              data: jsonStr,
+              directory: target.dir,
+              encoding: 'utf8',
+              recursive: true
+            });
+            saved = true;
+            break;
+          } catch (_) {}
+        }
+      } else {
+        saved = await writeWebAutoBackupFile(fileName, jsonStr);
+      }
+
+      if (saved) {
+        StorageAdapter.set(AUTO_BACKUP_LAST_KEY, String(Date.now()));
+      }
+    } catch (_) {
+    } finally {
+      _autoBackupInFlight = false;
+    }
+  }
+
+  function startAutoBackupScheduler() {
+    if (_autoBackupTimer) clearInterval(_autoBackupTimer);
+    setTimeout(() => { maybeRunAutoBackup(); }, 2500);
+    _autoBackupTimer = setInterval(() => { maybeRunAutoBackup(); }, 15 * 60 * 1000);
+  }
+
   window.exportBackupJSON = async () => {
     flushPendingSave();
     const jsonStr = JSON.stringify(state, null, 2);
@@ -11532,9 +12276,13 @@
       nextSheetFromSidebar = true;
       openWalletDetailSheet(arg);
     } else if (action === 'savings') {
-      setTab('wallets', true);
-      nextSheetFromSidebar = true;
-      openSavingsManagerSheet();
+      if (pendingSubTab !== 'goals') { pendingSubTab = 'goals'; dirtyTabs.add('pending'); }
+      setTab('pending', true);
+      animatePaneRiseIn('pending');
+    } else if (action === 'goal-modal') {
+      if (pendingSubTab !== 'goals') { pendingSubTab = 'goals'; dirtyTabs.add('pending'); }
+      setTab('pending', true);
+      openGoalModal({ isGoal: arg !== 'general', fromSidebar: true });
     } else if (action === 'add-wallet') {
       setTab('wallets', true);
       nextSheetFromSidebar = true;
@@ -11748,12 +12496,13 @@
           ${row(ICONS.grid, 'Monthly Grid', 'grid-mode', 'monthly')}
         `)}
 
-        ${expGroup('pending', ICONS.clock, 'Borrowed &amp; Pending', `
+        ${expGroup('pending', ICONS.clock, 'Goals, Borrowed &amp; Incoming', `
+          ${row(ICONS.target, 'Savings Goals', 'pending-sub', 'goals', fmt(getTotalSavings(), true))}
+          ${row(ICONS.plusSm, 'New Goal', 'goal-modal', 'goal')}
           ${row(ICONS.loan, 'Borrowed Liabilities', 'pending-sub', 'borrowed', activeBor > 0 ? `${activeBor} active` : '')}
-          ${row(ICONS.clock, 'Pending Receivables', 'pending-sub', 'pending', activePend > 0 ? `${activePend} active` : '')}
+          ${row(ICONS.clock, 'Incoming Money', 'pending-sub', 'pending', activePend > 0 ? `${activePend} active` : '')}
           ${row(ICONS.plusSm, 'Record Borrowed', 'borrow-modal')}
           ${row(ICONS.plusSm, 'Lend Money', 'pend-modal', 'lent')}
-          ${row(ICONS.plusSm, 'Future Payout', 'pend-modal', 'receivable')}
         `, (activeBor + activePend) > 0 ? String(activeBor + activePend) : '')}
 
         <div class="sb-divider"></div>
@@ -12164,7 +12913,10 @@
   }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) flushPendingSave();
-    else if (activeWorkspace === 'personal') syncCurrentPhtDate(true);
+    else {
+      if (activeWorkspace === 'personal') syncCurrentPhtDate(true);
+      maybeRunAutoBackup();
+    }
   });
   window.addEventListener('pagehide', flushPendingSave);
   window.addEventListener('beforeunload', flushPendingSave);
@@ -12181,12 +12933,16 @@
     const capApp = window.Capacitor?.Plugins?.App;
     if (capApp?.addListener) {
       capApp.addListener('appStateChange', ({ isActive }) => {
-        if (isActive && activeWorkspace === 'personal') syncCurrentPhtDate(true);
+        if (isActive) {
+          if (activeWorkspace === 'personal') syncCurrentPhtDate(true);
+          maybeRunAutoBackup();
+        }
       });
       capApp.addListener('backButton', ({ canGoBack }) => {
         if (document.getElementById('calc-overlay')?.classList.contains('open')) { closeCalcModal(); return; }
         if (sidebarOpen) { closeSidebar(); return; }
         if (document.getElementById('sheet-overlay')?.classList.contains('open')) { closeSheet(); return; }
+        if (document.getElementById('goal-fullscreen')?.classList.contains('open')) { closeFullscreenGoal(); return; }
         if (document.getElementById('tx-fullscreen')?.classList.contains('open')) { closeFullscreenTx(); return; }
         if (document.getElementById('settings-sub')?.classList.contains('open')) { closeSettingsSubView(); return; }
         if (gridSelectMode) { exitGridSelectMode(true); return; }
@@ -12196,6 +12952,7 @@
       });
     }
     loadWorkspace(activeWorkspace);
+    startAutoBackupScheduler();
   });
 })();
 </script>
