@@ -568,20 +568,20 @@
   .weekly-graph-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px;
-    margin-top: 10px;
+    border-radius: 16px;
+    padding: 14px 12px 12px 12px;
+    margin-top: 12px;
   }
-  .wgc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-  .wgc-title { font-size: 12px; font-weight: 700; color: var(--text-primary); }
-  .wgc-sub { font-size: 10.5px; color: var(--text-muted); }
+  .wgc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .wgc-title { font-size: 13px; font-weight: 800; color: var(--text-primary); }
+  .wgc-sub { font-size: 11px; color: var(--text-muted); }
   .wgc-bars {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
+    gap: 8px;
     align-items: end;
-    height: 112px;
-    padding-top: 16px;
+    height: 196px;
+    padding-top: 6px;
   }
   .wgc-col {
     display: flex;
@@ -589,31 +589,55 @@
     align-items: center;
     height: 100%;
     justify-content: flex-end;
-    gap: 4px;
+    gap: 6px;
     cursor: pointer;
     background: transparent;
+    min-width: 0;
   }
-  .wgc-amt { font-size: 9px; font-weight: 600; color: var(--text-muted); white-space: nowrap; min-height: 11px; }
-  .wgc-amt.over { color: var(--danger); }
-  .wgc-track {
+  .wgc-plot {
     width: 100%;
-    max-width: 24px;
     flex: 1;
-    border-radius: 6px;
-    background: var(--track);
-    position: relative;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1px;
+  }
+  .wgc-amt {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+  .wgc-amt.zero { color: var(--text-muted); font-weight: 600; opacity: 0.72; }
+  .wgc-amt.over { color: var(--danger); }
+  .wgc-bar-stack {
+    width: 100%;
+    max-width: 28px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
+    overflow: hidden;
   }
-  .wgc-col.today .wgc-track { outline: 1.5px solid var(--accent); outline-offset: 1px; }
-  .wgc-fill-rem { width: 100%; background: var(--accent); border-radius: 4px 4px 0 0; }
+  .wgc-fill-rem { width: 100%; background: var(--accent); }
   .wgc-fill-spent { width: 100%; background: var(--orange); }
   .wgc-fill-over { width: 100%; background: var(--danger); height: 100%; }
-  .wgc-lbl { font-size: 9.5px; font-weight: 700; color: var(--text-muted); }
-  .wgc-col.today .wgc-lbl { color: var(--accent-text); }
-  .wgc-col.inactive .wgc-track { opacity: 0.35; }
+  .wgc-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 2px 5px;
+    border-radius: 6px;
+    line-height: 1.1;
+  }
+  .wgc-col.today .wgc-lbl {
+    color: var(--accent-text);
+    background: var(--accent-dim);
+  }
+  .wgc-col.inactive .wgc-plot { opacity: 0.32; }
   .wgc-legend { display: flex; align-items: center; gap: 12px; margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 10px; color: var(--text-muted); }
   .wgc-leg-item { display: flex; align-items: center; gap: 4px; }
 
@@ -969,10 +993,10 @@
   .wallet-box {
     position: relative;
     overflow: hidden;
-    min-height: 112px;
+    min-height: 102px;
     height: 100%;
-    background: linear-gradient(142deg, #1d1d20 0%, #141416 48%, #101012 100%);
-    border: 1px solid rgba(255, 255, 255, 0.085);
+    background: #141416;
+    border: 1px solid #2a2a2e;
     border-radius: 15px;
     padding: 12px;
     display: flex;
@@ -983,27 +1007,40 @@
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), inset 0 -1px 0 rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.28);
+    -webkit-touch-callout: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.26);
     transition: transform 0.12s ease, border-color 0.14s ease;
   }
   .wallet-box::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(126deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.022) 34%, rgba(255, 255, 255, 0) 58%),
-                radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 56%);
+    background: #1c1c20;
+    clip-path: polygon(0 0, 58% 0, 30% 100%, 0 100%);
     pointer-events: none;
     z-index: 0;
   }
+  .wallet-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #18181b;
+    clip-path: polygon(58% 0, 74% 0, 46% 100%, 30% 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .wallet-box * { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .wallet-box > * { position: relative; z-index: 1; }
   [data-theme="light"] .wallet-box {
-    background: linear-gradient(142deg, #ffffff 0%, #f5f5f7 52%, #ececef 100%);
-    border-color: rgba(17, 17, 19, 0.1);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(0, 0, 0, 0.05), 0 3px 10px rgba(0, 0, 0, 0.06);
+    background: #f0f0f3;
+    border-color: #dcdce1;
+    box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(0, 0, 0, 0.05), 0 3px 10px rgba(0, 0, 0, 0.05);
   }
   [data-theme="light"] .wallet-box::before {
-    background: linear-gradient(126deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.22) 36%, rgba(255, 255, 255, 0) 62%),
-                radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 58%);
+    background: #ffffff;
+  }
+  [data-theme="light"] .wallet-box::after {
+    background: #f7f7f9;
   }
   .wallet-box:active { transform: scale(0.975); border-color: var(--border-strong); }
   .wallet-box.savings-box { border-color: rgba(6, 182, 212, 0.36); }
@@ -1126,7 +1163,14 @@
     transform: translate3d(0, 0, 0);
     will-change: transform, opacity;
     backface-visibility: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
     animation: sheetSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .sheet input, .sheet textarea {
+    user-select: text;
+    -webkit-user-select: text;
   }
   .sheet-overlay.closing .sheet {
     animation: sheetSlideDown 0.18s cubic-bezier(0.4, 0, 1, 1) forwards;
@@ -1370,16 +1414,123 @@
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     padding: 18px 16px 24px 16px;
-    display: flex;
-    flex-direction: column;
+    display: block;
   }
+  @keyframes setupCardSlideDown {
+    from { opacity: 0; transform: translate3d(0, -16px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  .setup-body.setup-enter .setup-hero-card,
+  .setup-body.setup-enter .setup-card,
+  .setup-body.setup-enter .setup-wallet-card,
+  .setup-body.setup-enter .cat-sec-group,
+  .setup-body.setup-enter .setup-composer,
+  .setup-body.setup-enter .cat-preset-grid {
+    animation: setupCardSlideDown 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .setup-body.setup-enter > :nth-child(2) { animation-delay: 0.03s; }
+  .setup-body.setup-enter > :nth-child(3) { animation-delay: 0.06s; }
+  .setup-body.setup-enter > :nth-child(4) { animation-delay: 0.09s; }
+  .setup-body.setup-enter > :nth-child(5) { animation-delay: 0.12s; }
+  .setup-body.setup-enter > :nth-child(6) { animation-delay: 0.15s; }
   .setup-hero-card {
     position: relative;
+    flex-shrink: 0;
     background: var(--hero-card-bg);
     border: 1px solid var(--hero-card-border);
     border-radius: 22px;
     padding: 18px 16px 16px 16px;
     margin-bottom: 14px;
+    overflow: hidden;
+  }
+
+  /* Floating Pop-Out Drag Ghost & Category Type Collapse Mode */
+  .drag-ghost {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 280;
+    pointer-events: none;
+    border-radius: 14px;
+    background: var(--bg-elevated);
+    border: 1.5px solid var(--accent);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.56);
+    opacity: 0.97;
+    will-change: transform;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .cat-card.dragging-placeholder {
+    opacity: 0.22;
+    border-style: dashed;
+    border-color: var(--accent);
+  }
+  .is-dragging-cat .cat-drag-row { display: none !important; }
+  .is-dragging-cat .cat-drop-empty { display: none !important; }
+  .cat-drop-drag-hint {
+    display: none;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 12px 8px;
+  }
+  .is-dragging-cat .cat-drop-drag-hint { display: block; }
+  .is-dragging-cat .cat-drop-zone {
+    min-height: 52px;
+    border-style: dashed;
+    border-color: var(--border-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+  }
+  .is-dragging-cat .cat-drop-zone.drag-target {
+    border-style: solid;
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .is-dragging-cat .cat-drop-zone.drag-target .cat-drop-drag-hint {
+    color: var(--accent-text);
+  }
+  .is-dragging-cat .cat-sec-group { margin-bottom: 8px; }
+  .cat-drag-row { user-select: none; -webkit-user-select: none; }
+  .cat-drag-row input { user-select: text; -webkit-user-select: text; }
+
+  /* Sidebar Daily Budget Row with Meter */
+  .sb-budget-row {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+    color: var(--text-primary);
+    transition: background 0.12s ease;
+  }
+  .sb-budget-row:active, .sb-budget-row:hover { background: var(--sidebar-card-bg); }
+  .sb-budget-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+  }
+  .sb-budget-amt {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-primary);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .sb-budget-amt.over { color: var(--danger); }
+  .sb-budget-meter {
+    height: 5px;
+    width: 100%;
+    border-radius: 99px;
+    background: var(--track);
+    position: relative;
     overflow: hidden;
   }
   .setup-hero-card > *:not(.hero-card-bg-art) { position: relative; z-index: 1; }
@@ -1917,24 +2068,24 @@
   /* Scrollable summary bar graph (supports 4, 7, or 15-31 bars cleanly!) */
   .wgc-bars.scroll-bars {
     display: flex;
-    gap: 5px;
+    gap: 8px;
     overflow-x: auto;
-    height: 112px;
-    padding-top: 16px;
+    height: 196px;
+    padding-top: 6px;
     align-items: flex-end;
   }
   .wgc-bars.scroll-bars .wgc-col {
-    flex: 0 0 26px;
-    min-width: 26px;
+    flex: 0 0 38px;
+    min-width: 38px;
   }
   .wgc-bars.cols-flex {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
-    gap: 6px;
+    gap: 8px;
     align-items: end;
-    height: 112px;
-    padding-top: 16px;
+    height: 196px;
+    padding-top: 6px;
   }
 
 
@@ -2477,8 +2628,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 8;
-  const APP_VERSION = '2.4.12';
-  const APP_VERSION_CODE = 20;
+  const APP_VERSION = '2.4.13';
+  const APP_VERSION_CODE = 21;
   const BRAND_ICON_URI = 'data:image/png;base64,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';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -4225,21 +4376,28 @@
     const maxVal = Math.max(1, ...bars.map(b => Math.max(b.lim, b.sp)));
     const scrollable = bars.length > 8;
 
+    const MAX_BAR_PX = 128;
     const barsHtml = bars.map(b => {
-      const totalH = Math.max(b.lim > 0 || b.sp > 0 ? 12 : 4, Math.round((Math.max(b.lim, b.sp) / maxVal) * 100));
+      const hasBar = b.lim > 0 || b.sp > 0;
+      let stackPx = 0;
       let inner = '';
       if (b.over > 0) {
-        inner = `<div class="wgc-fill-over" style="height:${totalH}%"></div>`;
-      } else if (b.lim > 0 || b.sp > 0) {
-        const spentH = Math.round((b.sp / maxVal) * 100);
-        const remH = Math.round((b.rem / maxVal) * 100);
-        inner = `${remH > 0 ? `<div class="wgc-fill-rem" style="height:${remH}%"></div>` : ''}${spentH > 0 ? `<div class="wgc-fill-spent" style="height:${spentH}%"></div>` : ''}`;
+        stackPx = Math.max(10, Math.round((b.sp / maxVal) * MAX_BAR_PX));
+        inner = `<div class="wgc-fill-over" style="height:${stackPx}px"></div>`;
+      } else if (hasBar) {
+        const spentPx = b.sp > 0 ? Math.max(3, Math.round((b.sp / maxVal) * MAX_BAR_PX)) : 0;
+        const remPx = b.rem > 0 ? Math.max(3, Math.round((b.rem / maxVal) * MAX_BAR_PX)) : 0;
+        stackPx = Math.min(MAX_BAR_PX, spentPx + remPx);
+        inner = `${remPx > 0 ? `<div class="wgc-fill-rem" style="height:${remPx}px"></div>` : ''}${spentPx > 0 ? `<div class="wgc-fill-spent" style="height:${spentPx}px"></div>` : ''}`;
       }
-      const amtLbl = b.over > 0 ? `−${fmt(b.over, true)}` : (b.sp > 0 ? fmt(b.sp, true) : '');
+      const amtLbl = b.sp > 0 ? fmt(b.sp, true) : (hasBar && b.active ? fmt(0) : '');
+      const amtCls = b.over > 0 ? 'over' : (b.sp === 0 ? 'zero' : '');
       return `
         <button type="button" class="wgc-col ${b.isToday ? 'today' : ''} ${!b.active ? 'inactive' : ''}" onclick="${onBarClickPrefix}('${b.date}')">
-          <span class="wgc-amt ${b.over > 0 ? 'over' : ''}">${amtLbl}</span>
-          <div class="wgc-track">${inner}</div>
+          <div class="wgc-plot">
+            ${amtLbl ? `<span class="wgc-amt ${amtCls}">${amtLbl}</span>` : ''}
+            <div class="wgc-bar-stack" style="height:${stackPx}px">${inner}</div>
+          </div>
           <span class="wgc-lbl">${escHtml(b.label)}</span>
         </button>
       `;
@@ -4862,52 +5020,115 @@
   function bindBudgetCardDragReorder() {
     const list = document.getElementById('daily-cat-list');
     if (!list) return;
-    let draggingId = null, overId = null;
-    list.querySelectorAll('.drag-handle').forEach(handle => {
-      handle.addEventListener('pointerdown', (e) => {
-        e.preventDefault(); e.stopPropagation();
-        draggingId = handle.dataset.dragCat;
-        const card = list.querySelector(`.cat-card[data-cat-id="${draggingId}"]`);
-        if (card) card.classList.add('dragging');
-        const onMove = (ev) => {
-          const targetCard = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.cat-card[data-cat-id]');
-          list.querySelectorAll('.cat-card').forEach(c => c.classList.remove('drag-over'));
-          if (targetCard && targetCard.dataset.catId !== draggingId) {
-            overId = targetCard.dataset.catId;
-            targetCard.classList.add('drag-over');
+    const scrollPane = document.getElementById('pane-budget');
+
+    const startCardDrag = (card, draggingId, startX, startY) => {
+      let overId = null;
+      const rect = card.getBoundingClientRect();
+      const offX = startX - rect.left;
+      const offY = startY - rect.top;
+
+      try { window.getSelection?.()?.removeAllRanges?.(); } catch (_) {}
+      try { navigator.vibrate?.(18); } catch (_) {}
+
+      const ghost = card.cloneNode(true);
+      ghost.classList.add('drag-ghost');
+      ghost.removeAttribute('onclick');
+      ghost.style.width = rect.width + 'px';
+      ghost.style.transform = `translate3d(${rect.left}px, ${rect.top}px, 0) scale(1.03)`;
+      document.body.appendChild(ghost);
+      card.classList.add('dragging-placeholder');
+      card.dataset.justDragged = '1';
+
+      const onMove = (ev) => {
+        ev.preventDefault?.();
+        const cx = ev.clientX, cy = ev.clientY;
+        ghost.style.transform = `translate3d(${cx - offX}px, ${cy - offY}px, 0) scale(1.03)`;
+        if (scrollPane) {
+          const pr = scrollPane.getBoundingClientRect();
+          if (cy < pr.top + 54) scrollPane.scrollTop -= 12;
+          else if (cy > pr.bottom - 72) scrollPane.scrollTop += 12;
+        }
+        const targetCard = document.elementFromPoint(cx, cy)?.closest('.cat-card[data-cat-id]');
+        list.querySelectorAll('.cat-card').forEach(c => c.classList.remove('drag-over'));
+        if (targetCard && targetCard.dataset.catId !== draggingId) {
+          overId = targetCard.dataset.catId;
+          targetCard.classList.add('drag-over');
+        } else {
+          overId = null;
+        }
+      };
+
+      const blockTouchScroll = (ev) => { ev.preventDefault(); };
+      window.addEventListener('touchmove', blockTouchScroll, { passive: false });
+
+      const finish = () => {
+        window.removeEventListener('touchmove', blockTouchScroll);
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', finish);
+        window.removeEventListener('pointercancel', finish);
+        ghost.remove();
+        list.querySelectorAll('.cat-card').forEach(c => c.classList.remove('dragging-placeholder', 'drag-over'));
+        setTimeout(() => { delete card.dataset.justDragged; }, 60);
+        if (draggingId && overId && draggingId !== overId) {
+          const fullSorted = getSortedCategories();
+          const visFilter = budgetViewMode === 'daily'
+            ? isCatInDaily
+            : (budgetViewMode === 'weekly' ? isCatInWeekly : isCatBudgeted);
+          const visIndices = [];
+          const visList = [];
+          fullSorted.forEach((c, idx) => {
+            if (visFilter(c)) { visIndices.push(idx); visList.push(c); }
+          });
+          const fromIdx = visList.findIndex(c => c.id === draggingId);
+          const toIdx = visList.findIndex(c => c.id === overId);
+          if (fromIdx >= 0 && toIdx >= 0) {
+            const [moved] = visList.splice(fromIdx, 1);
+            visList.splice(toIdx, 0, moved);
+            const nextFull = fullSorted.slice();
+            visIndices.forEach((slotIdx, i) => { nextFull[slotIdx] = visList[i]; });
+            nextFull.forEach((c, idx) => { c.order = idx; });
+            saveState(['budget', 'grid']);
+            renderTabInto('budget', document.getElementById('pane-budget'));
           }
-        };
-        const onUp = () => {
-          window.removeEventListener('pointermove', onMove);
-          window.removeEventListener('pointerup', onUp);
-          list.querySelectorAll('.cat-card').forEach(c => c.classList.remove('dragging', 'drag-over'));
-          if (draggingId && overId && draggingId !== overId) {
-            const fullSorted = getSortedCategories();
-            const visFilter = budgetViewMode === 'daily'
-              ? isCatInDaily
-              : (budgetViewMode === 'weekly' ? isCatInWeekly : isCatBudgeted);
-            const visIndices = [];
-            const visList = [];
-            fullSorted.forEach((c, idx) => {
-              if (visFilter(c)) { visIndices.push(idx); visList.push(c); }
-            });
-            const fromIdx = visList.findIndex(c => c.id === draggingId);
-            const toIdx = visList.findIndex(c => c.id === overId);
-            if (fromIdx >= 0 && toIdx >= 0) {
-              const [moved] = visList.splice(fromIdx, 1);
-              visList.splice(toIdx, 0, moved);
-              const nextFull = fullSorted.slice();
-              visIndices.forEach((slotIdx, i) => { nextFull[slotIdx] = visList[i]; });
-              nextFull.forEach((c, idx) => { c.order = idx; });
-              saveState(['budget', 'grid']);
-              renderTabInto('budget', document.getElementById('pane-budget'));
-            }
-          }
-          draggingId = null; overId = null;
-        };
-        window.addEventListener('pointermove', onMove);
-        window.addEventListener('pointerup', onUp);
+        }
+      };
+
+      window.addEventListener('pointermove', onMove, { passive: false });
+      window.addEventListener('pointerup', finish);
+      window.addEventListener('pointercancel', finish);
+    };
+
+    list.querySelectorAll('.cat-card[data-cat-id]').forEach(card => {
+      const catId = card.dataset.catId;
+      const handle = card.querySelector('.drag-handle');
+      if (handle) {
+        handle.addEventListener('pointerdown', (e) => {
+          e.preventDefault(); e.stopPropagation();
+          startCardDrag(card, catId, e.clientX, e.clientY);
+        });
+      }
+      let holdTimer = null, sx = 0, sy = 0;
+      card.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.drag-handle')) return;
+        sx = e.clientX; sy = e.clientY;
+        clearTimeout(holdTimer);
+        holdTimer = setTimeout(() => {
+          holdTimer = null;
+          startCardDrag(card, catId, sx, sy);
+        }, 280);
       });
+      card.addEventListener('pointermove', (e) => {
+        if (holdTimer && (Math.abs(e.clientX - sx) > 8 || Math.abs(e.clientY - sy) > 8)) {
+          clearTimeout(holdTimer); holdTimer = null;
+        }
+      });
+      const cancelHold = () => { if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; } };
+      card.addEventListener('pointerup', cancelHold);
+      card.addEventListener('pointercancel', cancelHold);
+      card.addEventListener('click', (e) => {
+        if (card.dataset.justDragged) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
     });
   }
 
@@ -5890,15 +6111,15 @@
                       <span style="color:var(--text-muted)">${getWalletTypeIcon(w.type)}</span>
                     </div>
                     <div class="wb-bal">${fmt(w.balance)}</div>
-                    <div class="wb-sub" style="min-height:18px">
-                      ${(wSav > 0 || wBor > 0) ? `
+                    ${(wSav > 0 || wBor > 0) ? `
+                      <div class="wb-sub">
                         <div class="wb-tags">
                           ${wSav > 0 ? `<span class="mini-tag savings">Sav ${fmt(wSav, true)}</span>` : ''}
                           ${wBor > 0 ? `<span class="mini-tag borrowed">Bor ${fmt(wBor, true)}</span>` : ''}
                         </div>
                         <div style="margin-top:3px">Own: ${fmt(ownAmt, true)}</div>
-                      ` : `<span style="opacity:0.65;text-transform:capitalize">${w.type === 'ewallet' ? 'E-Wallet' : escHtml(w.type)}</span>`}
-                    </div>
+                      </div>
+                    ` : `<div class="wb-sub" style="min-height:4px"></div>`}
                   </div>
                 `;
               }).join('')}
@@ -5994,9 +6215,11 @@
         clearTimeout(timer);
         timer = setTimeout(() => {
           held = true;
+          try { window.getSelection?.()?.removeAllRanges?.(); } catch (_) {}
           try { navigator.vibrate?.(20); } catch (_) {}
           openWalletDetailSheet(wid);
-        }, 400);
+          requestAnimationFrame(() => { try { window.getSelection?.()?.removeAllRanges?.(); } catch (_) {} });
+        }, 380);
       });
       card.addEventListener('pointermove', (e) => {
         if (timer && (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10)) {
@@ -6004,9 +6227,13 @@
           timer = null;
         }
       });
-      const clearT = () => { if (timer) { clearTimeout(timer); timer = null; } };
+      const clearT = () => {
+        if (timer) { clearTimeout(timer); timer = null; }
+        if (held) { try { window.getSelection?.()?.removeAllRanges?.(); } catch (_) {} }
+      };
       card.addEventListener('pointerup', clearT);
       card.addEventListener('pointercancel', clearT);
+      card.addEventListener('selectstart', (e) => e.preventDefault());
       card.addEventListener('contextmenu', (e) => e.preventDefault());
       card.addEventListener('click', () => {
         if (held) { held = false; return; }
@@ -6693,6 +6920,7 @@
                   <span class="cat-sec-sub">${sec.sub}</span>
                 </div>
                 <div class="cat-drop-zone" data-cat-section="${sec.key}">
+                  <div class="cat-drop-drag-hint">Drop here for ${sec.title}</div>
                   ${list.length === 0
                     ? `<div class="cat-drop-empty">Drop category here for ${sec.title.toLowerCase()}</div>`
                     : list.map(c => `
@@ -6941,61 +7169,140 @@
 
   function bindCategorySectionDrag(root, isSetup = false) {
     if (!root) return;
-    let draggingId = null, targetSection = null;
-    root.querySelectorAll('[data-sec-drag-cat]').forEach(handle => {
-      handle.addEventListener('pointerdown', (e) => {
-        e.preventDefault(); e.stopPropagation();
-        draggingId = handle.dataset.secDragCat;
-        const row = root.querySelector(`[data-drag-row-cat="${draggingId}"]`);
-        if (row) row.classList.add('dragging-row');
-        const onMove = (ev) => {
-          const zone = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.cat-drop-zone[data-cat-section]');
-          root.querySelectorAll('.cat-drop-zone').forEach(z => z.classList.remove('drag-target'));
-          if (zone) {
-            targetSection = zone.dataset.catSection;
-            zone.classList.add('drag-target');
+    const scrollBox = isSetup ? root.closest('.setup-body') : root;
+
+    const startSecDrag = (draggingId, startX, startY) => {
+      const list = isSetup ? setupDraft.categories : state.categories;
+      const cat = list.find(c => c.id === draggingId);
+      if (!cat) return;
+      let targetSection = null;
+
+      try { window.getSelection?.()?.removeAllRanges?.(); } catch (_) {}
+      try { navigator.vibrate?.(18); } catch (_) {}
+
+      const row = root.querySelector(`[data-drag-row-cat="${draggingId}"]`);
+      if (row) row.dataset.justDragged = '1';
+
+      // Create popped-out floating ghost card
+      const ghost = document.createElement('div');
+      ghost.className = 'drag-ghost';
+      const ghostW = Math.min(280, Math.max(200, (row ? row.offsetWidth : 240)));
+      ghost.style.width = ghostW + 'px';
+      ghost.style.padding = '10px 12px';
+      ghost.innerHTML = `
+        <div style="display:flex;align-items:center;gap:9px">
+          <div class="cat-icon-box" style="width:28px;height:28px;color:${cat.color}">${ICONS[cat.icon] || ICONS.dots}</div>
+          <div style="min-width:0;flex:1">
+            <div style="font-size:13px;font-weight:800;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(cat.name || 'Category')}</div>
+            <div style="font-size:10.5px;color:var(--accent-text);font-weight:700">Drop on any category type</div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(ghost);
+      const offX = ghostW / 2;
+      const offY = 26;
+      ghost.style.transform = `translate3d(${startX - offX}px, ${startY - offY}px, 0) scale(1.03)`;
+
+      // Collapse/hide all other categories so all 5 type drop zones are immediately reachable!
+      root.classList.add('is-dragging-cat');
+      if (scrollBox) scrollBox.scrollTop = 0;
+
+      const updateTarget = (cx, cy) => {
+        ghost.style.transform = `translate3d(${cx - offX}px, ${cy - offY}px, 0) scale(1.03)`;
+        if (scrollBox) {
+          const sr = scrollBox.getBoundingClientRect();
+          if (cy < sr.top + 48) scrollBox.scrollTop -= 10;
+          else if (cy > sr.bottom - 56) scrollBox.scrollTop += 10;
+        }
+        const zone = document.elementFromPoint(cx, cy)?.closest('.cat-drop-zone[data-cat-section]');
+        root.querySelectorAll('.cat-drop-zone').forEach(z => z.classList.remove('drag-target'));
+        if (zone) {
+          targetSection = zone.dataset.catSection;
+          zone.classList.add('drag-target');
+        } else {
+          targetSection = null;
+        }
+      };
+
+      const onMove = (ev) => {
+        ev.preventDefault?.();
+        updateTarget(ev.clientX, ev.clientY);
+      };
+
+      const blockTouchScroll = (ev) => { ev.preventDefault(); };
+      window.addEventListener('touchmove', blockTouchScroll, { passive: false });
+
+      const onUp = () => {
+        window.removeEventListener('touchmove', blockTouchScroll);
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        ghost.remove();
+        root.classList.remove('is-dragging-cat');
+        root.querySelectorAll('.cat-drop-zone').forEach(z => z.classList.remove('drag-target'));
+        if (row) setTimeout(() => { delete row.dataset.justDragged; }, 60);
+
+        if (draggingId && targetSection && cat.mode !== targetSection) {
+          if (cat.mode === 'unbudgeted' && targetSection !== 'unbudgeted') {
+            openPromoteToBudgetedPrompt(cat.id, targetSection, isSetup);
           } else {
-            targetSection = null;
-          }
-        };
-        const onUp = () => {
-          window.removeEventListener('pointermove', onMove);
-          window.removeEventListener('pointerup', onUp);
-          root.querySelectorAll('.cat-drop-zone').forEach(z => z.classList.remove('drag-target'));
-          if (row) row.classList.remove('dragging-row');
-          if (draggingId && targetSection) {
-            const list = isSetup ? setupDraft.categories : state.categories;
-            const cat = list.find(c => c.id === draggingId);
-            if (cat && cat.mode !== targetSection) {
-              if (cat.mode === 'unbudgeted' && targetSection !== 'unbudgeted') {
-                openPromoteToBudgetedPrompt(cat.id, targetSection, isSetup);
-              } else {
-                if (!isSetup) pushUndo(targetSection === 'unbudgeted' ? `Moved ${cat.name} to Non-Budgeted` : `Moved ${cat.name} to ${targetSection} budgets`, 'Budgets');
-                cat.mode = targetSection;
-                if (targetSection === 'unbudgeted') {
-                  cat.cycleBudget = 0;
-                  cat.showInDaily = false;
-                  cat.showInWeekly = false;
-                } else {
-                  cat.showInDaily = (targetSection === 'daily');
-                  cat.showInWeekly = (targetSection === 'daily' || targetSection === 'weekly');
-                }
-                if (isSetup) {
-                  renderSetupWizard();
-                } else {
-                  saveState();
-                  animateMetersNext = true;
-                  renderSettingsSubViewContent('categories');
-                  renderActiveTab();
-                }
-              }
+            if (!isSetup) pushUndo(targetSection === 'unbudgeted' ? `Moved ${cat.name} to Non-Budgeted` : `Moved ${cat.name} to ${targetSection} budgets`, 'Budgets');
+            cat.mode = targetSection;
+            if (targetSection === 'unbudgeted') {
+              cat.cycleBudget = 0;
+              cat.showInDaily = false;
+              cat.showInWeekly = false;
+            } else {
+              cat.showInDaily = (targetSection === 'daily');
+              cat.showInWeekly = (targetSection === 'daily' || targetSection === 'weekly');
+            }
+            if (isSetup) {
+              renderSetupWizard();
+            } else {
+              saveState();
+              animateMetersNext = true;
+              renderSettingsSubViewContent('categories');
+              renderActiveTab();
             }
           }
-          draggingId = null; targetSection = null;
-        };
-        window.addEventListener('pointermove', onMove);
-        window.addEventListener('pointerup', onUp);
+        }
+      };
+
+      window.addEventListener('pointermove', onMove, { passive: false });
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    };
+
+    root.querySelectorAll('[data-drag-row-cat]').forEach(row => {
+      const catId = row.dataset.dragRowCat;
+      const handle = row.querySelector('[data-sec-drag-cat]');
+      if (handle) {
+        handle.addEventListener('pointerdown', (e) => {
+          e.preventDefault(); e.stopPropagation();
+          startSecDrag(catId, e.clientX, e.clientY);
+        });
+      }
+      let holdTimer = null, sx = 0, sy = 0;
+      row.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('[data-sec-drag-cat], input, button, textarea, select')) return;
+        sx = e.clientX; sy = e.clientY;
+        clearTimeout(holdTimer);
+        holdTimer = setTimeout(() => {
+          holdTimer = null;
+          startSecDrag(catId, sx, sy);
+        }, 280);
       });
+      row.addEventListener('pointermove', (e) => {
+        if (holdTimer && (Math.abs(e.clientX - sx) > 8 || Math.abs(e.clientY - sy) > 8)) {
+          clearTimeout(holdTimer); holdTimer = null;
+        }
+      });
+      const cancelH = () => { if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; } };
+      row.addEventListener('pointerup', cancelH);
+      row.addEventListener('pointercancel', cancelH);
+      row.addEventListener('click', (e) => {
+        if (row.dataset.justDragged) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
     });
   }
 
@@ -10066,7 +10373,8 @@
     const ov = document.getElementById('setup-overlay');
     if (!ov || !setupDraft) return;
     const prevSetupBody = ov.querySelector('.setup-body');
-    const keepScroll = (lastSetupRenderedStep === setupStep && prevSetupBody) ? prevSetupBody.scrollTop : 0;
+    const isNewStep = lastSetupRenderedStep !== setupStep;
+    const keepScroll = (!isNewStep && prevSetupBody) ? prevSetupBody.scrollTop : 0;
     lastSetupRenderedStep = setupStep;
     const sym = CURRENCIES[setupDraft.currency] || '₱';
     const stepNames = ['Welcome', 'Cycle', 'Wallets', 'Budgets', 'Review'];
@@ -10100,7 +10408,7 @@
               <div class="setup-h1" style="margin-bottom:0">Meet BuddG</div>
             </div>
           </div>
-          <div class="setup-p" style="margin-bottom:0">Simple daily, weekly, and cycle budgeting that resets automatically at 12:00 AM Philippine Time. Every field starts blank—anything left empty is saved as <strong>${sym}0</strong>.</div>
+          <div class="setup-p" style="margin-bottom:0">A clean, private space to organize your wallets, budgets, and everyday spending—right on your device.</div>
         </div>
 
         <div class="setup-card">
@@ -10300,6 +10608,7 @@
                   <span class="cat-sec-sub">${sec.sub}</span>
                 </div>
                 <div class="cat-drop-zone" data-cat-section="${sec.key}">
+                  <div class="cat-drop-drag-hint">Drop here for ${sec.title}</div>
                   ${items.length === 0
                     ? `<div class="cat-drop-empty">Drag a category here or tap ${sec.title} on any row</div>`
                     : items.map(({ c, idx }) => `
@@ -10375,7 +10684,7 @@
         </div>
         <div class="setup-steps-bar">${pips}</div>
       </div>
-      <div class="setup-body">${body}</div>
+      <div class="setup-body ${isNewStep ? 'setup-enter' : ''}">${body}</div>
       <div class="setup-foot">
         ${setupStep > 0 ? `<button type="button" class="btn btn-secondary" onclick="setupPrev()">Back</button>` : ''}
         <button type="button" class="btn btn-primary btn-full" onclick="setupNext()">${setupStep === 4 ? 'Start with BuddG' : 'Continue'}</button>
@@ -10597,10 +10906,13 @@
       openWalletEditorModal();
     } else if (action === 'budget-cat') {
       const targetCat = state.categories.find(c => c.id === arg);
+      selectedDate = state.todayDate;
+      budgetViewMode = 'daily';
+      dirtyTabs.add('budget');
       setTab('budget', true);
       nextSheetFromSidebar = true;
       if (targetCat) {
-        if (targetCat.mode === 'daily') openCategoryDaySheet(targetCat.id);
+        if (isCatInDaily(targetCat)) openCategoryDaySheet(targetCat.id);
         else if (targetCat.mode === 'weekly') openCategoryWeekSheet(targetCat.id);
         else if (targetCat.mode === 'monthly') openCategoryMonthSheet(targetCat.id);
         else openCategoryCycleSheet(targetCat.id);
@@ -10669,27 +10981,35 @@
     const proj = computeProjectedOverview();
     const curWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
     const hiddenMap = state.sidebarHiddenCats || {};
-    const allBudgetedCats = getSortedCategories(isCatBudgeted);
-    const visibleBudgetedCats = allBudgetedCats.filter(c => !hiddenMap[c.id]);
-    const hiddenCount = allBudgetedCats.length - visibleBudgetedCats.length;
+    const allDailyCats = getSortedCategories(isCatInDaily);
+    const visibleDailyCats = allDailyCats.filter(c => !hiddenMap[c.id]);
+    const hiddenCount = allDailyCats.length - visibleDailyCats.length;
 
-    const cycleBudgetsSpreadHtml = visibleBudgetedCats.length > 0
-      ? visibleBudgetedCats.map(c => {
-          const sc = computeAllCategoryCycleSpent(c, curWin);
-          const isOver = sc.cycleOverspend > 0;
-          const remVal = isOver ? -sc.cycleOverspend : sc.cycleRemaining;
-          const pillText = `${fmt(remVal, true)} / ${fmt(sc.cycleLimit, true)}`;
+    const dailyBudgetsSpreadHtml = visibleDailyCats.length > 0
+      ? visibleDailyCats.map(c => {
+          const info = computeCategoryCycleSchedule(c, curWin).days[state.todayDate];
+          const isOver = !!(info && info.overspend > 0);
+          const remVal = info ? (isOver ? -info.overspend : info.remaining) : 0;
+          const fullRef = info ? Math.max(info.grossBudget, info.spent, 1) : 1;
+          const remPct = (info && info.active) ? Math.max(0, Math.min(100, (info.remaining / fullRef) * 100)) : 0;
+          const clawPct = info ? Math.max(0, Math.min(100, (info.clawedBack / fullRef) * 100)) : 0;
           return `
-            <button type="button" class="sb-row" onclick="sidebarJump('budget-cat','${safeArg(c.id)}')">
-              <span class="sb-row-left">
-                <span class="sb-row-ico" style="color:${c.color}">${ICONS[c.icon] || ICONS.dots}</span>
-                <span class="sb-row-title">${escHtml(c.name)}</span>
-              </span>
-              <span class="sb-row-pill ${isOver ? 'warn' : ''}" style="${isOver ? 'color:var(--danger);background:var(--danger-dim);border-color:rgba(239,68,68,0.3)' : ''}">${escHtml(pillText)}</span>
+            <button type="button" class="sb-budget-row" onclick="sidebarJump('budget-cat','${safeArg(c.id)}')">
+              <div class="sb-budget-top">
+                <span class="sb-row-left">
+                  <span class="sb-row-ico" style="color:${c.color}">${ICONS[c.icon] || ICONS.dots}</span>
+                  <span class="sb-row-title">${escHtml(c.name)}</span>
+                </span>
+                <span class="sb-budget-amt ${isOver ? 'over' : ''}">${fmt(remVal)}</span>
+              </div>
+              <div class="sb-budget-meter">
+                <div class="bar-fill" style="width:${remPct.toFixed(1)}%;background:${isOver ? 'var(--danger)' : c.color}"></div>
+                ${clawPct > 0 ? `<div class="bar-claw" style="width:${clawPct.toFixed(1)}%"></div>` : ''}
+              </div>
             </button>
           `;
         }).join('')
-      : `<div style="font-size:12px;color:var(--text-muted);padding:6px 8px">${allBudgetedCats.length === 0 ? 'No budgeted categories yet' : 'All budgets hidden by filter'}</div>`;
+      : `<div style="font-size:12px;color:var(--text-muted);padding:6px 8px">${allDailyCats.length === 0 ? 'No daily budgets yet' : 'All daily budgets hidden by filter'}</div>`;
 
     const walletsCollapsibleHtml = state.wallets.length > 0
       ? state.wallets.map(w => row(getWalletTypeIcon(w.type), w.name, 'wallet-detail', w.id, fmt(w.balance, true))).join('')
@@ -10731,9 +11051,9 @@
         </div>
 
         <div class="sb-wallets-hdr">
-          <span class="sb-wallets-lbl">Cycle Budgets (${visibleBudgetedCats.length})</span>
+          <span class="sb-wallets-lbl">Daily Budgets (${visibleDailyCats.length})</span>
           <div class="sb-wallets-acts">
-            <button type="button" class="sb-filter-btn ${sidebarBudgetFilterOpen || hiddenCount > 0 ? 'active' : ''}" onclick="toggleSidebarBudgetFilter()" title="Filter visible budgets" aria-label="Filter budgets">${ICONS.filter}</button>
+            <button type="button" class="sb-filter-btn ${sidebarBudgetFilterOpen || hiddenCount > 0 ? 'active' : ''}" onclick="toggleSidebarBudgetFilter()" title="Filter daily budgets" aria-label="Filter daily budgets">${ICONS.filter}</button>
           </div>
         </div>
         ${sidebarBudgetFilterOpen ? `
@@ -10742,9 +11062,9 @@
               <span style="font-size:10.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em">Show in Quick Access</span>
               ${hiddenCount > 0 ? `<button type="button" style="font-size:10.5px;font-weight:700;color:var(--accent-text)" onclick="resetSidebarCatFilter()">Show All</button>` : ''}
             </div>
-            ${allBudgetedCats.length === 0
-              ? `<div style="font-size:11.5px;color:var(--text-muted);padding:4px">No budgeted categories.</div>`
-              : allBudgetedCats.map(c => {
+            ${allDailyCats.length === 0
+              ? `<div style="font-size:11.5px;color:var(--text-muted);padding:4px">No daily budget categories.</div>`
+              : allDailyCats.map(c => {
                   const shown = !hiddenMap[c.id];
                   return `
                     <div class="alloc-opt-row" style="padding:6px 6px" onclick="toggleSidebarCatVisibility('${safeArg(c.id)}')">
@@ -10753,14 +11073,13 @@
                         <span class="sum-dot" style="background:${c.color}"></span>
                         <span>${escHtml(c.name)}</span>
                       </div>
-                      <span style="font-size:10px;color:var(--text-muted);text-transform:capitalize">${c.mode}</span>
                     </div>
                   `;
                 }).join('')}
           </div>
         ` : ''}
         <div class="sb-flat-list">
-          ${cycleBudgetsSpreadHtml}
+          ${dailyBudgetsSpreadHtml}
         </div>
 
         <div class="sb-divider"></div>
