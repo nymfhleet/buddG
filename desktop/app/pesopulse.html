@@ -723,6 +723,8 @@
   .tx-amt.repay { color: var(--danger); }
   .tx-amt.bank { color: var(--accent-text); }
   .tx-amt.waive { color: var(--text-muted); }
+  .tx-amt.lent { color: var(--warn); }
+  .tx-amt.lent_repay { color: var(--accent-text); }
 
   /* Daily Donut Below-Meter Waived/Banked Action Button */
   .day-status-btn {
@@ -2870,9 +2872,9 @@
 (() => {
   'use strict';
 
-  const SCHEMA_VERSION = 8;
-  const APP_VERSION = '2.4.18';
-  const APP_VERSION_CODE = 26;
+  const SCHEMA_VERSION = 9;
+  const APP_VERSION = '2.4.19';
+  const APP_VERSION_CODE = 27;
   const BRAND_ICON_URI = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAANhklEQVR42u1cbawc51k953ln9uPuvdefN3Va0qSx3cSJnSYOkAhSWkFCGkQLipoqKbQSIAQqUkGUj1AqEEJQUSEEiagKJUIg0iARVIuIlAJS3dJGLXESEqX5KLVdmzRp7Dh27Ot7d2fmfQ8/Znd29suOk7lhU3Y0utrduzu775nnPc95zvPOMEkSzLbJm80gmAE0A2gG0AygGUAzgGYAzQCabTOAZgDNAJoBNANoBtAMoP9XW7RGxw0KQTIaCQkCARhEnuOBBECQAIEGEuDrG6AgAajX6r3nATQwQMrkMg0HLXMQJsFDsvyBLIPPQIL2ugTIh9Co1wF8bf/T9z2276HDB46vnK5F8dZa5z1zx2+svTCnTqLIDcOi7h8OvwZzrLXC/BYtvRVv3K0tO1lvQkDS7gXU2m6s0JPO0Xn62Wd+/d6/vu/px5B2ENgdAwniMr70B+sP/eTCiZDRIEAQACKfh0VEAd05VSAlD0DxXNi4NVzyLr3t/VzaCh+QJTD3+gAoR2fvN77+3k/90bGXXmRrwdEkdeNCAuCDg/EPNx7+reb+zNOxh1xvNnahFAbiq8s7hDzSVWTt0DrPv+02XfcrXFhCp72mGFUDUFCoxbXH/+fgdX/yOyd9Eke1NM0GZ0tO0iDhM/fn65780OK3vWI3TMhnZCQANNDgU7RP+E3b/U2f4KU3IumsHXlXQ3VG897//N1/cXL5ZBTFg+j0p02AJJllv7a8dX9YZwyhN4VKuLD0d4SSFBAy0NBacqeeje65TV+6Q7X6wJScNoB8CHEc//PjD3/t4NNRayEbRqcMlAJk1Crrf7p6AYkcoWEgNBJH4iBigs/gmlZrxf96O/794+hiNMVC8TP7vtxNKZoU6oQMQCCJsGd58XQWRzY0LOU4vjyJ5AFxbnO89/fxwKdQqyP4qQNIQORcp9N55PBBuSggTKACFbpGgBS+ncb/ndXBkRgai87oi13OERTY3OD+7WM68BXUG5Vj9KojSHK0U53VE0kbMEkTAGJ3nJQgYxDtCGugJkfcyz5HdAa5z/2G2stwrloyqmKKEUEKEGyUYQe5U4bA7v+NHlbNWORRW3DPPcL/vAtRPI7YpqhYZU/+DaWwMhP1GFfj89UrEhoZ6vP20F1aPoYorpCw16Ki4WR0CkbpaT+YYF11U+wDrziYm4iiSo+ipnvxAJ+6H85BlQVRVDE0IpgX3zwbcQA+QXoaioqBqiece8RM+AwQaougdaX2pFJXAiN76v5w9QcqrNEqr+Y1UnROEMTt1fDO38b2t2RJKuYDUpGuWATfyjE8eb89scdcDHMDBRoHs5sCooZ959Fw8ggWlpCllcAUVTeteMZpNTIJfcbzr8SFO/OhatLUAbTrZv/ke6N/+pBLV8EeRhx3bqIYp4/g2Dew7jwgAG6qOEj9wvJshZHyCj5dgTw6K0jaE/dOm+0V2/Eu/86PqXPqLDYQiZDgxKFhjKeGpDU+Bsa+zQgz0J1lNweLkGXYdUvYuA1Z+8wThxBPH0V1CFm18VOcybGjKAoqQudQf5MIHs0FLF0Kn0ysZnsvWroyhY6iBk6axp8+MZTeq3PjOAEhGZSg43+GWGXmqSyCWORajQhoFBlHoGAQiKCXi1HwcA4nnsFzjyJq9j+lUW4nYGFuY3UCtHId1D+RHFNqssh36pYIIUPIznKeXE3O8YE7bPkomutz+3VCWStZhMU3TeEUK/1YDvmIgwlO3ZoeRjbXwSI2ozOQigC0T9jeO91jf4O5xQnFenFiMsXz2LgVQlVaMao4eHL7nT03XiV27v5oQYCEWn35wbvbB1un0jSijeMkguSp79i3vuhOHHCt9REV9ZoAA5Or+6WGdFVbLtHGi5ilVfWFKiNpTYwAlpAqcp1gUfLg3R0920bXNeMg1efamjTETUXreSqQMKIWoRmjEWOQ75mLoLD9RxnXKnTyK+SgMkTsUvJQPamCbYggNhcs2gTFzAsFWqnQAHPUKIRAeJJBSMW0g5VENadWnXMxUSiGkIX6Blx2M6TprcVYrjvLzjLH1BIKQT5Avgdk6H2mh1BfLrBXwokmiEnKToqVGtY3EUUQI5w+7nfegi2XIOlU2HetNM33euhQfmQO6yQOCIBcTapnxfaJByMP+w4rgxhAGJ0hyXR0GasJoCSrL+rtH0Go2Lpfg1KDhWbWwOxjyRIZEnskIRKkBIl5+EwSSuwJQpDywJEVpsun4+s/qjdejrRTbdu+0lJDmFBql7UPxmjIgT4qJtbrLKWt3oEycDPTe9tv+LPO9jpQeVsjqpiB+l129QW0ekInlNUjy6lLIBBK+qV3HI7BiHmUASlsk+nxMP/LftcL9/zl9oXFH9t9bbvTcTZ9HDSsngdGFSD10SFGHOkcDuvVuIWmLLAuMO7XFym4if4JLrzP735BDTP9zP1/99zJ41EUhSn1pKWBjC4CoEjZ+Fayus5QN3BYkkmShv3JPjQZaMAS08+lG969sutwaETI3OaNR8Lqb35hT+ScppWki2H31G5gGbRxJbj6bfXuZ3vcXBj4IgSBAchAARuYwbnfy7bf2rniaBpFIck2zGetmqs17n7kK/sOfbMex1UFUXVpnoMzrf9UKksjqt/zocEiuIgugjmao0Vdh6z3gDQzI82gOWqzZQDuSd5ww+ruT2RbYXQN8xvmUY8VAoWQdu7ct5ekKgJoDYrVgp8Hiqa8rVh6lxHJsjpHA2p5hKiAsk9WyidfVGtk0fxjvrHXNt+bLH293YQxqvuw2ArNmqC8WegRMDd336Ennz95Yqm1mPmMr1pSV1issmdIC2X6oMY1CImQ1a+5rbbUaqYh4nCpUsKVR9Pwj986/OknDh62BTQWEcOtEyLn6zVFlvNdV6ZSLoqPn3rxC4eevnXXNSGTmx6AupOrv5aOJU3H4VLDiPZq6/t+qnnpDnfG5oOA9cCHPd6878sf/vxnVhAUucy6i40QPAo5XrQLMv/FA0/duusaTdMU05gsX0wYYmTpGAGE1ZMIWeh0eDbZ0qR98Jrrljatf/ff3ynlK2dLiqlc8inI3ONHn0WQVVGyWmUzbLi5pT475fuIE0tX8PHZdtpKu33Ttp03XrgjJKtdHaiSjMqtkPykOPdc+/Rq0nFmmhqAMLgodYJr37f+ztmRICnohm2Xw0QCQRObjc6d8slKlrjy4tn/a4BGfmw3nXNAH+UBpYKfeK5f0ojryFcQg2M/nZe8XvJSJb59hSTNvhrkWLu+K37IIoPrXEhOJB96Zj+8xxmqGkhSg1Y3J+jVQ1Rhb15n+N0jziMhhSCv4BXOCpQPodVoHnzhyD88sY9x3Q+vOh+YiQh+U6M1X2v4EIhpSfMjOrFvcWiCbcRWre5orXrz5Yzi0ItH37fn0y9lHYtroSj0xy1dhM+2rt/s4ihNOu5Ve0NV2x3DMaWJcEbxV58/pLl6p5OYG0nYvZXAJFez9KuH99/18JeOdpat3gjdzg/HRFCe+334/vMvLLz8qQGIQ9CEMRHWe0+QGMUf3bsH/+HgA6xnRat8rQZ6Jr+QecQ1F9e994Vb1uuYlLSp4H2wWuP6t+wAYJwqktZQqh9dmqiS9ywFORniuuJuH415+mahmfqSnDWG4H2+sG7ISCslciND0t79pq1Xnf/mJE2nDCD2FFC3OXGmkj8ffgCgIPlhc61vDKnIhMOLhUev65BopjT9hSt+0EVR0ulEVfiKFUcQSZ1hpX2ZLZhbPSW9162qNKLFxzHZyJeYmU86l5x/0fuvuDbLsqpc16qOQleYopOb7OOUpCZEWanfSIx/5yBMBshnf/zDN881Gpn3VXUOXzVApA9hsTm3qdWCAieNZCxkNjhJuiRVXsfH0m6DT/vtHwCxi7LTJ3/uqnf8+I6r2sk0mfYEUu9rtdr3XrSNPrMzW44FGoEwB3J4YW+/IuGYvuNQ4PRIPDaXrp76gYsvv+Om25IstUovHLNK2BnAbVdeqxA0ubehcociiI0azDhaDOhss3PQFYjNpcsvXXXehXtu+aVGXFMQOWUAObMkTW+87Mrrtu3MVpZjF/fS2VA1XjrzzjDfHFq3NxmP8Xg7mpmlKyd/5OJdn//ARza3FtKKUnv1JC0Fmv3VT//ixvUb06Qdu3jkyFLBtyFwcU6R5V1m8Wz5aeTfzszM/MppdTq3/9BP/MsHf3VTaz7JErPqr6yo+KLeB/Y/dfMnP/788WNcWHRmyo3RYoWZBygutjTf7LqCAza9BhbCDkYTwe5lRT5DlsK567/nrb/7jvdcd/GlaZoGydbmEvHqLwvf//yzt3/2bz/7xH/51RUgJ+PQHWoUYd08GnX4rOQWjas4NfQv9fpltrm5eP3FO35299tv2Ho5iHanY2Zrd/k8q72Xqw+hUauBfPjQN+979MGHDh881l6Rkc5UjxHHIvJLcQRMCpUh44RkI463tNZdunnL1eddcPWWC7as3wggSZIAuTW+BQMrv9ltkAD1b03RvXSegF7h4p1C+HS/ILSzFIB7Te5OwTW6G3CQggLJAVXySmeC1O3WM1/hwNfu/iZrdfcXI42V3RCBBPia3vSl4jT/XbzNAJoBNANoBtAMoBlAM4BmAM0Amm0zgGYAzQCaATQDaAbQd9n2v+gqdkuzROGcAAAAAElFTkSuQmCC';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -3302,6 +3304,7 @@
         deductBudget: true,
         deductBorrowed: true,
         deductLoan: false,
+        includeLent: false,
         deductSavings: true,
         includePending: false
       },
@@ -3360,6 +3363,7 @@
         deductBudget: true,
         deductBorrowed: true,
         deductLoan: false,
+        includeLent: false,
         deductSavings: true,
         includePending: false
       },
@@ -3443,6 +3447,14 @@
     merged.collapsedWalletGroups = raw.collapsedWalletGroups && typeof raw.collapsedWalletGroups === 'object' ? raw.collapsedWalletGroups : {};
     merged.unallocFilters = Object.assign({}, base.unallocFilters, raw.unallocFilters || {});
     if (typeof merged.unallocFilters.deductBudget !== 'boolean') merged.unallocFilters.deductBudget = true;
+    // Retire double-deducting deductLoan flag; preserve includePending intent onto includeLent for pre-v9 states
+    if (prevVer < 9) {
+      merged.unallocFilters.deductLoan = false;
+      if (typeof merged.unallocFilters.includeLent !== 'boolean') {
+        merged.unallocFilters.includeLent = !!merged.unallocFilters.includePending;
+      }
+    }
+    merged.borrowedAvailable = Math.max(0, Math.round(Number(merged.borrowedAvailable || 0)));
 
     merged.wallets = Array.isArray(merged.wallets) ? merged.wallets : base.wallets;
     merged.savingsItems = (Array.isArray(raw.savingsItems) ? raw.savingsItems : []).map((s) => {
@@ -3484,14 +3496,26 @@
       });
     }
     merged.transactions = Array.isArray(merged.transactions) ? merged.transactions : [];
-    merged.pendingItems = Array.isArray(merged.pendingItems) ? merged.pendingItems : [];
-    // Upgrade legacy borrowed items seamlessly (preserve standalone borrowedAvailable)
-    merged.borrowedItems = (Array.isArray(merged.borrowedItems) ? merged.borrowedItems : []).map(b => ({
-      synced: !!b.synced,
-      walletId: b.synced ? (b.walletId || null) : null,
-      unspent: typeof b.unspent === 'number' ? b.unspent : (b.settled ? 0 : (b.synced ? b.remaining : 0)),
-      ...b
+    merged.pendingItems = (Array.isArray(merged.pendingItems) ? merged.pendingItems : []).map(p => ({
+      walletId: p.walletId || null,
+      splitTxId: p.splitTxId || null,
+      receipts: Array.isArray(p.receipts) ? p.receipts : [],
+      ...p,
+      amount: Math.max(0, Math.round(Number(p.amount || 0))),
+      remaining: Math.max(0, Math.round(Number(p.remaining != null ? p.remaining : (p.settled ? 0 : (p.amount || 0)))))
     }));
+    // Upgrade legacy borrowed items seamlessly (preserve standalone borrowedAvailable)
+    merged.borrowedItems = (Array.isArray(merged.borrowedItems) ? merged.borrowedItems : []).map(b => {
+      const rem = Math.max(0, Math.round(Number(b.remaining != null ? b.remaining : (b.settled ? 0 : (b.amount || 0)))));
+      const rawUnsp = typeof b.unspent === 'number' ? Math.max(0, Math.round(b.unspent)) : (b.settled ? 0 : (b.synced ? rem : 0));
+      return {
+        synced: !!b.synced,
+        walletId: b.synced ? (b.walletId || null) : null,
+        ...b,
+        remaining: rem,
+        unspent: b.settled ? 0 : Math.min(rem, rawUnsp)
+      };
+    });
     merged.presets = Array.isArray(merged.presets) ? merged.presets : [];
     return merged;
   }
@@ -3834,9 +3858,23 @@
     else numStr = whole.toLocaleString('en-US') + '.' + pad2(rem);
     return `${neg ? '-' : ''}${curSym()}${numStr}`;
   }
+  function parseMoneyInput(val) {
+    const s = String(val == null ? '' : val).replace(/,/g, '').trim();
+    if (!s) return NaN;
+    const n = parseFloat(s);
+    return Number.isFinite(n) ? n : NaN;
+  }
   function toCents(val) {
-    const n = parseFloat(String(val).replace(/,/g, ''));
+    const n = parseMoneyInput(val);
     return Number.isFinite(n) && n > 0 ? Math.round(n * 100) : 0;
+  }
+  function toCentsNonNeg(val) {
+    const n = parseMoneyInput(val);
+    return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) : NaN;
+  }
+  function toCentsSigned(val) {
+    const n = parseMoneyInput(val);
+    return Number.isFinite(n) ? Math.round(n * 100) : NaN;
   }
   function centsToInput(cents) {
     if (!cents) return '';
@@ -3955,9 +3993,11 @@
     state.transactions = state.transactions.filter(t => !(types.includes(t.type) && t.date === dateIso));
   }
 
+  let lastFlexUnbankShortfall = 0;
   function clearAndFlagPastDayStatus(dateIso) {
     if (!dateIso || dateIso >= state.todayDate) return false;
     let wasWaivedOrBanked = false;
+    let unbankShortfall = 0;
     if (state.waivedPastDays && state.waivedPastDays[dateIso]) {
       delete state.waivedPastDays[dateIso];
       wasWaivedOrBanked = true;
@@ -3965,13 +4005,32 @@
     for (const c of state.categories) {
       if (c.bankedDays && c.bankedDays[dateIso] > 0) {
         const prevBanked = c.bankedDays[dateIso];
-        state.flexBuffer = Math.max(0, (state.flexBuffer || 0) - prevBanked);
-        delete c.bankedDays[dateIso];
+        const canReclaim = Math.min(Math.max(0, state.flexBuffer || 0), prevBanked);
+        state.flexBuffer = Math.max(0, (state.flexBuffer || 0) - canReclaim);
+        const stillSpentFromFlex = prevBanked - canReclaim;
+        if (stillSpentFromFlex > 0) {
+          c.bankedDays[dateIso] = stillSpentFromFlex;
+          unbankShortfall += stillSpentFromFlex;
+        } else {
+          delete c.bankedDays[dateIso];
+        }
         wasWaivedOrBanked = true;
       }
     }
     if (wasWaivedOrBanked) {
       removeDayBankWaiveTxs(dateIso, ['bank', 'waive']);
+      if (unbankShortfall > 0) {
+        state.transactions.push({
+          id: uid('tx'),
+          type: 'bank',
+          amount: unbankShortfall,
+          categoryId: null,
+          walletId: null,
+          date: dateIso,
+          note: 'Banked portion already spent from Flex Buffer'
+        });
+      }
+      lastFlexUnbankShortfall = unbankShortfall;
       pendingReManageDate = dateIso;
     }
     return wasWaivedOrBanked;
@@ -4068,11 +4127,15 @@
     }
 
     const n = win.dates.length;
-    const incomingClaw = new Array(n).fill(0);
-    const clawSources = Array.from({ length: n }, () => []);
-    const days = {};
-    let totalSpent = 0, totalBorrowedSpent = 0, totalBanked = 0, totalBaseSum = 0, unresolvedDeficit = 0;
-
+    // Pass 1: Precompute per-day base, gross, banked, locked, and waived status for accurate water-filling clawback
+    const preActive = new Array(n);
+    const preBase = new Array(n);
+    const preSiphon = new Array(n);
+    const preReplenish = new Array(n);
+    const preBanked = new Array(n);
+    const preLocked = new Array(n);
+    const preWaived = new Array(n);
+    const preGross = new Array(n);
     for (let i = 0; i < n; i++) {
       const d = win.dates[i];
       const active = isDateBudgetActive(d, win);
@@ -4085,15 +4148,39 @@
       } else if (cat.dayOverrides && cat.dayOverrides[d] != null) {
         base = Math.max(0, cat.dayOverrides[d]);
       }
-
       const siphon = (cat.siphons && cat.siphons[d]) || 0;
       const replenish = (cat.replenishedDays && cat.replenishedDays[d]) || 0;
       const banked = (cat.bankedDays && cat.bankedDays[d]) || 0;
       const locked = !!(cat.lockedDays && cat.lockedDays[d]);
+      const waived = !!(state.waivedPastDays && state.waivedPastDays[d]);
+      preActive[i] = active;
+      preBase[i] = base;
+      preSiphon[i] = siphon;
+      preReplenish[i] = replenish;
+      preBanked[i] = banked;
+      preLocked[i] = locked;
+      preWaived[i] = waived;
+      preGross[i] = Math.max(0, base + siphon + replenish);
+    }
+
+    const incomingClaw = new Array(n).fill(0);
+    const clawSources = Array.from({ length: n }, () => []);
+    const days = {};
+    let totalSpent = 0, totalBorrowedSpent = 0, totalBanked = 0, totalWaived = 0, totalBaseSum = 0, unresolvedDeficit = 0;
+
+    for (let i = 0; i < n; i++) {
+      const d = win.dates[i];
+      const active = preActive[i];
+      const base = preBase[i];
+      const siphon = preSiphon[i];
+      const replenish = preReplenish[i];
+      const banked = preBanked[i];
+      const locked = preLocked[i];
+      const waived = preWaived[i];
       const clawedBack = incomingClaw[i];
 
       totalBaseSum += base;
-      const grossBudget = Math.max(0, base + siphon + replenish);
+      const grossBudget = preGross[i];
       const effectiveLimit = Math.max(0, grossBudget - clawedBack - banked);
       const spent = spentMap[d] || 0;
       const bSpent = borrowedSpentMap[d] || 0;
@@ -4103,28 +4190,52 @@
       totalSpent += spent;
       totalBorrowedSpent += bSpent;
       totalBanked += banked;
+      if (waived && active && d < state.todayDate && remaining > 0) {
+        totalWaived += remaining;
+      }
 
       if (overspend > 0 && active) {
-        const unlockedIndices = [];
+        // Eligible clawback targets: active, unlocked, non-banked, non-waived future days with positive remaining capacity
+        const targets = [];
         for (let j = i + 1; j < n; j++) {
-          const fj = win.dates[j];
-          if (isDateBudgetActive(fj, win) && !(cat.lockedDays && cat.lockedDays[fj])) unlockedIndices.push(j);
+          if (preActive[j] && !preLocked[j] && preBanked[j] <= 0 && !preWaived[j]) {
+            const cap = Math.max(0, preGross[j] - incomingClaw[j] - preBanked[j]);
+            if (cap > 0) targets.push({ idx: j, cap, taken: 0 });
+          }
         }
-        if (unlockedIndices.length > 0) {
-          const share = Math.floor(overspend / unlockedIndices.length);
-          const rem = overspend - share * unlockedIndices.length;
-          unlockedIndices.forEach((j, idx) => {
-            const add = share + (idx < rem ? 1 : 0);
-            incomingClaw[j] += add;
-            clawSources[j].push({ fromDate: d, amount: add });
-          });
-        } else {
-          unresolvedDeficit += overspend;
+        let remToSpread = overspend;
+        while (remToSpread > 0) {
+          const avail = targets.filter(t => t.cap - t.taken > 0);
+          if (avail.length === 0) break;
+          const share = Math.floor(remToSpread / avail.length);
+          if (share === 0) {
+            for (const t of avail) {
+              if (remToSpread <= 0) break;
+              t.taken += 1;
+              remToSpread -= 1;
+            }
+            break;
+          }
+          let progressed = 0;
+          for (const t of avail) {
+            const take = Math.min(share, t.cap - t.taken);
+            t.taken += take;
+            remToSpread -= take;
+            progressed += take;
+          }
+          if (progressed === 0) break;
         }
+        for (const t of targets) {
+          if (t.taken > 0) {
+            incomingClaw[t.idx] += t.taken;
+            clawSources[t.idx].push({ fromDate: d, amount: t.taken });
+          }
+        }
+        if (remToSpread > 0) unresolvedDeficit += remToSpread;
       }
 
       days[d] = {
-        date: d, active, base, siphon, replenish, banked, locked,
+        date: d, active, base, siphon, replenish, banked, locked, waived,
         clawedBack, clawSources: clawSources[i],
         grossBudget, effectiveLimit, spent, borrowedSpent: bSpent,
         remaining, overspend
@@ -4132,13 +4243,13 @@
     }
 
     const cycleAdjustments = win.dates.reduce((s, d) => s + ((cat.siphons && cat.siphons[d]) || 0) + ((cat.replenishedDays && cat.replenishedDays[d]) || 0), 0);
-    const cycleLimit = Math.max(totalBaseSum, effCatCycleBudget) + cycleAdjustments;
-    const cycleRemaining = Math.max(0, cycleLimit - totalSpent - totalBanked);
+    const cycleLimit = Math.max(0, totalBaseSum + cycleAdjustments);
+    const cycleRemaining = Math.max(0, cycleLimit - totalSpent - totalBanked - totalWaived);
 
     const res = {
-      cat, win, days, totalSpent, totalBorrowedSpent, totalBanked,
+      cat, win, days, totalSpent, totalBorrowedSpent, totalBanked, totalWaived,
       cycleLimit, cycleRemaining,
-      cycleOverspend: Math.max(0, totalSpent + totalBanked - cycleLimit),
+      cycleOverspend: Math.max(0, totalSpent + totalBanked + totalWaived - cycleLimit),
       unresolvedDeficit
     };
     scheduleCache.set(ck, res);
@@ -4193,9 +4304,15 @@
         }
       }
     } else {
-      const weeksInCycle = getWeekCountInCycle(cycWin);
+      let exactBase = 0;
+      const cycCache = {};
+      for (const d of weekWin.dates) {
+        const wForD = (d >= cycWin.start && d <= cycWin.end) ? cycWin : getCycleWindowForDate(d, state.cycleType, state.cycleStartDate);
+        if (!cycCache[wForD.start]) cycCache[wForD.start] = { len: Math.max(1, wForD.dates.length), bud: getCatBudgetForWin(cat, wForD) };
+        exactBase += cycCache[wForD.start].bud / cycCache[wForD.start].len;
+      }
       const weekSiphons = weekWin.dates.reduce((s, d) => s + ((cat.siphons && cat.siphons[d]) || 0), 0);
-      weekLimit = Math.max(0, Math.round(cat.cycleBudget / weeksInCycle) + weekSiphons);
+      weekLimit = Math.max(0, Math.round(exactBase) + weekSiphons);
       const catDateMap = getStateIndex().expByCatDate.get(cat.id);
       if (catDateMap) {
         for (const d of weekWin.dates) {
@@ -4341,7 +4458,7 @@
     for (const c of getSortedCategories(isCatBudgeted)) {
       const m = c.mode || 'daily';
       if (m === 'daily') sums.daily += computeCategoryCycleSchedule(c, win).cycleRemaining;
-      else if (m === 'weekly') sums.weekly += computeCategoryWeekMetrics(c, weekWin).weekRemaining;
+      else if (m === 'weekly') sums.weekly += computeAllCategoryCycleSpent(c, win).cycleRemaining;
       else if (m === 'monthly') sums.monthly += computeCategoryMonthMetrics(c, monthWin).monthRemaining;
       else sums.cycle += computeAllCategoryCycleSpent(c, win).cycleRemaining;
     }
@@ -4654,24 +4771,26 @@
     const wallet = tx.walletId === 'borrowed' ? { name: 'Borrowed Wallet' } : (tx.walletId ? idx.walById.get(tx.walletId) : null);
     const toWallet = tx.toWalletId ? idx.walById.get(tx.toWalletId) : null;
 
-    const defaultTitles = { income: 'Income', savings: 'Savings Allocation', borrowed: 'Borrowed Inflow', repay: 'Loan Repayment', transfer: 'Transfer', adjustment: 'Wallet Balance Adjustment', bank: 'Banked to Flex Buffer', waive: 'Waived Daily Budget' };
+    const defaultTitles = { income: 'Income', savings: 'Savings Allocation', borrowed: 'Borrowed Inflow', repay: 'Loan Repayment', lent: 'Lent Money', lent_repay: 'Loan Repaid', transfer: 'Transfer', adjustment: 'Wallet Balance Adjustment', bank: 'Banked to Flex Buffer', waive: 'Waived Daily Budget' };
     const titleText = tx.note || (cat ? cat.name : (defaultTitles[tx.type] || 'Transaction'));
     const datePart = showDate ? ` · ${fmtDateShort(tx.date)}` : '';
 
     let sub = '';
     const savLink = tx.type === 'savings' ? resolveSavingsLink(tx) : null;
     const isSavWithdraw = !!(savLink && savLink.action === 'withdraw');
-    let iconHtml = cat ? (ICONS[cat.icon] || ICONS.dots) : (tx.type === 'income' ? ICONS.arrowDown : tx.type === 'savings' ? (savLink?.bucket?.icon && ICONS[savLink.bucket.icon] ? ICONS[savLink.bucket.icon] : ICONS.piggy) : tx.type === 'borrowed' ? ICONS.loan : tx.type === 'repay' ? ICONS.arrowUp : tx.type === 'adjustment' ? getWalletTypeIcon(wallet?.type) : tx.type === 'bank' ? ICONS.bank : tx.type === 'waive' ? ICONS.calendar : ICONS.swap);
-    let iconColor = cat ? cat.color : (tx.type === 'income' || tx.type === 'bank' ? 'var(--accent-text)' : tx.type === 'savings' ? (savLink?.bucket?.color || 'var(--cyan)') : tx.type === 'borrowed' ? 'var(--warn)' : tx.type === 'repay' ? 'var(--danger)' : tx.type === 'adjustment' ? 'var(--text-primary)' : 'var(--text-secondary)');
-    let amtPrefix = (tx.type === 'expense' || tx.type === 'repay' || (tx.type === 'savings' && isSavWithdraw) || (tx.type === 'adjustment' && tx.direction === 'sub')) ? '-' : ((tx.type === 'income' || tx.type === 'borrowed' || tx.type === 'bank' || (tx.type === 'savings' && !isSavWithdraw) || (tx.type === 'adjustment' && tx.direction !== 'sub')) ? '+' : '');
+    let iconHtml = cat ? (ICONS[cat.icon] || ICONS.dots) : (tx.type === 'income' || tx.type === 'lent_repay' ? ICONS.arrowDown : tx.type === 'savings' ? (savLink?.bucket?.icon && ICONS[savLink.bucket.icon] ? ICONS[savLink.bucket.icon] : ICONS.piggy) : tx.type === 'borrowed' ? ICONS.loan : tx.type === 'lent' ? ICONS.users : tx.type === 'repay' ? ICONS.arrowUp : tx.type === 'adjustment' ? getWalletTypeIcon(wallet?.type) : tx.type === 'bank' ? ICONS.bank : tx.type === 'waive' ? ICONS.calendar : ICONS.swap);
+    let iconColor = cat ? cat.color : (tx.type === 'income' || tx.type === 'bank' || tx.type === 'lent_repay' ? 'var(--accent-text)' : tx.type === 'savings' ? (savLink?.bucket?.color || 'var(--cyan)') : (tx.type === 'borrowed' || tx.type === 'lent') ? 'var(--warn)' : tx.type === 'repay' ? 'var(--danger)' : tx.type === 'adjustment' ? 'var(--text-primary)' : 'var(--text-secondary)');
+    let amtPrefix = (tx.type === 'expense' || tx.type === 'repay' || tx.type === 'lent' || (tx.type === 'savings' && isSavWithdraw) || (tx.type === 'adjustment' && tx.direction === 'sub')) ? '-' : ((tx.type === 'income' || tx.type === 'borrowed' || tx.type === 'lent_repay' || tx.type === 'bank' || (tx.type === 'savings' && !isSavWithdraw) || (tx.type === 'adjustment' && tx.direction !== 'sub')) ? '+' : '');
     let amtCls = tx.type === 'adjustment' ? (tx.direction === 'sub' ? 'adjustment-sub' : 'adjustment-add') : tx.type;
 
     if (tx.type === 'expense') sub = `${cat ? cat.name : 'Expense'} · ${wallet ? wallet.name : ''}${datePart}`;
-    else if (tx.type === 'income') sub = `Income · ${wallet ? wallet.name : ''}${datePart}`;
+    else if (tx.type === 'income') sub = `${tx.pendingId ? 'Receivable' : 'Income'} · ${wallet ? wallet.name : ''}${tx.fee > 0 ? ` · Fee ${fmt(tx.fee)}` : ''}${datePart}`;
     else if (tx.type === 'savings') sub = `${savLink?.bucket?.isGoal ? 'Goal' : 'Savings'}${savLink?.bucket ? ' · ' + savLink.bucket.name : ''}${wallet ? ' · ' + wallet.name : ''}${datePart}`;
     else if (tx.type === 'borrowed') sub = `Borrowed · ${wallet ? wallet.name : ''}${datePart}`;
-    else if (tx.type === 'repay') sub = `Repayment · ${wallet ? wallet.name : ''}${datePart}`;
-    else if (tx.type === 'adjustment') sub = `Direct Edit · ${wallet ? wallet.name : ''}${datePart}`;
+    else if (tx.type === 'lent') sub = `Lent Out · ${wallet ? wallet.name : ''}${datePart}`;
+    else if (tx.type === 'lent_repay') sub = `Lent Repaid · ${wallet ? wallet.name : ''}${tx.fee > 0 ? ` · Fee ${fmt(tx.fee)}` : ''}${datePart}`;
+    else if (tx.type === 'repay') sub = `Repayment · ${wallet ? wallet.name : ''}${tx.overflowAmount > 0 ? ' + Cash' : ''}${datePart}`;
+    else if (tx.type === 'adjustment') sub = `${tx.isOpening ? 'Opening Balance' : 'Direct Edit'} · ${wallet ? wallet.name : ''}${datePart}`;
     else if (tx.type === 'bank') sub = `Flex Buffer · ${cat ? cat.name : 'Banked unused budget'}${datePart}`;
     else if (tx.type === 'waive') sub = `Budget Waived · Tap to reverse or bank${datePart}`;
     else {
@@ -5919,10 +6038,9 @@
   window.saveMultiDayBudgetEdit = () => {
     const catId = document.getElementById('multi-day-cat')?.value;
     const cat = state.categories.find(c => c.id === catId);
-    const val = parseFloat(document.getElementById('multi-day-val')?.value);
+    const newBase = toCentsNonNeg(document.getElementById('multi-day-val')?.value);
     const dates = Array.from(gridSelectedDates).sort();
-    if (!cat || !Number.isFinite(val) || val < 0 || dates.length === 0) return;
-    const newBase = Math.round(val * 100);
+    if (!cat || !Number.isFinite(newBase) || dates.length === 0) return;
     const preview = computeDailyLimitPreview(cat, dates, newBase, multiDayMode);
     openDailyLimitConfirmPrompt({ cat, newBase, mode: multiDayMode, isMulti: true, preview });
   };
@@ -6359,7 +6477,7 @@
       state.enabledPastDays[specificDateIso] = true;
       inputs.forEach(inp => {
         const c = state.categories.find(x => x.id === inp.dataset.fcCat);
-        const v = Math.max(0, Math.round((parseFloat(inp.value) || 0) * 100));
+        const v = toCentsNonNeg(inp.value) || 0;
         if (c) c.dayOverrides[specificDateIso] = v;
       });
     } else {
@@ -6368,7 +6486,7 @@
       state.configuredCycles[win.start] = true;
       const overrides = {};
       inputs.forEach(inp => {
-        overrides[inp.dataset.fcCat] = Math.max(0, Math.round((parseFloat(inp.value) || 0) * 100));
+        overrides[inp.dataset.fcCat] = toCentsNonNeg(inp.value) || 0;
       });
       state.cycleBudgetOverrides[win.start] = overrides;
     }
@@ -6687,13 +6805,14 @@
         </div>
         ${active.length === 0 ? `<div class="empty-box">No incoming receivables right now.</div>` : active.map(p => {
           const overdue = p.dueDate && p.dueDate < state.todayDate;
+          const srcWal = p.walletId === 'borrowed' ? { name: 'Borrowed Wallet' } : (p.walletId ? state.wallets.find(w => w.id === p.walletId) : null);
           return `
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px">
                 <div>
                   <div style="font-size:13.5px;font-weight:700">${escHtml(p.counterparty)}</div>
                   <div style="font-size:11px;color:var(--text-muted);margin-top:2px">
-                    ${p.type === 'lent' ? 'Loan / Lent Out' : 'Future Receivable'}
+                    ${p.type === 'lent' ? `Lent Out${srcWal ? ' · ' + escHtml(srcWal.name) : ''}` : 'Future Receivable'}
                     ${p.dueDate ? ` · Due ${fmtDateShort(p.dueDate)}` : ''}
                     ${overdue ? ` <span style="color:var(--danger);font-weight:700">(Overdue)</span>` : ''}
                   </div>
@@ -6706,14 +6825,27 @@
               </div>
               <div style="display:flex;gap:6px">
                 <button class="btn btn-primary btn-sm" style="flex:1" onclick="openSettlePendingModal('${p.id}')">Mark Received</button>
-                <button class="btn btn-secondary btn-sm" onclick="deletePendingItem('${p.id}')">${ICONS.trash}</button>
+                <button class="btn btn-secondary btn-sm" onclick="openEditPendingModal('${p.id}')" title="Edit">${ICONS.edit}</button>
+                <button class="btn btn-danger btn-sm" onclick="openDeletePendingModal('${p.id}')" title="Delete">${ICONS.trash}</button>
               </div>
             </div>
           `;
         }).join('')}
         ${settled.length > 0 ? `
           <div class="sec-label" style="margin:14px 2px 6px">Settled (${settled.length})</div>
-          <div class="card">${settled.map(p => `<div class="list-row"><div><div style="font-size:12.5px;font-weight:600;color:var(--text-secondary)">${escHtml(p.counterparty)}</div><div style="font-size:10.5px;color:var(--text-muted)">${p.type === 'lent' ? 'Repaid' : 'Received'}</div></div><span style="font-size:12.5px;font-weight:700;color:var(--text-muted)">${fmt(p.amount)}</span></div>`).join('')}</div>
+          <div class="card">${settled.map(p => `
+            <div class="list-row">
+              <div style="min-width:0;flex:1">
+                <div style="font-size:12.5px;font-weight:600;color:var(--text-secondary)">${escHtml(p.counterparty)}</div>
+                <div style="font-size:10.5px;color:var(--text-muted)">${p.type === 'lent' ? 'Repaid' : 'Received'} · ${fmt(p.amount)}</div>
+              </div>
+              <div style="display:flex;gap:5px;flex-shrink:0">
+                <button class="btn btn-secondary btn-sm" onclick="unsettlePendingItem('${p.id}')" title="Reopen / Reverse Receipt">${ICONS.refresh}</button>
+                <button class="btn btn-secondary btn-sm" onclick="openEditPendingModal('${p.id}')" title="Edit">${ICONS.edit}</button>
+                <button class="btn btn-secondary btn-sm" onclick="openDeletePendingModal('${p.id}')" title="Delete">${ICONS.trash}</button>
+              </div>
+            </div>
+          `).join('')}</div>
         ` : ''}
       `;
     } else {
@@ -6814,29 +6946,30 @@
     const budgetedRem = getTotalCurrentCycleBudgetRemaining();
     const totalBorrowedOwed = getTotalBorrowedOwed();
     const totalLoanLent = state.pendingItems.filter(p => !p.settled && p.type === 'lent').reduce((s, p) => s + p.remaining, 0);
-    const totalPendingAll = state.pendingItems.filter(p => !p.settled).reduce((s, p) => s + p.remaining, 0);
+    const totalReceivables = state.pendingItems.filter(p => !p.settled && p.type !== 'lent').reduce((s, p) => s + p.remaining, 0);
+    const totalPendingAll = totalLoanLent + totalReceivables;
     const totalSavings = getTotalSavings();
 
-    const f = state.unallocFilters || { deductBudget: true, deductBorrowed: true, deductLoan: false, deductSavings: true, includePending: false };
-    const isNoneSelected = !f.deductBudget && !f.deductBorrowed && !f.deductLoan && !f.deductSavings && !f.includePending;
+    const f = state.unallocFilters || { deductBudget: true, deductBorrowed: true, includeLent: false, deductSavings: true, includePending: false };
+    const isNoneSelected = !f.deductBudget && !f.deductBorrowed && !f.includeLent && !f.deductSavings && !f.includePending;
 
     let unallocated = totalLiquid;
     if (f.deductBudget) unallocated -= budgetedRem;
     if (f.deductBorrowed) unallocated -= totalBorrowedOwed;
-    if (f.deductLoan) unallocated -= totalLoanLent;
     if (f.deductSavings) unallocated -= totalSavings;
-    if (f.includePending) unallocated += totalPendingAll;
+    if (f.includeLent) unallocated += totalLoanLent;
+    if (f.includePending) unallocated += totalReceivables;
 
     const activeTags = [];
     if (f.deductBudget) activeTags.push('− Budgeted');
     if (f.deductBorrowed) activeTags.push('− Borrowed');
-    if (f.deductLoan) activeTags.push('− Loan');
     if (f.deductSavings) activeTags.push('− Savings');
-    if (f.includePending) activeTags.push('+ Pending');
+    if (f.includeLent) activeTags.push('+ Lent');
+    if (f.includePending) activeTags.push('+ Receivables');
 
     return {
       totalLiquid, subF, budgetBd, budgetedRem, totalBorrowedOwed,
-      totalLoanLent, totalPendingAll, totalSavings, f, isNoneSelected,
+      totalLoanLent, totalReceivables, totalPendingAll, totalSavings, f, isNoneSelected,
       unallocated, activeTags
     };
   }
@@ -6844,7 +6977,7 @@
   function buildProjectedHeroInnerHTML() {
     const {
       totalLiquid, subF, budgetBd, budgetedRem, totalBorrowedOwed,
-      totalLoanLent, totalPendingAll, totalSavings, f, isNoneSelected,
+      totalLoanLent, totalReceivables, totalPendingAll, totalSavings, f, isNoneSelected,
       unallocated, activeTags
     } = computeProjectedOverview();
 
@@ -6852,8 +6985,8 @@
     if (f.deductBudget && budgetedRem > 0) graphParts.push({ label: 'Budgeted', val: budgetedRem, color: 'var(--orange)' });
     if (f.deductSavings && totalSavings > 0) graphParts.push({ label: 'Savings', val: totalSavings, color: 'var(--cyan)' });
     if (f.deductBorrowed && totalBorrowedOwed > 0) graphParts.push({ label: 'Borrowed', val: totalBorrowedOwed, color: 'var(--danger)' });
-    if (f.deductLoan && totalLoanLent > 0) graphParts.push({ label: 'Loan / Lent', val: totalLoanLent, color: 'var(--warn)' });
-    if (f.includePending && totalPendingAll > 0) graphParts.push({ label: 'Pending', val: totalPendingAll, color: 'var(--purple)' });
+    if (f.includeLent && totalLoanLent > 0) graphParts.push({ label: 'Lent Out', val: totalLoanLent, color: 'var(--warn)' });
+    if (f.includePending && totalReceivables > 0) graphParts.push({ label: 'Receivables', val: totalReceivables, color: 'var(--purple)' });
 
     const graphTotal = Math.max(1, graphParts.reduce((s, p) => s + p.val, 0));
     const graphBarHtml = graphParts.filter(p => p.val > 0).map(p => `<div class="alloc-bar-seg" style="width:${((p.val / graphTotal) * 100).toFixed(1)}%;background:${p.color}"></div>`).join('');
@@ -6910,13 +7043,6 @@
                 </div>
                 <span style="color:var(--danger);font-weight:700">-${fmt(totalBorrowedOwed, true)}</span>
               </div>
-              <div class="alloc-opt-row" onclick="toggleUnallocOption('deductLoan')">
-                <div class="alloc-opt-left">
-                  <div class="alloc-check ${f.deductLoan ? 'checked' : ''}">${f.deductLoan ? ICONS.check : ''}</div>
-                  <span>Deducted by Loan (Lent Out)</span>
-                </div>
-                <span style="color:var(--warn);font-weight:700">-${fmt(totalLoanLent, true)}</span>
-              </div>
               <div class="alloc-opt-row" onclick="toggleUnallocOption('deductSavings')">
                 <div class="alloc-opt-left">
                   <div class="alloc-check ${f.deductSavings ? 'checked' : ''}">${f.deductSavings ? ICONS.check : ''}</div>
@@ -6924,12 +7050,19 @@
                 </div>
                 <span style="color:var(--cyan);font-weight:700">-${fmt(totalSavings, true)}</span>
               </div>
+              <div class="alloc-opt-row" onclick="toggleUnallocOption('includeLent')">
+                <div class="alloc-opt-left">
+                  <div class="alloc-check ${f.includeLent ? 'checked' : ''}">${f.includeLent ? ICONS.check : ''}</div>
+                  <span>Include Lent Out (Expected Back)</span>
+                </div>
+                <span style="color:var(--warn);font-weight:700">+${fmt(totalLoanLent, true)}</span>
+              </div>
               <div class="alloc-opt-row" onclick="toggleUnallocOption('includePending')">
                 <div class="alloc-opt-left">
                   <div class="alloc-check ${f.includePending ? 'checked' : ''}">${f.includePending ? ICONS.check : ''}</div>
-                  <span>Include Pending Money</span>
+                  <span>Include Future Receivables</span>
                 </div>
-                <span style="color:var(--accent-text);font-weight:700">+${fmt(totalPendingAll, true)}</span>
+                <span style="color:var(--accent-text);font-weight:700">+${fmt(totalReceivables, true)}</span>
               </div>
             </div>
           ` : ''}
@@ -7060,7 +7193,10 @@
 
       <div class="budget-sec-header">
         <span class="sec-label">Wallets</span>
-        <button class="btn-tiny-add" onclick="openWalletEditorModal()" title="Add Wallet">${ICONS.plusSm}</button>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button class="btn btn-secondary btn-sm" style="height:26px;padding:0 9px;font-size:10.5px;border-radius:8px" onclick="openWalletReconcileModal()" title="Audit & Reconcile Wallets">${ICONS.shield} Reconcile</button>
+          <button class="btn-tiny-add" onclick="openWalletEditorModal()" title="Add Wallet">${ICONS.plusSm}</button>
+        </div>
       </div>
 
       <div id="wallet-groups-wrap">${buildWalletGroupsHTML()}</div>
@@ -7129,9 +7265,9 @@
     refreshWalletHeroInPlace();
   };
   window.toggleUnallocOption = (key) => {
-    if (!state.unallocFilters) state.unallocFilters = { deductBudget: true, deductBorrowed: true, deductLoan: false, deductSavings: true, includePending: false };
+    if (!state.unallocFilters) state.unallocFilters = { deductBudget: true, deductBorrowed: true, deductLoan: false, includeLent: false, deductSavings: true, includePending: false };
     if (key === 'none') {
-      state.unallocFilters = { deductBudget: false, deductBorrowed: false, deductLoan: false, deductSavings: false, includePending: false };
+      state.unallocFilters = { deductBudget: false, deductBorrowed: false, deductLoan: false, includeLent: false, deductSavings: false, includePending: false };
     } else {
       state.unallocFilters[key] = !state.unallocFilters[key];
     }
@@ -8275,6 +8411,13 @@
             </div>
             <button class="btn btn-secondary btn-full btn-sm" onclick="openPasteImportModal()">Paste JSON Backup</button>
           </div>
+          <div class="sec-label" style="margin:12px 2px 7px">Accounting Audit</div>
+          <div class="card">
+            <div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:9px;line-height:1.4">
+              Compare every wallet's balance against its transaction ledger, detect orphaned savings/debts, and sync with your real-world cash.
+            </div>
+            <button class="btn btn-primary btn-full btn-sm" onclick="closeSettingsSubView(true);openWalletReconcileModal()">${ICONS.shield} Open Wallet Reconciliation &amp; Audit</button>
+          </div>
           <div class="sec-label" style="margin:12px 2px 7px">Workspace & Onboarding</div>
           <div class="card">
             <div class="btn-row" style="margin-bottom:8px">
@@ -8644,8 +8787,7 @@
     const list = p.isSetup ? setupDraft.categories : state.categories;
     const cat = list.find(c => c.id === p.catId);
     if (!cat) { closeSheet(); return; }
-    const rawVal = parseFloat(document.getElementById('promote-budget-amt')?.value);
-    const cents = Number.isFinite(rawVal) && rawVal >= 0 ? Math.round(rawVal * 100) : 0;
+    const cents = toCentsNonNeg(document.getElementById('promote-budget-amt')?.value) || 0;
     if (!p.isSetup) pushUndo(`Moved ${cat.name} to ${p.targetMode} budget (${fmt(cents)})`, 'Budgets');
     cat.mode = p.targetMode;
     cat.cycleBudget = cents;
@@ -8719,14 +8861,28 @@
     if (val) h.summary = val;
     saveState([]); closeSheet(); openSettingsSubView('history');
   };
-  window.undoHistoryEntry = (id) => {
+  window.undoHistoryEntry = (id, confirmed = false) => {
     const idx = (state.changeHistory || []).findIndex(x => x.id === id);
     if (idx < 0) return;
     const entry = state.changeHistory[idx];
     const snap = entry.meta && entry.meta.snapshot;
     if (!snap) {
-      if (undoSnapshot) { performUndo(); openSettingsSubView('history'); }
+      if (undoSnapshot && idx === 0) { performUndo(); openSettingsSubView('history'); }
       else showToast('No revert snapshot stored for this older entry');
+      return;
+    }
+    if (!confirmed && idx > 0) {
+      openSheet(`
+        <div class="sheet-handle"></div>
+        <div class="sheet-head"><div class="sheet-title">Roll Back ${idx + 1} Actions?</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
+        <div class="desc-box">
+          Undoing <strong>${escHtml(entry.summary)}</strong> restores a full snapshot from before that action — which will also erase <strong>${idx} newer ${idx === 1 ? 'change' : 'changes'}</strong> made after it.
+        </div>
+        <div class="btn-row" style="margin-bottom:0">
+          <button class="btn btn-secondary btn-full" onclick="closeSheet()">Cancel</button>
+          <button class="btn btn-danger btn-full" onclick="closeSheet();undoHistoryEntry('${id}', true)">Roll Back ${idx + 1} Actions</button>
+        </div>
+      `);
       return;
     }
     const remainingHist = (state.changeHistory || []).slice(idx + 1);
@@ -9244,8 +9400,8 @@
       <div class="field">
         <label>Adjust Cycle Budget (${curSym()})</label>
         <div style="display:flex;gap:8px">
-          <input class="input" id="cycle-budget-adj" type="number" step="0.01" value="${centsToInput(cat.cycleBudget)}" />
-          <button class="btn btn-primary btn-sm" onclick="saveCycleBudgetAdj('${cat.id}')">Save</button>
+          <input class="input" id="cycle-budget-adj" type="number" step="0.01" value="${centsToInput(getCatBudgetForWin(cat, win))}" />
+          <button class="btn btn-primary btn-sm" onclick="saveCycleBudgetAdj('${cat.id}', '${win.start}')">Save</button>
         </div>
       </div>
       <div class="btn-row">
@@ -9258,13 +9414,38 @@
     `);
   };
 
-  window.saveCycleBudgetAdj = (catId) => {
+  function reconcileCategoryOverridesToBudget(cat, win, newBudget) {
+    if (!cat || !win || !cat.dayOverrides) return false;
+    const activeOvs = win.dates.filter(d => isDateBudgetActive(d, win) && cat.dayOverrides[d] != null);
+    if (activeOvs.length === 0) return false;
+    const ovSum = activeOvs.reduce((s, d) => s + Math.max(0, cat.dayOverrides[d]), 0);
+    if (ovSum <= newBudget) return false;
+    // Scale down stale overrides proportionally so unedited days never collapse to 0
+    if (newBudget <= 0) {
+      activeOvs.forEach(d => { cat.dayOverrides[d] = 0; });
+    } else {
+      let running = 0;
+      activeOvs.forEach((d, idx) => {
+        const scaled = idx === activeOvs.length - 1
+          ? Math.max(0, newBudget - running)
+          : Math.floor((Math.max(0, cat.dayOverrides[d]) / ovSum) * newBudget);
+        cat.dayOverrides[d] = scaled;
+        running += scaled;
+      });
+    }
+    return true;
+  }
+
+  window.saveCycleBudgetAdj = (catId, winStart = '') => {
     const cat = state.categories.find(c => c.id === catId);
-    const val = parseFloat(document.getElementById('cycle-budget-adj').value);
-    if (!Number.isFinite(val) || val < 0) return;
-    cat.cycleBudget = Math.round(val * 100);
+    const newCents = toCentsNonNeg(document.getElementById('cycle-budget-adj')?.value);
+    if (!cat || !Number.isFinite(newCents)) return;
+    const win = getCycleWindowForDate(winStart || selectedDate || state.todayDate, state.cycleType, state.cycleStartDate);
+    pushUndo(`Updated ${cat.name} budget to ${fmt(newCents)}`, 'Budgets');
+    setCatBudgetForWin(cat, win, newCents);
+    const scaledOvs = reconcileCategoryOverridesToBudget(cat, win, newCents);
     saveState(); animateMetersNext = true;
-    showToast(`Updated ${cat.name} cycle budget to ${fmt(cat.cycleBudget)}`);
+    showToast(scaledOvs ? `Updated ${cat.name} to ${fmt(newCents)} (scaled custom daily limits)` : `Updated ${cat.name} budget to ${fmt(newCents)}`);
     closeSheet(); renderActiveTab();
   };
   window.seeMoreInGrid = (catId, winStart) => { gridCatFilter = catId; gridCycleAnchorDate = winStart; closeSheet(); dirtyTabs.add('grid'); setTab('grid'); };
@@ -9719,9 +9900,8 @@
 
   window.saveAdjustDayLimit = (catId, dateIso, oldBase) => {
     const cat = state.categories.find(c => c.id === catId); if (!cat) return;
-    const val = parseFloat(document.getElementById('adj-day-val')?.value);
-    if (!Number.isFinite(val) || val < 0) return;
-    const newBase = Math.round(val * 100);
+    const newBase = toCentsNonNeg(document.getElementById('adj-day-val')?.value);
+    if (!Number.isFinite(newBase)) return;
     const preview = computeDailyLimitPreview(cat, [dateIso], newBase, adjDayMode);
     openDailyLimitConfirmPrompt({ cat, newBase, mode: adjDayMode, isMulti: false, preview });
   };
@@ -9756,7 +9936,7 @@
       if (donorDays.length === 0 && !sameCat) {
         for (const d of win.dates) {
           const info = sched.days[d];
-          if (!info || !info.active || info.locked || info.remaining <= 0) continue;
+          if (!info || !info.active || info.locked || info.waived || info.remaining <= 0) continue;
           donorDays.push({ date: d, cap: info.remaining });
         }
       }
@@ -10094,7 +10274,7 @@
           </div>
           <div class="exceed-action-sub">Reallocates ${fmt(deficit)} from another daily category on ${fmtDateShort(dateIso)} into ${escHtml(cat.name)}.</div>
           <div style="display:flex;gap:8px;align-items:center">
-            <div style="flex:1;min-width:0">${renderInlineSelect('repl-other-cat', otherDaily.map(c => ({ value: c.id, label: c.name })), otherDaily[0].id)}</div>
+            <div style="flex:1;min-width:0">${renderInlineSelect('repl-other-cat', otherDaily.map(c => { const r = computeCategoryCycleSchedule(c, win).days[dateIso]?.remaining || 0; return { value: c.id, label: `${c.name} (${fmt(r, true)} left)` }; }), otherDaily[0].id)}</div>
             <button class="btn btn-primary btn-sm" style="height:40px;white-space:nowrap;padding:0 14px" onclick="replenishFromCategory('${catId}', '${dateIso}', ${deficit})">Transfer</button>
           </div>
         </div>
@@ -10132,9 +10312,18 @@
     const dst = state.categories.find(c => c.id === catId);
     const src = state.categories.find(c => c.id === document.getElementById('repl-other-cat')?.value);
     if (!dst || !src) return;
-    pushUndo(`Transferred ${fmt(deficit)} from ${src.name} → ${dst.name}`, 'Budgets');
-    src.siphons[dateIso] = (src.siphons[dateIso] || 0) - deficit;
-    dst.siphons[dateIso] = (dst.siphons[dateIso] || 0) + deficit;
+    const win = getCycleWindowForDate(dateIso, state.cycleType, state.cycleStartDate);
+    const srcRem = computeCategoryCycleSchedule(src, win).days[dateIso]?.remaining || 0;
+    const amt = Math.min(deficit, srcRem);
+    if (amt <= 0) {
+      showToast(`${src.name} has no remaining budget on ${fmtDateShort(dateIso)}`);
+      return;
+    }
+    pushUndo(`Transferred ${fmt(amt)} from ${src.name} → ${dst.name}`, 'Budgets');
+    if (!src.siphons) src.siphons = {};
+    if (!dst.siphons) dst.siphons = {};
+    src.siphons[dateIso] = (src.siphons[dateIso] || 0) - amt;
+    dst.siphons[dateIso] = (dst.siphons[dateIso] || 0) + amt;
     saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
   };
 
@@ -10155,35 +10344,96 @@
     return { bucket: null, action: 'add' };
   }
 
+  function cascadeReverseRepaymentsForLiability(borrowedId) {
+    if (!borrowedId) return 0;
+    let reversedSum = 0;
+    const keep = [];
+    for (const t of state.transactions) {
+      if (t.type === 'repay' && t.borrowedId === borrowedId) {
+        if (t.walletId === 'borrowed') {
+          const ovAmt = Math.max(0, t.overflowAmount || 0);
+          state.borrowedAvailable += Math.max(0, t.amount - ovAmt);
+          if (ovAmt > 0 && t.overflowWalletId) {
+            const ow = state.wallets.find(x => x.id === t.overflowWalletId);
+            if (ow) ow.balance += ovAmt;
+          }
+        } else {
+          const rw = state.wallets.find(x => x.id === t.walletId);
+          if (rw) rw.balance += t.amount;
+        }
+        reversedSum += t.amount;
+      } else {
+        keep.push(t);
+      }
+    }
+    if (reversedSum > 0) state.transactions = keep;
+    return reversedSum;
+  }
+
   function reverseTxEffect(tx) {
     if (!tx) return;
     if (tx.type === 'expense') {
       if (tx.directBorrowed) {
-        if (tx.borrowedId) state.borrowedItems = state.borrowedItems.filter(x => x.id !== tx.borrowedId);
+        if (tx.borrowedId) {
+          cascadeReverseRepaymentsForLiability(tx.borrowedId);
+          state.borrowedItems = state.borrowedItems.filter(x => x.id !== tx.borrowedId);
+        }
         return; // Direct borrowed spend had net-0 cash wallet change
       }
       if (tx.borrowedId) {
         const b = state.borrowedItems.find(x => x.id === tx.borrowedId);
-        if (b) {
-          if (b.directExpense) {
-            state.borrowedItems = state.borrowedItems.filter(x => x.id !== b.id);
-            return;
-          } else if (b.synced) {
-            b.unspent = Math.min(b.remaining, (b.unspent || 0) + tx.amount);
-            const w = state.wallets.find(x => x.id === tx.walletId);
-            if (w) w.balance += tx.amount;
-            return;
-          } else {
-            state.borrowedAvailable += tx.amount;
-            return;
-          }
+        if (b && b.directExpense) {
+          cascadeReverseRepaymentsForLiability(b.id);
+          state.borrowedItems = state.borrowedItems.filter(x => x.id !== b.id);
+          return;
+        }
+        if (b && b.synced) {
+          b.unspent = Math.min(b.remaining, (b.unspent || 0) + tx.amount);
         }
       }
+      // ALWAYS refund the exact source wallet that was actually deducted!
       if (tx.walletId === 'borrowed') state.borrowedAvailable += tx.amount;
       else { const w = state.wallets.find(x => x.id === tx.walletId); if (w) w.balance += tx.amount; }
     } else if (tx.type === 'income') {
       const w = state.wallets.find(x => x.id === tx.walletId);
       if (w) w.balance -= tx.amount;
+      if (tx.pendingId) {
+        const p = state.pendingItems.find(x => x.id === tx.pendingId);
+        if (p) {
+          const gross = tx.grossAmount || (tx.amount + (tx.fee || 0));
+          p.remaining = Math.min(p.amount, (p.remaining || 0) + gross);
+          p.settled = p.remaining <= 0;
+          if (Array.isArray(p.receipts)) p.receipts = p.receipts.filter(r => r.txId !== tx.id);
+        }
+      }
+    } else if (tx.type === 'lent') {
+      if (tx.walletId === 'borrowed') state.borrowedAvailable += tx.amount;
+      else if (tx.walletId) { const w = state.wallets.find(x => x.id === tx.walletId); if (w) w.balance += tx.amount; }
+      if (tx.pendingId) {
+        const p = state.pendingItems.find(x => x.id === tx.pendingId);
+        if (p) {
+          if (p.remaining >= p.amount) {
+            state.pendingItems = state.pendingItems.filter(x => x.id !== p.id);
+          } else {
+            p.amount = Math.max(0, p.amount - tx.amount);
+            p.remaining = Math.max(0, Math.min(p.amount, p.remaining - tx.amount));
+            if (p.amount <= 0) state.pendingItems = state.pendingItems.filter(x => x.id !== p.id);
+            else p.settled = p.remaining <= 0;
+          }
+        }
+      }
+    } else if (tx.type === 'lent_repay') {
+      const w = state.wallets.find(x => x.id === tx.walletId);
+      if (w) w.balance -= tx.amount;
+      if (tx.pendingId) {
+        const p = state.pendingItems.find(x => x.id === tx.pendingId);
+        if (p) {
+          const gross = tx.grossAmount || (tx.amount + (tx.fee || 0));
+          p.remaining = Math.min(p.amount, (p.remaining || 0) + gross);
+          p.settled = p.remaining <= 0;
+          if (Array.isArray(p.receipts)) p.receipts = p.receipts.filter(r => r.txId !== tx.id);
+        }
+      }
     } else if (tx.type === 'transfer') {
       const fee = getTransferFee(tx);
       const fw = state.wallets.find(x => x.id === tx.walletId);
@@ -10195,16 +10445,27 @@
       if (bucket) bucket.amount = action === 'add' ? Math.max(0, bucket.amount - tx.amount) : bucket.amount + tx.amount;
     } else if (tx.type === 'borrowed') {
       const b = tx.borrowedId ? state.borrowedItems.find(x => x.id === tx.borrowedId) : null;
-      if (b && b.synced) {
-        const w = state.wallets.find(x => x.id === b.walletId);
+      if (b) cascadeReverseRepaymentsForLiability(b.id);
+      const targetWalId = tx.walletId || (b && b.walletId);
+      if (targetWalId) {
+        const w = state.wallets.find(x => x.id === targetWalId);
         if (w) w.balance -= tx.amount;
-        state.borrowedItems = state.borrowedItems.filter(x => x.id !== b.id);
       }
+      if (b) state.borrowedItems = state.borrowedItems.filter(x => x.id !== b.id);
     } else if (tx.type === 'repay') {
       const b = tx.borrowedId ? state.borrowedItems.find(x => x.id === tx.borrowedId) : null;
       if (b) { b.remaining += tx.amount; b.settled = false; }
-      if (tx.walletId === 'borrowed') state.borrowedAvailable += tx.amount;
-      else { const w = state.wallets.find(x => x.id === tx.walletId); if (w) w.balance += tx.amount; }
+      if (tx.walletId === 'borrowed') {
+        const ovAmt = Math.max(0, tx.overflowAmount || 0);
+        state.borrowedAvailable += Math.max(0, tx.amount - ovAmt);
+        if (ovAmt > 0 && tx.overflowWalletId) {
+          const ow = state.wallets.find(x => x.id === tx.overflowWalletId);
+          if (ow) ow.balance += ovAmt;
+        }
+      } else {
+        const w = state.wallets.find(x => x.id === tx.walletId);
+        if (w) w.balance += tx.amount;
+      }
     } else if (tx.type === 'adjustment') {
       const w = state.wallets.find(x => x.id === tx.walletId);
       if (w) w.balance += (tx.direction === 'sub' ? tx.amount : -tx.amount);
@@ -10252,6 +10513,28 @@
     } else if (tx.type === 'income') {
       const w = state.wallets.find(x => x.id === tx.walletId);
       if (w) w.balance += tx.amount;
+      if (tx.pendingId) {
+        const p = state.pendingItems.find(x => x.id === tx.pendingId);
+        if (p) {
+          const gross = tx.grossAmount || (tx.amount + (tx.fee || 0));
+          p.remaining = Math.max(0, (p.remaining || 0) - gross);
+          p.settled = p.remaining <= 0;
+        }
+      }
+    } else if (tx.type === 'lent') {
+      if (tx.walletId === 'borrowed') state.borrowedAvailable = Math.max(0, state.borrowedAvailable - tx.amount);
+      else if (tx.walletId) { const w = state.wallets.find(x => x.id === tx.walletId); if (w) w.balance -= tx.amount; }
+    } else if (tx.type === 'lent_repay') {
+      const w = state.wallets.find(x => x.id === tx.walletId);
+      if (w) w.balance += tx.amount;
+      if (tx.pendingId) {
+        const p = state.pendingItems.find(x => x.id === tx.pendingId);
+        if (p) {
+          const gross = tx.grossAmount || (tx.amount + (tx.fee || 0));
+          p.remaining = Math.max(0, (p.remaining || 0) - gross);
+          p.settled = p.remaining <= 0;
+        }
+      }
     } else if (tx.type === 'transfer') {
       const fee = Math.max(0, tx.fee || 0);
       const fw = state.wallets.find(x => x.id === tx.walletId);
@@ -10331,8 +10614,10 @@
     const fee = getTransferFee(tx);
     const savInfo = resolveSavingsLink(tx);
     const borRec = tx.borrowedId ? state.borrowedItems.find(b => b.id === tx.borrowedId) : null;
+    const pendRec = (tx.pendingId || tx.splitPendingId) ? state.pendingItems.find(p => p.id === (tx.pendingId || tx.splitPendingId)) : null;
     const isBudgetAction = tx.type === 'bank' || tx.type === 'waive';
-    const typeLabel = tx.type === 'bank' ? 'Banked to Flex Buffer' : (tx.type === 'waive' ? 'Waived Daily Budget' : tx.type);
+    const typeLabelMap = { bank: 'Banked to Flex Buffer', waive: 'Waived Daily Budget', lent: 'Lent Out', lent_repay: 'Loan Repayment Received', borrowed: 'Borrowed Inflow', repay: 'Loan Repayment', adjustment: 'Balance Adjustment' };
+    const typeLabel = typeLabelMap[tx.type] || tx.type;
     const bdRows = (tx.type === 'bank' && Array.isArray(tx.breakdown) && tx.breakdown.length > 0)
       ? tx.breakdown.map(b => {
           const bc = state.categories.find(x => x.id === b.catId);
@@ -10357,7 +10642,9 @@
         ${cat ? `<div class="list-row"><span style="color:var(--text-muted)">Category</span><strong>${escHtml(cat.name)}</strong></div>` : ''}
         ${wal ? `<div class="list-row"><span style="color:var(--text-muted)">${tx.type === 'transfer' ? 'From Wallet' : 'Wallet'}</span><strong>${escHtml(wal.name)}</strong></div>` : ''}
         ${tx.type === 'transfer' && toWal ? `<div class="list-row"><span style="color:var(--text-muted)">To Wallet</span><strong>${escHtml(toWal.name)}</strong></div>` : ''}
-        ${borRec ? `<div class="list-row"><span style="color:var(--text-muted)">Borrowed Record</span><strong>${escHtml(borRec.lender)}</strong></div>` : ''}
+        ${tx.fee > 0 && tx.type !== 'transfer' ? `<div class="list-row"><span style="color:var(--text-muted)">Fee Deducted</span><strong>${fmt(tx.fee)}</strong></div>` : ''}
+        ${borRec ? `<div class="list-row"><span style="color:var(--text-muted)">Borrowed Record</span><strong>${escHtml(borRec.lender)}${borRec.settled ? ' (Settled)' : ''}</strong></div>` : ''}
+        ${pendRec ? `<div class="list-row"><span style="color:var(--text-muted)">${tx.splitPendingId ? 'Split Lent Record' : 'Pending Record'}</span><strong>${escHtml(pendRec.counterparty)} (${pendRec.settled ? 'Settled' : fmt(pendRec.remaining) + ' left'})</strong></div>` : ''}
         ${tx.type === 'savings' ? `<div class="list-row"><span style="color:var(--text-muted)">Action</span><strong>${savInfo.action === 'withdraw' ? 'Withdraw' : 'Deposit'}${savInfo.bucket ? ' · ' + escHtml(savInfo.bucket.name) : ''}</strong></div>` : ''}
         ${tx.note ? `<div class="list-row"><span style="color:var(--text-muted)">Note</span><strong>${escHtml(tx.note)}</strong></div>` : ''}
         ${bdRows}
@@ -10400,11 +10687,13 @@
       borrowedOpen: !!(tx.type === 'expense' && tx.isBorrowed),
       borrowedMode: 'existing',
       borrowedRecordId: tx.borrowedId || (state.borrowedItems.find(b => !b.settled) || {}).id || '',
+      origDirectBorrowed: !!tx.directBorrowed,
       borrowedNewName: '',
       borrowedDueDate: addDays(tx.date, 14),
       incomeIsBorrowed: false, incomeLender: '', incomeDueDate: addDays(tx.date, 14),
       savingsId: savInfo.bucket ? savInfo.bucket.id : (tx.savingsId || ''),
-      savingsAction: savInfo.action || 'add'
+      savingsAction: savInfo.action || 'add',
+      adjDirection: tx.direction || 'add'
     };
     renderFullscreenTx();
   };
@@ -10440,14 +10729,33 @@
   };
   window.setTxFormType = (t) => { syncTxFormFields(); txForm.type = t; txForm.splitOpen = false; txForm.borrowedOpen = false; txForm.incomeIsBorrowed = false; txForm.catPickerOpen = false; txForm.unbAddOpen = false; renderFullscreenTx(); };
   window.toggleTxSplit = (open) => { syncTxFormFields(); txForm.splitOpen = !!open; renderFullscreenTx(); };
+  function syncWalletToBorrowedRecord(borId) {
+    if (!txForm || !borId) return;
+    const b = state.borrowedItems.find(x => x.id === borId);
+    if (!b || b.directExpense) return;
+    if (b.synced && b.walletId && state.wallets.some(w => w.id === b.walletId)) {
+      txForm.walletId = b.walletId;
+    } else if (!b.synced) {
+      txForm.walletId = 'borrowed';
+    }
+  }
   window.toggleTxBorrowed = (open) => {
     syncTxFormFields();
     txForm.borrowedOpen = !!open;
     const hasExisting = state.borrowedItems.some(b => !b.settled);
     if (!hasExisting) txForm.borrowedMode = 'new';
+    else if (txForm.borrowedOpen && txForm.borrowedMode === 'existing') {
+      if (!txForm.borrowedRecordId) txForm.borrowedRecordId = (state.borrowedItems.find(b => !b.settled) || {}).id || '';
+      syncWalletToBorrowedRecord(txForm.borrowedRecordId);
+    }
     renderFullscreenTx();
   };
-  window.setTxBorrowedMode = (m) => { syncTxFormFields(); txForm.borrowedMode = m; renderFullscreenTx(); };
+  window.setTxBorrowedMode = (m) => {
+    syncTxFormFields();
+    txForm.borrowedMode = m;
+    if (m === 'existing' && txForm.borrowedRecordId) syncWalletToBorrowedRecord(txForm.borrowedRecordId);
+    renderFullscreenTx();
+  };
   window.toggleTxIncomeBorrowed = (open) => { syncTxFormFields(); txForm.incomeIsBorrowed = !!open; renderFullscreenTx(); };
   window.toggleTxCatPicker = () => {
     syncTxFormFields();
@@ -10518,13 +10826,19 @@
       ? [...walOpts, { value: 'borrowed', label: `Borrowed Wallet (${fmt(state.borrowedAvailable, true)})` }]
       : walOpts;
     const activeBorrowed = state.borrowedItems.filter(b => !b.settled);
-    const borOpts = activeBorrowed.map(b => {
+    const ownEditBor = (txForm.isEdit && txForm.borrowedRecordId) ? state.borrowedItems.find(b => b.id === txForm.borrowedRecordId) : null;
+    const selectableBorrowed = (ownEditBor && ownEditBor.settled) ? [ownEditBor, ...activeBorrowed] : activeBorrowed;
+    const borOpts = selectableBorrowed.map(b => {
       const hw = b.synced && b.walletId ? state.wallets.find(w => w.id === b.walletId) : null;
-      return { value: b.id, label: `${b.lender} (${hw ? hw.name + ' · ' : ''}left ${fmt(b.synced ? (b.unspent || 0) : state.borrowedAvailable, true)})` };
+      const tail = b.settled ? 'Settled' : `${hw ? hw.name + ' · ' : ''}left ${fmt(b.synced ? (b.unspent || 0) : state.borrowedAvailable, true)}`;
+      return { value: b.id, label: `${b.lender} (${tail})` };
     });
 
     const isSavingsEdit = txForm.isEdit && txForm.type === 'savings';
-    const isFixedTypeEdit = txForm.isEdit && (txForm.type === 'borrowed' || txForm.type === 'repay' || txForm.type === 'adjustment');
+    const isFixedTypeEdit = txForm.isEdit && ['borrowed', 'repay', 'adjustment', 'lent', 'lent_repay'].includes(txForm.type);
+    const selectedBorObj = (txForm.type === 'expense' && txForm.borrowedOpen && txForm.borrowedMode === 'existing' && txForm.borrowedRecordId)
+      ? state.borrowedItems.find(b => b.id === txForm.borrowedRecordId)
+      : null;
     const title = txForm.isEdit ? 'Edit Transaction'
       : (txForm.lockedCat ? `Spend · ${lockedCat ? lockedCat.name : ''}`
       : (txForm.type === 'expense' ? 'New Expense' : txForm.type === 'income' ? (txForm.incomeIsBorrowed ? 'Borrowed Inflow' : 'New Income') : 'Wallet Transfer'));
@@ -10567,10 +10881,17 @@
           <div class="field"><label>Date</label><input class="input" id="tx-date" type="date" value="${escHtml(txForm.date)}" /></div>
           ${txForm.type === 'expense' ? `
             <div class="field"><label>Pay From</label>${renderInlineSelect('tx-wallet', expWalOpts, expWalOpts.some(o => o.value === txForm.walletId) ? txForm.walletId : expWalOpts[0]?.value, (v) => { txForm.walletId = v; })}</div>
-          ` : txForm.type === 'income' ? `
+          ` : (txForm.type === 'income' || txForm.type === 'borrowed' || txForm.type === 'lent_repay') ? `
             <div class="field"><label>Deposit Into</label>${renderInlineSelect('tx-wallet', walOpts, walOpts.some(o => o.value === txForm.walletId) ? txForm.walletId : walOpts[0]?.value, (v) => { txForm.walletId = v; })}</div>
+          ` : (txForm.type === 'repay' || txForm.type === 'lent') ? `
+            <div class="field"><label>Pay From</label>${renderInlineSelect('tx-wallet', expWalOpts, expWalOpts.some(o => o.value === txForm.walletId) ? txForm.walletId : expWalOpts[0]?.value, (v) => { txForm.walletId = v; })}</div>
+          ` : txForm.type === 'adjustment' ? `
+            <div class="field"><label>Wallet</label>${renderInlineSelect('tx-wallet', walOpts, walOpts.some(o => o.value === txForm.walletId) ? txForm.walletId : walOpts[0]?.value, (v) => { txForm.walletId = v; })}</div>
           ` : `<div></div>`}
         </div>
+        ${txForm.type === 'adjustment' ? `
+          <div class="field"><label>Adjustment Direction</label>${renderInlineSelect('tx-adj-dir', [{ value: 'add', label: 'Add (+ Increase Balance)' }, { value: 'sub', label: 'Subtract (− Decrease Balance)' }], txForm.adjDirection || 'add', (v) => { txForm.adjDirection = v; })}</div>
+        ` : ''}
 
         ${txForm.type === 'expense' && !txForm.lockedCat ? (() => {
           const budCats = cats.filter(isCatBudgeted);
@@ -10701,12 +11022,12 @@
                   <button type="button" class="seg-tab ${txForm.borrowedMode === 'new' ? 'active' : ''}" onclick="setTxBorrowedMode('new')">New Record</button>
                 </div>
               ` : ''}
-              ${(txForm.borrowedMode === 'existing' && activeBorrowed.length > 0) ? `
+              ${(txForm.borrowedMode === 'existing' && selectableBorrowed.length > 0) ? `
                 <div class="field" style="margin-bottom:4px">
                   <label>Deduct from borrowed record</label>
-                  ${renderInlineSelect('tx-bor-id', borOpts, borOpts.some(o => o.value === txForm.borrowedRecordId) ? txForm.borrowedRecordId : borOpts[0].value, (v) => { txForm.borrowedRecordId = v; })}
+                  ${renderInlineSelect('tx-bor-id', borOpts, borOpts.some(o => o.value === txForm.borrowedRecordId) ? txForm.borrowedRecordId : borOpts[0].value, (v) => { txForm.borrowedRecordId = v; syncWalletToBorrowedRecord(v); renderFullscreenTx(); })}
                 </div>
-                <div style="font-size:10.5px;color:var(--text-muted)">Wallet balance & category budget are both updated, tagged as Borrowed.</div>
+                <div style="font-size:10.5px;color:var(--text-muted)">${selectedBorObj && selectedBorObj.directExpense ? 'Direct borrowed expense (net 0 cash wallet change; linked to liability).' : 'Pay From wallet auto-syncs with this borrowed record so balances stay exact.'}</div>
               ` : `
                 <div class="field"><label>Borrowed Record / Lender Name</label><input class="input" id="bor-new-name" value="${escHtml(txForm.borrowedNewName)}" placeholder="${escHtml(autoBorrowName)}" /></div>
                 <div class="field" style="margin-bottom:4px"><label>Due Date (Optional)</label><input class="input" id="bor-due" type="date" value="${escHtml(txForm.borrowedDueDate)}" /></div>
@@ -10838,13 +11159,20 @@
       if (txForm.type === 'expense') {
         updated.categoryId = txForm.categoryId;
         updated.walletId = txForm.walletId;
+        if (oldTx.splitPendingId) updated.splitPendingId = oldTx.splitPendingId;
         if (txForm.borrowedOpen) {
           updated.isBorrowed = true;
           const borSel = document.getElementById('tx-bor-id');
           if (borSel && borSel.value) {
             updated.borrowedId = borSel.value;
             const bChosen = state.borrowedItems.find(x => x.id === updated.borrowedId);
-            if (bChosen && bChosen.directExpense) updated.directBorrowed = true;
+            if (bChosen && bChosen.directExpense) {
+              updated.directBorrowed = true;
+            } else if (bChosen && bChosen.synced && bChosen.walletId) {
+              updated.walletId = bChosen.walletId;
+            } else if (bChosen && !bChosen.synced) {
+              updated.walletId = 'borrowed';
+            }
           } else if (oldTx.borrowedId && oldTx.directBorrowed) {
             updated.borrowedId = oldTx.borrowedId;
             updated.directBorrowed = true;
@@ -10855,6 +11183,12 @@
         }
       } else if (txForm.type === 'income') {
         updated.walletId = txForm.walletId;
+        if (oldTx.pendingId) { updated.pendingId = oldTx.pendingId; updated.fee = oldTx.fee || 0; updated.grossAmount = totalAmt + (oldTx.fee || 0); }
+      } else if (txForm.type === 'lent' || txForm.type === 'lent_repay') {
+        updated.walletId = txForm.walletId || oldTx.walletId;
+        if (oldTx.pendingId) updated.pendingId = oldTx.pendingId;
+        if (oldTx.splitTxId) updated.splitTxId = oldTx.splitTxId;
+        if (txForm.type === 'lent_repay') { updated.fee = oldTx.fee || 0; updated.grossAmount = totalAmt + (oldTx.fee || 0); }
       } else if (txForm.type === 'transfer') {
         if (txForm.walletId === txForm.toWalletId) { showToast('Pick two different wallets'); return; }
         updated.walletId = txForm.walletId;
@@ -10868,22 +11202,33 @@
         updated.savingsId = savId;
         updated.savingsAction = action;
       } else if (txForm.type === 'borrowed' || txForm.type === 'repay') {
-        updated.walletId = oldTx.walletId;
+        updated.walletId = txForm.walletId || oldTx.walletId;
         updated.borrowedId = oldTx.borrowedId;
       } else if (txForm.type === 'adjustment') {
-        updated.walletId = oldTx.walletId;
-        updated.direction = oldTx.direction || 'add';
+        updated.walletId = txForm.walletId || oldTx.walletId;
+        updated.direction = document.getElementById('tx-adj-dir')?.value || txForm.adjDirection || oldTx.direction || 'add';
+        if (oldTx.isOpening) updated.isOpening = true;
       }
 
-      pushUndo('Transaction updated');
-
-      // Special case 1: editing a borrowed inflow tx updates wallet & linked liability in sync
       if (oldTx.type === 'borrowed' && updated.type === 'borrowed') {
         const b = oldTx.borrowedId ? state.borrowedItems.find(x => x.id === oldTx.borrowedId) : null;
         const delta = updated.amount - oldTx.amount;
-        if (b && b.synced) {
-          const w = state.wallets.find(x => x.id === b.walletId);
-          if (w) w.balance += delta;
+        if (b && updated.amount < (b.amount - b.remaining)) {
+          showToast(`Cannot set below already-repaid amount (${fmt(b.amount - b.remaining)})`);
+          return;
+        }
+        pushUndo('Transaction updated', 'Borrowed');
+        const oldW = state.wallets.find(x => x.id === (oldTx.walletId || (b && b.walletId)));
+        const newW = state.wallets.find(x => x.id === updated.walletId);
+        if (oldW && newW && oldW.id !== newW.id) {
+          oldW.balance -= oldTx.amount;
+          newW.balance += updated.amount;
+        } else if (newW) {
+          newW.balance += delta;
+        }
+        if (b) {
+          b.walletId = updated.walletId;
+          b.synced = true;
           b.amount = Math.max(0, b.amount + delta);
           b.remaining = Math.max(0, b.remaining + delta);
           b.unspent = Math.max(0, Math.min(b.remaining, (b.unspent || 0) + delta));
@@ -10894,14 +11239,42 @@
         return;
       }
 
-      // Special case 2: editing a repay tx adjusts wallet & liability remaining safely
       if (oldTx.type === 'repay' && updated.type === 'repay') {
         const b = oldTx.borrowedId ? state.borrowedItems.find(x => x.id === oldTx.borrowedId) : null;
-        const delta = updated.amount - oldTx.amount;
-        if (updated.walletId === 'borrowed') state.borrowedAvailable = Math.max(0, state.borrowedAvailable - delta);
-        else { const w = state.wallets.find(x => x.id === updated.walletId); if (w) w.balance -= delta; }
+        const maxAllowed = b ? (oldTx.amount + b.remaining) : updated.amount;
+        if (b && updated.amount > maxAllowed) {
+          showToast(`Max repayment for ${b.lender} is ${fmt(maxAllowed)}`);
+          return;
+        }
+        pushUndo('Transaction updated', 'Borrowed');
+        if (oldTx.walletId === 'borrowed') {
+          const ovAmt = Math.max(0, oldTx.overflowAmount || 0);
+          state.borrowedAvailable += Math.max(0, oldTx.amount - ovAmt);
+          if (ovAmt > 0 && oldTx.overflowWalletId) {
+            const ow = state.wallets.find(x => x.id === oldTx.overflowWalletId);
+            if (ow) ow.balance += ovAmt;
+          }
+        } else {
+          const ow = state.wallets.find(x => x.id === oldTx.walletId);
+          if (ow) ow.balance += oldTx.amount;
+        }
+        if (b) { b.remaining += oldTx.amount; b.settled = false; }
+
+        if (updated.walletId === 'borrowed') {
+          const fromB = Math.min(state.borrowedAvailable, updated.amount);
+          state.borrowedAvailable -= fromB;
+          const ov = updated.amount - fromB;
+          if (ov > 0 && state.wallets[0]) {
+            state.wallets[0].balance -= ov;
+            updated.overflowWalletId = state.wallets[0].id;
+            updated.overflowAmount = ov;
+          }
+        } else {
+          const nw = state.wallets.find(x => x.id === updated.walletId);
+          if (nw) nw.balance -= updated.amount;
+        }
         if (b) {
-          b.remaining = Math.max(0, b.remaining - delta);
+          b.remaining = Math.max(0, b.remaining - updated.amount);
           b.settled = b.remaining <= 0;
           if (b.settled) b.unspent = 0;
           else if (b.synced) b.unspent = Math.min(b.unspent || 0, b.remaining);
@@ -10911,14 +11284,41 @@
         return;
       }
 
-      // Special case 3: editing a direct-borrowed expense keeps its linked liability in sync
+      if (oldTx.type === 'lent' && updated.type === 'lent') {
+        const p = oldTx.pendingId ? state.pendingItems.find(x => x.id === oldTx.pendingId) : null;
+        const alreadyReceived = p ? Math.max(0, p.amount - p.remaining) : 0;
+        if (p && updated.amount < alreadyReceived) {
+          showToast(`Cannot set below already-repaid amount (${fmt(alreadyReceived)})`);
+          return;
+        }
+        pushUndo('Transaction updated', 'Pending');
+        if (oldTx.walletId === 'borrowed') state.borrowedAvailable += oldTx.amount;
+        else if (oldTx.walletId) { const ow = state.wallets.find(x => x.id === oldTx.walletId); if (ow) ow.balance += oldTx.amount; }
+        if (updated.walletId === 'borrowed') state.borrowedAvailable = Math.max(0, state.borrowedAvailable - updated.amount);
+        else if (updated.walletId) { const nw = state.wallets.find(x => x.id === updated.walletId); if (nw) nw.balance -= updated.amount; }
+        if (p) {
+          const delta = updated.amount - oldTx.amount;
+          p.amount = Math.max(alreadyReceived, p.amount + delta);
+          p.remaining = Math.max(0, p.amount - alreadyReceived);
+          p.walletId = updated.walletId;
+          p.settled = p.remaining <= 0;
+        }
+        state.transactions[idx] = updated;
+        saveState(); animateMetersNext = true; closeFullscreenTx(); renderActiveTab();
+        return;
+      }
+
+      pushUndo('Transaction updated');
+
       const oldBorRec = oldTx.borrowedId ? state.borrowedItems.find(x => x.id === oldTx.borrowedId) : null;
       const keepDirectBor = (oldTx.type === 'expense' && updated.type === 'expense' && updated.isBorrowed && updated.directBorrowed && oldBorRec && oldBorRec.directExpense && updated.borrowedId === oldBorRec.id);
       if (keepDirectBor) {
         const delta = updated.amount - oldTx.amount;
-        oldBorRec.amount = Math.max(0, oldBorRec.amount + delta);
-        oldBorRec.remaining = Math.max(0, oldBorRec.remaining + delta);
-        oldBorRec.settled = oldBorRec.remaining <= 0;
+        if (delta !== 0) {
+          oldBorRec.amount = Math.max(0, oldBorRec.amount + delta);
+          oldBorRec.remaining = Math.max(0, oldBorRec.remaining + delta);
+          oldBorRec.settled = oldBorRec.remaining <= 0;
+        }
         if (updated.walletId !== 'borrowed') oldBorRec.walletId = updated.walletId;
         state.transactions.splice(idx, 1);
         const updCat = state.categories.find(c => c.id === updated.categoryId);
@@ -11008,40 +11408,86 @@
     let txBorrowedId = null;
     let isBorrowed = false;
     let skipWalletDeduct = false;
+    let effectiveWalId = txForm.walletId;
 
-    if (txForm.borrowedOpen && myExpense > 0) {
+    if (txForm.borrowedOpen && totalAmt > 0) {
       isBorrowed = true;
       if (txForm.borrowedMode === 'new' || !state.borrowedItems.some(b => !b.settled)) {
         const autoName = `${note || (cat ? cat.name : 'Expense')} · ${fmtDateShort(date)}`;
         const lender = (txForm.borrowedNewName || '').trim() || autoName;
         txBorrowedId = uid('b');
         state.borrowedItems.push({
-          id: txBorrowedId, lender, amount: myExpense, remaining: myExpense, unspent: 0,
+          id: txBorrowedId, lender, amount: totalAmt, remaining: totalAmt, unspent: 0,
           synced: true, walletId: txForm.walletId === 'borrowed' ? (state.wallets[0]?.id || null) : txForm.walletId,
           directExpense: true, dueDate: txForm.borrowedDueDate || '', note: note || 'Direct borrowed expense', settled: false
         });
-        skipWalletDeduct = true; // Borrowed directly for this expense -> net 0 cash balance change!
+        skipWalletDeduct = true;
       } else {
         txBorrowedId = document.getElementById('tx-bor-id')?.value || txForm.borrowedRecordId;
         const b = state.borrowedItems.find(x => x.id === txBorrowedId);
         if (b && b.synced) {
-          b.unspent = Math.max(0, (b.unspent || 0) - myExpense);
+          if (b.walletId && state.wallets.some(w => w.id === b.walletId)) effectiveWalId = b.walletId;
+          b.unspent = Math.max(0, (b.unspent || 0) - totalAmt);
+        } else if (b && !b.synced) {
+          effectiveWalId = 'borrowed';
         }
       }
     }
 
-    if (!skipWalletDeduct) {
-      if (txForm.walletId === 'borrowed') state.borrowedAvailable = Math.max(0, state.borrowedAvailable - myExpense);
-      else { const w = state.wallets.find(x => x.id === txForm.walletId); if (w) w.balance -= myExpense; }
+    const expTxId = myExpense > 0 ? uid('tx') : null;
+    let splitPendingId = null;
+
+    if (!skipWalletDeduct && myExpense > 0) {
+      if (effectiveWalId === 'borrowed') state.borrowedAvailable = Math.max(0, state.borrowedAvailable - myExpense);
+      else { const w = state.wallets.find(x => x.id === effectiveWalId); if (w) w.balance -= myExpense; }
     }
     if (splitAmt > 0) {
-      if (txForm.walletId === 'borrowed') state.borrowedAvailable = Math.max(0, state.borrowedAvailable - splitAmt);
-      else { const w = state.wallets.find(x => x.id === txForm.walletId); if (w) w.balance -= splitAmt; }
-      state.pendingItems.push({ id: uid('p'), type: 'lent', counterparty: splitPerson || 'Friend', amount: splitAmt, remaining: splitAmt, dueDate: addDays(date, 7), note: note ? `Split: ${note}` : 'Split expense', settled: false });
+      splitPendingId = uid('p');
+      const lentWalId = skipWalletDeduct ? null : effectiveWalId;
+      if (!skipWalletDeduct) {
+        if (effectiveWalId === 'borrowed') state.borrowedAvailable = Math.max(0, state.borrowedAvailable - splitAmt);
+        else { const w = state.wallets.find(x => x.id === effectiveWalId); if (w) w.balance -= splitAmt; }
+        state.transactions.push({
+          id: uid('tx'),
+          type: 'lent',
+          amount: splitAmt,
+          categoryId: null,
+          walletId: effectiveWalId,
+          pendingId: splitPendingId,
+          splitTxId: expTxId,
+          date,
+          note: `Split lent to ${splitPerson || 'Friend'}${note ? ' · ' + note : ''}`
+        });
+      }
+      state.pendingItems.push({
+        id: splitPendingId,
+        type: 'lent',
+        counterparty: splitPerson || 'Friend',
+        amount: splitAmt,
+        remaining: splitAmt,
+        walletId: lentWalId,
+        splitTxId: expTxId,
+        receipts: [],
+        dueDate: addDays(date, 7),
+        note: note ? `Split: ${note}` : (skipWalletDeduct ? 'Split (direct borrowed)' : 'Split expense'),
+        settled: false
+      });
     }
 
     if (myExpense > 0) {
-      state.transactions.push({ id: uid('tx'), type: 'expense', amount: myExpense, categoryId: txForm.categoryId, walletId: txForm.walletId, date, note, isBorrowed, borrowedId: txBorrowedId, directBorrowed: skipWalletDeduct });
+      state.transactions.push({
+        id: expTxId,
+        type: 'expense',
+        amount: myExpense,
+        categoryId: txForm.categoryId,
+        walletId: effectiveWalId,
+        date,
+        note,
+        isBorrowed,
+        borrowedId: txBorrowedId,
+        directBorrowed: skipWalletDeduct,
+        splitPendingId
+      });
       if (cat && isCatInDaily(cat)) clearAndFlagPastDayStatus(date);
     }
 
@@ -11110,10 +11556,10 @@
     `);
   };
   window.adjustFlexBuffer = (mode) => {
-    const val = parseFloat(document.getElementById('flex-adj-amt')?.value);
-    if (!Number.isFinite(val) || val < 0) return;
-    pushUndo('Flex Buffer updated');
-    state.flexBuffer = mode === 'add' ? state.flexBuffer + Math.round(val * 100) : Math.round(val * 100);
+    const cents = toCentsNonNeg(document.getElementById('flex-adj-amt')?.value);
+    if (!Number.isFinite(cents)) return;
+    pushUndo('Flex Buffer updated', 'Budgets');
+    state.flexBuffer = mode === 'add' ? state.flexBuffer + cents : cents;
     saveState(); closeSheet(); renderActiveTab();
   };
 
@@ -11135,19 +11581,124 @@
     const amount = toCents(document.getElementById('p-amt')?.value);
     const dueDate = document.getElementById('p-due')?.value || '';
     const note = (document.getElementById('p-note')?.value || '').trim();
+    const walId = type === 'lent' ? (document.getElementById('p-wallet')?.value || state.wallets[0]?.id || null) : null;
     if (!counterparty || amount <= 0) { showToast('Enter name and amount'); return; }
-    pushUndo(`Added ${fmt(amount)} to Pending`);
-    if (type === 'lent') { const w = state.wallets.find(x => x.id === document.getElementById('p-wallet')?.value); if (w) w.balance -= amount; }
-    state.pendingItems.push({ id: uid('p'), type, counterparty, amount, remaining: amount, dueDate, note, settled: false });
+    pushUndo(`Added ${fmt(amount)} to Pending`, 'Pending');
+    const newPId = uid('p');
+    if (type === 'lent' && walId) {
+      const w = state.wallets.find(x => x.id === walId);
+      if (w) w.balance -= amount;
+      state.transactions.push({
+        id: uid('tx'),
+        type: 'lent',
+        amount,
+        categoryId: null,
+        walletId: walId,
+        pendingId: newPId,
+        date: state.todayDate,
+        note: `Lent to ${counterparty}${note ? ' · ' + note : ''}`
+      });
+    }
+    state.pendingItems.push({ id: newPId, type, counterparty, amount, remaining: amount, walletId: walId, receipts: [], dueDate, note, settled: false });
     saveState(); closeSheet(); renderActiveTab();
   };
+
+  let editPendingSyncWal = true;
+  window.toggleEditPendingSync = (btn) => { editPendingSyncWal = !editPendingSyncWal; btn.classList.toggle('on', editPendingSyncWal); };
+  window.openEditPendingModal = (id) => {
+    const p = state.pendingItems.find(x => x.id === id); if (!p) return;
+    editPendingSyncWal = (p.type === 'lent' && !!p.walletId);
+    const wOpts = [
+      ...state.wallets.map(w => ({ value: w.id, label: `${w.name} (${fmt(w.balance, true)})` })),
+      { value: '', label: 'Unlinked / No Wallet' }
+    ];
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div class="sheet-title">Edit ${p.type === 'lent' ? 'Lent Entry' : 'Receivable'}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
+      <div class="field"><label>${p.type === 'lent' ? 'Borrower Name' : 'Source / Client'}</label><input class="input" id="ep-party" value="${escHtml(p.counterparty)}" /></div>
+      <div class="field-grid">
+        <div class="field"><label>Total Amount (${curSym()})</label><input class="input" id="ep-amt" type="number" step="0.01" value="${centsToInput(p.amount)}" oninput="onEditPendingAmtInput(${p.amount}, ${p.remaining})" /></div>
+        <div class="field"><label>Remaining (${curSym()})</label><input class="input" id="ep-rem" type="number" step="0.01" value="${centsToInput(p.remaining)}" oninput="this.dataset.userTouched='1'" /></div>
+      </div>
+      <div class="field"><label>Expected Date</label><input class="input" id="ep-due" type="date" value="${escHtml(p.dueDate || '')}" /></div>
+      ${p.type === 'lent' ? `
+        <div class="field"><label>Source Wallet</label>${renderInlineSelect('ep-wallet', wOpts, p.walletId || (state.wallets[0]?.id || ''))}</div>
+        <div class="list-row" style="padding:8px 10px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border);margin-bottom:10px">
+          <div>
+            <div style="font-size:12px;font-weight:700">Sync wallet balance with change</div>
+            <div style="font-size:10.5px;color:var(--text-muted)">Adjusts wallet by amount/wallet difference &amp; updates ledger</div>
+          </div>
+          <button type="button" class="switch ${editPendingSyncWal ? 'on' : ''}" onclick="toggleEditPendingSync(this)"></button>
+        </div>
+      ` : ''}
+      <div class="field"><label>Note</label><input class="input" id="ep-note" value="${escHtml(p.note || '')}" placeholder="Optional note" /></div>
+      <div class="btn-row" style="margin-bottom:0">
+        <button class="btn btn-primary btn-full" onclick="saveEditedPendingItem('${p.id}')">Save Changes</button>
+        <button class="btn btn-danger" onclick="openDeletePendingModal('${p.id}')">${ICONS.trash}</button>
+      </div>
+    `);
+  };
+  window.onEditPendingAmtInput = (oldAmt, oldRem) => {
+    const remEl = document.getElementById('ep-rem');
+    if (!remEl || remEl.dataset.userTouched === '1') return;
+    const nextAmt = toCentsNonNeg(document.getElementById('ep-amt')?.value);
+    if (!Number.isFinite(nextAmt)) return;
+    const received = Math.max(0, oldAmt - oldRem);
+    remEl.value = centsToInput(Math.max(0, nextAmt - received));
+  };
+  window.saveEditedPendingItem = (id) => {
+    const p = state.pendingItems.find(x => x.id === id); if (!p) return;
+    const counterparty = (document.getElementById('ep-party')?.value || '').trim();
+    const newAmt = toCents(document.getElementById('ep-amt')?.value);
+    const rawRem = toCentsNonNeg(document.getElementById('ep-rem')?.value);
+    const dueDate = document.getElementById('ep-due')?.value || '';
+    const note = (document.getElementById('ep-note')?.value || '').trim();
+    const nextWalId = p.type === 'lent' ? (document.getElementById('ep-wallet')?.value || null) : null;
+    if (!counterparty || newAmt <= 0) { showToast('Enter name and valid amount'); return; }
+
+    const oldAmt = p.amount;
+    const oldWalId = p.walletId || null;
+    const receivedSoFar = Math.max(0, oldAmt - p.remaining);
+    const nextRem = Number.isFinite(rawRem) ? Math.min(newAmt, rawRem) : Math.max(0, newAmt - receivedSoFar);
+
+    pushUndo(`Updated pending: ${counterparty}`, 'Pending');
+    if (p.type === 'lent' && editPendingSyncWal) {
+      if (oldWalId === 'borrowed') state.borrowedAvailable += oldAmt;
+      else if (oldWalId) { const ow = state.wallets.find(x => x.id === oldWalId); if (ow) ow.balance += oldAmt; }
+      if (nextWalId === 'borrowed') state.borrowedAvailable = Math.max(0, state.borrowedAvailable - newAmt);
+      else if (nextWalId) { const nw = state.wallets.find(x => x.id === nextWalId); if (nw) nw.balance -= newAmt; }
+      const linkedTx = state.transactions.find(t => t.type === 'lent' && t.pendingId === p.id);
+      if (linkedTx) {
+        linkedTx.amount = newAmt;
+        linkedTx.walletId = nextWalId;
+        linkedTx.note = `Lent to ${counterparty}${note ? ' · ' + note : ''}`;
+      } else if (nextWalId) {
+        state.transactions.push({
+          id: uid('tx'), type: 'lent', amount: newAmt, categoryId: null, walletId: nextWalId,
+          pendingId: p.id, date: state.todayDate, note: `Lent to ${counterparty}${note ? ' · ' + note : ''}`
+        });
+      }
+    }
+
+    p.counterparty = counterparty;
+    p.amount = newAmt;
+    p.remaining = nextRem;
+    p.settled = p.remaining <= 0;
+    p.dueDate = dueDate;
+    p.note = note;
+    if (p.type === 'lent') p.walletId = nextWalId;
+
+    saveState(); closeSheet(); renderActiveTab();
+  };
+
   window.openSettlePendingModal = (id) => {
     const p = state.pendingItems.find(x => x.id === id); if (!p) return;
+    const defaultWal = (p.walletId && state.wallets.some(w => w.id === p.walletId)) ? p.walletId : (state.wallets[0]?.id || '');
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head"><div class="sheet-title">Receive from ${escHtml(p.counterparty)}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
       <div class="field-grid"><div class="field"><label>Amount Received (${curSym()})</label><input class="input" id="sp-amt" type="number" step="0.01" value="${centsToInput(p.remaining)}" /></div><div class="field"><label>Fee (${curSym()})</label><input class="input" id="sp-fee" type="number" step="0.01" placeholder="0" /></div></div>
-      <div class="field"><label>Deposit Into Wallet</label>${renderInlineSelect('sp-wallet', state.wallets.map(w => ({ value: w.id, label: w.name })), state.wallets[0]?.id || '')}</div>
+      <div class="field"><label>Deposit Into Wallet</label>${renderInlineSelect('sp-wallet', state.wallets.map(w => ({ value: w.id, label: w.name })), defaultWal)}</div>
       <button class="btn btn-primary btn-full" onclick="executeSettlePending('${p.id}')">Confirm Receipt</button>
     `);
   };
@@ -11156,15 +11707,97 @@
     const recv = Math.min(p.remaining, toCents(document.getElementById('sp-amt')?.value));
     const fee = toCents(document.getElementById('sp-fee')?.value);
     const wId = document.getElementById('sp-wallet')?.value;
-    if (recv <= 0) return;
+    if (recv <= 0) { showToast('Enter a valid amount'); return; }
     const netCredit = Math.max(0, recv - fee);
-    pushUndo(`Received ${fmt(netCredit)} from ${p.counterparty}`);
+    pushUndo(`Received ${fmt(netCredit)} from ${p.counterparty}`, 'Pending');
     const w = state.wallets.find(x => x.id === wId); if (w) w.balance += netCredit;
     p.remaining -= recv; if (p.remaining <= 0) { p.remaining = 0; p.settled = true; }
-    if (p.type === 'receivable') state.transactions.push({ id: uid('tx'), type: 'income', amount: netCredit, categoryId: null, walletId: wId, date: state.todayDate, note: `${p.counterparty}${p.note ? ' · ' + p.note : ''}` });
+    const txId = uid('tx');
+    state.transactions.push({
+      id: txId,
+      type: p.type === 'lent' ? 'lent_repay' : 'income',
+      amount: netCredit,
+      grossAmount: recv,
+      fee,
+      categoryId: null,
+      walletId: wId,
+      pendingId: p.id,
+      date: state.todayDate,
+      note: p.type === 'lent'
+        ? `Repaid by ${p.counterparty}${p.note ? ' · ' + p.note : ''}`
+        : `${p.counterparty}${p.note ? ' · ' + p.note : ''}`
+    });
+    if (!Array.isArray(p.receipts)) p.receipts = [];
+    p.receipts.push({ id: uid('rc'), txId, gross: recv, fee, netCredit, walletId: wId, date: state.todayDate });
     saveState(); closeSheet(); renderActiveTab();
   };
-  window.deletePendingItem = (id) => { pushUndo('Removed pending entry'); state.pendingItems = state.pendingItems.filter(p => p.id !== id); saveState(); renderActiveTab(); };
+
+  window.unsettlePendingItem = (id) => {
+    const p = state.pendingItems.find(x => x.id === id); if (!p) return;
+    const linkedReceipts = state.transactions.filter(t => t.pendingId === p.id && (t.type === 'lent_repay' || t.type === 'income'));
+    pushUndo(`Reopened pending: ${p.counterparty}`, 'Pending');
+    if (linkedReceipts.length > 0) {
+      for (const rtx of linkedReceipts) {
+        const w = state.wallets.find(x => x.id === rtx.walletId);
+        if (w) w.balance -= rtx.amount;
+      }
+      const rIds = new Set(linkedReceipts.map(t => t.id));
+      state.transactions = state.transactions.filter(t => !rIds.has(t.id));
+    }
+    p.remaining = p.amount;
+    p.settled = false;
+    p.receipts = [];
+    saveState(); renderActiveTab();
+  };
+
+  window.openDeletePendingModal = (id) => {
+    const p = state.pendingItems.find(x => x.id === id); if (!p) return;
+    if (p.type !== 'lent' || p.remaining <= 0) {
+      openSheet(`
+        <div class="sheet-handle"></div>
+        <div class="sheet-head"><div class="sheet-title">Delete "${escHtml(p.counterparty)}"?</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
+        <div class="desc-box">${p.settled ? 'This entry is already settled. Removing it deletes the pending record without changing settled wallet transactions.' : 'Remove this pending receivable? No wallet balance will be changed.'}</div>
+        <div class="btn-row" style="margin-bottom:0">
+          <button class="btn btn-secondary btn-full" onclick="closeSheet()">Cancel</button>
+          <button class="btn btn-danger btn-full" onclick="executeDeletePending('${p.id}', false)">Delete Record</button>
+        </div>
+      `);
+      return;
+    }
+    const knownWal = p.walletId === 'borrowed' ? { id: 'borrowed', name: 'Borrowed Wallet' } : (p.walletId ? state.wallets.find(w => w.id === p.walletId) : null);
+    const wOpts = state.wallets.map(w => ({ value: w.id, label: `${w.name} (${fmt(w.balance, true)})` }));
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div class="sheet-title">Delete "${escHtml(p.counterparty)}"?</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
+      <div class="desc-box">
+        <strong>${fmt(p.remaining)}</strong> of this lent money has not been repaid yet. Choose whether to refund it back to your wallet (e.g. if logged by mistake) or delete the record only.
+      </div>
+      ${!knownWal ? `<div class="field"><label>Refund To Wallet</label>${renderInlineSelect('dp-refund-wal', wOpts, wOpts[0]?.value || '')}</div>` : ''}
+      <button class="btn btn-primary btn-full" style="margin-bottom:8px" onclick="executeDeletePending('${p.id}', true)">Delete &amp; Refund ${fmt(p.remaining)}${knownWal ? ' to ' + escHtml(knownWal.name) : ''}</button>
+      <button class="btn btn-secondary btn-full" onclick="executeDeletePending('${p.id}', false)">Delete Record Only (No Refund)</button>
+    `);
+  };
+  window.executeDeletePending = (id, refundWallet) => {
+    const p = state.pendingItems.find(x => x.id === id); if (!p) return;
+    pushUndo(refundWallet ? `Deleted & refunded ${fmt(p.remaining)} (${p.counterparty})` : `Removed pending: ${p.counterparty}`, 'Pending');
+    if (refundWallet && p.type === 'lent' && p.remaining > 0) {
+      const targetWalId = p.walletId || document.getElementById('dp-refund-wal')?.value || state.wallets[0]?.id;
+      if (targetWalId === 'borrowed') state.borrowedAvailable += p.remaining;
+      else if (targetWalId) {
+        const w = state.wallets.find(x => x.id === targetWalId);
+        if (w) w.balance += p.remaining;
+      }
+      const lIdx = state.transactions.findIndex(t => t.type === 'lent' && t.pendingId === p.id);
+      if (lIdx >= 0) {
+        const ltx = state.transactions[lIdx];
+        if (ltx.amount <= p.remaining) state.transactions.splice(lIdx, 1);
+        else ltx.amount -= p.remaining;
+      }
+    }
+    state.pendingItems = state.pendingItems.filter(x => x.id !== id);
+    saveState(); closeSheet(); renderActiveTab();
+  };
+  window.deletePendingItem = (id) => openDeletePendingModal(id);
 
   window.openBorrowModal = () => {
     const walOpts = [
@@ -11235,7 +11868,8 @@
     `);
   };
   window.saveStandaloneBorrowedUnspent = () => {
-    const val = Math.max(0, Math.round((parseFloat(document.getElementById('standalone-bor-unspent')?.value) || 0) * 100));
+    const val = toCentsNonNeg(document.getElementById('standalone-bor-unspent')?.value);
+    if (!Number.isFinite(val)) return;
     pushUndo(`Adjusted standalone borrowed unspent to ${fmt(val)}`, 'Borrowed');
     state.borrowedAvailable = val;
     saveState(['pending', 'wallets']);
@@ -11247,22 +11881,37 @@
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head"><div class="sheet-title">Adjust Unspent · ${escHtml(b.lender)}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-      <div class="desc-box">Tracked unspent borrowed money${hw ? ` in <strong>${escHtml(hw.name)}</strong>` : ''}. Remaining owed is <strong>${fmt(b.remaining)}</strong>.</div>
+      <div class="desc-box">Tracked unspent borrowed money${hw ? ` in <strong>${escHtml(hw.name)}</strong>` : ''}. Remaining owed is <strong>${fmt(b.remaining)}</strong>. Changing this updates tracking only (no cash wallet change).</div>
       <div class="field"><label>Unspent Left (${curSym()})</label><input class="input" id="bor-unspent-val" type="number" step="0.01" value="${centsToInput(b.unspent || 0)}" /></div>
       <button class="btn btn-primary btn-full" onclick="saveBorrowedUnspent('${b.id}')">Save Unspent Value</button>
     `);
   };
   window.saveBorrowedUnspent = (id) => {
     const b = state.borrowedItems.find(x => x.id === id); if (!b) return;
-    const val = Math.max(0, Math.round((parseFloat(document.getElementById('bor-unspent-val')?.value) || 0) * 100));
+    const val = toCentsNonNeg(document.getElementById('bor-unspent-val')?.value);
+    if (!Number.isFinite(val)) return;
     pushUndo(`Adjusted ${b.lender} unspent to ${fmt(val)}`, 'Borrowed');
-    b.unspent = val;
+    b.unspent = Math.min(b.remaining, val);
     saveState(['pending', 'wallets']);
     closeSheet(); renderActiveTab();
   };
 
+  let editLiabSyncWallet = false;
+  window.toggleEditLiabSync = (btn) => { editLiabSyncWallet = !editLiabSyncWallet; btn.classList.toggle('on', editLiabSyncWallet); };
+  window.onEditLiabAmtInput = (oldAmt, oldRem, oldUnsp, isDirect) => {
+    const nextAmt = toCentsNonNeg(document.getElementById('eb-amt')?.value);
+    if (!Number.isFinite(nextAmt)) return;
+    const delta = nextAmt - oldAmt;
+    const remEl = document.getElementById('eb-rem');
+    const unspEl = document.getElementById('eb-unspent');
+    if (remEl && remEl.dataset.userTouched !== '1') remEl.value = centsToInput(Math.max(0, oldRem + delta));
+    if (unspEl && unspEl.dataset.userTouched !== '1') {
+      unspEl.value = centsToInput(isDirect ? 0 : Math.max(0, Math.min(Math.max(0, oldRem + delta), oldUnsp + delta)));
+    }
+  };
   window.openEditLiabilityModal = (id) => {
     const b = state.borrowedItems.find(x => x.id === id); if (!b) return;
+    editLiabSyncWallet = false;
     const walOpts = [
       ...state.wallets.map(w => ({ value: w.id, label: `Sync to ${w.name}` })),
       { value: 'standalone', label: 'Standalone Borrowed Wallet' }
@@ -11271,12 +11920,21 @@
       <div class="sheet-handle"></div>
       <div class="sheet-head"><div class="sheet-title">Edit Liability</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
       <div class="field"><label>Lender Name</label><input class="input" id="eb-lender" value="${escHtml(b.lender)}" /></div>
-      <div class="field-grid"><div class="field"><label>Original Amount (${curSym()})</label><input class="input" id="eb-amt" type="number" step="0.01" value="${centsToInput(b.amount)}" /></div><div class="field"><label>Due Date</label><input class="input" id="eb-due" type="date" value="${escHtml(b.dueDate || '')}" /></div></div>
+      <div class="field-grid"><div class="field"><label>Original Amount (${curSym()})</label><input class="input" id="eb-amt" type="number" step="0.01" value="${centsToInput(b.amount)}" oninput="onEditLiabAmtInput(${b.amount}, ${b.remaining}, ${b.unspent || 0}, ${b.directExpense ? 'true' : 'false'})" /></div><div class="field"><label>Due Date</label><input class="input" id="eb-due" type="date" value="${escHtml(b.dueDate || '')}" /></div></div>
       <div class="field-grid">
-        <div class="field"><label>Remaining Owed (${curSym()})</label><input class="input" id="eb-rem" type="number" step="0.01" value="${centsToInput(b.remaining)}" /></div>
-        <div class="field"><label>Unspent Left (${curSym()})</label><input class="input" id="eb-unspent" type="number" step="0.01" value="${centsToInput(b.unspent || 0)}" /></div>
+        <div class="field"><label>Remaining Owed (${curSym()})</label><input class="input" id="eb-rem" type="number" step="0.01" value="${centsToInput(b.remaining)}" oninput="this.dataset.userTouched='1'" /></div>
+        <div class="field"><label>Unspent Left (${curSym()})</label><input class="input" id="eb-unspent" type="number" step="0.01" value="${centsToInput(b.unspent || 0)}" oninput="this.dataset.userTouched='1'" /></div>
       </div>
       <div class="field"><label>Synced Wallet</label>${renderInlineSelect('eb-wal', walOpts, b.synced && b.walletId ? b.walletId : 'standalone')}</div>
+      ${!b.directExpense ? `
+        <div class="list-row" style="padding:8px 10px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border);margin-bottom:10px">
+          <div>
+            <div style="font-size:12px;font-weight:700">Adjust wallet cash for amount/wallet change</div>
+            <div style="font-size:10.5px;color:var(--text-muted)">Keep OFF when only correcting Unspent Left or Remaining Owed</div>
+          </div>
+          <button type="button" class="switch ${editLiabSyncWallet ? 'on' : ''}" onclick="toggleEditLiabSync(this)"></button>
+        </div>
+      ` : ''}
       <div class="field"><label>Note</label><input class="input" id="eb-note" value="${escHtml(b.note || '')}" /></div>
       <div class="btn-row" style="margin-bottom:0">
         <button class="btn btn-primary btn-full" onclick="saveEditedLiability('${b.id}')">Save Changes</button>
@@ -11293,28 +11951,57 @@
     const nextWal = document.getElementById('eb-wal')?.value || 'standalone';
     if (!lender || newAmt <= 0) { showToast('Enter lender and amount'); return; }
 
-    pushUndo('Liability updated');
-    const delta = newAmt - b.amount;
+    pushUndo(`Updated liability: ${lender}`, 'Borrowed');
+    const oldAmt = b.amount;
+    const deltaAmt = newAmt - oldAmt;
+    const oldSynced = !!b.synced;
+    const oldWalId = b.walletId || null;
     const oldUnspent = Math.max(0, b.unspent || 0);
-    // Reverse old unspent placement
-    if (b.synced && b.walletId) { const ow = state.wallets.find(x => x.id === b.walletId); if (ow) ow.balance -= oldUnspent; }
-    else if (!b.synced && !b.settled) state.borrowedAvailable = Math.max(0, state.borrowedAvailable - Math.min(state.borrowedAvailable, b.remaining));
+    const nextSynced = nextWal !== 'standalone';
+    const nextWalId = nextSynced ? nextWal : null;
 
-    const remInp = document.getElementById('eb-rem');
-    const unspInp = document.getElementById('eb-unspent');
-    const customRem = remInp && remInp.value !== '' ? Math.max(0, Math.round((parseFloat(remInp.value) || 0) * 100)) : Math.max(0, b.remaining + delta);
-    const customUnsp = unspInp && unspInp.value !== '' ? Math.max(0, Math.round((parseFloat(unspInp.value) || 0) * 100)) : Math.max(0, Math.min(customRem, oldUnspent + delta));
-    b.lender = lender; b.amount = newAmt; b.dueDate = dueDate; b.note = note;
+    const remVal = toCentsNonNeg(document.getElementById('eb-rem')?.value);
+    const unspVal = toCentsNonNeg(document.getElementById('eb-unspent')?.value);
+    const customRem = Number.isFinite(remVal) ? remVal : Math.max(0, b.remaining + deltaAmt);
+    const customUnsp = Number.isFinite(unspVal) ? Math.min(customRem, unspVal) : Math.max(0, Math.min(customRem, oldUnspent + deltaAmt));
+
+    if (editLiabSyncWallet && !b.directExpense) {
+      const inflowTx = state.transactions.find(t => t.type === 'borrowed' && t.borrowedId === b.id);
+      if (oldSynced && nextSynced && oldWalId === nextWalId) {
+        const w = state.wallets.find(x => x.id === nextWalId);
+        if (w && deltaAmt !== 0) w.balance += deltaAmt;
+        if (inflowTx) { inflowTx.amount = newAmt; inflowTx.note = note || `Borrowed from ${lender}`; }
+      } else {
+        if (oldSynced && oldWalId) {
+          const ow = state.wallets.find(x => x.id === oldWalId);
+          if (ow) ow.balance -= oldUnspent;
+        } else if (!oldSynced && !b.settled) {
+          state.borrowedAvailable = Math.max(0, state.borrowedAvailable - Math.min(state.borrowedAvailable, oldUnspent));
+        }
+        const moveAmt = Math.max(0, oldUnspent + deltaAmt);
+        if (nextSynced && nextWalId) {
+          const nw = state.wallets.find(x => x.id === nextWalId);
+          if (nw) nw.balance += moveAmt;
+          if (inflowTx) { inflowTx.walletId = nextWalId; inflowTx.amount = moveAmt; inflowTx.note = note || `Borrowed from ${lender}`; }
+          else if (moveAmt > 0) {
+            state.transactions.push({ id: uid('tx'), type: 'borrowed', amount: moveAmt, categoryId: null, walletId: nextWalId, borrowedId: b.id, date: state.todayDate, note: note || `Borrowed from ${lender}` });
+          }
+        } else if (!nextSynced && customRem > 0) {
+          state.borrowedAvailable += moveAmt;
+          if (inflowTx) state.transactions = state.transactions.filter(t => t.id !== inflowTx.id);
+        }
+      }
+    }
+
+    b.lender = lender;
+    b.amount = newAmt;
+    b.dueDate = dueDate;
+    b.note = note;
     b.remaining = customRem;
     b.settled = b.remaining <= 0;
-    const nextUnspent = b.settled ? 0 : customUnsp;
-    b.unspent = nextUnspent;
-    b.synced = nextWal !== 'standalone';
-    b.walletId = b.synced ? nextWal : null;
-
-    // Place updated unspent cash cleanly
-    if (b.synced && b.walletId) { const nw = state.wallets.find(x => x.id === b.walletId); if (nw) nw.balance += nextUnspent; }
-    else if (!b.synced && !b.settled) state.borrowedAvailable += b.remaining;
+    b.unspent = b.settled ? 0 : (b.directExpense ? 0 : customUnsp);
+    b.synced = nextSynced;
+    b.walletId = nextWalId;
 
     saveState(); closeSheet(); renderActiveTab();
   };
@@ -11335,11 +12022,17 @@
     const b = state.borrowedItems.find(x => x.id === id); if (!b) return;
     pushUndo(`Deleted liability ${b.lender}`);
     if (revertBalance && !b.settled) {
+      const revAmt = b.synced ? Math.max(0, b.unspent || 0) : Math.min(state.borrowedAvailable, b.remaining);
       if (b.synced && b.walletId) {
         const hw = state.wallets.find(w => w.id === b.walletId);
-        if (hw) hw.balance -= Math.max(0, b.unspent || 0);
+        if (hw) hw.balance -= revAmt;
+        const bIdx = state.transactions.findIndex(t => t.type === 'borrowed' && t.borrowedId === b.id);
+        if (bIdx >= 0) {
+          if (state.transactions[bIdx].amount <= revAmt) state.transactions.splice(bIdx, 1);
+          else state.transactions[bIdx].amount -= revAmt;
+        }
       } else {
-        state.borrowedAvailable = Math.max(0, state.borrowedAvailable - Math.min(state.borrowedAvailable, b.remaining));
+        state.borrowedAvailable = Math.max(0, state.borrowedAvailable - revAmt);
       }
     }
     if (!Array.isArray(state.deletedLiabilities)) state.deletedLiabilities = [];
@@ -11363,11 +12056,17 @@
     if (!b) return;
     pushUndo(`Restored liability ${b.lender}`, 'Borrowed');
     if (entry.revertedBalance && !b.settled) {
+      const addAmt = Math.max(0, b.synced ? (b.unspent || 0) : (b.remaining || b.amount || 0));
       if (b.synced && b.walletId) {
         const hw = state.wallets.find(w => w.id === b.walletId);
-        if (hw) hw.balance += Math.max(0, b.unspent || 0);
+        if (hw) hw.balance += addAmt;
+        if (addAmt > 0) {
+          const bTx = state.transactions.find(t => t.type === 'borrowed' && t.borrowedId === b.id);
+          if (bTx) bTx.amount += addAmt;
+          else state.transactions.push({ id: uid('tx'), type: 'borrowed', amount: addAmt, categoryId: null, walletId: b.walletId, borrowedId: b.id, date: state.todayDate, note: b.note || `Restored: ${b.lender}` });
+        }
       } else {
-        state.borrowedAvailable += Math.min(b.remaining || b.amount || 0, b.remaining || b.amount || 0);
+        state.borrowedAvailable += addAmt;
       }
     }
     state.borrowedItems.unshift(b);
@@ -11397,17 +12096,27 @@
     const src = document.getElementById('rp-src')?.value;
     if (payAmt <= 0) return;
     pushUndo(`Repaid ${fmt(payAmt)} to ${b.lender}`);
+    let overflowWalletId = null;
+    let overflowAmount = 0;
     if (src === 'borrowed') {
       const fromB = Math.min(state.borrowedAvailable, payAmt);
       state.borrowedAvailable -= fromB;
-      if (payAmt > fromB && state.wallets[0]) state.wallets[0].balance -= (payAmt - fromB);
+      if (payAmt > fromB && state.wallets[0]) {
+        overflowAmount = payAmt - fromB;
+        overflowWalletId = state.wallets[0].id;
+        state.wallets[0].balance -= overflowAmount;
+      }
     } else {
       const w = state.wallets.find(x => x.id === src); if (w) w.balance -= payAmt;
     }
     b.remaining -= payAmt;
     if (b.remaining <= 0) { b.remaining = 0; b.settled = true; b.unspent = 0; }
     else if (b.synced) b.unspent = Math.min(b.unspent || 0, b.remaining);
-    state.transactions.push({ id: uid('tx'), type: 'repay', amount: payAmt, categoryId: null, walletId: src, borrowedId: b.id, date: state.todayDate, note: `Repaid ${b.lender}` });
+    state.transactions.push({
+      id: uid('tx'), type: 'repay', amount: payAmt, categoryId: null, walletId: src,
+      overflowWalletId, overflowAmount, borrowedId: b.id, date: state.todayDate,
+      note: overflowAmount > 0 ? `Repaid ${b.lender} (${fmt(overflowAmount)} from ${state.wallets[0]?.name || 'Cash'})` : `Repaid ${b.lender}`
+    });
     saveState(); closeSheet(); renderActiveTab();
   };
 
@@ -11426,7 +12135,8 @@
   window.saveWallet = (walletId) => {
     const name = (document.getElementById('w-name')?.value || '').trim();
     const type = document.getElementById('w-type')?.value || 'cash';
-    const balance = Math.round((parseFloat(document.getElementById('w-bal')?.value) || 0) * 100);
+    const parsedBal = toCentsSigned(document.getElementById('w-bal')?.value);
+    const balance = Number.isFinite(parsedBal) ? parsedBal : 0;
     if (!name) { showToast('Enter wallet name'); return; }
     if (walletId) {
       const w = state.wallets.find(x => x.id === walletId);
@@ -11466,7 +12176,188 @@
     }
     saveState(); closeSheet(); renderActiveTab();
   };
-  window.deleteWallet = (walletId) => { state.wallets = state.wallets.filter(w => w.id !== walletId); saveState(); closeSheet(); renderActiveTab(); };
+  window.deleteWallet = (walletId) => {
+    if (state.wallets.length <= 1) { showToast('You must keep at least one wallet'); return; }
+    const w = state.wallets.find(x => x.id === walletId);
+    if (!w) return;
+    const others = state.wallets.filter(x => x.id !== walletId);
+    const linkedSav = (state.savingsItems || []).filter(s => s.walletId === walletId);
+    const linkedBor = (state.borrowedItems || []).filter(b => b.synced && b.walletId === walletId);
+    const linkedPend = (state.pendingItems || []).filter(p => p.walletId === walletId);
+    const wOpts = others.map(o => ({ value: o.id, label: `${o.name} (${fmt(o.balance, true)})` }));
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div class="sheet-title">Delete "${escHtml(w.name)}"?</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
+      <div class="desc-box">
+        Current balance: <strong>${fmt(w.balance)}</strong>.${linkedSav.length ? `<br/>• <strong>${linkedSav.length}</strong> savings ${linkedSav.length === 1 ? 'bucket' : 'buckets'} linked` : ''}${linkedBor.length ? `<br/>• <strong>${linkedBor.length}</strong> borrowed ${linkedBor.length === 1 ? 'record' : 'records'} synced` : ''}${linkedPend.length ? `<br/>• <strong>${linkedPend.length}</strong> pending lent ${linkedPend.length === 1 ? 'item' : 'items'} linked` : ''}
+      </div>
+      ${(linkedSav.length > 0 || linkedBor.length > 0 || linkedPend.length > 0) ? `
+        <div class="field">
+          <label>Reassign linked savings, debts &amp; pending items to:</label>
+          ${renderInlineSelect('dw-target', wOpts, others[0].id)}
+        </div>
+      ` : ''}
+      <div class="btn-row" style="margin-bottom:0">
+        <button class="btn btn-secondary btn-full" onclick="closeSheet()">Cancel</button>
+        <button class="btn btn-danger btn-full" onclick="confirmDeleteWallet('${w.id}')">Delete Wallet</button>
+      </div>
+    `);
+  };
+  window.confirmDeleteWallet = (walletId) => {
+    if (state.wallets.length <= 1) return;
+    const w = state.wallets.find(x => x.id === walletId); if (!w) return;
+    const others = state.wallets.filter(x => x.id !== walletId);
+    const targetId = document.getElementById('dw-target')?.value || others[0].id;
+    pushUndo(`Deleted wallet ${w.name}`, 'Wallets');
+    (state.savingsItems || []).forEach(s => { if (s.walletId === walletId) s.walletId = targetId; });
+    (state.borrowedItems || []).forEach(b => { if (b.walletId === walletId) b.walletId = targetId; });
+    (state.pendingItems || []).forEach(p => { if (p.walletId === walletId) p.walletId = targetId; });
+    state.wallets = others;
+    saveState(); closeSheet(); renderActiveTab();
+  };
+
+  /* --- Built-In Wallet Reconciliation & Ledger Audit --- */
+  function computeWalletLedgerAudit() {
+    const walletIds = new Set(state.wallets.map(w => w.id));
+    const perWallet = state.wallets.map(w => {
+      let inflow = 0, outflow = 0, netTx = 0, txCount = 0, hasOpening = false;
+      for (const tx of state.transactions) {
+        if (tx.type === 'expense') {
+          if (!tx.directBorrowed && tx.walletId === w.id) { outflow += tx.amount; netTx -= tx.amount; txCount++; }
+        } else if (tx.type === 'income' || tx.type === 'lent_repay' || tx.type === 'borrowed') {
+          if (tx.walletId === w.id) { inflow += tx.amount; netTx += tx.amount; txCount++; }
+        } else if (tx.type === 'lent') {
+          if (tx.walletId === w.id) { outflow += tx.amount; netTx -= tx.amount; txCount++; }
+        } else if (tx.type === 'repay') {
+          if (tx.walletId === w.id) { outflow += tx.amount; netTx -= tx.amount; txCount++; }
+          else if (tx.walletId === 'borrowed' && tx.overflowWalletId === w.id && tx.overflowAmount > 0) {
+            outflow += tx.overflowAmount; netTx -= tx.overflowAmount; txCount++;
+          }
+        } else if (tx.type === 'transfer') {
+          const fee = getTransferFee(tx);
+          if (tx.walletId === w.id) { outflow += (tx.amount + fee); netTx -= (tx.amount + fee); txCount++; }
+          if (tx.toWalletId === w.id) { inflow += tx.amount; netTx += tx.amount; txCount++; }
+        } else if (tx.type === 'adjustment') {
+          if (tx.walletId === w.id) {
+            if (tx.isOpening) hasOpening = true;
+            if (tx.direction === 'sub') { outflow += tx.amount; netTx -= tx.amount; }
+            else { inflow += tx.amount; netTx += tx.amount; }
+            txCount++;
+          }
+        }
+      }
+      const wSav = getSavingsForWallet(w.id);
+      const wBor = getBorrowedUnspentForWallet(w.id);
+      const ownSpendable = w.balance - wSav - wBor;
+      return { wallet: w, inflow, outflow, netTx, txCount, hasOpening, diffFromLedger: w.balance - netTx, wSav, wBor, ownSpendable };
+    });
+
+    const issues = [];
+    const orphanSav = (state.savingsItems || []).filter(s => s.walletId && !walletIds.has(s.walletId));
+    const orphanBor = (state.borrowedItems || []).filter(b => b.synced && b.walletId && !walletIds.has(b.walletId));
+    const overUnspent = (state.borrowedItems || []).filter(b => !b.settled && (b.unspent || 0) > b.remaining);
+    const overEarmarked = perWallet.filter(r => r.wSav > r.wallet.balance);
+    if (orphanSav.length > 0) issues.push({ kind: 'orphanSav', text: `${orphanSav.length} savings bucket(s) linked to a deleted wallet.` });
+    if (orphanBor.length > 0) issues.push({ kind: 'orphanBor', text: `${orphanBor.length} borrowed record(s) synced to a deleted wallet.` });
+    if (overUnspent.length > 0) issues.push({ kind: 'overUnspent', text: `${overUnspent.length} borrowed record(s) have Unspent > Remaining Owed.` });
+    if ((state.borrowedAvailable || 0) < 0) issues.push({ kind: 'negBor', text: `Standalone Borrowed Unspent is negative (${fmt(state.borrowedAvailable)}).` });
+    for (const r of overEarmarked) {
+      issues.push({ kind: 'warn', text: `${r.wallet.name}: Earmarked savings (${fmt(r.wSav)}) exceed wallet balance (${fmt(r.wallet.balance)}).` });
+    }
+    return { perWallet, issues, hasAutoFixable: orphanSav.length > 0 || orphanBor.length > 0 || overUnspent.length > 0 || (state.borrowedAvailable || 0) < 0 };
+  }
+
+  window.openWalletReconcileModal = () => {
+    const audit = computeWalletLedgerAudit();
+    const issuesHtml = audit.issues.length > 0 ? `
+      <div class="card" style="background:var(--warn-dim);border-color:rgba(245,158,11,0.38);margin-bottom:10px">
+        <div style="font-size:12px;font-weight:800;color:var(--warn);margin-bottom:4px">Audit Findings (${audit.issues.length})</div>
+        ${audit.issues.map(it => `<div style="font-size:11px;color:var(--text-primary);margin-top:3px">• ${escHtml(it.text)}</div>`).join('')}
+        ${audit.hasAutoFixable ? `<button class="btn btn-primary btn-sm btn-full" style="margin-top:8px" onclick="autoRepairLedgerHealth()">Auto-Repair Links &amp; Clamps</button>` : ''}
+      </div>
+    ` : `
+      <div class="desc-box" style="margin-bottom:10px">
+        <strong>All wallet links are healthy.</strong> Enter your actual real-world balance for any wallet below to sync it cleanly with an audit adjustment entry.
+      </div>
+    `;
+
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">Wallet Reconciliation &amp; Audit</div>
+          <div style="font-size:11px;color:var(--text-muted)">Compare stored balances vs. ledger &amp; sync real cash</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
+      ${issuesHtml}
+      <div class="card" style="margin-bottom:10px">
+        ${audit.perWallet.map(r => `
+          <div class="list-row" style="flex-direction:column;align-items:stretch;gap:6px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <div>
+                <div style="font-size:13px;font-weight:700">${escHtml(r.wallet.name)}</div>
+                <div style="font-size:10.5px;color:var(--text-muted)">
+                  Logged Txs: ${r.txCount} · Net ${r.netTx >= 0 ? '+' : ''}${fmt(r.netTx)}
+                  ${r.hasOpening && r.diffFromLedger !== 0 ? ` · <span style="color:var(--warn);font-weight:700">Ledger gap ${r.diffFromLedger > 0 ? '+' : ''}${fmt(r.diffFromLedger)}</span>` : ''}
+                </div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:10px;color:var(--text-muted)">App Balance</div>
+                <div style="font-size:13.5px;font-weight:800">${fmt(r.wallet.balance)}</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-size:11px;color:var(--text-secondary);white-space:nowrap">Actual (${curSym()}):</span>
+              <div style="flex:1"><input class="input" style="padding:7px 10px;font-size:12.5px" data-rec-wal="${r.wallet.id}" type="number" step="0.01" value="${centsToInput(r.wallet.balance)}" /></div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <button class="btn btn-primary btn-full" onclick="applyWalletReconciliation()">Reconcile Changed Wallets</button>
+    `);
+  };
+
+  window.autoRepairLedgerHealth = () => {
+    const validIds = new Set(state.wallets.map(w => w.id));
+    const fallbackId = state.wallets[0]?.id || null;
+    pushUndo('Auto-repaired wallet links & clamps', 'Wallets');
+    (state.savingsItems || []).forEach(s => { if (s.walletId && !validIds.has(s.walletId)) s.walletId = fallbackId; });
+    (state.borrowedItems || []).forEach(b => {
+      if (b.synced && b.walletId && !validIds.has(b.walletId)) { b.synced = false; b.walletId = null; }
+      if (!b.settled && (b.unspent || 0) > b.remaining) b.unspent = b.remaining;
+    });
+    if ((state.borrowedAvailable || 0) < 0) state.borrowedAvailable = 0;
+    saveState(); openWalletReconcileModal(); renderActiveTab();
+  };
+
+  window.applyWalletReconciliation = () => {
+    const inputs = document.querySelectorAll('#sheet-body input[data-rec-wal]');
+    const changes = [];
+    inputs.forEach(inp => {
+      const w = state.wallets.find(x => x.id === inp.dataset.recWal);
+      const nextBal = toCentsSigned(inp.value);
+      if (w && Number.isFinite(nextBal) && nextBal !== w.balance) {
+        changes.push({ w, nextBal, delta: nextBal - w.balance });
+      }
+    });
+    if (changes.length === 0) { showToast('All wallet balances already match'); closeSheet(); return; }
+    pushUndo(`Reconciled ${changes.length} ${changes.length === 1 ? 'wallet' : 'wallets'}`, 'Wallets');
+    for (const ch of changes) {
+      ch.w.balance = ch.nextBal;
+      state.transactions.push({
+        id: uid('tx'),
+        type: 'adjustment',
+        direction: ch.delta > 0 ? 'add' : 'sub',
+        amount: Math.abs(ch.delta),
+        categoryId: null,
+        walletId: ch.w.id,
+        date: state.todayDate,
+        note: `Reconciled balance (${ch.w.name})`
+      });
+    }
+    saveState(); closeSheet(); renderActiveTab();
+  };
 
   let editCatColor = PALETTE[0], editCatMode = 'daily', editShowDaily = false, editShowWeekly = true;
   window.toggleEditShowDaily = (btn) => { editShowDaily = !editShowDaily; btn.classList.toggle('on', editShowDaily); };
@@ -11531,20 +12422,46 @@
     const name = (document.getElementById('ce-name')?.value || '').trim();
     const mode = editCatMode || 'daily';
     const isUnb = mode === 'unbudgeted';
-    const cycleBudget = isUnb ? 0 : Math.max(0, Math.round((parseFloat(document.getElementById('ce-budget')?.value) || 0) * 100));
+    const parsedBud = toCentsNonNeg(document.getElementById('ce-budget')?.value);
+    const cycleBudget = isUnb ? 0 : (Number.isFinite(parsedBud) ? parsedBud : 0);
     const icon = document.getElementById('ce-icon')?.value || 'dots';
     if (!name) { showToast('Enter category name'); return; }
     const showInDaily = isUnb ? false : (mode === 'daily' ? true : !!editShowDaily);
     const showInWeekly = isUnb ? false : (mode === 'daily' || mode === 'weekly' ? true : (!!editShowWeekly || !!editShowDaily));
+    pushUndo(catId ? `Updated category ${name}` : `Added category ${name}`, 'Budgets');
     if (catId) {
       const c = state.categories.find(x => x.id === catId);
-      if (c) Object.assign(c, { name, cycleBudget, icon, color: editCatColor, mode, showInDaily, showInWeekly });
+      if (c) {
+        Object.assign(c, { name, cycleBudget, icon, color: editCatColor, mode, showInDaily, showInWeekly });
+        if (!isUnb) {
+          const curWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
+          reconcileCategoryOverridesToBudget(c, curWin, cycleBudget);
+        }
+      }
     } else {
       state.categories.push({ id: uid('c'), name, color: editCatColor, icon, mode, showInDaily, showInWeekly, cycleBudget, order: state.categories.length, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} });
     }
     saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
   };
-  window.deleteCategory = (catId) => { state.categories = state.categories.filter(c => c.id !== catId); saveState(); animateMetersNext = true; closeSheet(); renderActiveTab(); };
+  window.deleteCategory = (catId) => {
+    const c = state.categories.find(x => x.id === catId); if (!c) return;
+    const txCnt = state.transactions.filter(t => t.categoryId === catId).length;
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div class="sheet-title">Delete "${escHtml(c.name)}"?</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
+      <div class="desc-box">${txCnt > 0 ? `<strong>${txCnt}</strong> past ${txCnt === 1 ? 'transaction uses' : 'transactions use'} this category. Deleting it keeps your wallet balances intact, and past transactions will show as Expense.` : 'Remove this category from your budget?'}</div>
+      <div class="btn-row" style="margin-bottom:0">
+        <button class="btn btn-secondary btn-full" onclick="closeSheet()">Cancel</button>
+        <button class="btn btn-danger btn-full" onclick="confirmDeleteCategory('${c.id}')">Delete Category</button>
+      </div>
+    `);
+  };
+  window.confirmDeleteCategory = (catId) => {
+    const c = state.categories.find(x => x.id === catId); if (!c) return;
+    pushUndo(`Deleted category ${c.name}`, 'Budgets');
+    state.categories = state.categories.filter(x => x.id !== catId);
+    saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
+  };
 
   let presetDraft = null;
   window.openPresetEditorModal = (presetId = null) => {
@@ -12376,6 +13293,24 @@
       .filter(c => (c.name || '').trim())
       .map((c, i) => ({ ...c, name: c.name.trim(), cycleBudget: Math.max(0, c.cycleBudget || 0), order: i }));
     setupDraft.flexBuffer = Math.max(0, setupDraft.flexBuffer || 0);
+    if (!Array.isArray(setupDraft.transactions)) setupDraft.transactions = [];
+    if (setupDraft.transactions.length === 0) {
+      for (const w of setupDraft.wallets) {
+        if (w.balance !== 0) {
+          setupDraft.transactions.push({
+            id: uid('tx'),
+            type: 'adjustment',
+            isOpening: true,
+            direction: w.balance > 0 ? 'add' : 'sub',
+            amount: Math.abs(w.balance),
+            categoryId: null,
+            walletId: w.id,
+            date: setupDraft.todayDate,
+            note: `Opening balance (${w.name})`
+          });
+        }
+      }
+    }
     state = setupDraft;
     selectedDate = state.todayDate;
     gridCycleAnchorDate = state.todayDate;
