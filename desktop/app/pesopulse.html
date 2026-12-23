@@ -728,6 +728,39 @@
   .tx-amt.flex_adj-add { color: var(--accent-text); }
   .tx-amt.flex_adj-sub { color: var(--danger); }
   .tx-amt.flex_use { color: var(--warn); }
+  .tx-amt.siphon { color: var(--cyan); }
+  .split-person-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 30px;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 7px;
+  }
+  .split-person-row .input { padding: 8px 10px; font-size: 12.5px; }
+  .split-person-row .calc-inline-btn { width: 32px; height: 32px; }
+  .split-row-del {
+    width: 30px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--danger-dim);
+    border: 1px solid rgba(239, 68, 68, 0.28);
+    color: var(--danger);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .split-summary-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 9px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    margin-top: 8px;
+  }
 
   /* Daily Donut Below-Meter Waived/Banked Action Button */
   .day-status-btn {
@@ -3000,8 +3033,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '2.4.21';
-  const APP_VERSION_CODE = 29;
+  const APP_VERSION = '2.4.22';
+  const APP_VERSION_CODE = 30;
   const BRAND_ICON_URI = 'data:image/png;base64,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';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -3735,6 +3768,20 @@
       let arr = txsByDate.get(tx.date);
       if (!arr) { arr = []; txsByDate.set(tx.date, arr); }
       arr.push(tx);
+      if (tx.type === 'siphon') {
+        const extraDates = new Set();
+        if (tx.fromDate && tx.fromDate !== tx.date) extraDates.add(tx.fromDate);
+        if (Array.isArray(tx.deductions)) {
+          for (const dd of tx.deductions) {
+            if (dd && dd.date && dd.date !== tx.date) extraDates.add(dd.date);
+          }
+        }
+        for (const ed of extraDates) {
+          let earr = txsByDate.get(ed);
+          if (!earr) { earr = []; txsByDate.set(ed, earr); }
+          earr.push(tx);
+        }
+      }
       if (tx.type === 'expense' && tx.categoryId) {
         let cmap = expByCatDate.get(tx.categoryId);
         if (!cmap) { cmap = new Map(); expByCatDate.set(tx.categoryId, cmap); }
@@ -4428,7 +4475,7 @@
       }
     }
     const effCycleB = getCatBudgetForWin(cat, win);
-    const cycleSiphons = win.dates.reduce((s, d) => s + ((cat.siphons && cat.siphons[d]) || 0), 0);
+    const cycleSiphons = win.dates.reduce((s, d) => s + ((cat.siphons && cat.siphons[d]) || 0) + ((cat.replenishedDays && cat.replenishedDays[d]) || 0), 0);
     const effLimit = Math.max(0, effCycleB + cycleSiphons);
     const res = {
       cat, win, days: {}, byDate, totalSpent, totalBorrowedSpent, totalBanked: 0,
@@ -4464,7 +4511,7 @@
         if (!cycCache[wForD.start]) cycCache[wForD.start] = { len: Math.max(1, wForD.dates.length), bud: getCatBudgetForWin(cat, wForD) };
         exactBase += cycCache[wForD.start].bud / cycCache[wForD.start].len;
       }
-      const weekSiphons = weekWin.dates.reduce((s, d) => s + ((cat.siphons && cat.siphons[d]) || 0), 0);
+      const weekSiphons = weekWin.dates.reduce((s, d) => s + ((cat.siphons && cat.siphons[d]) || 0) + ((cat.replenishedDays && cat.replenishedDays[d]) || 0), 0);
       weekLimit = Math.max(0, Math.round(exactBase) + weekSiphons);
       const catDateMap = getStateIndex().expByCatDate.get(cat.id);
       if (catDateMap) {
@@ -4489,7 +4536,7 @@
     let monthLimit = 0, monthSpent = 0, monthBorrowedSpent = 0, monthBanked = 0;
     const catDateMap = getStateIndex().expByCatDate.get(cat.id);
     if (cat.mode === 'monthly') {
-      const monthSiphons = monthWin.dates.reduce((s, d) => s + ((cat.siphons && cat.siphons[d]) || 0), 0);
+      const monthSiphons = monthWin.dates.reduce((s, d) => s + ((cat.siphons && cat.siphons[d]) || 0) + ((cat.replenishedDays && cat.replenishedDays[d]) || 0), 0);
       monthLimit = Math.max(0, cat.cycleBudget + monthSiphons);
       if (catDateMap) {
         for (const d of monthWin.dates) {
@@ -4513,7 +4560,7 @@
       }
     } else {
       const cycDays = getCycleLengthDays(state.cycleType);
-      const monthSiphons = monthWin.dates.reduce((s, d) => s + ((cat.siphons && cat.siphons[d]) || 0), 0);
+      const monthSiphons = monthWin.dates.reduce((s, d) => s + ((cat.siphons && cat.siphons[d]) || 0) + ((cat.replenishedDays && cat.replenishedDays[d]) || 0), 0);
       const baseM = state.cycleType === 'monthly'
         ? cat.cycleBudget
         : Math.round(cat.cycleBudget * (monthWin.dates.length / Math.max(1, cycDays)));
@@ -4934,15 +4981,16 @@
     const wallet = tx.walletId === 'borrowed' ? { name: 'Borrowed Wallet' } : (tx.walletId ? idx.walById.get(tx.walletId) : null);
     const toWallet = tx.toWalletId ? idx.walById.get(tx.toWalletId) : null;
 
-    const defaultTitles = { income: 'Income', savings: 'Savings Allocation', borrowed: 'Borrowed Inflow', repay: 'Loan Repayment', lent: 'Lent Money', lent_repay: 'Loan Repaid', transfer: 'Transfer', adjustment: 'Wallet Balance Adjustment', bank: 'Banked to Flex Buffer', waive: 'Waived Daily Budget', flex_adj: 'Flex Buffer Adjustment', flex_use: 'Flex Buffer Replenish' };
-    const titleText = tx.note || (cat ? cat.name : (defaultTitles[tx.type] || 'Transaction'));
+    const defaultTitles = { income: 'Income', savings: 'Savings Allocation', borrowed: 'Borrowed Inflow', repay: 'Loan Repayment', lent: 'Lent Money', lent_repay: 'Loan Repaid', transfer: 'Transfer', adjustment: 'Wallet Balance Adjustment', bank: 'Banked to Flex Buffer', waive: 'Waived Daily Budget', flex_adj: 'Flex Buffer Adjustment', flex_use: 'Flex Buffer Replenish', siphon: 'Budget Transfer' };
+    const fromCat = tx.fromCategoryId ? idx.catById.get(tx.fromCategoryId) : null;
+    const titleText = tx.note || (tx.type === 'siphon' ? `${fromCat ? fromCat.name : 'Budget'} → ${cat ? cat.name : 'Budget'}` : (cat ? cat.name : (defaultTitles[tx.type] || 'Transaction')));
     const datePart = showDate ? ` · ${fmtDateShort(tx.date)}` : '';
 
     let sub = '';
     const savLink = tx.type === 'savings' ? resolveSavingsLink(tx) : null;
     const isSavWithdraw = !!(savLink && savLink.action === 'withdraw');
-    let iconHtml = cat ? (ICONS[cat.icon] || ICONS.dots) : (tx.type === 'income' || tx.type === 'lent_repay' ? ICONS.arrowDown : tx.type === 'savings' ? (savLink?.bucket?.icon && ICONS[savLink.bucket.icon] ? ICONS[savLink.bucket.icon] : ICONS.piggy) : tx.type === 'borrowed' ? ICONS.loan : tx.type === 'lent' ? ICONS.users : tx.type === 'repay' ? ICONS.arrowUp : tx.type === 'adjustment' ? (tx.walletId === 'borrowed' ? ICONS.loan : getWalletTypeIcon(wallet?.type)) : (tx.type === 'bank' ? ICONS.bank : (tx.type === 'flex_adj' || tx.type === 'flex_use') ? ICONS.shield : tx.type === 'waive' ? ICONS.calendar : ICONS.swap));
-    let iconColor = cat ? cat.color : (tx.type === 'income' || tx.type === 'bank' || tx.type === 'lent_repay' || (tx.type === 'flex_adj' && tx.direction !== 'sub') ? 'var(--accent-text)' : tx.type === 'savings' ? (savLink?.bucket?.color || 'var(--cyan)') : (tx.type === 'borrowed' || tx.type === 'lent' || tx.type === 'flex_use') ? 'var(--warn)' : (tx.type === 'repay' || (tx.type === 'flex_adj' && tx.direction === 'sub')) ? 'var(--danger)' : tx.type === 'adjustment' ? 'var(--text-primary)' : 'var(--text-secondary)');
+    let iconHtml = tx.type === 'siphon' ? ICONS.swap : (cat ? (ICONS[cat.icon] || ICONS.dots) : (tx.type === 'income' || tx.type === 'lent_repay' ? ICONS.arrowDown : tx.type === 'savings' ? (savLink?.bucket?.icon && ICONS[savLink.bucket.icon] ? ICONS[savLink.bucket.icon] : ICONS.piggy) : tx.type === 'borrowed' ? ICONS.loan : tx.type === 'lent' ? ICONS.users : tx.type === 'repay' ? ICONS.arrowUp : tx.type === 'adjustment' ? (tx.walletId === 'borrowed' ? ICONS.loan : getWalletTypeIcon(wallet?.type)) : (tx.type === 'bank' ? ICONS.bank : (tx.type === 'flex_adj' || tx.type === 'flex_use') ? ICONS.shield : tx.type === 'waive' ? ICONS.calendar : ICONS.swap)));
+    let iconColor = tx.type === 'siphon' ? 'var(--cyan)' : (cat ? cat.color : (tx.type === 'income' || tx.type === 'bank' || tx.type === 'lent_repay' || (tx.type === 'flex_adj' && tx.direction !== 'sub') ? 'var(--accent-text)' : tx.type === 'savings' ? (savLink?.bucket?.color || 'var(--cyan)') : (tx.type === 'borrowed' || tx.type === 'lent' || tx.type === 'flex_use') ? 'var(--warn)' : (tx.type === 'repay' || (tx.type === 'flex_adj' && tx.direction === 'sub')) ? 'var(--danger)' : tx.type === 'adjustment' ? 'var(--text-primary)' : 'var(--text-secondary)'));
     let amtPrefix = (tx.type === 'expense' || tx.type === 'repay' || tx.type === 'lent' || tx.type === 'flex_use' || (tx.type === 'savings' && isSavWithdraw) || ((tx.type === 'adjustment' || tx.type === 'flex_adj') && tx.direction === 'sub')) ? '-' : ((tx.type === 'income' || tx.type === 'borrowed' || tx.type === 'lent_repay' || tx.type === 'bank' || (tx.type === 'savings' && !isSavWithdraw) || ((tx.type === 'adjustment' || tx.type === 'flex_adj') && tx.direction !== 'sub')) ? '+' : '');
     let amtCls = tx.type === 'adjustment' ? (tx.direction === 'sub' ? 'adjustment-sub' : 'adjustment-add') : (tx.type === 'flex_adj' ? (tx.direction === 'sub' ? 'flex_adj-sub' : 'flex_adj-add') : tx.type);
 
@@ -4956,7 +5004,21 @@
     else if (tx.type === 'adjustment') sub = `${tx.isOpening ? 'Opening Balance' : 'Direct Edit'} · ${wallet ? wallet.name : ''}${datePart}`;
     else if (tx.type === 'bank') sub = `Flex Buffer · ${cat ? cat.name : 'Banked unused budget'}${datePart}`;
     else if (tx.type === 'flex_adj') sub = `Flex Buffer · ${tx.direction === 'sub' ? 'Reduced' : 'Added'}${datePart}`;
-    else if (tx.type === 'flex_use') sub = `Flex Buffer → ${cat ? cat.name : 'Category'} · Covered overspend${datePart}`;
+    else if (tx.type === 'flex_use') sub = `Flex Buffer → ${cat ? cat.name : 'Category'}${datePart}`;
+    else if (tx.type === 'siphon') {
+      const fName = fromCat ? fromCat.name : 'Budget';
+      const tName = cat ? cat.name : 'Budget';
+      const dedCount = Array.isArray(tx.deductions) ? tx.deductions.length : 0;
+      if (tx.scope === 'other_day' && tx.fromDate && tx.fromDate !== tx.date) {
+        sub = fromCat && cat && fromCat.id === cat.id
+          ? `Budget Transfer · ${fName} (${fmtDateShort(tx.fromDate)} → ${fmtDateShort(tx.date)})`
+          : `Budget Transfer · ${fName} (${fmtDateShort(tx.fromDate)}) → ${tName} (${fmtDateShort(tx.date)})`;
+      } else if (tx.scope === 'total' && dedCount > 1) {
+        sub = `Budget Transfer · ${fName} (${dedCount}d) → ${tName}${datePart}`;
+      } else {
+        sub = `Budget Transfer · ${fName} → ${tName}${datePart}`;
+      }
+    }
     else if (tx.type === 'waive') sub = `Budget Waived · Tap to reverse or bank${datePart}`;
     else {
       const tFee = getTransferFee(tx);
@@ -5520,9 +5582,18 @@
       : '';
 
     const viewTxs = [];
+    const seenViewTxIds = new Set();
     for (let i = 0; i < activeDatesList.length; i++) {
       const dayList = stateIdx.txsByDate.get(activeDatesList[i]);
-      if (dayList) for (let j = 0; j < dayList.length; j++) viewTxs.push(dayList[j]);
+      if (dayList) {
+        for (let j = 0; j < dayList.length; j++) {
+          const t = dayList[j];
+          if (!seenViewTxIds.has(t.id)) {
+            seenViewTxIds.add(t.id);
+            viewTxs.push(t);
+          }
+        }
+      }
     }
 
     container.innerHTML = `
@@ -9469,7 +9540,16 @@
     const cat = state.categories.find(c => c.id === catId); if (!cat) return;
     const win = getCycleWindowForDate(selectedDate, state.cycleType, state.cycleStartDate);
     const info = computeCategoryCycleSchedule(cat, win).days[selectedDate];
-    const dayTxs = state.transactions.filter(t => t.type === 'expense' && t.categoryId === catId && t.date === selectedDate);
+    const dayTxs = state.transactions.filter(t => {
+      if (t.type === 'expense' && t.categoryId === catId && t.date === selectedDate) return true;
+      if (t.type === 'flex_use' && t.categoryId === catId && t.date === selectedDate) return true;
+      if (t.type === 'siphon') {
+        const hitDst = t.categoryId === catId && t.date === selectedDate;
+        const hitSrc = t.fromCategoryId === catId && (t.fromDate === selectedDate || (Array.isArray(t.deductions) && t.deductions.some(d => d.date === selectedDate)));
+        return hitDst || hitSrc;
+      }
+      return false;
+    });
 
     openSheet(`
       <div class="sheet-handle"></div>
@@ -9489,10 +9569,12 @@
       ${info.clawSources.length > 0 ? `<div style="font-size:11px;color:var(--danger);margin:-4px 2px 10px">Deducted from: ${info.clawSources.map(s => `${fmtDateShort(s.fromDate)} (-${fmt(s.amount)})`).join(', ')}</div>` : ''}
       <div class="btn-row">
         <button class="btn btn-primary btn-full" onclick="openTxModal({ mode: 'category-spend', categoryId: '${cat.id}' })">${ICONS.plusSm} Spend</button>
-        <button class="btn btn-secondary btn-full" onclick="openSiphonModal('${cat.id}')">${ICONS.swap} ${info.remaining <= 0 ? 'Pull Funds' : 'Siphon'}</button>
+        <button class="btn btn-secondary btn-full" onclick="openSiphonModal('${cat.id}')">${ICONS.swap} ${info.remaining <= 0 ? 'Pull Funds' : 'Transfer'}</button>
         ${info.overspend > 0
           ? `<button class="btn btn-secondary btn-full" onclick="openEqualizeFromBankModal('${cat.id}', '${selectedDate}')">${ICONS.bank} Bank</button>`
-          : `<button class="btn btn-secondary btn-full" ${info.remaining <= 0 ? 'disabled style="opacity:0.4"' : ''} onclick="bankSingleCategoryDay('${cat.id}')">${ICONS.bank} Bank</button>`}
+          : (info.remaining > 0
+              ? `<button class="btn btn-secondary btn-full" onclick="bankSingleCategoryDay('${cat.id}')">${ICONS.bank} Bank</button>`
+              : `<button class="btn btn-secondary btn-full" ${(state.flexBuffer || 0) <= 0 ? 'disabled style="opacity:0.4"' : ''} onclick="openSiphonModal('${cat.id}', { defaultDirection: 'pull', defaultScope: 'bank' })">${ICONS.bank} From Bank</button>`)}
       </div>
       <div class="btn-row" style="margin-bottom:14px">
         <button class="btn btn-secondary btn-sm btn-full" onclick="toggleLockDay('${cat.id}', '${selectedDate}')">${info.locked ? ICONS.unlock + ' Unlock Day' : ICONS.lock + ' Lock Day'}</button>
@@ -9518,7 +9600,8 @@
         <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
       </div>
       <div class="btn-row">
-        <button class="btn btn-primary btn-full" onclick="openTxModal({ mode: 'category-spend', categoryId: '${cat.id}' })">${ICONS.plusSm} Spend in ${escHtml(cat.name)}</button>
+        <button class="btn btn-primary btn-full" onclick="openTxModal({ mode: 'category-spend', categoryId: '${cat.id}' })">${ICONS.plusSm} Spend</button>
+        <button class="btn btn-secondary btn-full" onclick="openSiphonModal('${cat.id}', { defaultDirection: 'pull', defaultScope: (state.flexBuffer > 0 ? 'bank' : 'total') })">${ICONS.swap} Transfer</button>
         <button class="btn btn-secondary btn-sm" onclick="openCategoryEditorModal('${cat.id}')">${ICONS.edit}</button>
       </div>
       <div class="sec-label" style="margin-bottom:6px">Expenses This Week (${weekTxs.length})</div>
@@ -9551,6 +9634,7 @@
       ` : ''}
       <div class="btn-row">
         <button class="btn btn-primary btn-full btn-sm" onclick="openTxModal({ mode: 'category-spend', categoryId: '${cat.id}' })">${ICONS.plusSm} Spend</button>
+        <button class="btn btn-secondary btn-full btn-sm" onclick="openSiphonModal('${cat.id}', { defaultDirection: 'pull', defaultScope: (state.flexBuffer > 0 ? 'bank' : 'total') })">${ICONS.swap} Transfer</button>
         <button class="btn btn-secondary btn-sm" onclick="openCategoryEditorModal('${cat.id}')">${ICONS.edit}</button>
       </div>
       <div class="sec-label" style="margin:10px 0 6px">${escHtml(cat.name)} Expenses This Month (${monTxs.length})</div>
@@ -10112,8 +10196,36 @@
     maybePromptReManagePastDay();
   };
 
-  /* --- Siphon & Clawback Popup --- */
-  function getCategorySiphonPool(fromCat, toCat, win, dateIso, scope) {
+  /* --- Siphon, Cross-Day Budget Transfer & Bank Pull Engine --- */
+  function getEligibleOtherDonorDays(cat, win, excludeDate) {
+    if (!cat || !isCatInDaily(cat)) return [];
+    const sched = computeCategoryCycleSchedule(cat, win);
+    const future = [];
+    const past = [];
+    for (const d of win.dates) {
+      if (d === excludeDate) continue;
+      const info = sched.days[d];
+      if (!info || !info.active || info.locked || info.waived || info.remaining <= 0) continue;
+      const rec = { date: d, cap: info.remaining };
+      if (d > excludeDate) future.push(rec);
+      else past.push(rec);
+    }
+    return [...future, ...past.reverse()];
+  }
+
+  function getEligibleOtherTargetDays(win, excludeDate) {
+    const future = [];
+    const past = [];
+    for (const d of win.dates) {
+      if (d === excludeDate) continue;
+      if (!isDateBudgetActive(d, win)) continue;
+      if (d > excludeDate) future.push(d);
+      else past.push(d);
+    }
+    return [...future, ...past.reverse()];
+  }
+
+  function getCategorySiphonPool(fromCat, toCat, win, dateIso, scope, specificFromDate = '') {
     if (!fromCat) return { max: 0, days: [], isDaily: false };
     const sameCat = !!(toCat && fromCat.id === toCat.id);
     if (isCatInDaily(fromCat)) {
@@ -10123,15 +10235,24 @@
         const rem = sched.days[dateIso]?.remaining || 0;
         return { max: rem, days: rem > 0 ? [{ date: dateIso, cap: rem }] : [], isDaily: true };
       }
+      if (scope === 'other_day') {
+        const donorDate = specificFromDate || dateIso;
+        const info = sched.days[donorDate];
+        if (!info || !info.active || info.locked || info.waived || info.remaining <= 0) {
+          return { max: 0, days: [], isDaily: true, specificDate: donorDate };
+        }
+        return { max: info.remaining, days: [{ date: donorDate, cap: info.remaining }], isDaily: true, specificDate: donorDate };
+      }
       const donorDays = [];
       for (const d of win.dates) {
         if (sameCat ? (d <= dateIso) : (d < dateIso)) continue;
         const info = sched.days[d];
-        if (!info || !info.active || info.locked || info.remaining <= 0) continue;
+        if (!info || !info.active || info.locked || info.waived || info.remaining <= 0) continue;
         donorDays.push({ date: d, cap: info.remaining });
       }
-      if (donorDays.length === 0 && !sameCat) {
+      if (donorDays.length === 0) {
         for (const d of win.dates) {
+          if (sameCat && d === dateIso) continue;
           const info = sched.days[d];
           if (!info || !info.active || info.locked || info.waived || info.remaining <= 0) continue;
           donorDays.push({ date: d, cap: info.remaining });
@@ -10140,7 +10261,7 @@
       const max = donorDays.reduce((s, x) => s + x.cap, 0);
       return { max, days: donorDays, isDaily: true };
     } else {
-      if (scope === 'day' || sameCat) return { max: 0, days: [], isDaily: false };
+      if (scope === 'day' || scope === 'other_day' || sameCat) return { max: 0, days: [], isDaily: false };
       const sc = computeAllCategoryCycleSpent(fromCat, win);
       return { max: sc.cycleRemaining, days: [], isDaily: false };
     }
@@ -10181,35 +10302,73 @@
     if (!siphonModalState) return null;
     const anchorCat = state.categories.find(c => c.id === siphonModalState.anchorCatId);
     if (!anchorCat) return null;
-    const win = getCycleWindowForDate(selectedDate, state.cycleType, state.cycleStartDate);
+    const anchorDate = siphonModalState.anchorDate || selectedDate || state.todayDate;
+    const win = getCycleWindowForDate(anchorDate, state.cycleType, state.cycleStartDate);
     const allCats = getSortedCategories(isCatBudgeted);
     const dailyCats = getSortedCategories(isCatInDaily);
     const { direction, scope } = siphonModalState;
 
+    if (direction === 'pull' && scope === 'bank') {
+      const bankAvail = Math.max(0, state.flexBuffer || 0);
+      return {
+        anchorCat, anchorDate, win, options: [], dateOptions: [],
+        fromCat: null, toCat: anchorCat, isBankPull: true,
+        pool: { max: bankAvail, days: [], isDaily: false }
+      };
+    }
+
     let options = [];
+    let dateOptions = [];
+
     if (direction === 'pull') {
-      const candidates = scope === 'total' ? allCats : dailyCats.filter(c => c.id !== anchorCat.id);
-      const list = [];
-      for (const c of candidates) {
-        if (c.id === anchorCat.id && (!isCatInDaily(c) || scope !== 'total')) continue;
-        const p = getCategorySiphonPool(c, anchorCat, win, selectedDate, scope);
-        if (p.max > 0) list.push({ cat: c, pool: p });
+      if (scope === 'other_day') {
+        const list = [];
+        for (const c of dailyCats) {
+          const days = getEligibleOtherDonorDays(c, win, anchorDate);
+          const totalAvail = days.reduce((s, x) => s + x.cap, 0);
+          if (totalAvail > 0) list.push({ cat: c, days, totalAvail });
+        }
+        list.sort((a, b) => (a.cat.id === anchorCat.id ? -1 : b.cat.id === anchorCat.id ? 1 : 0));
+        options = list.map(x => ({
+          value: x.cat.id,
+          label: x.cat.id === anchorCat.id
+            ? `${x.cat.name} — Same Category (${fmt(x.totalAvail, true)})`
+            : `${x.cat.name} (${fmt(x.totalAvail, true)})`,
+          cat: x.cat,
+          days: x.days
+        }));
+      } else {
+        const candidates = scope === 'total' ? allCats : dailyCats.filter(c => c.id !== anchorCat.id);
+        const list = [];
+        for (const c of candidates) {
+          if (c.id === anchorCat.id && (!isCatInDaily(c) || scope !== 'total')) continue;
+          const p = getCategorySiphonPool(c, anchorCat, win, anchorDate, scope);
+          if (p.max > 0) list.push({ cat: c, pool: p });
+        }
+        list.sort((a, b) => (a.cat.id === anchorCat.id ? -1 : b.cat.id === anchorCat.id ? 1 : 0));
+        options = list.map(x => ({
+          value: x.cat.id,
+          label: x.cat.id === anchorCat.id
+            ? `${x.cat.name} — Other Days (${fmt(x.pool.max, true)})`
+            : `${x.cat.name} (${fmt(x.pool.max, true)})`,
+          cat: x.cat,
+          pool: x.pool
+        }));
       }
-      // Put self (other days) first when pulling from total budget if available
-      list.sort((a, b) => (a.cat.id === anchorCat.id ? -1 : b.cat.id === anchorCat.id ? 1 : 0));
-      options = list.map(x => ({
-        value: x.cat.id,
-        label: x.cat.id === anchorCat.id
-          ? `${x.cat.name} — Other Days (${fmt(x.pool.max, true)})`
-          : `${x.cat.name} (${fmt(x.pool.max, true)})`,
-        cat: x.cat,
-        pool: x.pool
-      }));
     } else {
-      const targets = scope === 'total'
-        ? allCats.filter(c => c.id !== anchorCat.id)
-        : dailyCats.filter(c => c.id !== anchorCat.id);
-      options = targets.map(c => ({ value: c.id, label: c.name, cat: c, pool: null }));
+      if (scope === 'other_day') {
+        const targets = dailyCats.slice().sort((a, b) => (a.id === anchorCat.id ? -1 : b.id === anchorCat.id ? 1 : 0));
+        options = targets.map(c => ({
+          value: c.id,
+          label: c.id === anchorCat.id ? `${c.name} (Same Category)` : c.name,
+          cat: c
+        }));
+      } else {
+        const targets = scope === 'total'
+          ? allCats.filter(c => c.id !== anchorCat.id)
+          : dailyCats.filter(c => c.id !== anchorCat.id);
+        options = targets.map(c => ({ value: c.id, label: c.name, cat: c, pool: null }));
+      }
     }
 
     if (!options.some(o => o.value === siphonModalState.otherCatId)) {
@@ -10222,34 +10381,90 @@
     const toCat = direction === 'pull'
       ? anchorCat
       : state.categories.find(c => c.id === siphonModalState.otherCatId);
-    const pool = fromCat && toCat
-      ? getCategorySiphonPool(fromCat, toCat, win, selectedDate, scope)
-      : { max: 0, days: [], isDaily: false };
 
-    return { anchorCat, win, options, fromCat, toCat, pool };
+    if (scope === 'other_day') {
+      if (direction === 'pull' && fromCat) {
+        const donorDays = getEligibleOtherDonorDays(fromCat, win, anchorDate);
+        dateOptions = donorDays.map(x => ({
+          value: x.date,
+          label: `${fmtDateShort(x.date)} (${fmtWeekday(x.date)})${x.date === state.todayDate ? ' · Today' : ''} · ${fmt(x.cap, true)} left`
+        }));
+      } else if (direction === 'send' && toCat) {
+        const tgtDays = getEligibleOtherTargetDays(win, anchorDate);
+        const sched = computeCategoryCycleSchedule(toCat, win);
+        dateOptions = tgtDays.map(d => {
+          const rem = sched.days[d]?.remaining || 0;
+          return {
+            value: d,
+            label: `${fmtDateShort(d)} (${fmtWeekday(d)})${d === state.todayDate ? ' · Today' : ''} · ${fmt(rem, true)} left`
+          };
+        });
+      }
+      if (!dateOptions.some(o => o.value === siphonModalState.otherDate)) {
+        siphonModalState.otherDate = dateOptions[0]?.value || '';
+      }
+    }
+
+    let pool = { max: 0, days: [], isDaily: false };
+    if (fromCat && toCat) {
+      if (scope === 'other_day') {
+        if (direction === 'pull') {
+          pool = siphonModalState.otherDate
+            ? getCategorySiphonPool(fromCat, toCat, win, anchorDate, 'other_day', siphonModalState.otherDate)
+            : { max: 0, days: [], isDaily: true };
+        } else {
+          const sched = computeCategoryCycleSchedule(fromCat, win);
+          const srcRem = sched.days[anchorDate]?.remaining || 0;
+          pool = (srcRem > 0 && siphonModalState.otherDate)
+            ? { max: srcRem, days: [{ date: anchorDate, cap: srcRem }], isDaily: true, specificDate: anchorDate }
+            : { max: 0, days: [], isDaily: true };
+        }
+      } else {
+        pool = getCategorySiphonPool(fromCat, toCat, win, anchorDate, scope);
+      }
+    }
+
+    return { anchorCat, anchorDate, win, options, dateOptions, fromCat, toCat, isBankPull: false, pool };
   }
 
   function buildSiphonImpactHTML(ctx, rawAmt) {
-    const { fromCat, toCat, pool } = ctx;
+    const { anchorCat, anchorDate, fromCat, toCat, pool, isBankPull } = ctx;
     const scope = siphonModalState.scope;
-    if (!fromCat || !toCat || pool.max <= 0) {
-      return `No available funds to transfer under this option. Try switching to <strong>Total Category Budget</strong> or another category.`;
-    }
     const amt = Math.min(pool.max, Math.max(0, rawAmt || 0));
+
+    if (isBankPull) {
+      if (pool.max <= 0) {
+        return `Your Flex Buffer (Bank) is currently empty (<strong>${fmt(0)}</strong>). Bank unused past days or add funds to your Flex Buffer first.`;
+      }
+      if (amt <= 0) return `Enter an amount up to <strong>${fmt(pool.max)}</strong> to pull from your Flex Buffer (Bank).`;
+      return `Pulls <strong>${fmt(amt)}</strong> from <strong>Flex Buffer (Bank)</strong> (${fmt(pool.max)} → ${fmt(Math.max(0, pool.max - amt))}) into <strong>${escHtml(anchorCat.name)}</strong> on <strong>${fmtDateShort(anchorDate)}</strong>. Logged in Transaction History.`;
+    }
+
+    if (!fromCat || !toCat || pool.max <= 0) {
+      return `No available funds to transfer under this option. Try switching to <strong>Bank (Flex Buffer)</strong>, <strong>Specific Other Day</strong>, or another category.`;
+    }
     if (amt <= 0) {
       return `Enter an amount up to <strong>${fmt(pool.max)}</strong>.`;
     }
+    if (scope === 'other_day') {
+      const srcDate = siphonModalState.direction === 'pull' ? siphonModalState.otherDate : anchorDate;
+      const dstDate = siphonModalState.direction === 'pull' ? anchorDate : siphonModalState.otherDate;
+      if (fromCat.id === toCat.id) {
+        return `Moves <strong>${fmt(amt)}</strong> of <strong>${escHtml(fromCat.name)}</strong> from <strong>${fmtDateShort(srcDate)}</strong> → <strong>${fmtDateShort(dstDate)}</strong>. Zero-sum across your cycle and logged in Transaction History.`;
+      }
+      return `Moves <strong>${fmt(amt)}</strong> from <strong>${escHtml(fromCat.name)} (${fmtDateShort(srcDate)})</strong> → <strong>${escHtml(toCat.name)} (${fmtDateShort(dstDate)})</strong>. Zero-sum across your cycle and logged in Transaction History.`;
+    }
     if (scope === 'day') {
-      return `Moves <strong>${fmt(amt)}</strong> from <strong>${escHtml(fromCat.name)}</strong> to <strong>${escHtml(toCat.name)}</strong> on <strong>${fmtDateShort(selectedDate)}</strong> only. Other days stay untouched.`;
+      return `Moves <strong>${fmt(amt)}</strong> from <strong>${escHtml(fromCat.name)}</strong> to <strong>${escHtml(toCat.name)}</strong> on <strong>${fmtDateShort(anchorDate)}</strong> only. Other days stay untouched.`;
     }
     if (pool.isDaily) {
       const plan = distributeDeductionAcrossDays(pool.days, amt);
       const dayCnt = plan.size;
       const avg = dayCnt > 0 ? Math.round(amt / dayCnt) : amt;
       if (fromCat.id === toCat.id) {
-        return `Pulls <strong>${fmt(amt)}</strong> into <strong>${fmtDateShort(selectedDate)}</strong> by spreading <strong>~−${fmt(avg)}/day</strong> across <strong>${dayCnt} unlocked future ${dayCnt === 1 ? 'day' : 'days'}</strong> of ${escHtml(fromCat.name)}. Locked days stay protected.`;
+        return `Pulls <strong>${fmt(amt)}</strong> into <strong>${fmtDateShort(anchorDate)}</strong> by spreading <strong>~−${fmt(avg)}/day</strong> across <strong>${dayCnt} unlocked ${dayCnt === 1 ? 'day' : 'days'}</strong> of ${escHtml(fromCat.name)}. Locked days stay protected.`;
       }
-      return `Deducts <strong>${fmt(amt)}</strong> from <strong>${escHtml(fromCat.name)}</strong>'s total cycle pool (<strong>~−${fmt(avg)}/day</strong> across <strong>${dayCnt} unlocked ${dayCnt === 1 ? 'day' : 'days'}</strong>) and adds it to <strong>${escHtml(toCat.name)}</strong> on ${fmtDateShort(selectedDate)}.`;
+      return `Deducts <strong>${fmt(amt)}</strong> from <strong>${escHtml(fromCat.name)}</strong>'s cycle pool (<strong>~−${fmt(avg)}/day</strong> across <strong>${dayCnt} unlocked ${dayCnt === 1 ? 'day' : 'days'}</strong>) and adds it to <strong>${escHtml(toCat.name)}</strong> on ${fmtDateShort(anchorDate)}.`;
     }
     return `Deducts <strong>${fmt(amt)}</strong> from <strong>${escHtml(fromCat.name)}</strong>'s current cycle budget (remaining ${fmt(pool.max)} → ${fmt(Math.max(0, pool.max - amt))}) into <strong>${escHtml(toCat.name)}</strong>.`;
   }
@@ -10257,88 +10472,159 @@
   function renderSiphonModal() {
     const ctx = getSiphonModalContext();
     if (!ctx) return;
-    const { anchorCat, options, fromCat, toCat, pool } = ctx;
+    const { anchorCat, anchorDate, options, dateOptions, fromCat, toCat, isBankPull, pool } = ctx;
     const { direction, scope } = siphonModalState;
     const anchorIsDaily = isCatInDaily(anchorCat);
+    const allBudgeted = getSortedCategories(isCatBudgeted);
     const defaultAmt = pool.max > 0
       ? (scope === 'total' ? Math.min(pool.max, Math.round(pool.max / Math.max(1, pool.days.length || 1))) : pool.max)
       : 0;
     const curVal = siphonModalState.amountStr !== null ? siphonModalState.amountStr : (defaultAmt > 0 ? centsToInput(defaultAmt) : '');
     const parsedCents = toCents(curVal);
+    const canSubmit = pool.max > 0 && (isBankPull || (fromCat && toCat && (scope !== 'other_day' || !!siphonModalState.otherDate)));
 
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div>
-          <div class="sheet-title">${direction === 'pull' ? `Pull Into ${escHtml(anchorCat.name)}` : `Siphon from ${escHtml(anchorCat.name)}`}</div>
-          <div style="font-size:11px;color:var(--text-muted)">${fmtDateFull(selectedDate)} · Zero-sum transfer</div>
+          <div class="sheet-title">${direction === 'pull' ? `Get Budget → ${escHtml(anchorCat.name)}` : `Transfer Out of ${escHtml(anchorCat.name)}`}</div>
+          <div style="font-size:11px;color:var(--text-muted)">${fmtDateFull(anchorDate)} · ${isBankPull ? 'From Flex Buffer (Bank)' : 'Zero-sum transfer'}</div>
         </div>
         <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
       </div>
 
-      <div class="seg-tabs" style="margin-bottom:10px">
-        <button type="button" class="seg-tab ${direction === 'send' ? 'active' : ''}" onclick="setSiphonDirection('send')">Send Out</button>
-        <button type="button" class="seg-tab ${direction === 'pull' ? 'active' : ''}" onclick="setSiphonDirection('pull')">Pull Into</button>
-      </div>
-
-      <div class="sec-label" style="margin-bottom:6px">Siphon From</div>
-      ${anchorIsDaily || direction === 'pull' ? `
-        <button type="button" class="choice-card ${scope === 'day' ? 'active' : ''}" onclick="setSiphonScope('day')">
-          <div class="choice-title">Today's Budget Only (${fmtDateShort(selectedDate)})</div>
-          <div class="choice-sub">Uses only ${direction === 'pull' ? "another category's" : escHtml(anchorCat.name) + "'s"} leftover for this single day. Other days stay untouched.</div>
-        </button>
-      ` : ''}
-      <button type="button" class="choice-card ${scope === 'total' ? 'active' : ''}" onclick="setSiphonScope('total')">
-        <div class="choice-title">Total Category Budget (Affects Other Days)</div>
-        <div class="choice-sub">${direction === 'pull'
-          ? `Pull from any category's full remaining cycle pool—including ${escHtml(anchorCat.name)}'s own future unlocked days.`
-          : `Deduct across ${escHtml(anchorCat.name)}'s remaining unlocked days in this cycle instead of just today.`}</div>
-      </button>
-
-      ${options.length > 0 ? `
-        <div class="field" style="margin-top:8px">
-          <label>${direction === 'pull' ? 'Pull From Category' : 'Transfer To Category'}</label>
-          ${renderInlineSelect('siphon-other-cat', options.map(o => ({ value: o.value, label: o.label })), siphonModalState.otherCatId, (v) => {
-            siphonModalState.otherCatId = v;
+      ${siphonModalState.allowAnchorPick && allBudgeted.length > 1 ? `
+        <div class="field" style="margin-bottom:9px">
+          <label>Target Category</label>
+          ${renderInlineSelect('siphon-anchor-cat', allBudgeted.map(c => ({ value: c.id, label: c.name })), anchorCat.id, (v) => {
+            siphonModalState.anchorCatId = v;
+            siphonModalState.otherCatId = '';
+            siphonModalState.otherDate = '';
             siphonModalState.amountStr = null;
             renderSiphonModal();
           })}
         </div>
+      ` : ''}
+
+      <div class="seg-tabs" style="margin-bottom:10px">
+        <button type="button" class="seg-tab ${direction === 'pull' ? 'active' : ''}" onclick="setSiphonDirection('pull')">Get / Pull Into</button>
+        <button type="button" class="seg-tab ${direction === 'send' ? 'active' : ''}" onclick="setSiphonDirection('send')">Send Out</button>
+      </div>
+
+      <div class="sec-label" style="margin-bottom:6px">${direction === 'pull' ? 'Get Budget From' : 'Transfer Mode'}</div>
+      ${direction === 'pull' ? `
+        <button type="button" class="choice-card ${scope === 'bank' ? 'active' : ''}" onclick="setSiphonScope('bank')">
+          <div class="choice-title" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <span>From Bank (Flex Buffer)</span>
+            <span style="font-size:11px;color:${(state.flexBuffer || 0) > 0 ? 'var(--accent-text)' : 'var(--text-muted)'}">${fmt(state.flexBuffer || 0, true)} avail</span>
+          </div>
+          <div class="choice-sub">Pulls from your Flex Buffer cushion directly into ${escHtml(anchorCat.name)} on ${fmtDateShort(anchorDate)}.</div>
+        </button>
+        <button type="button" class="choice-card ${scope === 'other_day' ? 'active' : ''}" onclick="setSiphonScope('other_day')">
+          <div class="choice-title">From Specific Other Day (Same or Other Category)</div>
+          <div class="choice-sub">Pick an exact past or future day &amp; category to move budget directly into ${fmtDateShort(anchorDate)}.</div>
+        </button>
+        <button type="button" class="choice-card ${scope === 'day' ? 'active' : ''}" onclick="setSiphonScope('day')">
+          <div class="choice-title">From Same Day Only (${fmtDateShort(anchorDate)})</div>
+          <div class="choice-sub">Uses another category's leftover on ${fmtDateShort(anchorDate)}. Other days stay untouched.</div>
+        </button>
+        <button type="button" class="choice-card ${scope === 'total' ? 'active' : ''}" onclick="setSiphonScope('total')">
+          <div class="choice-title">Spread Across Cycle Pool (Other Days)</div>
+          <div class="choice-sub">Spreads deduction across unlocked days of any category—including ${escHtml(anchorCat.name)}'s own days.</div>
+        </button>
+      ` : `
+        ${anchorIsDaily ? `
+          <button type="button" class="choice-card ${scope === 'other_day' ? 'active' : ''}" onclick="setSiphonScope('other_day')">
+            <div class="choice-title">To Specific Other Day (Same or Other Category)</div>
+            <div class="choice-sub">Move ${escHtml(anchorCat.name)}'s leftover on ${fmtDateShort(anchorDate)} directly to another day in this cycle.</div>
+          </button>
+          <button type="button" class="choice-card ${scope === 'day' ? 'active' : ''}" onclick="setSiphonScope('day')">
+            <div class="choice-title">To Another Category (Same Day · ${fmtDateShort(anchorDate)})</div>
+            <div class="choice-sub">Uses only ${escHtml(anchorCat.name)}'s leftover for this single day. Other days stay untouched.</div>
+          </button>
+        ` : ''}
+        <button type="button" class="choice-card ${scope === 'total' ? 'active' : ''}" onclick="setSiphonScope('total')">
+          <div class="choice-title">From Cycle Pool (Affects Other Days)</div>
+          <div class="choice-sub">Deducts across ${escHtml(anchorCat.name)}'s remaining unlocked days in this cycle into another category.</div>
+        </button>
+      `}
+
+      ${!isBankPull && options.length > 0 ? `
+        <div class="field" style="margin-top:8px">
+          <label>${direction === 'pull' ? 'Source Category' : 'Destination Category'}</label>
+          ${renderInlineSelect('siphon-other-cat', options.map(o => ({ value: o.value, label: o.label })), siphonModalState.otherCatId, (v) => {
+            siphonModalState.otherCatId = v;
+            siphonModalState.otherDate = '';
+            siphonModalState.amountStr = null;
+            renderSiphonModal();
+          })}
+        </div>
+      ` : ''}
+
+      ${!isBankPull && scope === 'other_day' && dateOptions.length > 0 ? `
         <div class="field">
-          <label>Amount (${curSym()}) · Max ${fmt(pool.max)}</label>
-          <input class="input" id="siphon-amt" type="number" step="0.01" value="${escHtml(curVal)}" placeholder="0.00" oninput="onSiphonAmountInput(this.value)" />
+          <label>${direction === 'pull' ? 'Source Day' : 'Destination Day'}</label>
+          ${renderInlineSelect('siphon-other-date', dateOptions, siphonModalState.otherDate, (v) => {
+            siphonModalState.otherDate = v;
+            siphonModalState.amountStr = null;
+            renderSiphonModal();
+          })}
+        </div>
+      ` : ''}
+
+      ${(isBankPull && pool.max > 0) || (!isBankPull && options.length > 0 && (scope !== 'other_day' || dateOptions.length > 0)) ? `
+        <div class="field-grid" style="margin-top:6px">
+          <div class="field" style="margin-bottom:8px">
+            <label>Amount (${curSym()}) · Max ${fmt(pool.max)}</label>
+            <input class="input" id="siphon-amt" type="number" step="0.01" value="${escHtml(curVal)}" placeholder="0.00" oninput="onSiphonAmountInput(this.value)" />
+          </div>
+          <div class="field" style="margin-bottom:8px">
+            <label>Note (Optional)</label>
+            <input class="input" id="siphon-note" type="text" value="${escHtml(siphonModalState.note || '')}" placeholder="Reason..." oninput="if(siphonModalState) siphonModalState.note = this.value" />
+          </div>
         </div>
       ` : ''}
 
       <div class="desc-box" id="siphon-impact-box" style="margin-bottom:12px">${buildSiphonImpactHTML(ctx, parsedCents)}</div>
 
-      <button class="btn btn-primary btn-full" ${pool.max <= 0 || !fromCat || !toCat ? 'disabled style="opacity:0.45"' : ''} onclick="executeSiphonV2()">
-        ${direction === 'pull' ? 'Pull Funds' : 'Siphon Funds'}
+      <button class="btn btn-primary btn-full" ${!canSubmit ? 'disabled style="opacity:0.45"' : ''} onclick="executeSiphonV2()">
+        ${isBankPull ? 'Pull from Bank' : (direction === 'pull' ? 'Pull Budget' : 'Transfer Budget')}
       </button>
     `);
   }
 
   window.openSiphonModal = (catId, opts = {}) => {
-    const anchorCat = state.categories.find(c => c.id === catId);
-    if (!anchorCat) return;
-    const win = getCycleWindowForDate(selectedDate, state.cycleType, state.cycleStartDate);
+    const anchorCat = state.categories.find(c => c.id === catId) || getSortedCategories(isCatBudgeted)[0];
+    if (!anchorCat) { showToast('No budgeted categories available'); return; }
+    const anchorDate = opts.dateIso || selectedDate || state.todayDate;
+    const win = getCycleWindowForDate(anchorDate, state.cycleType, state.cycleStartDate);
     const isDaily = isCatInDaily(anchorCat);
-    const dayRem = isDaily ? (computeCategoryCycleSchedule(anchorCat, win).days[selectedDate]?.remaining || 0) : 0;
+    const dayRem = isDaily ? (computeCategoryCycleSchedule(anchorCat, win).days[anchorDate]?.remaining || 0) : 0;
     const cycRem = isDaily ? computeCategoryCycleSchedule(anchorCat, win).cycleRemaining : computeAllCategoryCycleSpent(anchorCat, win).cycleRemaining;
     const defaultDir = opts.defaultDirection || (isDaily ? (dayRem > 0 ? 'send' : 'pull') : (cycRem > 0 ? 'send' : 'pull'));
-    const defaultScope = opts.defaultScope || (isDaily ? 'day' : 'total');
+    const defaultScope = opts.defaultScope || (defaultDir === 'pull' ? ((state.flexBuffer || 0) > 0 && dayRem <= 0 ? 'bank' : 'other_day') : (isDaily ? 'other_day' : 'total'));
 
     siphonModalState = {
-      anchorCatId: catId,
+      anchorCatId: anchorCat.id,
+      anchorDate,
+      allowAnchorPick: !!opts.allowAnchorPick,
       direction: defaultDir,
       scope: defaultScope,
       otherCatId: '',
-      amountStr: null
+      otherDate: '',
+      amountStr: null,
+      note: ''
     };
-    // If default 'day' scope has 0 options available, auto-switch to 'total' scope so user immediately sees available funds!
     const ctx = getSiphonModalContext();
-    if (ctx && ctx.pool.max <= 0 && siphonModalState.scope === 'day') {
-      siphonModalState.scope = 'total';
+    if (ctx && ctx.pool.max <= 0 && !opts.defaultScope) {
+      const fallbacks = defaultDir === 'pull' ? ['other_day', 'bank', 'day', 'total'] : ['other_day', 'day', 'total'];
+      for (const fb of fallbacks) {
+        siphonModalState.scope = fb;
+        siphonModalState.otherCatId = '';
+        siphonModalState.otherDate = '';
+        const c2 = getSiphonModalContext();
+        if (c2 && c2.pool.max > 0) break;
+      }
     }
     renderSiphonModal();
   };
@@ -10347,9 +10633,12 @@
     if (!siphonModalState) return;
     siphonModalState.direction = dir;
     siphonModalState.otherCatId = '';
+    siphonModalState.otherDate = '';
     siphonModalState.amountStr = null;
-    if (dir === 'send' && !isCatInDaily(state.categories.find(c => c.id === siphonModalState.anchorCatId))) {
-      siphonModalState.scope = 'total';
+    const anchorCat = state.categories.find(c => c.id === siphonModalState.anchorCatId);
+    if (dir === 'send') {
+      if (siphonModalState.scope === 'bank') siphonModalState.scope = isCatInDaily(anchorCat) ? 'other_day' : 'total';
+      if (!isCatInDaily(anchorCat)) siphonModalState.scope = 'total';
     }
     renderSiphonModal();
   };
@@ -10358,6 +10647,7 @@
     if (!siphonModalState) return;
     siphonModalState.scope = sc;
     siphonModalState.otherCatId = '';
+    siphonModalState.otherDate = '';
     siphonModalState.amountStr = null;
     renderSiphonModal();
   };
@@ -10373,40 +10663,112 @@
   window.executeSiphonV2 = () => {
     const ctx = getSiphonModalContext();
     if (!ctx) return;
-    const { fromCat, toCat, pool } = ctx;
+    const { anchorCat, anchorDate, fromCat, toCat, isBankPull, pool } = ctx;
     const scope = siphonModalState.scope;
     const rawAmt = toCents(document.getElementById('siphon-amt')?.value);
+    const customNote = (document.getElementById('siphon-note')?.value || siphonModalState.note || '').trim();
     const amt = Math.min(pool.max, rawAmt);
-    if (!fromCat || !toCat || amt <= 0) { showToast('Enter a valid amount'); return; }
 
+    if (isBankPull) {
+      if (!anchorCat || amt <= 0) { showToast('Enter a valid amount'); return; }
+      pushUndo(`Pulled ${fmt(amt)} from Flex Buffer → ${anchorCat.name} (${fmtDateShort(anchorDate)})`, 'Budgets');
+      state.flexBuffer = Math.max(0, (state.flexBuffer || 0) - amt);
+      if (!anchorCat.replenishedDays) anchorCat.replenishedDays = {};
+      anchorCat.replenishedDays[anchorDate] = (anchorCat.replenishedDays[anchorDate] || 0) + amt;
+      state.transactions.push({
+        id: uid('tx'),
+        type: 'flex_use',
+        amount: amt,
+        categoryId: anchorCat.id,
+        walletId: null,
+        date: anchorDate,
+        note: customNote || `Pulled from Flex Buffer → ${anchorCat.name}`
+      });
+      clearAndFlagPastDayStatus(anchorDate);
+      siphonModalState = null;
+      saveState();
+      animateMetersNext = true;
+      closeSheet();
+      renderActiveTab();
+      maybePromptReManagePastDay();
+      return;
+    }
+
+    if (!fromCat || !toCat || amt <= 0) { showToast('Enter a valid amount'); return; }
     if (!fromCat.siphons) fromCat.siphons = {};
     if (!toCat.siphons) toCat.siphons = {};
 
-    const actionWord = siphonModalState.direction === 'pull' ? 'Pulled' : 'Siphoned';
-    if (scope === 'day') {
+    const actionWord = siphonModalState.direction === 'pull' ? 'Pulled' : 'Transferred';
+    let srcDate = anchorDate;
+    let dstDate = anchorDate;
+    let deductions = [];
+    let defaultNote = '';
+
+    if (scope === 'other_day') {
+      srcDate = siphonModalState.direction === 'pull' ? siphonModalState.otherDate : anchorDate;
+      dstDate = siphonModalState.direction === 'pull' ? anchorDate : siphonModalState.otherDate;
+      if (!srcDate || !dstDate || srcDate === dstDate) { showToast('Pick another day'); return; }
+      defaultNote = fromCat.id === toCat.id
+        ? `Moved ${fromCat.name} (${fmtDateShort(srcDate)} → ${fmtDateShort(dstDate)})`
+        : `${actionWord} ${fromCat.name} (${fmtDateShort(srcDate)}) → ${toCat.name} (${fmtDateShort(dstDate)})`;
+      pushUndo(`${defaultNote} (${fmt(amt)})`, 'Budgets');
+      fromCat.siphons[srcDate] = (fromCat.siphons[srcDate] || 0) - amt;
+      toCat.siphons[dstDate] = (toCat.siphons[dstDate] || 0) + amt;
+      if (fromCat.siphons[srcDate] === 0) delete fromCat.siphons[srcDate];
+      if (toCat.siphons[dstDate] === 0) delete toCat.siphons[dstDate];
+      deductions = [{ date: srcDate, amount: amt }];
+      clearAndFlagPastDayStatus(srcDate);
+      clearAndFlagPastDayStatus(dstDate);
+    } else if (scope === 'day') {
+      defaultNote = `${actionWord} ${fromCat.name} → ${toCat.name}`;
       pushUndo(`${actionWord} ${fmt(amt)} from ${fromCat.name} → ${toCat.name}`, 'Budgets');
-      fromCat.siphons[selectedDate] = (fromCat.siphons[selectedDate] || 0) - amt;
-      toCat.siphons[selectedDate] = (toCat.siphons[selectedDate] || 0) + amt;
-      clearAndFlagPastDayStatus(selectedDate);
+      fromCat.siphons[anchorDate] = (fromCat.siphons[anchorDate] || 0) - amt;
+      toCat.siphons[anchorDate] = (toCat.siphons[anchorDate] || 0) + amt;
+      if (fromCat.siphons[anchorDate] === 0) delete fromCat.siphons[anchorDate];
+      if (toCat.siphons[anchorDate] === 0) delete toCat.siphons[anchorDate];
+      deductions = [{ date: anchorDate, amount: amt }];
+      clearAndFlagPastDayStatus(anchorDate);
     } else if (pool.isDaily) {
       const plan = distributeDeductionAcrossDays(pool.days, amt);
       const dayCnt = plan.size;
-      const summary = fromCat.id === toCat.id
-        ? `Pulled ${fmt(amt)} from ${fromCat.name}'s other days (${dayCnt}d) → ${fmtDateShort(selectedDate)}`
-        : `${actionWord} ${fmt(amt)} from ${fromCat.name}'s total (${dayCnt}d) → ${toCat.name}`;
-      pushUndo(summary, 'Budgets');
+      defaultNote = fromCat.id === toCat.id
+        ? `Pulled ${fromCat.name} (${dayCnt}d) → ${fmtDateShort(anchorDate)}`
+        : `${actionWord} ${fromCat.name} (${dayCnt}d) → ${toCat.name}`;
+      pushUndo(`${defaultNote} (${fmt(amt)})`, 'Budgets');
       for (const [d, cut] of plan.entries()) {
         fromCat.siphons[d] = (fromCat.siphons[d] || 0) - cut;
+        if (fromCat.siphons[d] === 0) delete fromCat.siphons[d];
+        deductions.push({ date: d, amount: cut });
         clearAndFlagPastDayStatus(d);
       }
-      toCat.siphons[selectedDate] = (toCat.siphons[selectedDate] || 0) + amt;
-      clearAndFlagPastDayStatus(selectedDate);
+      srcDate = deductions[0]?.date || anchorDate;
+      toCat.siphons[anchorDate] = (toCat.siphons[anchorDate] || 0) + amt;
+      if (toCat.siphons[anchorDate] === 0) delete toCat.siphons[anchorDate];
+      clearAndFlagPastDayStatus(anchorDate);
     } else {
+      defaultNote = `${actionWord} ${fromCat.name} (cycle pool) → ${toCat.name}`;
       pushUndo(`${actionWord} ${fmt(amt)} from ${fromCat.name} (cycle pool) → ${toCat.name}`, 'Budgets');
-      fromCat.siphons[selectedDate] = (fromCat.siphons[selectedDate] || 0) - amt;
-      toCat.siphons[selectedDate] = (toCat.siphons[selectedDate] || 0) + amt;
-      clearAndFlagPastDayStatus(selectedDate);
+      fromCat.siphons[anchorDate] = (fromCat.siphons[anchorDate] || 0) - amt;
+      toCat.siphons[anchorDate] = (toCat.siphons[anchorDate] || 0) + amt;
+      if (fromCat.siphons[anchorDate] === 0) delete fromCat.siphons[anchorDate];
+      if (toCat.siphons[anchorDate] === 0) delete toCat.siphons[anchorDate];
+      deductions = [{ date: anchorDate, amount: amt }];
+      clearAndFlagPastDayStatus(anchorDate);
     }
+
+    state.transactions.push({
+      id: uid('tx'),
+      type: 'siphon',
+      amount: amt,
+      fromCategoryId: fromCat.id,
+      categoryId: toCat.id,
+      fromDate: srcDate,
+      date: dstDate,
+      scope,
+      deductions,
+      walletId: null,
+      note: customNote || defaultNote
+    });
 
     siphonModalState = null;
     saveState();
@@ -10475,8 +10837,9 @@
             <div style="flex:1;min-width:0">${renderInlineSelect('repl-other-cat', otherDaily.map(c => { const r = computeCategoryCycleSchedule(c, win).days[dateIso]?.remaining || 0; return { value: c.id, label: `${c.name} (${fmt(r, true)} left)` }; }), otherDaily[0].id)}</div>
             <button class="btn btn-primary btn-sm" style="height:40px;white-space:nowrap;padding:0 14px" onclick="replenishFromCategory('${catId}', '${dateIso}', ${deficit})">Transfer</button>
           </div>
+          <button type="button" class="btn btn-secondary btn-sm btn-full" style="margin-top:7px" onclick="openSiphonModal('${catId}', { defaultDirection: 'pull', defaultScope: 'other_day', dateIso: '${dateIso}' })">${ICONS.calendar} Pull from Other Day / Category</button>
         </div>
-      ` : ''}
+      ` : `<button type="button" class="btn btn-secondary btn-sm btn-full" style="margin-bottom:9px" onclick="openSiphonModal('${catId}', { defaultDirection: 'pull', defaultScope: 'other_day', dateIso: '${dateIso}' })">${ICONS.calendar} Pull from Other Day</button>`}
 
       <button class="btn btn-secondary btn-full" style="margin-top:2px" onclick="closeSheet()">
         ${futureUnlocked.length > 0 ? `Accept Clawback (~−${fmt(perDayDeduct)}/day)` : 'Accept Deficit'}
@@ -10532,6 +10895,21 @@
     if (!dst.siphons) dst.siphons = {};
     src.siphons[dateIso] = (src.siphons[dateIso] || 0) - amt;
     dst.siphons[dateIso] = (dst.siphons[dateIso] || 0) + amt;
+    if (src.siphons[dateIso] === 0) delete src.siphons[dateIso];
+    if (dst.siphons[dateIso] === 0) delete dst.siphons[dateIso];
+    state.transactions.push({
+      id: uid('tx'),
+      type: 'siphon',
+      amount: amt,
+      fromCategoryId: src.id,
+      categoryId: dst.id,
+      fromDate: dateIso,
+      date: dateIso,
+      scope: 'day',
+      deductions: [{ date: dateIso, amount: amt }],
+      walletId: null,
+      note: `Transferred ${src.name} → ${dst.name}`
+    });
     saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
   };
 
@@ -10583,8 +10961,16 @@
     if (tx.type === 'expense') {
       if (tx.directBorrowed) {
         if (tx.borrowedId) {
-          cascadeReverseRepaymentsForLiability(tx.borrowedId);
-          state.borrowedItems = state.borrowedItems.filter(x => x.id !== tx.borrowedId);
+          const b = state.borrowedItems.find(x => x.id === tx.borrowedId);
+          const siblings = state.transactions.filter(t => t.id !== tx.id && t.borrowedId === tx.borrowedId && t.directBorrowed);
+          if (b && siblings.length > 0 && b.amount > tx.amount) {
+            b.amount = Math.max(0, b.amount - tx.amount);
+            b.remaining = Math.max(0, Math.min(b.amount, b.remaining - tx.amount));
+            b.settled = b.remaining <= 0;
+          } else {
+            cascadeReverseRepaymentsForLiability(tx.borrowedId);
+            state.borrowedItems = state.borrowedItems.filter(x => x.id !== tx.borrowedId);
+          }
         }
         return; // Direct borrowed spend had net-0 cash wallet change
       }
@@ -10615,7 +11001,24 @@
         }
       }
     } else if (tx.type === 'lent') {
-      if (!tx.directBorrowed) {
+      if (tx.directBorrowed) {
+        if (tx.borrowedId) {
+          const b = state.borrowedItems.find(x => x.id === tx.borrowedId);
+          const siblings = state.transactions.filter(t => t.id !== tx.id && t.borrowedId === tx.borrowedId && t.directBorrowed);
+          if (b && siblings.length > 0 && b.amount > tx.amount) {
+            b.amount = Math.max(0, b.amount - tx.amount);
+            b.remaining = Math.max(0, Math.min(b.amount, b.remaining - tx.amount));
+            b.settled = b.remaining <= 0;
+          } else if (b) {
+            cascadeReverseRepaymentsForLiability(tx.borrowedId);
+            state.borrowedItems = state.borrowedItems.filter(x => x.id !== tx.borrowedId);
+          }
+        }
+      } else {
+        if (tx.borrowedId) {
+          const b = state.borrowedItems.find(x => x.id === tx.borrowedId);
+          if (b && b.synced) b.unspent = Math.min(b.remaining, (b.unspent || 0) + tx.amount);
+        }
         if (tx.walletId === 'borrowed') state.borrowedAvailable += tx.amount;
         else if (tx.walletId) { const w = state.wallets.find(x => x.id === tx.walletId); if (w) w.balance += tx.amount; }
       }
@@ -10720,6 +11123,26 @@
           if (c.bankedDays && c.bankedDays[tx.date] != null) delete c.bankedDays[tx.date];
         }
       }
+    } else if (tx.type === 'siphon') {
+      const fromCat = tx.fromCategoryId ? state.categories.find(x => x.id === tx.fromCategoryId) : null;
+      const toCat = tx.categoryId ? state.categories.find(x => x.id === tx.categoryId) : null;
+      if (fromCat) {
+        if (!fromCat.siphons) fromCat.siphons = {};
+        const deds = Array.isArray(tx.deductions) && tx.deductions.length > 0
+          ? tx.deductions
+          : [{ date: tx.fromDate || tx.date, amount: tx.amount || 0 }];
+        for (const item of deds) {
+          const nextV = (fromCat.siphons[item.date] || 0) + (item.amount || 0);
+          if (nextV === 0) delete fromCat.siphons[item.date];
+          else fromCat.siphons[item.date] = nextV;
+        }
+      }
+      if (toCat) {
+        if (!toCat.siphons) toCat.siphons = {};
+        const nextV = (toCat.siphons[tx.date] || 0) - (tx.amount || 0);
+        if (nextV === 0) delete toCat.siphons[tx.date];
+        else toCat.siphons[tx.date] = nextV;
+      }
     } else if (tx.type === 'waive') {
       if (state.waivedPastDays && state.waivedPastDays[tx.date]) {
         delete state.waivedPastDays[tx.date];
@@ -10751,6 +11174,10 @@
       }
     } else if (tx.type === 'lent') {
       if (!tx.directBorrowed) {
+        if (tx.borrowedId) {
+          const b = state.borrowedItems.find(x => x.id === tx.borrowedId);
+          if (b && b.synced) b.unspent = Math.max(0, (b.unspent || 0) - tx.amount);
+        }
         if (tx.walletId === 'borrowed') state.borrowedAvailable = Math.max(0, state.borrowedAvailable - tx.amount);
         else if (tx.walletId) { const w = state.wallets.find(x => x.id === tx.walletId); if (w) w.balance -= tx.amount; }
       }
@@ -10780,6 +11207,35 @@
       } else {
         const w = state.wallets.find(x => x.id === tx.walletId);
         if (w) w.balance += (tx.direction === 'sub' ? -tx.amount : tx.amount);
+      }
+    } else if (tx.type === 'flex_use') {
+      state.flexBuffer = Math.max(0, (state.flexBuffer || 0) - (tx.amount || 0));
+      if (tx.categoryId) {
+        const c = state.categories.find(x => x.id === tx.categoryId);
+        if (c) {
+          if (!c.replenishedDays) c.replenishedDays = {};
+          c.replenishedDays[tx.date] = (c.replenishedDays[tx.date] || 0) + (tx.amount || 0);
+        }
+      }
+    } else if (tx.type === 'siphon') {
+      const fromCat = tx.fromCategoryId ? state.categories.find(x => x.id === tx.fromCategoryId) : null;
+      const toCat = tx.categoryId ? state.categories.find(x => x.id === tx.categoryId) : null;
+      if (fromCat) {
+        if (!fromCat.siphons) fromCat.siphons = {};
+        const deds = Array.isArray(tx.deductions) && tx.deductions.length > 0
+          ? tx.deductions
+          : [{ date: tx.fromDate || tx.date, amount: tx.amount || 0 }];
+        for (const item of deds) {
+          const nextV = (fromCat.siphons[item.date] || 0) - (item.amount || 0);
+          if (nextV === 0) delete fromCat.siphons[item.date];
+          else fromCat.siphons[item.date] = nextV;
+        }
+      }
+      if (toCat) {
+        if (!toCat.siphons) toCat.siphons = {};
+        const nextV = (toCat.siphons[tx.date] || 0) + (tx.amount || 0);
+        if (nextV === 0) delete toCat.siphons[tx.date];
+        else toCat.siphons[tx.date] = nextV;
       }
     }
   }
@@ -10824,8 +11280,7 @@
       feeStr: '',
       note: '',
       splitOpen: false,
-      splitAmtStr: '',
-      splitPerson: '',
+      splitItems: [{ id: uid('sp'), person: '', amountStr: '' }],
       borrowedOpen: false,
       borrowedMode: 'existing', // 'existing' | 'new'
       borrowedRecordId: (state.borrowedItems.find(b => !b.settled) || {}).id || '',
@@ -10848,17 +11303,24 @@
     const fee = getTransferFee(tx);
     const savInfo = resolveSavingsLink(tx);
     const borRec = tx.borrowedId ? state.borrowedItems.find(b => b.id === tx.borrowedId) : null;
-    const pendRec = (tx.pendingId || tx.splitPendingId) ? state.pendingItems.find(p => p.id === (tx.pendingId || tx.splitPendingId)) : null;
-    const isBudgetAction = tx.type === 'bank' || tx.type === 'waive' || tx.type === 'flex_adj' || tx.type === 'flex_use';
+    const fromCat = tx.fromCategoryId ? state.categories.find(c => c.id === tx.fromCategoryId) : null;
+    const pendIds = new Set();
+    if (tx.pendingId) pendIds.add(tx.pendingId);
+    if (tx.splitPendingId) pendIds.add(tx.splitPendingId);
+    if (Array.isArray(tx.splitPendingIds)) tx.splitPendingIds.forEach(pid => { if (pid) pendIds.add(pid); });
+    const linkedPendings = state.pendingItems.filter(p => pendIds.has(p.id) || (tx.type === 'expense' && p.splitTxId === tx.id));
+    const isBudgetAction = tx.type === 'bank' || tx.type === 'waive' || tx.type === 'flex_adj' || tx.type === 'flex_use' || tx.type === 'siphon';
     const isDayStatusAction = tx.type === 'bank' || tx.type === 'waive';
-    const typeLabelMap = { bank: 'Banked to Flex Buffer', waive: 'Waived Daily Budget', flex_adj: 'Flex Buffer Adjustment', flex_use: 'Flex Buffer Replenish', lent: 'Lent Out', lent_repay: 'Loan Repayment Received', borrowed: 'Borrowed Inflow', repay: 'Loan Repayment', adjustment: 'Balance Adjustment' };
+    const typeLabelMap = { bank: 'Banked to Flex Buffer', waive: 'Waived Daily Budget', flex_adj: 'Flex Buffer Adjustment', flex_use: 'Flex Buffer Replenish', siphon: 'Budget Transfer', lent: 'Lent Out', lent_repay: 'Loan Repayment Received', borrowed: 'Borrowed Inflow', repay: 'Loan Repayment', adjustment: 'Balance Adjustment' };
     const typeLabel = typeLabelMap[tx.type] || tx.type;
     const bdRows = (tx.type === 'bank' && Array.isArray(tx.breakdown) && tx.breakdown.length > 0)
       ? tx.breakdown.map(b => {
           const bc = state.categories.find(x => x.id === b.catId);
           return `<div class="list-row"><span style="color:var(--text-muted)">${escHtml(bc ? bc.name : 'Category')}</span><strong style="color:var(--accent-text)">+${fmt(b.amount)}</strong></div>`;
         }).join('')
-      : '';
+      : ((tx.type === 'siphon' && Array.isArray(tx.deductions) && tx.deductions.length > 1)
+          ? tx.deductions.map(d => `<div class="list-row"><span style="color:var(--text-muted)">Deducted (${fmtDateShort(d.date)})</span><strong style="color:var(--danger)">−${fmt(d.amount)}</strong></div>`).join('')
+          : '');
 
     openSheet(`
       <div class="sheet-handle"></div>
@@ -10873,20 +11335,25 @@
         <div class="list-row"><span style="color:var(--text-muted)">Type</span><strong style="text-transform:capitalize">${escHtml(typeLabel)}${tx.isBorrowed ? ' (Borrowed)' : ''}</strong></div>
         <div class="list-row"><span style="color:var(--text-muted)">Amount</span><strong>${(tx.type === 'waive' && !(tx.amount > 0)) ? 'Waived' : fmt(tx.amount)}</strong></div>
         ${fee > 0 ? `<div class="list-row"><span style="color:var(--text-muted)">Transfer Fee</span><strong>${fmt(fee)}</strong></div>` : ''}
-        <div class="list-row"><span style="color:var(--text-muted)">Date</span><strong>${fmtDateFull(tx.date)}</strong></div>
-        ${cat ? `<div class="list-row"><span style="color:var(--text-muted)">Category</span><strong>${escHtml(cat.name)}</strong></div>` : ''}
+        <div class="list-row"><span style="color:var(--text-muted)">${tx.type === 'siphon' ? 'Destination Date' : 'Date'}</span><strong>${fmtDateFull(tx.date)}</strong></div>
+        ${tx.type === 'siphon' && fromCat ? `<div class="list-row"><span style="color:var(--text-muted)">From Category</span><strong>${escHtml(fromCat.name)}${tx.fromDate && tx.fromDate !== tx.date ? ' (' + fmtDateShort(tx.fromDate) + ')' : ''}</strong></div>` : ''}
+        ${cat ? `<div class="list-row"><span style="color:var(--text-muted)">${tx.type === 'siphon' ? 'To Category' : 'Category'}</span><strong>${escHtml(cat.name)}</strong></div>` : ''}
         ${wal ? `<div class="list-row"><span style="color:var(--text-muted)">${tx.type === 'transfer' ? 'From Wallet' : 'Wallet'}</span><strong>${escHtml(wal.name)}</strong></div>` : (tx.directBorrowed ? `<div class="list-row"><span style="color:var(--text-muted)">Funding Source</span><strong>Direct Borrowed (Net ${fmt(0)} Cash)</strong></div>` : '')}
         ${tx.type === 'transfer' && toWal ? `<div class="list-row"><span style="color:var(--text-muted)">To Wallet</span><strong>${escHtml(toWal.name)}</strong></div>` : ''}
         ${tx.fee > 0 && tx.type !== 'transfer' ? `<div class="list-row"><span style="color:var(--text-muted)">Fee Deducted</span><strong>${fmt(tx.fee)}</strong></div>` : ''}
         ${borRec ? `<div class="list-row"><span style="color:var(--text-muted)">Borrowed Record</span><strong>${escHtml(borRec.lender)}${borRec.settled ? ' (Settled)' : ''}</strong></div>` : ''}
-        ${pendRec ? `<div class="list-row"><span style="color:var(--text-muted)">${tx.splitPendingId ? 'Split Lent Record' : 'Pending Record'}</span><strong>${escHtml(pendRec.counterparty)} (${pendRec.settled ? 'Settled' : fmt(pendRec.remaining) + ' left'})</strong></div>` : ''}
+        ${linkedPendings.map((p, pIdx) => `<div class="list-row"><span style="color:var(--text-muted)">${tx.type === 'expense' ? (linkedPendings.length > 1 ? `Split Lent #${pIdx + 1}` : 'Split Lent Record') : 'Pending Record'}</span><strong>${escHtml(p.counterparty)} (${p.settled ? 'Settled' : fmt(p.remaining) + ' left'})</strong></div>`).join('')}
         ${tx.type === 'savings' ? `<div class="list-row"><span style="color:var(--text-muted)">Action</span><strong>${savInfo.action === 'withdraw' ? 'Withdraw' : 'Deposit'}${savInfo.bucket ? ' · ' + escHtml(savInfo.bucket.name) : ''}</strong></div>` : ''}
         ${tx.note ? `<div class="list-row"><span style="color:var(--text-muted)">Note</span><strong>${escHtml(tx.note)}</strong></div>` : ''}
         ${bdRows}
       </div>
       <div class="btn-row" style="margin-bottom:0">
         ${isBudgetAction
-          ? `${isDayStatusAction ? `<button class="btn btn-primary btn-full" onclick="openDayStatusActionSheet('${tx.date}')">${ICONS.swap} Manage / Switch</button>` : `<button class="btn btn-primary btn-full" onclick="openFlexBufferModal()">${ICONS.shield} Flex Buffer</button>`}
+          ? `${isDayStatusAction
+                ? `<button class="btn btn-primary btn-full" onclick="openDayStatusActionSheet('${tx.date}')">${ICONS.swap} Manage / Switch</button>`
+                : (tx.type === 'siphon'
+                    ? `<button class="btn btn-primary btn-full" onclick="openSiphonModal('${tx.categoryId || tx.fromCategoryId || ''}', { dateIso: '${tx.date}' })">${ICONS.swap} Transfer More</button>`
+                    : `<button class="btn btn-primary btn-full" onclick="openFlexBufferModal()">${ICONS.shield} Flex Buffer</button>`)}
              <button class="btn btn-danger btn-full" onclick="deleteTransaction('${tx.id}')">${ICONS.refresh} Reverse</button>`
           : `<button class="btn btn-primary btn-full" onclick="openEditTxModal('${tx.id}')">${ICONS.edit} Edit</button>
              <button class="btn btn-danger btn-full" onclick="deleteTransaction('${tx.id}')">${ICONS.trash} Delete</button>`}
@@ -10898,6 +11365,7 @@
     const tx = state.transactions.find(t => t.id === txId); if (!tx) return;
     if (tx.type === 'bank' || tx.type === 'waive') { openDayStatusActionSheet(tx.date); return; }
     if (tx.type === 'flex_adj' || tx.type === 'flex_use') { openFlexBufferModal(); return; }
+    if (tx.type === 'siphon') { openSiphonModal(tx.categoryId || tx.fromCategoryId || '', { dateIso: tx.date }); return; }
     closeSheet();
     const isLegacyTransfer = tx.type === 'transfer' && typeof tx.fee !== 'number';
     const feeVal = getTransferFee(tx);
@@ -10919,7 +11387,7 @@
       toWalletId: tx.toWalletId || (state.wallets[1] || state.wallets[0])?.id || '',
       feeStr: feeVal > 0 ? centsToInput(feeVal) : '',
       note: isLegacyTransfer ? stripLegacyFeeNote(tx.note) : (tx.note || ''),
-      splitOpen: false, splitAmtStr: '', splitPerson: '',
+      splitOpen: false, splitItems: [],
       borrowedOpen: !!(tx.type === 'expense' && tx.isBorrowed),
       borrowedMode: 'existing',
       borrowedRecordId: tx.borrowedId || (state.borrowedItems.find(b => !b.settled) || {}).id || '',
@@ -10944,8 +11412,14 @@
     if (g('tx-wallet')) txForm.walletId = g('tx-wallet').value;
     if (g('tx-to-wallet')) txForm.toWalletId = g('tx-to-wallet').value;
     if (g('tx-fee')) txForm.feeStr = g('tx-fee').value;
-    if (g('split-amt')) txForm.splitAmtStr = g('split-amt').value;
-    if (g('split-person')) txForm.splitPerson = g('split-person').value;
+    if (Array.isArray(txForm.splitItems)) {
+      txForm.splitItems.forEach((sp, i) => {
+        const pEl = g('split-person-' + i);
+        const aEl = g('split-amt-' + i);
+        if (pEl) sp.person = pEl.value;
+        if (aEl) sp.amountStr = aEl.value;
+      });
+    }
     if (g('bor-new-name')) txForm.borrowedNewName = g('bor-new-name').value;
     if (g('bor-due')) txForm.borrowedDueDate = g('bor-due').value;
     if (g('inc-bor-lender')) txForm.incomeLender = g('inc-bor-lender').value;
@@ -10965,7 +11439,57 @@
     txfCloseTimer = setTimeout(() => { el.classList.remove('open', 'closing'); }, 160);
   };
   window.setTxFormType = (t) => { syncTxFormFields(); txForm.type = t; txForm.splitOpen = false; txForm.borrowedOpen = false; txForm.incomeIsBorrowed = false; txForm.catPickerOpen = false; txForm.unbAddOpen = false; renderFullscreenTx(); };
-  window.toggleTxSplit = (open) => { syncTxFormFields(); txForm.splitOpen = !!open; renderFullscreenTx(); };
+  window.toggleTxSplit = (open) => {
+    syncTxFormFields();
+    txForm.splitOpen = !!open;
+    if (txForm.splitOpen && (!Array.isArray(txForm.splitItems) || txForm.splitItems.length === 0)) {
+      txForm.splitItems = [{ id: uid('sp'), person: '', amountStr: '' }];
+    }
+    renderFullscreenTx();
+  };
+  window.addTxSplitRow = () => {
+    syncTxFormFields();
+    if (!txForm) return;
+    if (!Array.isArray(txForm.splitItems)) txForm.splitItems = [];
+    txForm.splitItems.push({ id: uid('sp'), person: '', amountStr: '' });
+    renderFullscreenTx();
+  };
+  window.removeTxSplitRow = (idx) => {
+    syncTxFormFields();
+    if (!txForm || !Array.isArray(txForm.splitItems)) return;
+    txForm.splitItems.splice(idx, 1);
+    if (txForm.splitItems.length === 0) {
+      txForm.splitOpen = false;
+      txForm.splitItems = [{ id: uid('sp'), person: '', amountStr: '' }];
+    }
+    renderFullscreenTx();
+  };
+  window.splitTxEvenly = () => {
+    syncTxFormFields();
+    if (!txForm || !Array.isArray(txForm.splitItems) || txForm.splitItems.length === 0) return;
+    const totalAmt = toCents(txForm.amountStr);
+    if (totalAmt <= 0) { showToast('Enter total expense amount first'); return; }
+    const count = txForm.splitItems.length;
+    const each = Math.floor(totalAmt / (count + 1));
+    txForm.splitItems.forEach(sp => { sp.amountStr = centsToInput(each); });
+    renderFullscreenTx();
+  };
+  window.updateTxSplitSummary = () => {
+    const bar = document.getElementById('tx-split-summary');
+    if (!bar || !txForm || !txForm.splitOpen) return;
+    const totalAmt = toCents(document.getElementById('tx-amount')?.value);
+    let lentSum = 0, validCnt = 0;
+    (txForm.splitItems || []).forEach((sp, i) => {
+      const el = document.getElementById('split-amt-' + i);
+      const c = toCents(el ? el.value : sp.amountStr);
+      if (c > 0) { lentSum += c; validCnt++; }
+    });
+    const myShare = totalAmt - lentSum;
+    const over = lentSum > totalAmt;
+    bar.innerHTML = over
+      ? `<span style="color:var(--danger);font-weight:700">Lent total (${fmt(lentSum)}) exceeds expense (${fmt(totalAmt)})</span>`
+      : `<span style="color:var(--text-secondary)">Your share: <strong style="color:var(--text-primary)">${fmt(Math.max(0, myShare))}</strong></span><span style="color:var(--warn);font-weight:700">Lent (${validCnt}): ${fmt(lentSum)}</span>`;
+  };
   function syncWalletToBorrowedRecord(borId) {
     if (!txForm || !borId) return;
     const b = state.borrowedItems.find(x => x.id === borId);
@@ -11107,7 +11631,7 @@
 
         <div class="txf-hero-amt">
           <span class="txf-sym">${curSym()}</span>
-          <input class="txf-amt-input" id="tx-amount" type="number" step="0.01" inputmode="decimal" placeholder="0.00" value="${escHtml(txForm.amountStr)}" />
+          <input class="txf-amt-input" id="tx-amount" type="number" step="0.01" inputmode="decimal" placeholder="0.00" value="${escHtml(txForm.amountStr)}" oninput="updateTxSplitSummary()" />
         </div>
 
         ${(!txForm.isEdit && relevantPresets.length > 0) ? `
@@ -11236,15 +11760,28 @@
         ${txForm.type === 'expense' ? `
           ${!txForm.isEdit ? (!txForm.splitOpen ? `
             <button type="button" class="split-trigger-btn" onclick="toggleTxSplit(true)">
-              <span style="display:flex;align-items:center;gap:7px">${ICONS.users} Split part as lent</span><span>${ICONS.plusSm}</span>
+              <span style="display:flex;align-items:center;gap:7px">${ICONS.users} Split part as lent (1 or more people)</span><span>${ICONS.plusSm}</span>
             </button>
           ` : `
             <div class="split-active-box">
-              <label class="split-check-row"><input type="checkbox" checked onchange="toggleTxSplit(this.checked)" /><span>Split part as lent (adds to Pending)</span></label>
-              <div class="field-grid">
-                <div class="field" style="margin-bottom:0"><label>Lent Amount (${curSym()})</label><input class="input" id="split-amt" type="number" step="0.01" value="${escHtml(txForm.splitAmtStr)}" placeholder="0.00" /></div>
-                <div class="field" style="margin-bottom:0"><label>Who owes you?</label><input class="input" id="split-person" type="text" value="${escHtml(txForm.splitPerson)}" placeholder="Friend's name" /></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px">
+                <label class="split-check-row" style="margin-bottom:0"><input type="checkbox" checked onchange="toggleTxSplit(this.checked)" /><span>Split part as lent</span></label>
+                <button type="button" class="btn btn-secondary btn-sm" style="padding:4px 8px;font-size:10.5px" onclick="splitTxEvenly()">Split Evenly</button>
               </div>
+              <div style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 30px;gap:6px;margin-bottom:4px">
+                <span style="font-size:10.5px;font-weight:600;color:var(--text-secondary)">Who owes you?</span>
+                <span style="font-size:10.5px;font-weight:600;color:var(--text-secondary)">Lent (${curSym()})</span>
+                <span></span>
+              </div>
+              ${(txForm.splitItems || []).map((sp, i) => `
+                <div class="split-person-row">
+                  <input class="input" id="split-person-${i}" type="text" value="${escHtml(sp.person)}" placeholder="Friend ${i + 1}" />
+                  <input class="input" id="split-amt-${i}" type="number" step="0.01" inputmode="decimal" value="${escHtml(sp.amountStr)}" placeholder="0.00" oninput="updateTxSplitSummary()" />
+                  <button type="button" class="split-row-del" onclick="removeTxSplitRow(${i})" title="Remove person">${ICONS.close}</button>
+                </div>
+              `).join('')}
+              <button type="button" class="btn btn-secondary btn-sm btn-full" style="margin-top:2px" onclick="addTxSplitRow()">${ICONS.plusSm} Add Another Person</button>
+              <div class="split-summary-bar" id="tx-split-summary"></div>
             </div>
           `) : ''}
 
@@ -11311,6 +11848,7 @@
     }
     el.classList.add('open');
     attachCalcButtons(el);
+    updateTxSplitSummary();
   }
 
   window.onNoteInput = (val) => {
@@ -11399,6 +11937,7 @@
         updated.categoryId = txForm.categoryId;
         updated.walletId = txForm.walletId;
         if (oldTx.splitPendingId) updated.splitPendingId = oldTx.splitPendingId;
+        if (Array.isArray(oldTx.splitPendingIds) && oldTx.splitPendingIds.length > 0) updated.splitPendingIds = oldTx.splitPendingIds.slice();
         if (txForm.borrowedOpen) {
           updated.isBorrowed = true;
           const borSel = document.getElementById('tx-bor-id');
@@ -11534,15 +12073,32 @@
           return;
         }
         pushUndo('Transaction updated', 'Pending');
-        if (oldTx.walletId === 'borrowed') state.borrowedAvailable += oldTx.amount;
-        else if (oldTx.walletId) { const ow = state.wallets.find(x => x.id === oldTx.walletId); if (ow) ow.balance += oldTx.amount; }
-        if (updated.walletId === 'borrowed') state.borrowedAvailable = Math.max(0, state.borrowedAvailable - updated.amount);
-        else if (updated.walletId) { const nw = state.wallets.find(x => x.id === updated.walletId); if (nw) nw.balance -= updated.amount; }
+        const delta = updated.amount - oldTx.amount;
+        if (oldTx.directBorrowed) {
+          updated.directBorrowed = true;
+          updated.walletId = null;
+          updated.borrowedId = oldTx.borrowedId || null;
+          const b = oldTx.borrowedId ? state.borrowedItems.find(x => x.id === oldTx.borrowedId) : null;
+          if (b && delta !== 0) {
+            b.amount = Math.max(0, b.amount + delta);
+            b.remaining = Math.max(0, b.remaining + delta);
+            b.settled = b.remaining <= 0;
+          }
+        } else {
+          if (oldTx.borrowedId) {
+            updated.borrowedId = oldTx.borrowedId;
+            const b = state.borrowedItems.find(x => x.id === oldTx.borrowedId);
+            if (b && b.synced) b.unspent = Math.max(0, Math.min(b.remaining, (b.unspent || 0) - delta));
+          }
+          if (oldTx.walletId === 'borrowed') state.borrowedAvailable += oldTx.amount;
+          else if (oldTx.walletId) { const ow = state.wallets.find(x => x.id === oldTx.walletId); if (ow) ow.balance += oldTx.amount; }
+          if (updated.walletId === 'borrowed') state.borrowedAvailable = Math.max(0, state.borrowedAvailable - updated.amount);
+          else if (updated.walletId) { const nw = state.wallets.find(x => x.id === updated.walletId); if (nw) nw.balance -= updated.amount; }
+        }
         if (p) {
-          const delta = updated.amount - oldTx.amount;
           p.amount = Math.max(alreadyReceived, p.amount + delta);
           p.remaining = Math.max(0, p.amount - alreadyReceived);
-          p.walletId = updated.walletId;
+          p.walletId = updated.directBorrowed ? null : updated.walletId;
           p.settled = p.remaining <= 0;
         }
         state.transactions[idx] = updated;
@@ -11635,17 +12191,26 @@
       return;
     }
 
-    // ===== NEW EXPENSE (with optional Split-as-Lent & Borrowed Money Sync!) =====
-    const splitAmt = txForm.splitOpen ? toCents(txForm.splitAmtStr) : 0;
-    const splitPerson = txForm.splitOpen ? (txForm.splitPerson || 'Friend').trim() : '';
-    if (splitAmt > totalAmt) { showToast('Lent amount cannot exceed total'); return; }
-    const myExpense = totalAmt - splitAmt;
+    // ===== NEW EXPENSE (with Multi-Person Split-as-Lent & Borrowed Money Sync!) =====
+    const validSplits = txForm.splitOpen
+      ? (txForm.splitItems || []).map((sp, i) => ({
+          amount: toCents(sp.amountStr),
+          person: (sp.person || '').trim() || ((txForm.splitItems || []).length > 1 ? `Friend ${i + 1}` : 'Friend')
+        })).filter(sp => sp.amount > 0)
+      : [];
+    if (txForm.splitOpen && validSplits.length === 0) {
+      showToast('Enter at least one lent amount or uncheck Split');
+      return;
+    }
+    const totalSplitAmt = validSplits.reduce((s, sp) => s + sp.amount, 0);
+    if (totalSplitAmt > totalAmt) { showToast('Total lent amount cannot exceed expense total'); return; }
+    const myExpense = totalAmt - totalSplitAmt;
     const cat = state.categories.find(c => c.id === txForm.categoryId);
     const win = getCycleWindowForDate(date, state.cycleType, state.cycleStartDate);
     if (cat && isCatBudgeted(cat) && !isDateBudgetActive(date, win)) state.enabledPastDays[date] = true;
     const beforeInfo = (cat && isCatInDaily(cat)) ? computeCategoryCycleSchedule(cat, win).days[date] : null;
 
-    pushUndo(`Logged ${fmt(totalAmt)} expense`);
+    pushUndo(validSplits.length > 0 ? `Logged ${fmt(totalAmt)} split expense (${validSplits.length} lent)` : `Logged ${fmt(totalAmt)} expense`);
 
     let txBorrowedId = null;
     let isBorrowed = false;
@@ -11677,38 +12242,39 @@
     }
 
     const expTxId = myExpense > 0 ? uid('tx') : null;
-    let splitPendingId = null;
+    const splitPendingIds = [];
 
     if (!skipWalletDeduct && myExpense > 0) {
       if (effectiveWalId === 'borrowed') state.borrowedAvailable = Math.max(0, state.borrowedAvailable - myExpense);
       else { const w = state.wallets.find(x => x.id === effectiveWalId); if (w) w.balance -= myExpense; }
     }
-    if (splitAmt > 0) {
-      splitPendingId = uid('p');
+    for (const sp of validSplits) {
+      const pId = uid('p');
+      splitPendingIds.push(pId);
       const lentWalId = skipWalletDeduct ? null : effectiveWalId;
       if (!skipWalletDeduct) {
-        if (effectiveWalId === 'borrowed') state.borrowedAvailable = Math.max(0, state.borrowedAvailable - splitAmt);
-        else { const w = state.wallets.find(x => x.id === effectiveWalId); if (w) w.balance -= splitAmt; }
+        if (effectiveWalId === 'borrowed') state.borrowedAvailable = Math.max(0, state.borrowedAvailable - sp.amount);
+        else { const w = state.wallets.find(x => x.id === effectiveWalId); if (w) w.balance -= sp.amount; }
       }
       state.transactions.push({
         id: uid('tx'),
         type: 'lent',
-        amount: splitAmt,
+        amount: sp.amount,
         categoryId: null,
-        walletId: skipWalletDeduct ? null : effectiveWalId,
+        walletId: lentWalId,
         directBorrowed: skipWalletDeduct,
-        borrowedId: skipWalletDeduct ? txBorrowedId : null,
-        pendingId: splitPendingId,
+        borrowedId: isBorrowed ? txBorrowedId : null,
+        pendingId: pId,
         splitTxId: expTxId,
         date,
-        note: `Split lent to ${splitPerson || 'Friend'}${note ? ' · ' + note : ''}`
+        note: `Split lent to ${sp.person}${note ? ' · ' + note : ''}`
       });
       state.pendingItems.push({
-        id: splitPendingId,
+        id: pId,
         type: 'lent',
-        counterparty: splitPerson || 'Friend',
-        amount: splitAmt,
-        remaining: splitAmt,
+        counterparty: sp.person,
+        amount: sp.amount,
+        remaining: sp.amount,
         walletId: lentWalId,
         splitTxId: expTxId,
         receipts: [],
@@ -11730,7 +12296,8 @@
         isBorrowed,
         borrowedId: txBorrowedId,
         directBorrowed: skipWalletDeduct,
-        splitPendingId
+        splitPendingId: splitPendingIds[0] || null,
+        splitPendingIds
       });
       if (cat && isCatInDaily(cat)) clearAndFlagPastDayStatus(date);
     }
@@ -11751,12 +12318,19 @@
     const delTx = state.transactions[idx];
     const delMsg = delTx.type === 'bank'
       ? `Reversed banked ${fmt(delTx.amount)} on ${fmtDateShort(delTx.date)}`
-      : (delTx.type === 'waive' ? `Reversed waive on ${fmtDateShort(delTx.date)}` : 'Transaction deleted');
-    pushUndo(delMsg, (delTx.type === 'bank' || delTx.type === 'waive') ? 'Budgets' : 'General');
+      : (delTx.type === 'waive' ? `Reversed waive on ${fmtDateShort(delTx.date)}`
+        : (delTx.type === 'siphon' ? `Reversed budget transfer (${fmt(delTx.amount)})`
+          : (delTx.type === 'flex_use' ? `Reversed Flex Buffer pull (${fmt(delTx.amount)})` : 'Transaction deleted')));
+    pushUndo(delMsg, (delTx.type === 'bank' || delTx.type === 'waive' || delTx.type === 'siphon' || delTx.type === 'flex_use') ? 'Budgets' : 'General');
     reverseTxEffect(delTx);
     state.transactions.splice(idx, 1);
     const delCat = state.categories.find(c => c.id === delTx.categoryId);
-    if (delTx.type === 'expense' && delCat && isCatInDaily(delCat)) clearAndFlagPastDayStatus(delTx.date);
+    if ((delTx.type === 'expense' || delTx.type === 'flex_use') && delCat && isCatInDaily(delCat)) clearAndFlagPastDayStatus(delTx.date);
+    if (delTx.type === 'siphon') {
+      clearAndFlagPastDayStatus(delTx.date);
+      if (delTx.fromDate) clearAndFlagPastDayStatus(delTx.fromDate);
+      if (Array.isArray(delTx.deductions)) delTx.deductions.forEach(d => { if (d && d.date) clearAndFlagPastDayStatus(d.date); });
+    }
     saveState(); animateMetersNext = true; closeSheet(); closeFullscreenTx(); renderActiveTab();
     maybePromptReManagePastDay();
   };
@@ -11796,6 +12370,7 @@
       <div class="card" style="text-align:center"><div style="font-size:10px;color:var(--text-muted);font-weight:600">Current Balance</div><div style="font-size:24px;font-weight:800;color:var(--accent-text);margin-top:4px">${fmt(state.flexBuffer)}</div></div>
       <div class="field"><label>Add or Set Flex Buffer Amount (${curSym()})</label><input class="input" id="flex-adj-amt" type="number" step="0.01" placeholder="e.g. 500" /></div>
       <div class="btn-row"><button class="btn btn-primary btn-full" onclick="adjustFlexBuffer('add')">+ Add to Buffer</button><button class="btn btn-secondary btn-full" onclick="adjustFlexBuffer('set')">Set Exact</button></div>
+      ${state.categories.some(isCatBudgeted) ? `<button type="button" class="btn btn-secondary btn-full" style="margin-bottom:4px" ${(state.flexBuffer || 0) <= 0 ? 'disabled style="opacity:0.45"' : ''} onclick="openSiphonModal('${(getSortedCategories(isCatBudgeted)[0] || {}).id || ''}', { defaultDirection: 'pull', defaultScope: 'bank', allowAnchorPick: true })">${ICONS.swap} Transfer from Bank to Category / Day</button>` : ''}
       <div class="sec-label" style="margin:14px 2px 7px">Waived &amp; Banked Days (${bwHist.length})</div>
       ${histHtml}
     `);
@@ -12043,45 +12618,72 @@
       `);
       return;
     }
+    const linkedLentTx = state.transactions.find(t => t.type === 'lent' && t.pendingId === p.id);
+    const isDirectBorLent = !!(linkedLentTx && linkedLentTx.directBorrowed);
     const knownWal = p.walletId === 'borrowed' ? { id: 'borrowed', name: 'Borrowed Wallet' } : (p.walletId ? state.wallets.find(w => w.id === p.walletId) : null);
     const wOpts = state.wallets.map(w => ({ value: w.id, label: `${w.name} (${fmt(w.balance, true)})` }));
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head"><div class="sheet-title">Delete "${escHtml(p.counterparty)}"?</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
       <div class="desc-box">
-        <strong>${fmt(p.remaining)}</strong> of this lent money has not been repaid yet. Choose whether to refund it back to your wallet (e.g. if logged by mistake) or delete the record only.
+        ${isDirectBorLent
+          ? `<strong>${fmt(p.remaining)}</strong> of this direct-borrowed split has not been repaid yet. Choose whether to reduce the linked borrowed liability by ${fmt(p.remaining)} or delete the pending record only.`
+          : `<strong>${fmt(p.remaining)}</strong> of this lent money has not been repaid yet. Choose whether to refund it back to your wallet (e.g. if logged by mistake) or delete the record only.`}
       </div>
-      ${!knownWal ? `<div class="field"><label>Refund To Wallet</label>${renderInlineSelect('dp-refund-wal', wOpts, wOpts[0]?.value || '')}</div>` : ''}
-      <button class="btn btn-primary btn-full" style="margin-bottom:8px" onclick="executeDeletePending('${p.id}', true)">Delete &amp; Refund ${fmt(p.remaining)}${knownWal ? ' to ' + escHtml(knownWal.name) : ''}</button>
-      <button class="btn btn-secondary btn-full" onclick="executeDeletePending('${p.id}', false)">Delete Record Only (No Refund)</button>
+      ${(!isDirectBorLent && !knownWal) ? `<div class="field"><label>Refund To Wallet</label>${renderInlineSelect('dp-refund-wal', wOpts, wOpts[0]?.value || '')}</div>` : ''}
+      <button class="btn btn-primary btn-full" style="margin-bottom:8px" onclick="executeDeletePending('${p.id}', true)">${isDirectBorLent ? `Delete &amp; Reduce Liability (${fmt(p.remaining)})` : `Delete &amp; Refund ${fmt(p.remaining)}${knownWal ? ' to ' + escHtml(knownWal.name) : ''}`}</button>
+      <button class="btn btn-secondary btn-full" onclick="executeDeletePending('${p.id}', false)">Delete Record Only (No ${isDirectBorLent ? 'Liability Change' : 'Refund'})</button>
     `);
   };
   window.executeDeletePending = (id, refundWallet) => {
     const p = state.pendingItems.find(x => x.id === id); if (!p) return;
     pushUndo(refundWallet ? `Deleted & refunded ${fmt(p.remaining)} (${p.counterparty})` : `Removed pending: ${p.counterparty}`, 'Pending');
     if (refundWallet && p.type === 'lent' && p.remaining > 0) {
-      const targetWalId = p.walletId || document.getElementById('dp-refund-wal')?.value || state.wallets[0]?.id;
-      if (targetWalId === 'borrowed') state.borrowedAvailable += p.remaining;
-      else if (targetWalId) {
-        const w = state.wallets.find(x => x.id === targetWalId);
-        if (w) w.balance += p.remaining;
-      }
       const lIdx = state.transactions.findIndex(t => t.type === 'lent' && t.pendingId === p.id);
-      if (lIdx >= 0) {
-        const ltx = state.transactions[lIdx];
+      const ltx = lIdx >= 0 ? state.transactions[lIdx] : null;
+      if (ltx && ltx.directBorrowed) {
+        if (ltx.borrowedId) {
+          const b = state.borrowedItems.find(x => x.id === ltx.borrowedId);
+          if (b) {
+            const siblings = state.transactions.filter(t => t.id !== ltx.id && t.borrowedId === ltx.borrowedId && t.directBorrowed);
+            if (siblings.length === 0 && b.amount <= p.remaining) {
+              cascadeReverseRepaymentsForLiability(b.id);
+              state.borrowedItems = state.borrowedItems.filter(x => x.id !== b.id);
+            } else {
+              b.amount = Math.max(0, b.amount - p.remaining);
+              b.remaining = Math.max(0, Math.min(b.amount, b.remaining - p.remaining));
+              b.settled = b.remaining <= 0;
+            }
+          }
+        }
         if (ltx.amount <= p.remaining) state.transactions.splice(lIdx, 1);
         else ltx.amount -= p.remaining;
-      } else if (targetWalId) {
-        state.transactions.push({
-          id: uid('tx'),
-          type: 'adjustment',
-          direction: 'add',
-          amount: p.remaining,
-          categoryId: null,
-          walletId: targetWalId,
-          date: state.todayDate,
-          note: `Refunded cancelled loan (${p.counterparty})`
-        });
+      } else {
+        const targetWalId = p.walletId || document.getElementById('dp-refund-wal')?.value || state.wallets[0]?.id;
+        if (ltx && ltx.borrowedId) {
+          const b = state.borrowedItems.find(x => x.id === ltx.borrowedId);
+          if (b && b.synced) b.unspent = Math.min(b.remaining, (b.unspent || 0) + p.remaining);
+        }
+        if (targetWalId === 'borrowed') state.borrowedAvailable += p.remaining;
+        else if (targetWalId) {
+          const w = state.wallets.find(x => x.id === targetWalId);
+          if (w) w.balance += p.remaining;
+        }
+        if (lIdx >= 0) {
+          if (ltx.amount <= p.remaining) state.transactions.splice(lIdx, 1);
+          else ltx.amount -= p.remaining;
+        } else if (targetWalId) {
+          state.transactions.push({
+            id: uid('tx'),
+            type: 'adjustment',
+            direction: 'add',
+            amount: p.remaining,
+            categoryId: null,
+            walletId: targetWalId,
+            date: state.todayDate,
+            note: `Refunded cancelled loan (${p.counterparty})`
+          });
+        }
       }
     }
     state.pendingItems = state.pendingItems.filter(x => x.id !== id);
@@ -12584,14 +13186,65 @@
     const orphanBor = (state.borrowedItems || []).filter(b => b.synced && b.walletId && !walletIds.has(b.walletId));
     const overUnspent = (state.borrowedItems || []).filter(b => !b.settled && (b.unspent || 0) > b.remaining);
     const overEarmarked = perWallet.filter(r => r.wSav > r.wallet.balance);
+
+    // Budget Zero-Sum Siphon & Flex Buffer Audit
+    let siphonNetSum = 0;
+    for (const c of (state.categories || [])) {
+      if (c.siphons) {
+        for (const v of Object.values(c.siphons)) siphonNetSum += (Number(v) || 0);
+      }
+    }
+    let flexLoggedNet = 0, flexTxCount = 0, siphonTxCount = 0;
+    for (const tx of (state.transactions || [])) {
+      if (tx.type === 'bank') { flexLoggedNet += (tx.amount || 0); flexTxCount++; }
+      else if (tx.type === 'flex_adj') { flexLoggedNet += (tx.direction === 'sub' ? -(tx.amount || 0) : (tx.amount || 0)); flexTxCount++; }
+      else if (tx.type === 'flex_use') { flexLoggedNet -= (tx.amount || 0); flexTxCount++; }
+      else if (tx.type === 'siphon') { siphonTxCount++; }
+    }
+
+    // Pending & Multi-Split Lent Integrity Audit
+    const pendingIds = new Set((state.pendingItems || []).map(p => p.id));
+    const badPending = (state.pendingItems || []).filter(p => p.remaining < 0 || p.remaining > p.amount || (!!p.settled !== (p.remaining <= 0)));
+    const danglingSplitRefs = (state.transactions || []).filter(t => {
+      if (t.type !== 'expense') return false;
+      const refs = Array.isArray(t.splitPendingIds) ? t.splitPendingIds : (t.splitPendingId ? [t.splitPendingId] : []);
+      return refs.some(id => id && !pendingIds.has(id));
+    });
+
+    // Direct-Borrowed Liability Sync Audit
+    const directBorMismatch = [];
+    for (const b of (state.borrowedItems || [])) {
+      if (!b.directExpense) continue;
+      const linked = (state.transactions || []).filter(t => t.directBorrowed && t.borrowedId === b.id);
+      if (linked.length > 0) {
+        const sumLinked = linked.reduce((s, t) => s + (t.amount || 0), 0);
+        if (sumLinked !== b.amount) directBorMismatch.push({ b, sumLinked });
+      }
+    }
+
     if (orphanSav.length > 0) issues.push({ kind: 'orphanSav', text: `${orphanSav.length} savings bucket(s) linked to a deleted wallet.` });
     if (orphanBor.length > 0) issues.push({ kind: 'orphanBor', text: `${orphanBor.length} borrowed record(s) synced to a deleted wallet.` });
-    if (overUnspent.length > 0) issues.push({ kind: 'overUnspent', text: `${overUnspent.length} borrowed record(s) have Unspent > Remaining Owed.` });
+    if (overUnspent.length > 0) issues.push({ kind: 'overUnspent', text: `${overUnspent.length} borrowed record(s) have Unspent greater than Remaining Owed.` });
     if ((state.borrowedAvailable || 0) < 0) issues.push({ kind: 'negBor', text: `Standalone Borrowed Unspent is negative (${fmt(state.borrowedAvailable)}).` });
+    if ((state.flexBuffer || 0) < 0) issues.push({ kind: 'negFlex', text: `Flex Buffer is negative (${fmt(state.flexBuffer)}).` });
+    if (siphonNetSum !== 0) issues.push({ kind: 'siphonDrift', text: `Budget transfer (siphon) net balance is off zero-sum by ${siphonNetSum > 0 ? '+' : '−'}${fmt(Math.abs(siphonNetSum))}.` });
+    if (badPending.length > 0) issues.push({ kind: 'badPending', text: `${badPending.length} pending/lent record(s) have mismatched settled/remaining state.` });
+    if (danglingSplitRefs.length > 0) issues.push({ kind: 'danglingSplit', text: `${danglingSplitRefs.length} split expense(s) reference deleted pending record(s).` });
+    for (const dm of directBorMismatch) {
+      issues.push({ kind: 'warn', text: `Direct borrowed "${dm.b.lender}": liability (${fmt(dm.b.amount)}) differs from linked txs (${fmt(dm.sumLinked)}).` });
+    }
     for (const r of overEarmarked) {
       issues.push({ kind: 'warn', text: `${r.wallet.name}: Earmarked savings (${fmt(r.wSav)}) exceed wallet balance (${fmt(r.wallet.balance)}).` });
     }
-    return { perWallet, issues, hasAutoFixable: orphanSav.length > 0 || orphanBor.length > 0 || overUnspent.length > 0 || (state.borrowedAvailable || 0) < 0 };
+
+    const activeLent = (state.pendingItems || []).filter(p => !p.settled && p.type === 'lent');
+    const activeLentSum = activeLent.reduce((s, p) => s + (p.remaining || 0), 0);
+    const hasAutoFixable = orphanSav.length > 0 || orphanBor.length > 0 || overUnspent.length > 0 || (state.borrowedAvailable || 0) < 0 || (state.flexBuffer || 0) < 0 || badPending.length > 0 || danglingSplitRefs.length > 0;
+    return {
+      perWallet, issues, hasAutoFixable,
+      siphonNetSum, siphonTxCount, flexLoggedNet, flexTxCount,
+      activeLentCount: activeLent.length, activeLentSum
+    };
   }
 
   window.openWalletReconcileModal = () => {
@@ -12619,6 +13272,25 @@
         <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
       </div>
       ${issuesHtml}
+      <div class="card" style="margin-bottom:10px;background:var(--bg-elevated)">
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:6px">Budget, Flex &amp; Lent Audit</div>
+        <div class="list-row" style="padding:5px 0">
+          <span style="font-size:11.5px;color:var(--text-secondary)">Budget Transfers (${audit.siphonTxCount} logged)</span>
+          <strong style="font-size:11.5px;color:${audit.siphonNetSum === 0 ? 'var(--accent-text)' : 'var(--warn)'}">${audit.siphonNetSum === 0 ? 'Balanced (Zero-Sum)' : `Off by ${audit.siphonNetSum > 0 ? '+' : '−'}${fmt(Math.abs(audit.siphonNetSum))}`}</strong>
+        </div>
+        <div class="list-row" style="padding:5px 0">
+          <span style="font-size:11.5px;color:var(--text-secondary)">Flex Buffer (${audit.flexTxCount} logged)</span>
+          <strong style="font-size:11.5px;color:var(--accent-text)">${fmt(state.flexBuffer || 0)}</strong>
+        </div>
+        <div class="list-row" style="padding:5px 0">
+          <span style="font-size:11.5px;color:var(--text-secondary)">Active Lent Out (${audit.activeLentCount})</span>
+          <strong style="font-size:11.5px;color:var(--warn)">${fmt(audit.activeLentSum)}</strong>
+        </div>
+        <div class="list-row" style="padding:5px 0">
+          <span style="font-size:11.5px;color:var(--text-secondary)">Borrowed Unspent / Owed</span>
+          <strong style="font-size:11.5px;color:var(--text-primary)">${fmt(getTotalBorrowedUnspent(), true)} / ${fmt(getTotalBorrowedOwed(), true)}</strong>
+        </div>
+      </div>
       <div class="card" style="margin-bottom:10px">
         ${audit.perWallet.map(r => `
           <div class="list-row" style="flex-direction:column;align-items:stretch;gap:6px">
@@ -12656,6 +13328,32 @@
       if (!b.settled && (b.unspent || 0) > b.remaining) b.unspent = b.remaining;
     });
     if ((state.borrowedAvailable || 0) < 0) state.borrowedAvailable = 0;
+    if ((state.flexBuffer || 0) < 0) state.flexBuffer = 0;
+    const validPendingIds = new Set((state.pendingItems || []).map(p => p.id));
+    (state.pendingItems || []).forEach(p => {
+      p.amount = Math.max(0, Math.round(Number(p.amount || 0)));
+      p.remaining = Math.max(0, Math.min(p.amount, Math.round(Number(p.remaining || 0))));
+      p.settled = p.remaining <= 0;
+    });
+    (state.transactions || []).forEach(t => {
+      if (t.type === 'expense') {
+        if (Array.isArray(t.splitPendingIds)) {
+          t.splitPendingIds = t.splitPendingIds.filter(id => validPendingIds.has(id));
+          t.splitPendingId = t.splitPendingIds[0] || null;
+        } else if (t.splitPendingId && !validPendingIds.has(t.splitPendingId)) {
+          t.splitPendingId = null;
+        }
+      }
+    });
+    (state.categories || []).forEach(c => {
+      for (const field of ['siphons', 'bankedDays', 'replenishedDays']) {
+        if (c[field]) {
+          for (const k of Object.keys(c[field])) {
+            if (!c[field][k]) delete c[field][k];
+          }
+        }
+      }
+    });
     saveState(); openWalletReconcileModal(); renderActiveTab();
   };
 
@@ -14672,6 +15370,38 @@
               deltaCls: dt.cls
             });
           }
+          // Show other-day siphon/replenish changes so cross-day transfers display BOTH source & destination days
+          const otherDayDeltas = [];
+          const allSD = new Set([...Object.keys(bc.siphons || {}), ...Object.keys(ac.siphons || {}), ...Object.keys(bc.replenished || {}), ...Object.keys(ac.replenished || {})]);
+          for (const od of allSD) {
+            if (od === afterSnap.focusDate) continue;
+            const bv = ((bc.siphons && bc.siphons[od]) || 0) + ((bc.replenished && bc.replenished[od]) || 0);
+            const av = ((ac.siphons && ac.siphons[od]) || 0) + ((ac.replenished && ac.replenished[od]) || 0);
+            if (bv !== av) otherDayDeltas.push({ date: od, delta: av - bv });
+          }
+          if (otherDayDeltas.length > 0 && otherDayDeltas.length <= 3) {
+            otherDayDeltas.sort((x, y) => x.date.localeCompare(y.date));
+            for (const item of otherDayDeltas) {
+              const dt = formatDeltaTag(item.delta);
+              budgetRows.push({
+                name: `${ac.name} (${fmtDateShort(item.date)})`,
+                sub: item.delta < 0 ? 'Budget transferred out' : 'Budget transferred in',
+                vals: item.delta < 0 ? `−${fmt(Math.abs(item.delta))}` : `+${fmt(item.delta)}`,
+                delta: dt.text,
+                deltaCls: dt.cls
+              });
+            }
+          } else if (otherDayDeltas.length > 3) {
+            const totOther = otherDayDeltas.reduce((s, x) => s + x.delta, 0);
+            const dt = formatDeltaTag(totOther);
+            budgetRows.push({
+              name: `${ac.name} (${otherDayDeltas.length} Other Days)`,
+              sub: 'Spread across unlocked cycle days',
+              vals: `${otherDayDeltas.length} days`,
+              delta: dt.text,
+              deltaCls: dt.cls
+            });
+          }
         } else if (ac.wkRem !== null && bc.wkRem !== null && (bc.wkRem !== ac.wkRem || bc.wkLim !== ac.wkLim)) {
           const d = ac.wkRem - bc.wkRem;
           const dt = formatDeltaTag(d);
@@ -14923,7 +15653,7 @@
       expense: 'Expense', income: 'Income', transfer: 'Transfer', savings: 'Savings',
       borrowed: 'Borrowed Inflow', repay: 'Loan Repayment', lent: 'Lent Out', lent_repay: 'Loan Repaid',
       adjustment: 'Balance Adjustment', bank: 'Banked to Flex', waive: 'Waived Budget',
-      flex_adj: 'Flex Buffer Edit', flex_use: 'Flex Replenish'
+      flex_adj: 'Flex Buffer Edit', flex_use: 'Flex Replenish', siphon: 'Budget Transfer'
     };
     const addedTxs = afterSnap.txs.filter(t => !btMap.has(t.id));
     const removedTxs = beforeSnap.txs.filter(t => !atMap.has(t.id));
