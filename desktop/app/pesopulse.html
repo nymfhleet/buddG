@@ -1257,8 +1257,9 @@
   @keyframes sheetSlideUp { from { transform: translate3d(0, 44px, 0); opacity: 0.5; } to { transform: translate3d(0, 0, 0); opacity: 1; } }
   @keyframes sheetSlideDown { from { transform: translate3d(0, 0, 0); opacity: 1; } to { transform: translate3d(0, 56px, 0); opacity: 0; } }
   .sheet-handle { width: 36px; height: 4px; border-radius: 99px; background: var(--border-strong); margin: 0 auto 12px auto; }
-  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
-  .sheet-title { font-size: 16px; font-weight: 700; color: var(--text-primary); }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 10px; }
+  .sheet-title { font-size: 15.5px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.015em; line-height: 1.25; }
+  .sheet-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
 
   /* FULL-SCREEN Transaction Modal (Add & Edit) */
   .tx-fullscreen {
@@ -1763,27 +1764,58 @@
   .desc-box {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 10px 12px;
-    font-size: 12px;
+    border-left: 2.5px solid var(--accent);
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-size: 11.5px;
     color: var(--text-secondary);
-    line-height: 1.48;
-    margin-bottom: 12px;
+    line-height: 1.42;
+    margin-bottom: 10px;
   }
   .desc-box strong { color: var(--text-primary); }
 
   .choice-card {
     width: 100%;
     text-align: left;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border-radius: 11px;
     background: var(--bg-input);
     border: 1px solid var(--border);
-    margin-bottom: 7px;
+    margin-bottom: 6px;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
   }
-  .choice-card.active { border-color: var(--accent); background: var(--accent-dim); }
-  .choice-title { font-size: 12.5px; font-weight: 700; color: var(--text-primary); }
-  .choice-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; line-height: 1.35; }
+  .choice-card:active { opacity: 0.88; }
+  .choice-card.active {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    box-shadow: inset 2.5px 0 0 var(--accent);
+  }
+  .choice-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .choice-sub {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+  .choice-card:not(.active):not(.always-sub) .choice-sub { display: none; }
+  .inline-warn-note {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--bg-elevated);
+    border: 1px dashed var(--border);
+    border-radius: 9px;
+    padding: 7px 10px;
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
 
   .empty-box {
     text-align: center;
@@ -1974,21 +2006,30 @@
   .settings-sub-body.sub-pop { animation: subContentPopBack 0.16s cubic-bezier(0.22, 1, 0.36, 1); }
   .settings-sub.closing { animation: modalDropDown 0.16s cubic-bezier(0.4, 0, 1, 1) forwards; }
 
-  /* Exceeded Budget Modal Action Cards */
+  /* Exceeded Budget Modal Action Cards (Pick-to-Reveal) */
   .exceed-action-card {
-    background: var(--bg-elevated);
+    background: var(--bg-input);
     border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 11px 12px;
-    margin-bottom: 9px;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 7px;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+  }
+  .exceed-action-card.active {
+    background: var(--bg-elevated);
+    border-color: var(--accent);
+    box-shadow: inset 2.5px 0 0 var(--accent);
+    cursor: default;
   }
   .exceed-action-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 3px;
+    margin-bottom: 0;
   }
+  .exceed-action-card.active .exceed-action-head { margin-bottom: 4px; }
   .exceed-action-title {
     font-size: 12.5px;
     font-weight: 700;
@@ -1997,6 +2038,8 @@
     align-items: center;
     gap: 6px;
   }
+  .exceed-action-body { display: none; margin-top: 6px; }
+  .exceed-action-card.active .exceed-action-body { display: block; }
   .exceed-action-sub {
     font-size: 11px;
     color: var(--text-muted);
@@ -2974,6 +3017,343 @@
   .mc-never-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.3; }
   .mc-foot { display: flex; gap: 8px; flex-shrink: 0; }
 
+  /* Pre-Setup Welcome Gate & Post-Tutorial Journey Overlay */
+  .welcome-gate-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-primary);
+    z-index: 105;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .welcome-gate-overlay.open { display: flex; }
+  .wg-scroll {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 20px 16px calc(22px + env(safe-area-inset-bottom, 0px)) 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .wg-theme-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .wg-theme-card {
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+  }
+  .wg-theme-card.active {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    box-shadow: inset 2.5px 0 0 var(--accent);
+  }
+  .wg-theme-swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .wg-theme-swatch.dark { background: #0c0c0e; color: #f4f4f5; }
+  .wg-theme-swatch.light { background: #f8f8fa; color: #111113; }
+  .wg-action-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px;
+  }
+  .wg-action-card.primary {
+    border-color: rgba(16, 185, 129, 0.42);
+    background: var(--bg-card);
+  }
+  .wg-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .wg-feature-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 99px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  /* Interactive Guided Tutorial Spotlight Layer */
+  .tut-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 155;
+    display: none;
+    pointer-events: auto;
+    overflow: hidden;
+  }
+  .tut-layer.open { display: block; }
+  .tut-scrim-fallback {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    pointer-events: auto;
+  }
+  .tut-spotlight {
+    position: absolute;
+    border-radius: 16px;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.72), 0 0 0 2px var(--accent), 0 0 22px rgba(16, 185, 129, 0.34);
+    pointer-events: none;
+    transition: top 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                left 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 1;
+  }
+  .tut-sandbox-pill {
+    position: absolute;
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 99px;
+    background: var(--bg-card);
+    border: 1px solid var(--accent);
+    color: var(--accent-text);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    box-shadow: var(--shadow);
+    white-space: nowrap;
+  }
+  .tut-card {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    z-index: 4;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    padding: 13px 14px 12px 14px;
+    box-shadow: var(--shadow);
+    transition: top 0.22s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tut-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+  .tut-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tut-tier {
+    font-size: 9.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: var(--accent-dim);
+    color: var(--accent-text);
+    border: 1px solid rgba(16, 185, 129, 0.32);
+  }
+  .tut-tier.niche {
+    background: var(--cyan-dim);
+    color: var(--cyan);
+    border-color: rgba(6, 182, 212, 0.35);
+  }
+  .tut-tier.mid {
+    background: var(--warn-dim);
+    color: var(--warn);
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  .tut-step-cnt {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .tut-skip-btn {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 3px 8px;
+    border-radius: 7px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+  }
+  .tut-skip-btn:active { color: var(--text-primary); }
+  .tut-prog-track {
+    height: 3px;
+    width: 100%;
+    border-radius: 99px;
+    background: var(--track);
+    overflow: hidden;
+    margin-bottom: 9px;
+  }
+  .tut-prog-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+    transition: width 0.2s ease;
+  }
+  .tut-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin-bottom: 4px;
+  }
+  .tut-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.44;
+    margin-bottom: 11px;
+  }
+  .tut-desc strong { color: var(--text-primary); }
+  .tut-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Contextual Feature Spotlight Pop-up Layer */
+  .tip-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 150;
+    display: none;
+    pointer-events: auto;
+    overflow: hidden;
+  }
+  .tip-layer.open { display: block; }
+  .tip-scrim-fallback {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.64);
+    pointer-events: auto;
+  }
+  .tip-spotlight {
+    position: absolute;
+    border-radius: 16px;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.64), 0 0 0 2px var(--cyan), 0 0 20px rgba(6, 182, 212, 0.32);
+    pointer-events: none;
+    z-index: 1;
+    transition: top 0.18s ease, left 0.18s ease, width 0.18s ease, height 0.18s ease;
+  }
+  .tip-card {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    z-index: 4;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    padding: 13px 14px 12px 14px;
+    box-shadow: var(--shadow);
+    animation: tipPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes tipPopIn {
+    from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.97); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+  .tip-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+  .tip-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .tip-badge {
+    font-size: 9.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: var(--cyan-dim);
+    color: var(--cyan);
+    border: 1px solid rgba(6, 182, 212, 0.34);
+    white-space: nowrap;
+  }
+  .tip-type-lbl {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tip-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.015em;
+    margin-bottom: 4px;
+  }
+  .tip-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.44;
+    margin-bottom: 10px;
+  }
+  .tip-desc strong { color: var(--text-primary); }
+  .tip-never-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .tip-never-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .tip-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+
+
 </style>
 </head>
 <body>
@@ -3025,7 +3405,10 @@
   <div class="settings-sub" id="settings-sub"></div>
   <div class="calc-overlay" id="calc-overlay" onclick="closeCalcModal()"><div class="calc-sheet" id="calc-sheet" onclick="event.stopPropagation()"></div></div>
   <div class="setup-overlay" id="setup-overlay"></div>
+  <div class="welcome-gate-overlay" id="welcome-gate-overlay"></div>
   <div class="mc-overlay" id="money-confirm-overlay" onclick="onMoneyConfirmOverlayClick(event)"><div class="mc-sheet" id="money-confirm-sheet" onclick="event.stopPropagation()"></div></div>
+  <div class="tip-layer" id="tip-layer"></div>
+  <div class="tut-layer" id="tut-layer"></div>
 </div>
 
 <script>
@@ -3033,8 +3416,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '2.4.22';
-  const APP_VERSION_CODE = 30;
+  const APP_VERSION = '2.4.23';
+  const APP_VERSION_CODE = 31;
   const BRAND_ICON_URI = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAANhklEQVR42u1cbawc51k953ln9uPuvdefN3Va0qSx3cSJnSYOkAhSWkFCGkQLipoqKbQSIAQqUkGUj1AqEEJQUSEEiagKJUIg0iARVIuIlAJS3dJGLXESEqX5KLVdmzRp7Dh27Ot7d2fmfQ8/Znd29suOk7lhU3Y0utrduzu775nnPc95zvPOMEkSzLbJm80gmAE0A2gG0AygGUAzgGYAzQCabTOAZgDNAJoBNANoBtAMoP9XW7RGxw0KQTIaCQkCARhEnuOBBECQAIEGEuDrG6AgAajX6r3nATQwQMrkMg0HLXMQJsFDsvyBLIPPQIL2ugTIh9Co1wF8bf/T9z2276HDB46vnK5F8dZa5z1zx2+svTCnTqLIDcOi7h8OvwZzrLXC/BYtvRVv3K0tO1lvQkDS7gXU2m6s0JPO0Xn62Wd+/d6/vu/px5B2ENgdAwniMr70B+sP/eTCiZDRIEAQACKfh0VEAd05VSAlD0DxXNi4NVzyLr3t/VzaCh+QJTD3+gAoR2fvN77+3k/90bGXXmRrwdEkdeNCAuCDg/EPNx7+reb+zNOxh1xvNnahFAbiq8s7hDzSVWTt0DrPv+02XfcrXFhCp72mGFUDUFCoxbXH/+fgdX/yOyd9Eke1NM0GZ0tO0iDhM/fn65780OK3vWI3TMhnZCQANNDgU7RP+E3b/U2f4KU3IumsHXlXQ3VG897//N1/cXL5ZBTFg+j0p02AJJllv7a8dX9YZwyhN4VKuLD0d4SSFBAy0NBacqeeje65TV+6Q7X6wJScNoB8CHEc//PjD3/t4NNRayEbRqcMlAJk1Crrf7p6AYkcoWEgNBJH4iBigs/gmlZrxf96O/794+hiNMVC8TP7vtxNKZoU6oQMQCCJsGd58XQWRzY0LOU4vjyJ5AFxbnO89/fxwKdQqyP4qQNIQORcp9N55PBBuSggTKACFbpGgBS+ncb/ndXBkRgai87oi13OERTY3OD+7WM68BXUG5Vj9KojSHK0U53VE0kbMEkTAGJ3nJQgYxDtCGugJkfcyz5HdAa5z/2G2stwrloyqmKKEUEKEGyUYQe5U4bA7v+NHlbNWORRW3DPPcL/vAtRPI7YpqhYZU/+DaWwMhP1GFfj89UrEhoZ6vP20F1aPoYorpCw16Ki4WR0CkbpaT+YYF11U+wDrziYm4iiSo+ipnvxAJ+6H85BlQVRVDE0IpgX3zwbcQA+QXoaioqBqiece8RM+AwQaougdaX2pFJXAiN76v5w9QcqrNEqr+Y1UnROEMTt1fDO38b2t2RJKuYDUpGuWATfyjE8eb89scdcDHMDBRoHs5sCooZ959Fw8ggWlpCllcAUVTeteMZpNTIJfcbzr8SFO/OhatLUAbTrZv/ke6N/+pBLV8EeRhx3bqIYp4/g2Dew7jwgAG6qOEj9wvJshZHyCj5dgTw6K0jaE/dOm+0V2/Eu/86PqXPqLDYQiZDgxKFhjKeGpDU+Bsa+zQgz0J1lNweLkGXYdUvYuA1Z+8wThxBPH0V1CFm18VOcybGjKAoqQudQf5MIHs0FLF0Kn0ysZnsvWroyhY6iBk6axp8+MZTeq3PjOAEhGZSg43+GWGXmqSyCWORajQhoFBlHoGAQiKCXi1HwcA4nnsFzjyJq9j+lUW4nYGFuY3UCtHId1D+RHFNqssh36pYIIUPIznKeXE3O8YE7bPkomutz+3VCWStZhMU3TeEUK/1YDvmIgwlO3ZoeRjbXwSI2ozOQigC0T9jeO91jf4O5xQnFenFiMsXz2LgVQlVaMao4eHL7nT03XiV27v5oQYCEWn35wbvbB1un0jSijeMkguSp79i3vuhOHHCt9REV9ZoAA5Or+6WGdFVbLtHGi5ilVfWFKiNpTYwAlpAqcp1gUfLg3R0920bXNeMg1efamjTETUXreSqQMKIWoRmjEWOQ75mLoLD9RxnXKnTyK+SgMkTsUvJQPamCbYggNhcs2gTFzAsFWqnQAHPUKIRAeJJBSMW0g5VENadWnXMxUSiGkIX6Blx2M6TprcVYrjvLzjLH1BIKQT5Avgdk6H2mh1BfLrBXwokmiEnKToqVGtY3EUUQI5w+7nfegi2XIOlU2HetNM33euhQfmQO6yQOCIBcTapnxfaJByMP+w4rgxhAGJ0hyXR0GasJoCSrL+rtH0Go2Lpfg1KDhWbWwOxjyRIZEnskIRKkBIl5+EwSSuwJQpDywJEVpsun4+s/qjdejrRTbdu+0lJDmFBql7UPxmjIgT4qJtbrLKWt3oEycDPTe9tv+LPO9jpQeVsjqpiB+l129QW0ekInlNUjy6lLIBBK+qV3HI7BiHmUASlsk+nxMP/LftcL9/zl9oXFH9t9bbvTcTZ9HDSsngdGFSD10SFGHOkcDuvVuIWmLLAuMO7XFym4if4JLrzP735BDTP9zP1/99zJ41EUhSn1pKWBjC4CoEjZ+Fayus5QN3BYkkmShv3JPjQZaMAS08+lG969sutwaETI3OaNR8Lqb35hT+ScppWki2H31G5gGbRxJbj6bfXuZ3vcXBj4IgSBAchAARuYwbnfy7bf2rniaBpFIck2zGetmqs17n7kK/sOfbMex1UFUXVpnoMzrf9UKksjqt/zocEiuIgugjmao0Vdh6z3gDQzI82gOWqzZQDuSd5ww+ruT2RbYXQN8xvmUY8VAoWQdu7ct5ekKgJoDYrVgp8Hiqa8rVh6lxHJsjpHA2p5hKiAsk9WyidfVGtk0fxjvrHXNt+bLH293YQxqvuw2ArNmqC8WegRMDd336Ennz95Yqm1mPmMr1pSV1issmdIC2X6oMY1CImQ1a+5rbbUaqYh4nCpUsKVR9Pwj986/OknDh62BTQWEcOtEyLn6zVFlvNdV6ZSLoqPn3rxC4eevnXXNSGTmx6AupOrv5aOJU3H4VLDiPZq6/t+qnnpDnfG5oOA9cCHPd6878sf/vxnVhAUucy6i40QPAo5XrQLMv/FA0/duusaTdMU05gsX0wYYmTpGAGE1ZMIWeh0eDbZ0qR98Jrrljatf/ff3ynlK2dLiqlc8inI3ONHn0WQVVGyWmUzbLi5pT475fuIE0tX8PHZdtpKu33Ttp03XrgjJKtdHaiSjMqtkPykOPdc+/Rq0nFmmhqAMLgodYJr37f+ztmRICnohm2Xw0QCQRObjc6d8slKlrjy4tn/a4BGfmw3nXNAH+UBpYKfeK5f0ojryFcQg2M/nZe8XvJSJb59hSTNvhrkWLu+K37IIoPrXEhOJB96Zj+8xxmqGkhSg1Y3J+jVQ1Rhb15n+N0jziMhhSCv4BXOCpQPodVoHnzhyD88sY9x3Q+vOh+YiQh+U6M1X2v4EIhpSfMjOrFvcWiCbcRWre5orXrz5Yzi0ItH37fn0y9lHYtroSj0xy1dhM+2rt/s4ihNOu5Ve0NV2x3DMaWJcEbxV58/pLl6p5OYG0nYvZXAJFez9KuH99/18JeOdpat3gjdzg/HRFCe+334/vMvLLz8qQGIQ9CEMRHWe0+QGMUf3bsH/+HgA6xnRat8rQZ6Jr+QecQ1F9e994Vb1uuYlLSp4H2wWuP6t+wAYJwqktZQqh9dmqiS9ywFORniuuJuH415+mahmfqSnDWG4H2+sG7ISCslciND0t79pq1Xnf/mJE2nDCD2FFC3OXGmkj8ffgCgIPlhc61vDKnIhMOLhUev65BopjT9hSt+0EVR0ulEVfiKFUcQSZ1hpX2ZLZhbPSW9162qNKLFxzHZyJeYmU86l5x/0fuvuDbLsqpc16qOQleYopOb7OOUpCZEWanfSIx/5yBMBshnf/zDN881Gpn3VXUOXzVApA9hsTm3qdWCAieNZCxkNjhJuiRVXsfH0m6DT/vtHwCxi7LTJ3/uqnf8+I6r2sk0mfYEUu9rtdr3XrSNPrMzW44FGoEwB3J4YW+/IuGYvuNQ4PRIPDaXrp76gYsvv+Om25IstUovHLNK2BnAbVdeqxA0ubehcociiI0azDhaDOhss3PQFYjNpcsvXXXehXtu+aVGXFMQOWUAObMkTW+87Mrrtu3MVpZjF/fS2VA1XjrzzjDfHFq3NxmP8Xg7mpmlKyd/5OJdn//ARza3FtKKUnv1JC0Fmv3VT//ixvUb06Qdu3jkyFLBtyFwcU6R5V1m8Wz5aeTfzszM/MppdTq3/9BP/MsHf3VTaz7JErPqr6yo+KLeB/Y/dfMnP/788WNcWHRmyo3RYoWZBygutjTf7LqCAza9BhbCDkYTwe5lRT5DlsK567/nrb/7jvdcd/GlaZoGydbmEvHqLwvf//yzt3/2bz/7xH/51RUgJ+PQHWoUYd08GnX4rOQWjas4NfQv9fpltrm5eP3FO35299tv2Ho5iHanY2Zrd/k8q72Xqw+hUauBfPjQN+979MGHDh881l6Rkc5UjxHHIvJLcQRMCpUh44RkI463tNZdunnL1eddcPWWC7as3wggSZIAuTW+BQMrv9ltkAD1b03RvXSegF7h4p1C+HS/ILSzFIB7Te5OwTW6G3CQggLJAVXySmeC1O3WM1/hwNfu/iZrdfcXI42V3RCBBPia3vSl4jT/XbzNAJoBNANoBtAMoBlAM4BmAM0Amm0zgGYAzQCaATQDaAbQd9n2v+gqdkuzROGcAAAAAElFTkSuQmCC';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -3438,6 +3821,10 @@
       schemaVersion: SCHEMA_VERSION,
       appVersion: APP_VERSION,
       setupCompleted: false,
+      tutorialCompleted: false,
+      featureTipsEnabled: true,
+      dismissedTips: {},
+      seenTips: {},
       theme: 'dark',
       currency: 'PHP',
       cycleType: 'monthly',
@@ -3498,6 +3885,10 @@
       schemaVersion: SCHEMA_VERSION,
       appVersion: APP_VERSION,
       setupCompleted: true,
+      tutorialCompleted: true,
+      featureTipsEnabled: true,
+      dismissedTips: {},
+      seenTips: {},
       theme: 'dark',
       currency: 'PHP',
       cycleType: 'monthly',
@@ -3605,6 +3996,10 @@
     merged.monthlyBudgets = raw.monthlyBudgets && typeof raw.monthlyBudgets === 'object' ? raw.monthlyBudgets : {};
     merged.reduceAnimations = !!raw.reduceAnimations;
     merged.confirmMoneyChanges = typeof raw.confirmMoneyChanges === 'boolean' ? raw.confirmMoneyChanges : true;
+    merged.tutorialCompleted = typeof raw.tutorialCompleted === 'boolean' ? raw.tutorialCompleted : !!merged.setupCompleted;
+    merged.featureTipsEnabled = typeof raw.featureTipsEnabled === 'boolean' ? raw.featureTipsEnabled : true;
+    merged.dismissedTips = raw.dismissedTips && typeof raw.dismissedTips === 'object' ? raw.dismissedTips : {};
+    merged.seenTips = raw.seenTips && typeof raw.seenTips === 'object' ? raw.seenTips : {};
     merged.defaultTab = ['wallets', 'budget', 'grid', 'pending'].includes(raw.defaultTab) ? raw.defaultTab : 'wallets';
     merged.sidebarHiddenCats = raw.sidebarHiddenCats && typeof raw.sidebarHiddenCats === 'object' ? raw.sidebarHiddenCats : {};
     merged.unallocSubDeduct = Object.assign({ daily: true, weekly: true, cycle: true, monthly: true }, raw.unallocSubDeduct || {});
@@ -3729,6 +4124,11 @@
   let animateMetersNext = false;
   let shouldScrollDateStrip = true;
   let midnightTimer = null;
+  let tutorialActive = false;
+  let tutorialStepIdx = 0;
+  let tutorialFromFirstRun = false;
+  let tutorialSavedCtx = null;
+  let welcomeGateTheme = 'dark';
   let setupStep = 0;
   let setupDraft = null;
   let setupSelectedPresetKeys = null;
@@ -3805,6 +4205,7 @@
       clearTimeout(_saveTimer);
       _saveTimer = null;
     }
+    if (tutorialActive) { _pendingSaveKey = null; return; }
     if (_pendingSaveKey && state) {
       const k = _pendingSaveKey;
       _pendingSaveKey = null;
@@ -3818,8 +4219,9 @@
     if (_idleWarmTimer) clearTimeout(_idleWarmTimer);
     _idleWarmTimer = setTimeout(() => {
       _idleWarmTimer = null;
-      if (!state || window.__buddgDragging) return;
+      if (!state || window.__buddgDragging || tutorialActive) return;
       if (document.getElementById('setup-overlay')?.classList.contains('open')) return;
+      if (document.getElementById('welcome-gate-overlay')?.classList.contains('open')) return;
       const runSlice = () => {
         if (!state || window.__buddgDragging) return;
         const curIdx = Math.max(0, TAB_ORDER.indexOf(activeTab));
@@ -3854,6 +4256,10 @@
   }
 
   function saveState(tabs = ['budget', 'grid', 'pending', 'wallets']) {
+    if (tutorialActive) {
+      markStateMutated(tabs);
+      return;
+    }
     if (__mcDryRun) {
       __mcDrySaved = true;
       stateRev++;
@@ -3923,12 +4329,18 @@
     applyTheme();
     const ribbon = document.getElementById('demo-ribbon');
     if (ribbon) ribbon.classList.toggle('show', ws === 'demo');
-    if (ws === 'personal' && !state.setupCompleted) openSetupWizard();
-    else closeSetupWizard();
+    if (ws === 'personal' && !state.setupCompleted) {
+      closeSetupWizard();
+      openWelcomeGate('start');
+    } else {
+      closeWelcomeGate();
+      closeSetupWizard();
+    }
     scheduleMidnightCheck();
     animateMetersNext = false;
     shouldScrollDateStrip = true;
     renderActiveTab();
+    if (ws === 'personal' && state.setupCompleted) maybeShowTipForTab(activeTab);
   }
 
   /* ================= SWIPE-OUT-ABLE TOAST / UNDO ================= */
@@ -4253,14 +4665,9 @@
         <div class="sheet-head">
           <div>
             <div class="sheet-title">${fmtDateShort(d)} Status Cleared</div>
-            <div style="font-size:11px;color:var(--text-muted)">Previous Waived / Banked status was reset after your edit</div>
+            <div class="sheet-sub">${totalRem > 0 ? `${fmt(totalRem)} unused · Previous status reset` : 'No leftover · Previous status reset'}</div>
           </div>
           <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
-        </div>
-        <div class="desc-box">
-          ${totalRem > 0
-            ? `<strong>${fmt(totalRem)}</strong> unused budget is now available on <strong>${fmtDateFull(d)}</strong>. Would you like to bank it to your Flex Buffer or waive it?`
-            : `Your changes updated <strong>${fmtDateFull(d)}</strong> (no unused leftover remaining). You can still mark this day as Waived or leave it as-is.`}
         </div>
         <div class="btn-row" style="margin-bottom:8px">
           ${totalRem > 0 ? `<button class="btn btn-primary btn-full" onclick="bankDayUnused('${d}')">${ICONS.bank} Bank ${fmt(totalRem)}</button>` : ''}
@@ -4694,9 +5101,10 @@
 
   let silentPersistTimer = null;
   function persistStateDeferred() {
+    if (tutorialActive) return;
     clearTimeout(silentPersistTimer);
     silentPersistTimer = setTimeout(() => {
-      if (!state) return;
+      if (!state || tutorialActive) return;
       const key = activeWorkspace === 'demo' ? WS_KEY_DEMO : WS_KEY_PERSONAL;
       state.schemaVersion = SCHEMA_VERSION;
       state.appVersion = APP_VERSION;
@@ -4726,6 +5134,21 @@
     persistStateDeferred();
     showToast(state.confirmMoneyChanges !== false ? 'Money change prompts enabled' : 'Money change prompts turned off');
     if (activeSettingsSubView === 'hub') renderSettingsSubViewContent('hub');
+  };
+  window.toggleFeatureTips = () => {
+    state.featureTipsEnabled = state.featureTipsEnabled === false ? true : false;
+    document.querySelectorAll('[data-tips-switch]').forEach(el => el.classList.toggle('on', state.featureTipsEnabled !== false));
+    persistStateDeferred();
+    showToast(state.featureTipsEnabled !== false ? 'Feature spotlight tips enabled' : 'Feature spotlight tips turned off');
+    if (activeSettingsSubView === 'preferences') renderSettingsSubViewContent('preferences');
+  };
+  window.resetFeatureTips = () => {
+    state.featureTipsEnabled = true;
+    state.dismissedTips = {};
+    state.seenTips = {};
+    saveState([]);
+    showToast('All feature tips reset — they will appear again on first use');
+    if (activeSettingsSubView === 'preferences') renderSettingsSubViewContent('preferences');
   };
   window.toggleTheme = () => {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
@@ -4876,6 +5299,7 @@
       if (pane) pane.scrollTop = 0;
       scheduleIdleWarmup();
     }
+    maybeShowTipForTab(tab);
   };
 
   function renderActiveTab() {
@@ -5343,7 +5767,7 @@
       <div class="info-banner">
         <div>
           <div class="unmanaged-title">Before tracking started (${fmtDateShort(state.budgetStartDate)})</div>
-          <div class="unmanaged-sub">Excluded from daily split until you include or edit it.</div>
+          <div class="unmanaged-sub">Excluded from daily split.</div>
         </div>
         <button class="btn btn-secondary btn-sm" onclick="enablePastDay('${selectedDate}')">Include</button>
       </div>
@@ -5618,8 +6042,8 @@
       ${!isFutureCycleConfigured(win) ? `
         <div class="info-banner" style="flex-direction:column;align-items:stretch;gap:8px">
           <div>
-            <div class="unmanaged-title">${ICONS.lock} Future Cycle Not Yet Configured (${escHtml(win.label)})</div>
-            <div class="unmanaged-sub">Apply your current budgeting preset or input custom values for this cycle.</div>
+            <div class="unmanaged-title">${ICONS.lock} Future Cycle (${escHtml(win.label)})</div>
+            <div class="unmanaged-sub">Apply preset or set custom values.</div>
           </div>
           <div style="display:flex;gap:6px">
             <button class="btn btn-primary btn-sm" style="flex:1" onclick="applyPresetToFutureCycle('${win.start}')">Apply Current Preset</button>
@@ -5684,7 +6108,7 @@
               <span class="side-card-title"><span style="color:var(--text-primary)">${ICONS.shield}</span>Flex Buffer</span>
             </div>
             <div class="flex-val">${fmt(state.flexBuffer)}</div>
-            <div class="side-card-sub">Safety cushion for overspends & banked leftovers</div>
+            <div class="side-card-sub">Safety cushion</div>
           </div>
 
           <div class="side-card">
@@ -6240,8 +6664,8 @@
             }
             if (rSub) {
               rSub.textContent = elig.length > 0
-                ? `Applies your limits to selected days and adjusts ${elig.length} unlocked ${elig.length === 1 ? 'day' : 'days'} (excludes banked & waived).`
-                : 'No unlocked, non-banked, non-waived days available in this cycle.';
+                ? `Splits difference across ${elig.length} unlocked ${elig.length === 1 ? 'day' : 'days'}.`
+                : 'No unlocked days available in this cycle.';
             }
           }
         })}
@@ -6253,11 +6677,11 @@
       <div class="sec-label" style="margin-bottom:6px">When applying to these dates:</div>
       <button type="button" class="choice-card active" id="multi-mode-cycle" onclick="setMultiDayMode('cycle')">
         <div class="choice-title">Adjust Cycle Budget</div>
-        <div class="choice-sub">Updates the category's cycle budget by the total difference. Unselected days stay untouched.</div>
+        <div class="choice-sub">Updates cycle total; other days unchanged.</div>
       </button>
       <button type="button" class="choice-card" id="multi-mode-redist" ${eligibleDays.length === 0 ? 'disabled style="opacity:0.45"' : ''} onclick="setMultiDayMode('redistribute')">
         <div class="choice-title">Keep Cycle Budget Fixed</div>
-        <div class="choice-sub" id="multi-mode-redist-sub">${eligibleDays.length > 0 ? `Applies your limits to selected days and adjusts ${eligibleDays.length} unlocked ${eligibleDays.length === 1 ? 'day' : 'days'} (excludes banked & waived).` : 'No unlocked, non-banked, non-waived days available in this cycle.'}</div>
+        <div class="choice-sub" id="multi-mode-redist-sub">${eligibleDays.length > 0 ? `Splits difference across ${eligibleDays.length} unlocked ${eligibleDays.length === 1 ? 'day' : 'days'}.` : 'No unlocked days available in this cycle.'}</div>
       </button>
       <div class="btn-row" style="margin-top:8px;margin-bottom:0">
         <button class="btn btn-primary btn-full" onclick="saveMultiDayBudgetEdit()">Apply to ${dates.length} ${dates.length === 1 ? 'Day' : 'Days'}</button>
@@ -6635,14 +7059,9 @@
       <div class="sheet-head">
         <div>
           <div class="sheet-title">${isUnconfiguredCycle ? 'Future Locked Cycle' : 'Future Locked Date'}</div>
-          <div style="font-size:11px;color:var(--text-muted)">${fmtDateFull(dateIso)} · ${escHtml(win.label)}</div>
+          <div class="sheet-sub">${fmtDateFull(dateIso)}${cat ? ` · ${escHtml(cat.name)}` : ''} · ${escHtml(win.label)}</div>
         </div>
         <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
-      </div>
-      <div class="desc-box">
-        ${isUnconfiguredCycle
-          ? `<strong>${escHtml(win.label)}</strong> is a future cycle outside your current period. Choose how you want to set up its budget:`
-          : `<strong>${fmtDateShort(dateIso)}</strong>${cat ? ` (${escHtml(cat.name)})` : ''} is locked. Choose whether to apply your current budgeting preset or input new budgeting values:`}
       </div>
       <button class="btn btn-primary btn-full" style="margin-bottom:8px" onclick="${isUnconfiguredCycle ? `applyPresetToFutureCycle('${win.start}')` : `applyPresetToLockedDate('${dateIso}', '${catId || ''}')`}">
         Apply Current Budgeting Preset
@@ -7173,7 +7592,7 @@
     `;
   }
 
-  window.setPendingSubTab = (t) => { pendingSubTab = t; renderTabInto('pending', document.getElementById('pane-pending')); };
+  window.setPendingSubTab = (t) => { pendingSubTab = t; renderTabInto('pending', document.getElementById('pane-pending')); maybeShowTipForTab('pending'); };
 
   /* ================= TAB 4: WALLETS (Zero-Flicker In-Place Filter & Group Updates) ================= */
   function computeProjectedOverview() {
@@ -7732,10 +8151,9 @@
           <div class="field">
             <label>${goalForm.isEdit ? 'Current Saved Amount' : 'Initial Deposit (Optional)'} (${curSym()})</label>
             <input class="input" id="goal-amount" type="number" step="0.01" inputmode="decimal" value="${escHtml(goalForm.amountStr)}" placeholder="0.00" oninput="updateGoalPacePreview()" />
-            <div style="font-size:10.5px;color:var(--text-muted);margin-top:4px">Any change to saved funds is recorded in Transaction History.</div>
           </div>
         ` : `
-          <div style="font-size:10.5px;color:var(--text-muted);margin:-4px 0 11px 2px">Savings without a target stay tracked inside Total Savings and your Savings Wallet. Changes reflect in Transaction History.</div>
+          <div style="font-size:10.5px;color:var(--text-muted);margin:-4px 0 10px 2px">Tracked in Total Savings without a target.</div>
         `}
 
         <div class="field">
@@ -8073,8 +8491,18 @@
         </button>
       </div>
 
-      <div class="sec-label" style="margin:12px 2px 7px">About & Updates</div>
+      <div class="sec-label" style="margin:12px 2px 7px">Help & Updates</div>
       <div class="card">
+        <button type="button" class="settings-menu-row" onclick="closeSettingsSubView(true);startGuidedTutorial(false)">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <div class="settings-ico">${ICONS.book}</div>
+            <div style="min-width:0">
+              <div style="font-size:13.5px;font-weight:700">Replay Tutorial</div>
+              <div style="font-size:11px;color:var(--text-muted)">Interactive walkthrough on sample data</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
+        </button>
         <button type="button" class="settings-menu-row" onclick="openSettingsSubView('updates')">
           <div style="display:flex;align-items:center;gap:10px;min-width:0">
             <div class="settings-ico">${ICONS.refresh}</div>
@@ -8188,8 +8616,8 @@
       <div class="sheet-handle"></div>
       <div class="sheet-head"><div class="sheet-title">Update APK Ready</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
       <div class="desc-box" style="word-break:break-word">
-        <strong>Saved path:</strong><br/>${escHtml(info.savedPath)}<br/><br/>
-        If Android's installer did not open or finish automatically, tap <strong>Install Again</strong> (uses the cached APK without re-downloading) or open the folder manually.
+        <strong>Saved:</strong> ${escHtml(info.savedPath)}<br/>
+        Tap <strong>Install Again</strong> if Android's installer didn't open.
       </div>
       <div class="btn-row" style="margin-bottom:0">
         <button class="btn btn-primary btn-full" onclick="closeSheet();installCachedUpdate(true)">Install Again</button>
@@ -8316,7 +8744,7 @@
       openSheet(`
         <div class="sheet-handle"></div>
         <div class="sheet-head"><div class="sheet-title">Mid-Cycle Start Detected</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-        <div class="desc-box">This cycle started <strong>${skippedCount} ${skippedCount === 1 ? 'day' : 'days'} ago</strong> (${fmtDateShort(win.start)}). Should past dates before today be included in your daily split?</div>
+        <div class="desc-box">Cycle started <strong>${skippedCount}d ago</strong> (${fmtDateShort(win.start)}). Include past days in daily split?</div>
         <button class="btn btn-primary btn-full" style="margin-bottom:8px" onclick="setMidCyclePref(false)">Start from Today (Skip Past Days)</button>
         <button class="btn btn-secondary btn-full" onclick="setMidCyclePref(true)">Include All Past Days from ${fmtDateShort(win.start)}</button>
       `);
@@ -8442,7 +8870,7 @@
           <button type="button" class="icon-btn" onclick="openCategoryEditorModal()" title="Add Category">${ICONS.plusSm}</button>
         </div>
         <div class="settings-sub-body" id="settings-cats-drag-root">
-          <div style="font-size:11px;color:var(--text-muted);margin:0 2px 10px 2px">Drag the grip icon to move categories between budgeted sections and Non-Budgeted. Dragging into a budget prompts for a limit.</div>
+          <div style="font-size:11px;color:var(--text-muted);margin:0 2px 10px 2px">Drag the grip handle to move categories between sections.</div>
           ${sections.map(sec => {
             const list = allCats.filter(c => (c.mode || 'daily') === sec.key);
             return `
@@ -8536,23 +8964,38 @@
             <div class="list-row" style="padding-top:0">
               <div>
                 <div style="font-size:13px;font-weight:700">Dark Mode</div>
-                <div style="font-size:11px;color:var(--text-muted)">Neutral charcoal dark interface</div>
+                <div style="font-size:11px;color:var(--text-muted)">Charcoal dark theme</div>
               </div>
               <button class="switch ${state.theme === 'dark' ? 'on' : ''}" data-theme-switch="1" onclick="toggleTheme()" aria-label="Toggle Dark Mode"></button>
             </div>
             <div class="list-row">
               <div>
                 <div style="font-size:13px;font-weight:700">Remove Animations</div>
-                <div style="font-size:11px;color:var(--text-muted)">Disable slides, pop-expands, and transitions</div>
+                <div style="font-size:11px;color:var(--text-muted)">Disable motion &amp; transitions</div>
               </div>
               <button class="switch ${state.reduceAnimations ? 'on' : ''}" data-anim-switch="1" onclick="toggleReduceAnimations()" aria-label="Toggle Animations"></button>
             </div>
             <div class="list-row">
               <div>
                 <div style="font-size:13px;font-weight:700">Confirm Money Changes</div>
-                <div style="font-size:11px;color:var(--text-muted)">Show what changes in wallets, budgets &amp; balances before applying</div>
+                <div style="font-size:11px;color:var(--text-muted)">Preview balance impact before saving</div>
               </div>
               <button class="switch ${state.confirmMoneyChanges !== false ? 'on' : ''}" data-confirm-money-switch="1" onclick="toggleConfirmMoneyChanges()" aria-label="Toggle Confirm Money Changes"></button>
+            </div>
+            <div class="list-row">
+              <div>
+                <div style="font-size:13px;font-weight:700">Feature Spotlight Tips</div>
+                <div style="font-size:11px;color:var(--text-muted)">Show quick tips on first screen &amp; feature use</div>
+              </div>
+              <button class="switch ${state.featureTipsEnabled !== false ? 'on' : ''}" data-tips-switch="1" onclick="toggleFeatureTips()" aria-label="Toggle Feature Spotlight Tips"></button>
+            </div>
+            <div style="padding:8px 0 6px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <div style="font-size:11px;color:var(--text-muted)">${(() => {
+                const seenCnt = Object.keys(state.seenTips || {}).length;
+                const mutedCnt = Object.keys(state.dismissedTips || {}).filter(k => state.dismissedTips[k]).length;
+                return mutedCnt > 0 ? `${mutedCnt} tip ${mutedCnt === 1 ? 'category' : 'categories'} muted · ${seenCnt} seen` : `${seenCnt} ${seenCnt === 1 ? 'tip' : 'tips'} seen so far`;
+              })()}</div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="resetFeatureTips()">Reset Tips</button>
             </div>
             <div class="field" style="margin:10px 0 10px 0">
               <label>Default Opening Tab</label>
@@ -8652,23 +9095,24 @@
               <button class="btn btn-secondary btn-full btn-sm" onclick="document.getElementById('import-json-input').click()">${ICONS.upload} Import JSON</button>
               <input type="file" id="import-json-input" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importBackupJSON(event)" />
             </div>
-            <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;line-height:1.4">
-              On Android, exports save directly to <strong>Documents/BuddG/</strong> (plus Share / Copy options).
+            <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px;line-height:1.35">
+              Android exports save to <strong>Documents/BuddG/</strong>.
             </div>
             <button class="btn btn-secondary btn-full btn-sm" onclick="openPasteImportModal()">Paste JSON Backup</button>
           </div>
           <div class="sec-label" style="margin:12px 2px 7px">Accounting Audit</div>
           <div class="card">
-            <div style="font-size:11.5px;color:var(--text-secondary);margin-bottom:9px;line-height:1.4">
-              Compare every wallet's balance against its transaction ledger, detect orphaned savings/debts, and sync with your real-world cash.
+            <div style="font-size:11px;color:var(--text-muted);margin-bottom:9px;line-height:1.35">
+              Compare balances against the ledger and sync real cash.
             </div>
             <button class="btn btn-primary btn-full btn-sm" onclick="closeSettingsSubView(true);openWalletReconcileModal()">${ICONS.shield} Open Wallet Reconciliation &amp; Audit</button>
           </div>
           <div class="sec-label" style="margin:12px 2px 7px">Workspace & Onboarding</div>
           <div class="card">
+            <button class="btn btn-primary btn-full btn-sm" style="margin-bottom:8px" onclick="closeSettingsSubView(true);startGuidedTutorial(false)">${ICONS.book} Replay Interactive Tutorial</button>
             <div class="btn-row" style="margin-bottom:8px">
               <button class="btn btn-secondary btn-full btn-sm" onclick="closeSettingsSubView(true);switchWorkspace('${activeWorkspace === 'demo' ? 'personal' : 'demo'}')">${activeWorkspace === 'demo' ? 'Back to My App' : 'Preview Demo'}</button>
-              <button class="btn btn-secondary btn-full btn-sm" onclick="closeSettingsSubView(true);openSetupWizard(true)">Re-run Setup</button>
+              <button class="btn btn-secondary btn-full btn-sm" onclick="closeSettingsSubView(true);openSetupWizard(true)">Re-run Account Setup</button>
             </div>
             <button class="btn btn-danger btn-full btn-sm" onclick="closeSettingsSubView(true);resetCurrentWorkspace()">Reset Current Workspace</button>
           </div>
@@ -9003,9 +9447,7 @@
         </div>
         <button class="icon-btn" onclick="cancelPromoteToBudgeted()">${ICONS.close}</button>
       </div>
-      <div class="desc-box" style="margin-bottom:10px">
-        Enter a budget limit to include <strong>${escHtml(cat.name)}</strong> in your ${modeLabel.toLowerCase()} budget tracking. Existing expenses under this category will immediately count toward its new budget.
-      </div>
+
       <div class="field">
         <label>${amtLabel}</label>
         <input class="input" id="promote-budget-amt" type="number" step="0.01" inputmode="decimal" placeholder="0.00" autofocus />
@@ -9076,6 +9518,7 @@
         if (drillFromHub) bodyEl.classList.add('sub-push');
         else if (backToHub) bodyEl.classList.add('sub-pop');
       }
+      if (view === 'categories') maybeShowFeatureTip('feat_cat_sections', 260);
       return;
     }
 
@@ -9086,6 +9529,7 @@
       if (fromSidebar) sub.classList.add('sb-rise');
       sub.classList.add('open');
     }
+    if (view === 'categories') maybeShowFeatureTip('feat_cat_sections', 260);
   };
   window.editHistoryEntry = (id) => {
     const h = (state.changeHistory || []).find(x => x.id === id); if (!h) return;
@@ -9117,7 +9561,7 @@
         <div class="sheet-handle"></div>
         <div class="sheet-head"><div class="sheet-title">Roll Back ${idx + 1} Actions?</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
         <div class="desc-box">
-          Undoing <strong>${escHtml(entry.summary)}</strong> restores a full snapshot from before that action — which will also erase <strong>${idx} newer ${idx === 1 ? 'change' : 'changes'}</strong> made after it.
+          Restores state before <strong>${escHtml(entry.summary)}</strong> and reverts <strong>${idx}</strong> newer ${idx === 1 ? 'change' : 'changes'}.
         </div>
         <div class="btn-row" style="margin-bottom:0">
           <button class="btn btn-secondary btn-full" onclick="closeSheet()">Cancel</button>
@@ -9321,6 +9765,7 @@
       </div>
       ${list.length > 1 ? `<button class="btn btn-secondary btn-full" onclick="bankAllUnmanaged()">Bank All (${fmt(list.reduce((s, u) => s + u.totalRem, 0))})</button>` : ''}
     `);
+    maybeShowFeatureTip('feat_unmanaged', 260);
   };
   window.bankDayUnused = (dateIso, returnToFlex = false) => {
     const st = getDayBankWaiveStatus(dateIso);
@@ -9421,13 +9866,7 @@
 
       ${breakdownHtml}
 
-      <div class="desc-box">
-        ${isBanked
-          ? `<strong>${fmt(st.bankedTotal)}</strong> from this day is currently banked in your Flex Buffer. Undo to restore it back to this day's categories, or switch it to Waived.`
-          : isWaived
-            ? `This day is currently <strong>Waived</strong>${st.remainingTotal > 0 ? ` (${fmt(st.remainingTotal)} unused)` : ''}. Undo to mark it unmanaged again, or change it to Banked to add the leftover to your Flex Buffer.`
-            : `No waive or bank action is active for this day.`}
-      </div>
+
 
       ${(isBanked || isWaived) ? `
         <button class="btn btn-danger btn-full" style="margin-bottom:8px" onclick="undoDayBankOrWaive('${dateIso}', ${retFlag})">
@@ -9749,18 +10188,9 @@
     const avail = Math.max(0, state.flexBuffer || 0);
     const maxCover = Math.min(avail, deficit);
     const amt = Math.min(maxCover, Math.max(0, rawAmt || 0));
-    if (avail <= 0) {
-      return `Your Flex Buffer is currently empty (<strong>${fmt(0)}</strong>). Add funds to your Flex Buffer first to equalize this category.`;
-    }
-    if (amt <= 0) {
-      return `Enter an amount up to <strong>${fmt(maxCover)}</strong> to pull from your Flex Buffer.`;
-    }
-    const remDef = Math.max(0, deficit - amt);
-    const flexAfter = Math.max(0, avail - amt);
-    if (remDef === 0) {
-      return `Pulls <strong>${fmt(amt)}</strong> from your Flex Buffer to bring <strong>${escHtml(cat.name)}</strong> back to <strong>${fmt(0)}</strong> and clears clawbacks from future days. Flex Buffer after: <strong>${fmt(flexAfter)}</strong>.`;
-    }
-    return `Pulls <strong>${fmt(amt)}</strong> from your Flex Buffer, reducing <strong>${escHtml(cat.name)}</strong>'s deficit to <strong style="color:var(--danger)">-${fmt(remDef)}</strong> and shrinking clawbacks on future days. Flex Buffer after: <strong>${fmt(flexAfter)}</strong>.`;
+    if (avail <= 0) return `Flex Buffer is empty. Add funds first to equalize.`;
+    if (amt <= 0) return `Enter up to <strong>${fmt(maxCover)}</strong>.`;
+    return '';
   }
 
   window.openEqualizeFromBankModal = (catId, dateIso) => {
@@ -9802,7 +10232,7 @@
           <label>Amount to Pull from Flex Buffer (${curSym()}) · Max ${fmt(maxCover)}</label>
           <input class="input" id="eq-bank-amt" type="number" step="0.01" inputmode="decimal" value="${centsToInput(maxCover)}" placeholder="${centsToInput(maxCover)}" oninput="onEqualizeBankInput('${cat.id}', '${dateIso}')" />
         </div>
-        <div class="desc-box" id="eq-bank-preview">${buildEqualizeBankPreviewHTML(cat, deficit, maxCover)}</div>
+        <div class="inline-warn-note" id="eq-bank-preview" style="display:none"></div>
         <div class="btn-row" style="margin-bottom:0">
           <button class="btn btn-secondary" onclick="openCategoryDaySheet('${cat.id}')">Back</button>
           <button class="btn btn-primary btn-full" id="eq-bank-submit" onclick="executeEqualizeFromBank('${cat.id}', '${dateIso}')">${ICONS.bank} ${maxCover === deficit ? `Equalize ${fmt(maxCover)}` : `Cover ${fmt(maxCover)}`}</button>
@@ -9827,7 +10257,11 @@
     const rawAmt = toCents(document.getElementById('eq-bank-amt')?.value);
     const amt = Math.min(maxCover, rawAmt);
     const box = document.getElementById('eq-bank-preview');
-    if (box) box.innerHTML = buildEqualizeBankPreviewHTML(cat, deficit, rawAmt);
+    if (box) {
+      const msg = buildEqualizeBankPreviewHTML(cat, deficit, rawAmt);
+      box.innerHTML = msg;
+      box.style.display = msg ? '' : 'none';
+    }
     const btn = document.getElementById('eq-bank-submit');
     if (btn) {
       btn.disabled = amt <= 0;
@@ -9923,24 +10357,25 @@
       <div class="list-row" style="padding:8px 10px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border);margin-bottom:10px">
         <div>
           <div style="font-size:12.5px;font-weight:700">${ICONS.lock} Lock Day's Budget</div>
-          <div style="font-size:10.5px;color:var(--text-muted)">Protected from clawbacks & other days' adjustments</div>
+          <div style="font-size:10.5px;color:var(--text-muted)">Protected from clawbacks &amp; shifts</div>
         </div>
         <button class="switch ${info.locked ? 'on' : ''}" id="adj-lock-switch" onclick="toggleAdjModalLock('${cat.id}', '${dateIso}')"></button>
       </div>
       <div class="sec-label" style="margin-bottom:6px">When changing this day's limit:</div>
       <button type="button" class="choice-card active" id="adj-mode-cycle" onclick="setAdjDayMode('cycle')">
         <div class="choice-title">Adjust Cycle Budget</div>
-        <div class="choice-sub">Adds or subtracts the difference directly on ${escHtml(cat.name)}'s cycle budget. Other days stay untouched.</div>
+        <div class="choice-sub">Updates cycle total; other days unchanged.</div>
       </button>
       <button type="button" class="choice-card" id="adj-mode-redist" ${eligibleDays.length === 0 ? 'disabled style="opacity:0.45"' : ''} onclick="setAdjDayMode('redistribute')">
-        <div class="choice-title">Redistribute Across Eligible Days</div>
-        <div class="choice-sub">${eligibleDays.length > 0 ? `Keeps cycle budget fixed (${fmt(effCycleBudget)}) and adjusts ${eligibleDays.length} unlocked ${eligibleDays.length === 1 ? 'day' : 'days'} (excludes banked & waived).` : 'No unlocked, non-banked, non-waived days available in this cycle.'}</div>
+        <div class="choice-title">Redistribute Across Unlocked Days</div>
+        <div class="choice-sub">${eligibleDays.length > 0 ? `Keeps cycle fixed (${fmt(effCycleBudget)}) across ${eligibleDays.length} unlocked ${eligibleDays.length === 1 ? 'day' : 'days'}.` : 'No unlocked days available.'}</div>
       </button>
       <div class="btn-row" style="margin-top:8px;margin-bottom:0">
         <button class="btn btn-primary btn-full" onclick="saveAdjustDayLimit('${catId}','${dateIso}', ${info.base})">Save Limit</button>
         <button class="btn btn-secondary" onclick="clearAdjustDayLimit('${catId}','${dateIso}')">Reset</button>
       </div>
     `);
+    maybeShowFeatureTip('feat_day_limit_lock', 260);
   };
 
   window.setAdjDayMode = (m) => {
@@ -10428,45 +10863,18 @@
   }
 
   function buildSiphonImpactHTML(ctx, rawAmt) {
-    const { anchorCat, anchorDate, fromCat, toCat, pool, isBankPull } = ctx;
-    const scope = siphonModalState.scope;
+    const { fromCat, toCat, pool, isBankPull } = ctx;
     const amt = Math.min(pool.max, Math.max(0, rawAmt || 0));
-
     if (isBankPull) {
-      if (pool.max <= 0) {
-        return `Your Flex Buffer (Bank) is currently empty (<strong>${fmt(0)}</strong>). Bank unused past days or add funds to your Flex Buffer first.`;
-      }
-      if (amt <= 0) return `Enter an amount up to <strong>${fmt(pool.max)}</strong> to pull from your Flex Buffer (Bank).`;
-      return `Pulls <strong>${fmt(amt)}</strong> from <strong>Flex Buffer (Bank)</strong> (${fmt(pool.max)} → ${fmt(Math.max(0, pool.max - amt))}) into <strong>${escHtml(anchorCat.name)}</strong> on <strong>${fmtDateShort(anchorDate)}</strong>. Logged in Transaction History.`;
+      if (pool.max <= 0) return `Flex Buffer is empty. Add or bank funds first.`;
+      if (amt <= 0) return `Enter up to <strong>${fmt(pool.max)}</strong>.`;
+      return '';
     }
-
     if (!fromCat || !toCat || pool.max <= 0) {
-      return `No available funds to transfer under this option. Try switching to <strong>Bank (Flex Buffer)</strong>, <strong>Specific Other Day</strong>, or another category.`;
+      return `No available funds for this option. Pick another mode or source.`;
     }
-    if (amt <= 0) {
-      return `Enter an amount up to <strong>${fmt(pool.max)}</strong>.`;
-    }
-    if (scope === 'other_day') {
-      const srcDate = siphonModalState.direction === 'pull' ? siphonModalState.otherDate : anchorDate;
-      const dstDate = siphonModalState.direction === 'pull' ? anchorDate : siphonModalState.otherDate;
-      if (fromCat.id === toCat.id) {
-        return `Moves <strong>${fmt(amt)}</strong> of <strong>${escHtml(fromCat.name)}</strong> from <strong>${fmtDateShort(srcDate)}</strong> → <strong>${fmtDateShort(dstDate)}</strong>. Zero-sum across your cycle and logged in Transaction History.`;
-      }
-      return `Moves <strong>${fmt(amt)}</strong> from <strong>${escHtml(fromCat.name)} (${fmtDateShort(srcDate)})</strong> → <strong>${escHtml(toCat.name)} (${fmtDateShort(dstDate)})</strong>. Zero-sum across your cycle and logged in Transaction History.`;
-    }
-    if (scope === 'day') {
-      return `Moves <strong>${fmt(amt)}</strong> from <strong>${escHtml(fromCat.name)}</strong> to <strong>${escHtml(toCat.name)}</strong> on <strong>${fmtDateShort(anchorDate)}</strong> only. Other days stay untouched.`;
-    }
-    if (pool.isDaily) {
-      const plan = distributeDeductionAcrossDays(pool.days, amt);
-      const dayCnt = plan.size;
-      const avg = dayCnt > 0 ? Math.round(amt / dayCnt) : amt;
-      if (fromCat.id === toCat.id) {
-        return `Pulls <strong>${fmt(amt)}</strong> into <strong>${fmtDateShort(anchorDate)}</strong> by spreading <strong>~−${fmt(avg)}/day</strong> across <strong>${dayCnt} unlocked ${dayCnt === 1 ? 'day' : 'days'}</strong> of ${escHtml(fromCat.name)}. Locked days stay protected.`;
-      }
-      return `Deducts <strong>${fmt(amt)}</strong> from <strong>${escHtml(fromCat.name)}</strong>'s cycle pool (<strong>~−${fmt(avg)}/day</strong> across <strong>${dayCnt} unlocked ${dayCnt === 1 ? 'day' : 'days'}</strong>) and adds it to <strong>${escHtml(toCat.name)}</strong> on ${fmtDateShort(anchorDate)}.`;
-    }
-    return `Deducts <strong>${fmt(amt)}</strong> from <strong>${escHtml(fromCat.name)}</strong>'s current cycle budget (remaining ${fmt(pool.max)} → ${fmt(Math.max(0, pool.max - amt))}) into <strong>${escHtml(toCat.name)}</strong>.`;
+    if (amt <= 0) return `Enter up to <strong>${fmt(pool.max)}</strong>.`;
+    return '';
   }
 
   function renderSiphonModal() {
@@ -10514,38 +10922,38 @@
       <div class="sec-label" style="margin-bottom:6px">${direction === 'pull' ? 'Get Budget From' : 'Transfer Mode'}</div>
       ${direction === 'pull' ? `
         <button type="button" class="choice-card ${scope === 'bank' ? 'active' : ''}" onclick="setSiphonScope('bank')">
-          <div class="choice-title" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-            <span>From Bank (Flex Buffer)</span>
+          <div class="choice-title">
+            <span>From Flex Buffer</span>
             <span style="font-size:11px;color:${(state.flexBuffer || 0) > 0 ? 'var(--accent-text)' : 'var(--text-muted)'}">${fmt(state.flexBuffer || 0, true)} avail</span>
           </div>
-          <div class="choice-sub">Pulls from your Flex Buffer cushion directly into ${escHtml(anchorCat.name)} on ${fmtDateShort(anchorDate)}.</div>
+          <div class="choice-sub">Pulls directly from your safety cushion.</div>
         </button>
         <button type="button" class="choice-card ${scope === 'other_day' ? 'active' : ''}" onclick="setSiphonScope('other_day')">
-          <div class="choice-title">From Specific Other Day (Same or Other Category)</div>
-          <div class="choice-sub">Pick an exact past or future day &amp; category to move budget directly into ${fmtDateShort(anchorDate)}.</div>
+          <div class="choice-title">From Specific Day</div>
+          <div class="choice-sub">Move budget from a chosen day &amp; category.</div>
         </button>
         <button type="button" class="choice-card ${scope === 'day' ? 'active' : ''}" onclick="setSiphonScope('day')">
-          <div class="choice-title">From Same Day Only (${fmtDateShort(anchorDate)})</div>
-          <div class="choice-sub">Uses another category's leftover on ${fmtDateShort(anchorDate)}. Other days stay untouched.</div>
+          <div class="choice-title">Same Day Only (${fmtDateShort(anchorDate)})</div>
+          <div class="choice-sub">Uses another category's leftover today.</div>
         </button>
         <button type="button" class="choice-card ${scope === 'total' ? 'active' : ''}" onclick="setSiphonScope('total')">
-          <div class="choice-title">Spread Across Cycle Pool (Other Days)</div>
-          <div class="choice-sub">Spreads deduction across unlocked days of any category—including ${escHtml(anchorCat.name)}'s own days.</div>
+          <div class="choice-title">Spread Across Cycle Pool</div>
+          <div class="choice-sub">Spreads deduction across unlocked days.</div>
         </button>
       ` : `
         ${anchorIsDaily ? `
           <button type="button" class="choice-card ${scope === 'other_day' ? 'active' : ''}" onclick="setSiphonScope('other_day')">
-            <div class="choice-title">To Specific Other Day (Same or Other Category)</div>
-            <div class="choice-sub">Move ${escHtml(anchorCat.name)}'s leftover on ${fmtDateShort(anchorDate)} directly to another day in this cycle.</div>
+            <div class="choice-title">To Specific Day</div>
+            <div class="choice-sub">Moves today's leftover to another day.</div>
           </button>
           <button type="button" class="choice-card ${scope === 'day' ? 'active' : ''}" onclick="setSiphonScope('day')">
-            <div class="choice-title">To Another Category (Same Day · ${fmtDateShort(anchorDate)})</div>
-            <div class="choice-sub">Uses only ${escHtml(anchorCat.name)}'s leftover for this single day. Other days stay untouched.</div>
+            <div class="choice-title">Same Day · Another Category</div>
+            <div class="choice-sub">Moves today's leftover; other days unchanged.</div>
           </button>
         ` : ''}
         <button type="button" class="choice-card ${scope === 'total' ? 'active' : ''}" onclick="setSiphonScope('total')">
-          <div class="choice-title">From Cycle Pool (Affects Other Days)</div>
-          <div class="choice-sub">Deducts across ${escHtml(anchorCat.name)}'s remaining unlocked days in this cycle into another category.</div>
+          <div class="choice-title">From Cycle Pool</div>
+          <div class="choice-sub">Deducts across unlocked days into another category.</div>
         </button>
       `}
 
@@ -10585,7 +10993,7 @@
         </div>
       ` : ''}
 
-      <div class="desc-box" id="siphon-impact-box" style="margin-bottom:12px">${buildSiphonImpactHTML(ctx, parsedCents)}</div>
+      ${(() => { const _si = buildSiphonImpactHTML(ctx, parsedCents); return `<div class="inline-warn-note" id="siphon-impact-box" style="${_si ? '' : 'display:none'}">${_si}</div>`; })()}
 
       <button class="btn btn-primary btn-full" ${!canSubmit ? 'disabled style="opacity:0.45"' : ''} onclick="executeSiphonV2()">
         ${isBankPull ? 'Pull from Bank' : (direction === 'pull' ? 'Pull Budget' : 'Transfer Budget')}
@@ -10627,6 +11035,7 @@
       }
     }
     renderSiphonModal();
+    maybeShowFeatureTip('feat_siphon', 260);
   };
 
   window.setSiphonDirection = (dir) => {
@@ -10657,7 +11066,11 @@
     siphonModalState.amountStr = val;
     const ctx = getSiphonModalContext();
     const box = document.getElementById('siphon-impact-box');
-    if (ctx && box) box.innerHTML = buildSiphonImpactHTML(ctx, toCents(val));
+    if (ctx && box) {
+      const msg = buildSiphonImpactHTML(ctx, toCents(val));
+      box.innerHTML = msg;
+      box.style.display = msg ? '' : 'none';
+    }
   };
 
   window.executeSiphonV2 = () => {
@@ -10804,48 +11217,61 @@
         <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
       </div>
 
-      <div class="exceed-action-card">
+      <div class="exceed-action-card ${state.flexBuffer > 0 ? 'active' : ''}" id="exceed-opt-flex" onclick="selectExceedAction('flex')">
         <div class="exceed-action-head">
           <span class="exceed-action-title">${ICONS.shield} Replenish from Flex Buffer</span>
           <span style="font-size:11px;font-weight:700;color:${state.flexBuffer > 0 ? 'var(--accent-text)' : 'var(--text-muted)'}">${fmt(state.flexBuffer)} avail</span>
         </div>
-        <div class="exceed-action-sub">Covers today's excess using your safety cushion without changing other days or cycle totals.</div>
-        <button class="btn btn-primary btn-full btn-sm" ${state.flexBuffer <= 0 ? 'disabled style="opacity:0.45"' : ''} onclick="oneClickReplenishFlex('${catId}', '${dateIso}', ${deficit})">
-          ${state.flexBuffer > 0 ? `Replenish ${fmt(flexCover)}` : 'Flex Buffer Empty'}
-        </button>
+        <div class="exceed-action-body" onclick="event.stopPropagation()">
+          <div class="exceed-action-sub">Covers excess from your safety cushion.</div>
+          <button class="btn btn-primary btn-full btn-sm" ${state.flexBuffer <= 0 ? 'disabled style="opacity:0.45"' : ''} onclick="oneClickReplenishFlex('${catId}', '${dateIso}', ${deficit})">
+            ${state.flexBuffer > 0 ? `Replenish ${fmt(flexCover)}` : 'Flex Buffer Empty'}
+          </button>
+        </div>
       </div>
 
-      <div class="exceed-action-card">
+      <div class="exceed-action-card ${state.flexBuffer <= 0 ? 'active' : ''}" id="exceed-opt-add" onclick="selectExceedAction('add')">
         <div class="exceed-action-head">
           <span class="exceed-action-title">${ICONS.plusSm} Add Budget to ${escHtml(cat.name)}</span>
+          <span style="font-size:11px;font-weight:700;color:var(--text-secondary)">+${fmt(deficit)}</span>
         </div>
-        <div class="exceed-action-sub">Raises ${escHtml(cat.name)}'s total cycle budget and today's limit by the amount below. Other days stay untouched.</div>
-        <div style="display:flex;gap:8px;align-items:center">
-          <div style="flex:1;min-width:0"><input class="input" id="exceed-add-amt" type="number" step="0.01" inputmode="decimal" value="${centsToInput(deficit)}" placeholder="${centsToInput(deficit)}" style="padding:8px 10px;font-size:13px" /></div>
-          <button class="btn btn-primary btn-sm" style="height:38px;white-space:nowrap;padding:0 14px" onclick="addBudgetToExceededCategory('${catId}', '${dateIso}')">Add</button>
+        <div class="exceed-action-body" onclick="event.stopPropagation()">
+          <div class="exceed-action-sub">Raises cycle budget &amp; today's limit only.</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div style="flex:1;min-width:0"><input class="input" id="exceed-add-amt" type="number" step="0.01" inputmode="decimal" value="${centsToInput(deficit)}" placeholder="${centsToInput(deficit)}" style="padding:8px 10px;font-size:13px" /></div>
+            <button class="btn btn-primary btn-sm" style="height:38px;white-space:nowrap;padding:0 14px" onclick="addBudgetToExceededCategory('${catId}', '${dateIso}')">Add</button>
+          </div>
         </div>
       </div>
 
       ${otherDaily.length > 0 ? `
-        <div class="exceed-action-card">
+        <div class="exceed-action-card" id="exceed-opt-transfer" onclick="selectExceedAction('transfer')">
           <div class="exceed-action-head">
             <span class="exceed-action-title">${ICONS.swap} Transfer from Category</span>
             <span style="font-size:11px;font-weight:700;color:var(--text-secondary)">${fmt(deficit)}</span>
           </div>
-          <div class="exceed-action-sub">Reallocates ${fmt(deficit)} from another daily category on ${fmtDateShort(dateIso)} into ${escHtml(cat.name)}.</div>
-          <div style="display:flex;gap:8px;align-items:center">
-            <div style="flex:1;min-width:0">${renderInlineSelect('repl-other-cat', otherDaily.map(c => { const r = computeCategoryCycleSchedule(c, win).days[dateIso]?.remaining || 0; return { value: c.id, label: `${c.name} (${fmt(r, true)} left)` }; }), otherDaily[0].id)}</div>
-            <button class="btn btn-primary btn-sm" style="height:40px;white-space:nowrap;padding:0 14px" onclick="replenishFromCategory('${catId}', '${dateIso}', ${deficit})">Transfer</button>
+          <div class="exceed-action-body" onclick="event.stopPropagation()">
+            <div class="exceed-action-sub">Moves leftover from another category today.</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <div style="flex:1;min-width:0">${renderInlineSelect('repl-other-cat', otherDaily.map(c => { const r = computeCategoryCycleSchedule(c, win).days[dateIso]?.remaining || 0; return { value: c.id, label: `${c.name} (${fmt(r, true)} left)` }; }), otherDaily[0].id)}</div>
+              <button class="btn btn-primary btn-sm" style="height:40px;white-space:nowrap;padding:0 14px" onclick="replenishFromCategory('${catId}', '${dateIso}', ${deficit})">Transfer</button>
+            </div>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm btn-full" style="margin-top:7px" onclick="openSiphonModal('${catId}', { defaultDirection: 'pull', defaultScope: 'other_day', dateIso: '${dateIso}' })">${ICONS.calendar} Pull from Other Day / Category</button>
         </div>
-      ` : `<button type="button" class="btn btn-secondary btn-sm btn-full" style="margin-bottom:9px" onclick="openSiphonModal('${catId}', { defaultDirection: 'pull', defaultScope: 'other_day', dateIso: '${dateIso}' })">${ICONS.calendar} Pull from Other Day</button>`}
+      ` : ''}
 
-      <button class="btn btn-secondary btn-full" style="margin-top:2px" onclick="closeSheet()">
+      <button type="button" class="btn btn-secondary btn-sm btn-full" style="margin-bottom:7px" onclick="openSiphonModal('${catId}', { defaultDirection: 'pull', defaultScope: 'other_day', dateIso: '${dateIso}' })">${ICONS.calendar} Pull from Other Day / Category</button>
+
+      <button class="btn btn-secondary btn-full" onclick="closeSheet()">
         ${futureUnlocked.length > 0 ? `Accept Clawback (~−${fmt(perDayDeduct)}/day)` : 'Accept Deficit'}
       </button>
     `);
   }
+  window.selectExceedAction = (key) => {
+    ['flex', 'add', 'transfer'].forEach(k => {
+      document.getElementById(`exceed-opt-${k}`)?.classList.toggle('active', k === key);
+    });
+  };
   window.oneClickReplenishFlex = (catId, dateIso, deficit) => {
     const cat = state.categories.find(c => c.id === catId); if (!cat) return;
     if (state.flexBuffer <= 0) { showToast('Flex Buffer is empty'); return; }
@@ -11293,6 +11719,7 @@
       savingsAction: 'add'
     };
     renderFullscreenTx();
+    maybeShowFeatureTip('feat_tx_modal', 260);
   };
 
   window.openTxDetailModal = (txId) => {
@@ -11803,11 +12230,11 @@
                   <label>Deduct from borrowed record</label>
                   ${renderInlineSelect('tx-bor-id', borOpts, borOpts.some(o => o.value === txForm.borrowedRecordId) ? txForm.borrowedRecordId : borOpts[0].value, (v) => { txForm.borrowedRecordId = v; syncWalletToBorrowedRecord(v); renderFullscreenTx(); })}
                 </div>
-                <div style="font-size:10.5px;color:var(--text-muted)">${selectedBorObj && selectedBorObj.directExpense ? 'Direct borrowed expense (net 0 cash wallet change; linked to liability).' : 'Pay From wallet auto-syncs with this borrowed record so balances stay exact.'}</div>
+                <div style="font-size:10.5px;color:var(--text-muted)">${selectedBorObj && selectedBorObj.directExpense ? 'Direct borrowed spend · Net 0 cash change.' : 'Auto-syncs Pay From wallet.'}</div>
               ` : `
                 <div class="field"><label>Borrowed Record / Lender Name</label><input class="input" id="bor-new-name" value="${escHtml(txForm.borrowedNewName)}" placeholder="${escHtml(autoBorrowName)}" /></div>
                 <div class="field" style="margin-bottom:4px"><label>Due Date (Optional)</label><input class="input" id="bor-due" type="date" value="${escHtml(txForm.borrowedDueDate)}" /></div>
-                <div style="font-size:10.5px;color:var(--text-muted)">Creates a liability record automatically & counts against budget (net 0 wallet balance change for direct borrowed spend).</div>
+                <div style="font-size:10.5px;color:var(--text-muted)">Auto-creates liability &amp; counts toward budget.</div>
               `}
             </div>
           `}
@@ -11825,7 +12252,7 @@
                 <div class="field" style="margin-bottom:0"><label>Lender Name</label><input class="input" id="inc-bor-lender" value="${escHtml(txForm.incomeLender)}" placeholder="Person / App" /></div>
                 <div class="field" style="margin-bottom:0"><label>Due Date</label><input class="input" id="inc-bor-due" type="date" value="${escHtml(txForm.incomeDueDate)}" /></div>
               </div>
-              <div style="font-size:10.5px;color:var(--text-muted);margin-top:6px">Deposits into wallet AND tracks as a liability (won't inflate Income).</div>
+              <div style="font-size:10.5px;color:var(--text-muted);margin-top:6px">Adds to wallet as a liability (excluded from Income).</div>
             </div>
           `}
         ` : ''}
@@ -12365,8 +12792,13 @@
 
     openSheet(`
       <div class="sheet-handle"></div>
-      <div class="sheet-head"><div style="display:flex;align-items:center;gap:7px"><span style="color:var(--text-primary)">${ICONS.shield}</span><div class="sheet-title">Flex Buffer</div></div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-      <div class="desc-box"><strong>What is the Flex Buffer?</strong><br/>Your Flex Buffer is a safety cushion kept outside daily limits. Banked daily leftovers grow here, and if you exceed a category's daily limit, <strong>1-Click Replenish</strong> absorbs the deficit from this buffer without shrinking the rest of your cycle.</div>
+      <div class="sheet-head">
+        <div>
+          <div style="display:flex;align-items:center;gap:7px"><span style="color:var(--text-primary)">${ICONS.shield}</span><div class="sheet-title">Flex Buffer</div></div>
+          <div class="sheet-sub">Safety cushion for overspends &amp; banked leftovers</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
       <div class="card" style="text-align:center"><div style="font-size:10px;color:var(--text-muted);font-weight:600">Current Balance</div><div style="font-size:24px;font-weight:800;color:var(--accent-text);margin-top:4px">${fmt(state.flexBuffer)}</div></div>
       <div class="field"><label>Add or Set Flex Buffer Amount (${curSym()})</label><input class="input" id="flex-adj-amt" type="number" step="0.01" placeholder="e.g. 500" /></div>
       <div class="btn-row"><button class="btn btn-primary btn-full" onclick="adjustFlexBuffer('add')">+ Add to Buffer</button><button class="btn btn-secondary btn-full" onclick="adjustFlexBuffer('set')">Set Exact</button></div>
@@ -12374,6 +12806,7 @@
       <div class="sec-label" style="margin:14px 2px 7px">Waived &amp; Banked Days (${bwHist.length})</div>
       ${histHtml}
     `);
+    maybeShowFeatureTip('feat_flex_buffer', 260);
   };
   window.adjustFlexBuffer = (mode) => {
     const cents = toCentsNonNeg(document.getElementById('flex-adj-amt')?.value);
@@ -12476,7 +12909,7 @@
         <div class="list-row" style="padding:8px 10px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border);margin-bottom:10px">
           <div>
             <div style="font-size:12px;font-weight:700">Sync wallet balance with change</div>
-            <div style="font-size:10.5px;color:var(--text-muted)">Adjusts wallet by amount/wallet difference &amp; updates ledger</div>
+            <div style="font-size:10.5px;color:var(--text-muted)">Updates wallet by difference</div>
           </div>
           <button type="button" class="switch ${editPendingSyncWal ? 'on' : ''}" onclick="toggleEditPendingSync(this)"></button>
         </div>
@@ -12609,8 +13042,13 @@
     if (p.type !== 'lent' || p.remaining <= 0) {
       openSheet(`
         <div class="sheet-handle"></div>
-        <div class="sheet-head"><div class="sheet-title">Delete "${escHtml(p.counterparty)}"?</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-        <div class="desc-box">${p.settled ? 'This entry is already settled. Removing it deletes the pending record without changing settled wallet transactions.' : 'Remove this pending receivable? No wallet balance will be changed.'}</div>
+        <div class="sheet-head">
+          <div>
+            <div class="sheet-title">Delete "${escHtml(p.counterparty)}"?</div>
+            <div class="sheet-sub">Record only · Wallet balances unchanged</div>
+          </div>
+          <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+        </div>
         <div class="btn-row" style="margin-bottom:0">
           <button class="btn btn-secondary btn-full" onclick="closeSheet()">Cancel</button>
           <button class="btn btn-danger btn-full" onclick="executeDeletePending('${p.id}', false)">Delete Record</button>
@@ -12627,8 +13065,8 @@
       <div class="sheet-head"><div class="sheet-title">Delete "${escHtml(p.counterparty)}"?</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
       <div class="desc-box">
         ${isDirectBorLent
-          ? `<strong>${fmt(p.remaining)}</strong> of this direct-borrowed split has not been repaid yet. Choose whether to reduce the linked borrowed liability by ${fmt(p.remaining)} or delete the pending record only.`
-          : `<strong>${fmt(p.remaining)}</strong> of this lent money has not been repaid yet. Choose whether to refund it back to your wallet (e.g. if logged by mistake) or delete the record only.`}
+          ? `<strong>${fmt(p.remaining)}</strong> unpaid · Reduce linked liability or delete record only?`
+          : `<strong>${fmt(p.remaining)}</strong> unpaid · Refund to wallet or delete record only?`}
       </div>
       ${(!isDirectBorLent && !knownWal) ? `<div class="field"><label>Refund To Wallet</label>${renderInlineSelect('dp-refund-wal', wOpts, wOpts[0]?.value || '')}</div>` : ''}
       <button class="btn btn-primary btn-full" style="margin-bottom:8px" onclick="executeDeletePending('${p.id}', true)">${isDirectBorLent ? `Delete &amp; Reduce Liability (${fmt(p.remaining)})` : `Delete &amp; Refund ${fmt(p.remaining)}${knownWal ? ' to ' + escHtml(knownWal.name) : ''}`}</button>
@@ -12698,8 +13136,13 @@
     ];
     openSheet(`
       <div class="sheet-handle"></div>
-      <div class="sheet-head"><div class="sheet-title">Record Borrowed Money</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-      <div class="desc-box">Sync to a wallet (e.g. <strong>Via Cash</strong>) so spending from that wallet with <em>From borrowed money</em> deducts both the wallet and this borrowed record.</div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">Record Borrowed Money</div>
+          <div class="sheet-sub">Sync to a wallet or track standalone</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
       <div class="field"><label>Lender Name</label><input class="input" id="b-lender" placeholder="Person or institution" /></div>
       <div class="field-grid"><div class="field"><label>Amount (${curSym()})</label><input class="input" id="b-amt" type="number" step="0.01" placeholder="0.00" /></div><div class="field"><label>Due Date</label><input class="input" id="b-due" type="date" value="${addDays(state.todayDate, 14)}" /></div></div>
       <div class="field"><label>Received Via</label>${renderInlineSelect('b-sync-wallet', walOpts, state.wallets[0]?.id || 'standalone')}</div>
@@ -12740,8 +13183,13 @@
     const syncedActive = (state.borrowedItems || []).filter(b => !b.settled && b.synced);
     openSheet(`
       <div class="sheet-handle"></div>
-      <div class="sheet-head"><div class="sheet-title">Adjust Borrowed Unspent</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-      <div class="desc-box">Manually correct tracked unspent borrowed values without altering past transactions.</div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">Adjust Borrowed Unspent</div>
+          <div class="sheet-sub">Tracking only · Past transactions unchanged</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
       ${syncedActive.length > 0 ? `
         <div class="card">
           ${syncedActive.map(b => {
@@ -12796,8 +13244,13 @@
     const hw = b.synced && b.walletId ? state.wallets.find(w => w.id === b.walletId) : null;
     openSheet(`
       <div class="sheet-handle"></div>
-      <div class="sheet-head"><div class="sheet-title">Adjust Unspent · ${escHtml(b.lender)}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-      <div class="desc-box">Tracked unspent borrowed money${hw ? ` in <strong>${escHtml(hw.name)}</strong>` : ''}. Remaining owed is <strong>${fmt(b.remaining)}</strong>. Changing this updates tracking only (no cash wallet change).</div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">Adjust Unspent · ${escHtml(b.lender)}</div>
+          <div class="sheet-sub">Owed ${fmt(b.remaining)}${hw ? ` · ${escHtml(hw.name)}` : ''} · Tracking only</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
       <div class="field"><label>Unspent Left (${curSym()})</label><input class="input" id="bor-unspent-val" type="number" step="0.01" value="${centsToInput(b.unspent || 0)}" /></div>
       <button class="btn btn-primary btn-full" onclick="saveBorrowedUnspent('${b.id}')">Save Unspent Value</button>
     `);
@@ -12846,7 +13299,7 @@
         <div class="list-row" style="padding:8px 10px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border);margin-bottom:10px">
           <div>
             <div style="font-size:12px;font-weight:700">Adjust wallet cash for amount/wallet change</div>
-            <div style="font-size:10.5px;color:var(--text-muted)">Keep OFF when only correcting Unspent Left or Remaining Owed</div>
+            <div style="font-size:10.5px;color:var(--text-muted)">Off when only fixing tracked values</div>
           </div>
           <button type="button" class="switch ${editLiabSyncWallet ? 'on' : ''}" onclick="toggleEditLiabSync(this)"></button>
         </div>
@@ -12931,8 +13384,13 @@
     const hw = b.synced && b.walletId ? state.wallets.find(w => w.id === b.walletId) : null;
     openSheet(`
       <div class="sheet-handle"></div>
-      <div class="sheet-head"><div class="sheet-title">Delete "${escHtml(b.lender)}"?</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-      <div class="desc-box">Choose whether to remove only the liability record, or also revert its unspent balance (${fmt(unspent)})${hw ? ` from <strong>${escHtml(hw.name)}</strong>` : ''}.</div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">Delete "${escHtml(b.lender)}"?</div>
+          <div class="sheet-sub">Unspent: ${fmt(unspent)}${hw ? ` · ${escHtml(hw.name)}` : ''}</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
       <button class="btn btn-danger btn-full" style="margin-bottom:8px" onclick="executeDeleteLiability('${b.id}', true)">Delete & Revert ${fmt(unspent)}</button>
       <button class="btn btn-secondary btn-full" onclick="executeDeleteLiability('${b.id}', false)">Delete Record Only</button>
     `);
@@ -13258,7 +13716,7 @@
       </div>
     ` : `
       <div class="desc-box" style="margin-bottom:10px">
-        <strong>All wallet links are healthy.</strong> Enter your actual real-world balance for any wallet below to sync it cleanly with an audit adjustment entry.
+        <strong>All wallet links healthy.</strong> Enter real balances below to sync.
       </div>
     `;
 
@@ -13267,7 +13725,7 @@
       <div class="sheet-head">
         <div>
           <div class="sheet-title">Wallet Reconciliation &amp; Audit</div>
-          <div style="font-size:11px;color:var(--text-muted)">Compare stored balances vs. ledger &amp; sync real cash</div>
+          <div class="sheet-sub">Audit ledger &amp; sync real balances</div>
         </div>
         <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
       </div>
@@ -13316,6 +13774,7 @@
       </div>
       <button class="btn btn-primary btn-full" onclick="applyWalletReconciliation()">Reconcile Changed Wallets</button>
     `);
+    maybeShowFeatureTip('feat_reconcile', 260);
   };
 
   window.autoRepairLedgerHealth = () => {
@@ -13430,17 +13889,17 @@
     if (lbl && !isUnb) lbl.textContent = `${editCatMode === 'monthly' ? 'Monthly' : 'Cycle'} Budget (${curSym()})`;
     const box = document.getElementById('ce-cross-toggles'); if (!box) return;
     if (isUnb) {
-      box.innerHTML = `<div class="desc-box" style="margin-bottom:10px">Expenses in a <strong>Non-Budgeted</strong> category deduct directly from the selected wallet without counting against your cycle or daily budgets.</div>`;
+      box.innerHTML = `<div class="desc-box" style="margin-bottom:10px">Wallet-only · Excluded from cycle &amp; daily budgets.</div>`;
       return;
     }
     if (editCatMode === 'daily') { box.innerHTML = ''; return; }
     if (editCatMode === 'weekly') {
-      box.innerHTML = `<div class="list-row" style="margin-bottom:8px;padding:8px 10px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border)"><div><div style="font-size:12px;font-weight:700">Split across Daily budget</div><div style="font-size:10.5px;color:var(--text-muted)">Also show daily share in Daily view</div></div><button type="button" class="switch ${editShowDaily ? 'on' : ''}" onclick="toggleEditShowDaily(this)"></button></div>`;
+      box.innerHTML = `<div class="list-row" style="margin-bottom:8px;padding:8px 10px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border)"><div><div style="font-size:12px;font-weight:700">Split across Daily budget</div><div style="font-size:10.5px;color:var(--text-muted)">Include daily share</div></div><button type="button" class="switch ${editShowDaily ? 'on' : ''}" onclick="toggleEditShowDaily(this)"></button></div>`;
       return;
     }
     box.innerHTML = `
-      <div class="list-row" style="margin-bottom:6px;padding:8px 10px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border)"><div><div style="font-size:12px;font-weight:700">Split across Weekly budget</div><div style="font-size:10.5px;color:var(--text-muted)">Show weekly portion on Dashboard</div></div><button type="button" class="switch ${editShowWeekly ? 'on' : ''}" onclick="toggleEditShowWeekly(this)"></button></div>
-      <div class="list-row" style="margin-bottom:8px;padding:8px 10px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border)"><div><div style="font-size:12px;font-weight:700">Split across Daily budget</div><div style="font-size:10.5px;color:var(--text-muted)">Also split evenly across active days</div></div><button type="button" class="switch ${editShowDaily ? 'on' : ''}" onclick="toggleEditShowDaily(this)"></button></div>
+      <div class="list-row" style="margin-bottom:6px;padding:8px 10px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border)"><div><div style="font-size:12px;font-weight:700">Split across Weekly budget</div><div style="font-size:10.5px;color:var(--text-muted)">Include weekly share</div></div><button type="button" class="switch ${editShowWeekly ? 'on' : ''}" onclick="toggleEditShowWeekly(this)"></button></div>
+      <div class="list-row" style="margin-bottom:8px;padding:8px 10px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border)"><div><div style="font-size:12px;font-weight:700">Split across Daily budget</div><div style="font-size:10.5px;color:var(--text-muted)">Include daily share</div></div><button type="button" class="switch ${editShowDaily ? 'on' : ''}" onclick="toggleEditShowDaily(this)"></button></div>
     `;
   }
   window.pickEditCatColor = (col) => { editCatColor = col; document.querySelectorAll('#ce-colors .color-swatch').forEach(b => b.classList.toggle('active', b.getAttribute('onclick').includes(col))); };
@@ -13475,7 +13934,7 @@
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head"><div class="sheet-title">Delete "${escHtml(c.name)}"?</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-      <div class="desc-box">${txCnt > 0 ? `<strong>${txCnt}</strong> past ${txCnt === 1 ? 'transaction uses' : 'transactions use'} this category. Deleting it keeps your wallet balances intact, and past transactions will show as Expense.` : 'Remove this category from your budget?'}</div>
+      <div class="desc-box">${txCnt > 0 ? `<strong>${txCnt}</strong> past ${txCnt === 1 ? 'entry' : 'entries'} will show as Expense · Balances unchanged.` : 'Remove this category?'}</div>
       <div class="btn-row" style="margin-bottom:0">
         <button class="btn btn-secondary btn-full" onclick="closeSheet()">Cancel</button>
         <button class="btn btn-danger btn-full" onclick="confirmDeleteCategory('${c.id}')">Delete Category</button>
@@ -13579,9 +14038,9 @@
   function applyRestoredJsonString(rawJsonStr) {
     const parsed = migrateState(JSON.parse(rawJsonStr));
     if (!parsed) throw new Error('Invalid');
-    parsed.setupCompleted = true; state = parsed;
+    parsed.setupCompleted = true; parsed.tutorialCompleted = true; state = parsed;
     selectedDate = state.todayDate; gridCycleAnchorDate = state.todayDate;
-    saveState(); applyTheme(); closeSheet(); showToast('Backup restored safely'); renderActiveTab();
+    saveState(); applyTheme(); closeSheet(); closeWelcomeGate(); closeSetupWizard(); showToast('Backup restored safely'); renderActiveTab();
   }
 
   /* ================= SILENT 6-HOUR AUTO BACKUP (INDIVIDUAL FILES) ================= */
@@ -13730,7 +14189,7 @@
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head"><div class="sheet-title">${fileSaved ? 'Backup Saved to Phone' : 'Backup JSON Ready'}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-      <div class="desc-box" style="word-break:break-word">${fileSaved ? `<strong>Saved at:</strong><br/>${escHtml(lastExportedBackup.locationLabel)}<br/><br/>Open your phone's <strong>Files</strong> app → <strong>Documents</strong> → <strong>BuddG</strong>.` : `Use <strong>Save / Share</strong> or <strong>Copy JSON</strong> below.`}</div>
+      <div class="desc-box" style="word-break:break-word">${fileSaved ? `<strong>Saved:</strong> ${escHtml(lastExportedBackup.locationLabel)}<br/>Files → Documents → BuddG` : `Use <strong>Save / Share</strong> or <strong>Copy JSON</strong> below.`}</div>
       <div class="btn-row" style="margin-bottom:8px">${hasShare ? `<button class="btn btn-primary btn-full" onclick="shareLastBackup()">${ICONS.upload} Save / Share</button>` : ''}<button class="btn ${hasShare ? 'btn-secondary' : 'btn-primary'} btn-full" onclick="copyLastBackup()">Copy JSON</button></div>
       <button class="btn btn-secondary btn-sm btn-full" onclick="toggleBackupPreview()">View JSON Text</button>
       <textarea id="backup-json-preview" readonly style="display:none;width:100%;height:140px;margin-top:8px;padding:10px;border-radius:10px;background:var(--bg-input);border:1px solid var(--border);color:var(--text-primary);font-size:11px;font-family:monospace;resize:none">${escHtml(lastExportedBackup.json)}</textarea>
@@ -13779,9 +14238,908 @@
     state = activeWorkspace === 'demo' ? createDemoState() : createEmptyState();
     selectedDate = state.todayDate; gridCycleAnchorDate = state.todayDate;
     saveState(); applyTheme();
-    if (activeWorkspace === 'personal') openSetupWizard();
+    if (activeWorkspace === 'personal') openWelcomeGate('start');
     showToast('Workspace reset'); renderActiveTab();
   };
+
+  /* ================= CONTEXTUAL FEATURE SPOTLIGHT POP-UPS (FIRST APPEARANCE & FIRST INTERACTION) ================= */
+  let activeTipId = null;
+  let _tipTimer = null;
+
+  const FEATURE_TIP_TYPES = {
+    screens: 'Screen Guides',
+    transactions: 'Transaction Tools',
+    budget_tools: 'Budget Power Tools',
+    organization: 'Organization'
+  };
+
+  const FEATURE_TIPS = {
+    screen_wallets: {
+      type: 'screens',
+      title: 'Wallet Allocation Dashboard',
+      desc: '<strong>Projected Amount</strong> calculates your true spendable cash. Tap <strong>Filter</strong> to customize deductions, tap a wallet card to log fast, or <strong>press &amp; hold</strong> a wallet to inspect its ledger.',
+      target: '#wallet-hero-card'
+    },
+    screen_budget: {
+      type: 'screens',
+      title: 'Dynamic Budget Interface',
+      desc: 'Tap the donut or swap icon to switch between <strong>Daily, Weekly, Cycle, and Monthly</strong>. Pull down the top date header for the quick date strip, or hold a category grip to reorder.',
+      target: '#pane-budget .integrated-card',
+      fallbackTarget: '#daily-cat-list'
+    },
+    screen_grid: {
+      type: 'screens',
+      title: 'Budget Grid & Batch Edit',
+      desc: 'Tap any day to adjust its limit or lock it. <strong>Press &amp; hold</strong> any day tile to enter <strong>Multi-Select</strong> mode and edit multiple dates at once.',
+      target: '#grid-calendar'
+    },
+    screen_goals: {
+      type: 'screens',
+      title: 'Savings Goals & General Buckets',
+      desc: 'Earmark funds inside your existing wallets without moving bank cash. Add a target date to automatically track your daily or weekly saving pace.',
+      target: '#pane-pending .goals-hero-card'
+    },
+    screen_borrowed: {
+      type: 'screens',
+      title: 'Wallet-Synced Borrowed Funds',
+      desc: 'Syncing a loan to a wallet tracks <strong>Unspent Left</strong> vs. <strong>Total Owed</strong> automatically whenever you log expenses from borrowed money.',
+      target: '#pane-pending .card'
+    },
+    screen_incoming: {
+      type: 'screens',
+      title: 'Incoming & Lent Splits',
+      desc: 'Keep track of group bill splits and expected payouts here. Tap <strong>Mark Received</strong> to settle full or partial payments straight into any wallet.',
+      target: '#pane-pending .btn-row'
+    },
+    screen_sidebar: {
+      type: 'screens',
+      title: 'Quick-Access Sidebar',
+      desc: 'Swipe right from the left edge anytime to check your live Projected Balance, log an Expense/Income/Transfer in one tap, or jump straight to any budget meter.',
+      target: '#sidebar-drawer'
+    },
+    feat_tx_modal: {
+      type: 'transactions',
+      title: 'Smart Transaction Tools',
+      desc: 'Save recurring items as one-tap <strong>Presets</strong>, split group bills with <strong>Split-as-Lent</strong>, spend directly <strong>From Borrowed</strong> funds, or pick a <strong>Non-Budgeted</strong> category.',
+      target: '#tx-fullscreen .txf-hero-amt',
+      fallbackTarget: '#tx-fullscreen .txf-scroll'
+    },
+    feat_reconcile: {
+      type: 'transactions',
+      title: 'Wallet Audit & Reconciliation',
+      desc: 'Compare app balances against your ledger and enter your actual cash or bank balances to sync any gap cleanly without breaking past history.',
+      target: '#sheet-body'
+    },
+    feat_siphon: {
+      type: 'budget_tools',
+      title: 'Budget Transfers (Siphon)',
+      desc: 'Move budget allowance from your <strong>Flex Buffer</strong>, another day, or spread across unlocked days. Siphoning only adjusts budget limits—your real wallet balances stay untouched.',
+      target: '#sheet-body'
+    },
+    feat_flex_buffer: {
+      type: 'budget_tools',
+      title: 'Your Flex Buffer Cushion',
+      desc: 'Leftover daily budgets you <strong>Bank</strong> live here as a safety reserve. Pull from Flex Buffer when you overspend so upcoming days never get clawed back.',
+      target: '#sheet-body'
+    },
+    feat_unmanaged: {
+      type: 'budget_tools',
+      title: 'Unused Past Daily Budgets',
+      desc: 'Choose <strong>Bank</strong> to store leftover allowance in your Flex Buffer, or <strong>Waive</strong> to close the day cleanly without carrying it over.',
+      target: '#sheet-body'
+    },
+    feat_day_limit_lock: {
+      type: 'budget_tools',
+      title: 'Custom Daily Limits & Day Locks',
+      desc: 'Override a single day's budget or toggle <strong>Lock Day's Budget</strong> to shield important days from automatic overspend clawbacks.',
+      target: '#sheet-body'
+    },
+    feat_cat_sections: {
+      type: 'organization',
+      title: 'Drag to Reclassify Categories',
+      desc: 'Hold and drag any category row across <strong>Daily, Weekly, Per-Cycle, Monthly,</strong> or <strong>Non-Budgeted</strong> sections to change how it splits.',
+      target: '#settings-sub .settings-sub-body'
+    }
+  };
+
+  function canShowFeatureTip(tipId) {
+    if (!state || !state.setupCompleted) return false;
+    if (tutorialActive || __mcDryRun || activeWorkspace === 'demo') return false;
+    if (state.featureTipsEnabled === false) return false;
+    const tip = FEATURE_TIPS[tipId];
+    if (!tip) return false;
+    if (state.seenTips && state.seenTips[tipId]) return false;
+    if (state.dismissedTips && state.dismissedTips[tip.type]) return false;
+    if (document.getElementById('setup-overlay')?.classList.contains('open')) return false;
+    if (document.getElementById('welcome-gate-overlay')?.classList.contains('open')) return false;
+    if (document.getElementById('money-confirm-overlay')?.classList.contains('open')) return false;
+    if (document.getElementById('calc-overlay')?.classList.contains('open')) return false;
+    if (activeTipId) return false;
+    return true;
+  }
+
+  function positionFeatureTip(tip) {
+    const layer = document.getElementById('tip-layer');
+    const appEl = document.getElementById('app');
+    if (!layer || !appEl || !activeTipId) return;
+    const appRect = appEl.getBoundingClientRect();
+    let targetEl = tip.target ? document.querySelector(tip.target) : null;
+    if (!targetEl || targetEl.offsetWidth === 0 || targetEl.offsetHeight === 0) {
+      targetEl = tip.fallbackTarget ? document.querySelector(tip.fallbackTarget) : null;
+    }
+    const spot = layer.querySelector('#tip-spotlight');
+    const scrim = layer.querySelector('#tip-scrim-fallback');
+    const card = layer.querySelector('#tip-card');
+    if (!card) return;
+
+    const isFullOverlayTarget = targetEl && (
+      targetEl.id === 'sheet-body' ||
+      targetEl.id === 'sidebar-drawer' ||
+      targetEl.classList.contains('settings-sub-body') ||
+      targetEl.classList.contains('txf-scroll')
+    );
+
+    if (targetEl && spot && !isFullOverlayTarget) {
+      const r = targetEl.getBoundingClientRect();
+      const pad = 6;
+      const top = Math.max(8, r.top - appRect.top - pad);
+      const left = Math.max(6, r.left - appRect.left - pad);
+      const w = Math.min(appRect.width - left - 6, Math.max(40, r.width + pad * 2));
+      const h = Math.min(appRect.height - top - 8, Math.max(40, Math.min(r.height + pad * 2, appRect.height * 0.52)));
+      spot.style.display = 'block';
+      spot.style.top = top + 'px';
+      spot.style.left = left + 'px';
+      spot.style.width = w + 'px';
+      spot.style.height = h + 'px';
+      if (scrim) scrim.style.display = 'none';
+
+      const cardH = card.offsetHeight || 195;
+      const spaceBelow = appRect.height - (top + h);
+      const spaceAbove = top;
+      if (spaceBelow >= cardH + 20) {
+        card.style.top = Math.min(appRect.height - cardH - 14, top + h + 12) + 'px';
+        card.style.bottom = 'auto';
+      } else if (spaceAbove >= cardH + 24) {
+        card.style.top = Math.max(14, top - cardH - 12) + 'px';
+        card.style.bottom = 'auto';
+      } else {
+        card.style.top = 'auto';
+        card.style.bottom = '18px';
+      }
+    } else {
+      if (spot) spot.style.display = 'none';
+      if (scrim) scrim.style.display = 'block';
+      card.style.top = 'auto';
+      card.style.bottom = '20px';
+    }
+  }
+
+  function maybeShowFeatureTip(tipId, delayMs = 240) {
+    if (!canShowFeatureTip(tipId)) return;
+    clearTimeout(_tipTimer);
+    _tipTimer = setTimeout(() => {
+      _tipTimer = null;
+      if (!canShowFeatureTip(tipId)) return;
+      const tip = FEATURE_TIPS[tipId];
+      const layer = document.getElementById('tip-layer');
+      if (!layer || !tip) return;
+      activeTipId = tipId;
+      const typeLabel = FEATURE_TIP_TYPES[tip.type] || 'Tips';
+
+      layer.innerHTML = `
+        <div class="tip-scrim-fallback" id="tip-scrim-fallback" style="display:none" onclick="dismissFeatureTip()"></div>
+        <div class="tip-spotlight" id="tip-spotlight" style="display:none"></div>
+        <div class="tip-card" id="tip-card" onclick="event.stopPropagation()">
+          <div class="tip-head">
+            <div class="tip-badges">
+              <span class="tip-badge">Quick Tip</span>
+              <span class="tip-type-lbl">${escHtml(typeLabel)}</span>
+            </div>
+            <button type="button" class="icon-btn" style="width:28px;height:28px" onclick="dismissFeatureTip()" aria-label="Close tip">${ICONS.close}</button>
+          </div>
+          <div class="tip-title">${escHtml(tip.title)}</div>
+          <div class="tip-desc">${tip.desc}</div>
+          <label class="tip-never-row">
+            <input type="checkbox" id="tip-never-type-chk" />
+            <span>Never show <strong>${escHtml(typeLabel)}</strong> tips again</span>
+          </label>
+          <div class="tip-foot">
+            <button type="button" class="btn btn-primary btn-sm btn-full" onclick="dismissFeatureTip()">Got it</button>
+          </div>
+        </div>
+      `;
+      layer.classList.add('open');
+      requestAnimationFrame(() => positionFeatureTip(tip));
+    }, delayMs);
+  }
+
+  window.dismissFeatureTip = () => {
+    clearTimeout(_tipTimer);
+    if (!activeTipId) return;
+    const tipId = activeTipId;
+    const tip = FEATURE_TIPS[tipId];
+    const neverType = !!document.getElementById('tip-never-type-chk')?.checked;
+    activeTipId = null;
+
+    const layer = document.getElementById('tip-layer');
+    if (layer) {
+      layer.classList.remove('open');
+      layer.innerHTML = '';
+    }
+
+    if (state && !tutorialActive) {
+      if (!state.seenTips) state.seenTips = {};
+      state.seenTips[tipId] = true;
+      if (neverType && tip) {
+        if (!state.dismissedTips) state.dismissedTips = {};
+        state.dismissedTips[tip.type] = true;
+      }
+      persistStateDeferred();
+    }
+  };
+
+  function maybeShowTipForTab(tab) {
+    if (tab === 'wallets') maybeShowFeatureTip('screen_wallets', 280);
+    else if (tab === 'budget') maybeShowFeatureTip('screen_budget', 280);
+    else if (tab === 'grid') maybeShowFeatureTip('screen_grid', 280);
+    else if (tab === 'pending') {
+      if (pendingSubTab === 'goals') maybeShowFeatureTip('screen_goals', 280);
+      else if (pendingSubTab === 'borrowed') maybeShowFeatureTip('screen_borrowed', 280);
+      else if (pendingSubTab === 'pending') maybeShowFeatureTip('screen_incoming', 280);
+    }
+  }
+
+  /* ================= PRE-SETUP WELCOME GATE & SEQUENTIAL INTERACTIVE TUTORIAL ================= */
+  function createTutorialDummyState(themePref = 'dark') {
+    const today = phtTodayISO();
+    const cycStart = `${today.slice(0, 8)}01`;
+    const d0 = today;
+    const d1 = addDays(today, -1);
+    const d2 = addDays(today, -2);
+    const d3 = addDays(today, -3);
+    const startAnchor = d2 >= cycStart ? d2 : cycStart;
+    return {
+      schemaVersion: SCHEMA_VERSION,
+      appVersion: APP_VERSION,
+      setupCompleted: true,
+      tutorialCompleted: true,
+      featureTipsEnabled: false,
+      dismissedTips: {},
+      seenTips: {},
+      theme: themePref || 'dark',
+      currency: 'PHP',
+      cycleType: 'monthly',
+      cycleStartDate: cycStart,
+      weekMode: 'mon-sun',
+      todayDate: today,
+      budgetStartDate: startAnchor,
+      includePastCycleDays: false,
+      enabledPastDays: d1 < startAnchor ? { [d1]: true } : {},
+      waivedPastDays: {},
+      configuredCycles: {},
+      cycleBudgetOverrides: {},
+      deletedLiabilities: [],
+      changeHistory: [
+        { id: 'th_1', section: 'Transactions', summary: 'Logged Iced Americano (−₱135)', date: d0, at: Date.now() - 1800000, meta: {} },
+        { id: 'th_2', section: 'Budgets', summary: 'Locked Food & Dining on ' + fmtDateShort(addDays(today, 2)), date: d1, at: Date.now() - 86400000, meta: {} },
+        { id: 'th_3', section: 'Savings', summary: 'Added ₱1,000 to Emergency Fund', date: d2, at: Date.now() - 172800000, meta: {} }
+      ],
+      monthlyBudgets: {},
+      reduceAnimations: false,
+      confirmMoneyChanges: true,
+      defaultTab: 'wallets',
+      sidebarHiddenCats: {},
+      unallocSubDeduct: { daily: true, weekly: true, cycle: true, monthly: true },
+      flexBuffer: 125000,
+      borrowedAvailable: 0,
+      collapsedWalletGroups: {},
+      unallocFilters: {
+        deductBudget: true,
+        deductBorrowed: true,
+        deductLoan: false,
+        includeLent: false,
+        deductSavings: true,
+        includePending: false
+      },
+      wallets: [
+        { id: 'tw_cash', name: 'Cash', type: 'cash', balance: 320000 },
+        { id: 'tw_gcash', name: 'GCash', type: 'ewallet', balance: 685000 },
+        { id: 'tw_maya', name: 'Maya', type: 'ewallet', balance: 240000 },
+        { id: 'tw_bank', name: 'BPI Savings', type: 'bank', balance: 1850000 }
+      ],
+      savingsItems: [
+        { id: 'tsv_1', name: 'Emergency Fund', walletId: 'tw_bank', amount: 500000, target: 1000000, isGoal: true, icon: 'shield', color: '#06b6d4', deadline: addDays(today, 90), note: 'Safety cushion', createdAt: d3 },
+        { id: 'tsv_2', name: 'Laptop Upgrade', walletId: 'tw_gcash', amount: 220000, target: 450000, isGoal: true, icon: 'bolt', color: '#a855f7', deadline: addDays(today, 45), note: 'Work setup', createdAt: d2 },
+        { id: 'tsv_3', name: 'Rainy Day Stash', walletId: 'tw_bank', amount: 150000, target: 0, isGoal: false, icon: 'piggy', color: '#10b981', deadline: '', note: 'General reserve', createdAt: d3 }
+      ],
+      categories: [
+        { id: 'tc_food', name: 'Food & Dining', color: '#f97316', icon: 'food', mode: 'daily', showInWeekly: true, showInDaily: true, cycleBudget: 480000, order: 0, dayOverrides: {}, lockedDays: { [addDays(today, 2)]: true }, siphons: {}, bankedDays: {}, replenishedDays: {} },
+        { id: 'tc_trans', name: 'Transport', color: '#06b6d4', icon: 'car', mode: 'daily', showInWeekly: true, showInDaily: true, cycleBudget: 180000, order: 1, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
+        { id: 'tc_coffee', name: 'Coffee & Treats', color: '#a855f7', icon: 'coffee', mode: 'daily', showInWeekly: true, showInDaily: true, cycleBudget: 120000, order: 2, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
+        { id: 'tc_groc', name: 'Groceries', color: '#10b981', icon: 'bag', mode: 'weekly', showInWeekly: true, showInDaily: false, cycleBudget: 360000, order: 3, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
+        { id: 'tc_bills', name: 'Bills & Subs', color: '#ec4899', icon: 'home', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 320000, order: 4, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
+        { id: 'tc_misc', name: 'One-Off / Misc', color: '#3b82f6', icon: 'sparkles', mode: 'unbudgeted', showInWeekly: false, showInDaily: false, cycleBudget: 0, order: 5, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} }
+      ],
+      transactions: [
+        { id: 'ttx_1', type: 'income', amount: 1600000, categoryId: null, walletId: 'tw_bank', date: d2, note: 'Payday Deposit' },
+        { id: 'ttx_2', type: 'expense', amount: 14000, categoryId: 'tc_food', walletId: 'tw_cash', date: d1, note: 'Lunch bowl' },
+        { id: 'ttx_3', type: 'expense', amount: 5500, categoryId: 'tc_trans', walletId: 'tw_cash', date: d1, note: 'Train commute' },
+        { id: 'ttx_4', type: 'expense', amount: 18000, categoryId: 'tc_food', walletId: 'tw_cash', date: d0, note: 'Carinderia lunch', isBorrowed: true, borrowedId: 'tb_1' },
+        { id: 'ttx_5', type: 'expense', amount: 13500, categoryId: 'tc_coffee', walletId: 'tw_gcash', date: d0, note: 'Iced Americano' },
+        { id: 'ttx_6', type: 'expense', amount: 189000, categoryId: 'tc_bills', walletId: 'tw_gcash', date: d1, note: 'Fiber internet' },
+        { id: 'ttx_7', type: 'borrowed', amount: 150000, categoryId: null, walletId: 'tw_cash', borrowedId: 'tb_1', date: d1, note: 'Borrowed from Ate Bea' },
+        { id: 'ttx_8', type: 'lent', amount: 45000, categoryId: null, walletId: 'tw_gcash', pendingId: 'tp_1', date: d1, note: 'Split dinner · Marco' }
+      ],
+      pendingItems: [
+        { id: 'tp_1', type: 'lent', counterparty: 'Marco', amount: 45000, remaining: 45000, walletId: 'tw_gcash', receipts: [], dueDate: addDays(today, 3), note: 'Dinner split', settled: false },
+        { id: 'tp_2', type: 'receivable', counterparty: 'Freelance Client', amount: 400000, remaining: 400000, dueDate: addDays(today, 5), note: 'Video edit batch', settled: false }
+      ],
+      borrowedItems: [
+        { id: 'tb_1', lender: 'Ate Bea', amount: 150000, remaining: 150000, unspent: 132000, synced: true, walletId: 'tw_cash', dueDate: addDays(today, 10), note: 'Cash backup', settled: false }
+      ],
+      presets: [
+        { id: 'tpr_1', type: 'expense', label: 'Daily Lunch', amount: 14000, categoryId: 'tc_food', walletId: 'tw_cash', note: 'Lunch' },
+        { id: 'tpr_2', type: 'expense', label: 'Commute', amount: 6500, categoryId: 'tc_trans', walletId: 'tw_cash', note: 'Fare' },
+        { id: 'tpr_3', type: 'expense', label: 'Iced Coffee', amount: 13500, categoryId: 'tc_coffee', walletId: 'tw_gcash', note: 'Iced Americano' }
+      ]
+    };
+  }
+
+  let welcomeGateMode = 'start'; // 'start' | 'journey'
+  window.openWelcomeGate = (mode = 'start') => {
+    welcomeGateMode = mode;
+    welcomeGateTheme = (state && state.theme) || welcomeGateTheme || 'dark';
+    const ov = document.getElementById('welcome-gate-overlay');
+    if (!ov) return;
+    ov.classList.add('open');
+    renderWelcomeGate();
+  };
+
+  function closeWelcomeGate() {
+    document.getElementById('welcome-gate-overlay')?.classList.remove('open');
+  }
+
+  window.setWelcomeGateTheme = (t) => {
+    welcomeGateTheme = t === 'light' ? 'light' : 'dark';
+    if (state && !tutorialActive) {
+      state.theme = welcomeGateTheme;
+      persistStateDeferred();
+    }
+    applyThemeFast(welcomeGateTheme);
+    renderWelcomeGate();
+  };
+
+  window.openWelcomeRestorePaste = () => {
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div class="sheet-title">Restore from Pasted JSON</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
+      <div class="field"><label>Paste backup JSON text</label><textarea id="paste-json-input" class="input" style="height:170px;font-family:monospace;font-size:11.5px;resize:none" placeholder='{"schemaVersion": 9, ...}'></textarea></div>
+      <button class="btn btn-primary btn-full" onclick="submitPasteImport()">Restore Backup</button>
+    `, { aboveSetup: true });
+  };
+
+  window.beginAccountSetupFromGate = () => {
+    if (state) {
+      state.theme = welcomeGateTheme;
+      state.tutorialCompleted = true;
+      saveState([]);
+    }
+    closeWelcomeGate();
+    openSetupWizard(false);
+  };
+
+  function renderWelcomeGate() {
+    const ov = document.getElementById('welcome-gate-overlay');
+    if (!ov) return;
+    const isDark = welcomeGateTheme !== 'light';
+
+    if (welcomeGateMode === 'journey') {
+      ov.innerHTML = `
+        <div class="wg-scroll" style="justify-content:center">
+          <div class="setup-hero-card" style="margin-bottom:2px">
+            <div class="hero-card-bg-art" aria-hidden="true"></div>
+            <div class="setup-brand-row">
+              <img class="brand-app-mark" src="${BRAND_ICON_URI}" alt="BuddG" style="width:46px;height:46px;border-radius:13px" />
+              <div>
+                <div class="setup-brand-tag" style="margin-bottom:2px">You're All Caught Up</div>
+                <div class="setup-h1" style="font-size:24px;margin-bottom:0">Start Your Journey with BuddG</div>
+              </div>
+            </div>
+            <div class="setup-p" style="margin-bottom:0">Sample data has been cleared. Set up your real wallets, payday cycle, and budgets in under a minute.</div>
+          </div>
+
+          <div class="wg-action-card primary">
+            <button type="button" class="btn btn-primary btn-full" style="margin-bottom:8px" onclick="beginAccountSetupFromGate()">Start Account Setup</button>
+            <div class="btn-row" style="margin-bottom:0">
+              <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="startGuidedTutorial(true)">${ICONS.book} Replay Tutorial</button>
+              <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="document.getElementById('wg-import-json').click()">${ICONS.upload} Import Backup</button>
+            </div>
+            <input type="file" id="wg-import-json" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importSetupBackupJSON(event)" />
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    ov.innerHTML = `
+      <div class="wg-scroll">
+        <div class="setup-hero-card" style="margin-bottom:2px">
+          <div class="hero-card-bg-art" aria-hidden="true"></div>
+          <div class="setup-brand-row">
+            <img class="brand-app-mark" src="${BRAND_ICON_URI}" alt="BuddG" style="width:46px;height:46px;border-radius:13px" />
+            <div>
+              <div class="setup-brand-tag" style="margin-bottom:2px">BuddG · Your Budget Buddie</div>
+              <div class="setup-h1" style="font-size:25px;margin-bottom:0">Welcome to BuddG</div>
+            </div>
+          </div>
+          <div class="setup-p" style="margin-bottom:0">Pick your look, take a quick hands-on tour, or restore your existing backup.</div>
+        </div>
+
+        <div class="wg-action-card">
+          <div class="sec-label" style="margin-bottom:8px">Choose Theme</div>
+          <div class="wg-theme-grid">
+            <button type="button" class="wg-theme-card ${isDark ? 'active' : ''}" onclick="setWelcomeGateTheme('dark')">
+              <span class="wg-theme-swatch dark">${ICONS.moon}</span>
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--text-primary)">Dark</div>
+                <div style="font-size:10.5px;color:var(--text-muted)">Charcoal</div>
+              </div>
+            </button>
+            <button type="button" class="wg-theme-card ${!isDark ? 'active' : ''}" onclick="setWelcomeGateTheme('light')">
+              <span class="wg-theme-swatch light">${ICONS.sun}</span>
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--text-primary)">Light</div>
+                <div style="font-size:10.5px;color:var(--text-muted)">Crisp light</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="wg-action-card primary">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <span style="color:var(--accent-text);display:flex">${ICONS.sparkles}</span>
+            <div style="font-size:14px;font-weight:800;color:var(--text-primary)">New to BuddG?</div>
+          </div>
+          <div style="font-size:11.5px;color:var(--text-secondary);line-height:1.4;margin-bottom:10px">Walk through wallets, daily budgets, Flex Buffer, Grid locks, and synced debts on sample data first.</div>
+          <button type="button" class="btn btn-primary btn-full" onclick="startGuidedTutorial(true)">Start Guided Tutorial</button>
+          <div class="wg-pill-row">
+            <span class="wg-feature-pill">14 short steps</span>
+            <span class="wg-feature-pill">Sample data</span>
+            <span class="wg-feature-pill">Skip anytime</span>
+          </div>
+        </div>
+
+        <div class="wg-action-card">
+          <div style="font-size:13.5px;font-weight:800;color:var(--text-primary);margin-bottom:3px">Already have an account?</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px">Restore your BuddG JSON backup to jump straight back in.</div>
+          <div class="btn-row" style="margin-bottom:0">
+            <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="document.getElementById('wg-import-json').click()">${ICONS.upload} Import JSON</button>
+            <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="openWelcomeRestorePaste()">Paste JSON</button>
+          </div>
+          <input type="file" id="wg-import-json" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importSetupBackupJSON(event)" />
+        </div>
+
+        <button type="button" style="font-size:12px;font-weight:700;color:var(--text-muted);padding:6px 4px;text-align:center" onclick="beginAccountSetupFromGate()">
+          Skip tutorial &amp; go straight to Account Setup →
+        </button>
+      </div>
+    `;
+  }
+
+  function closeAllTutorialSurfaces() {
+    if (sidebarOpen) closeSidebar(true);
+    if (document.getElementById('sheet-overlay')?.classList.contains('open')) {
+      document.getElementById('sheet-overlay').classList.remove('open', 'closing', 'above-setup', 'sb-rise', 'instant-open');
+    }
+    if (document.getElementById('tx-fullscreen')?.classList.contains('open')) {
+      document.getElementById('tx-fullscreen').classList.remove('open', 'closing', 'sb-rise', 'instant-open');
+    }
+    if (document.getElementById('goal-fullscreen')?.classList.contains('open')) {
+      document.getElementById('goal-fullscreen').classList.remove('open', 'closing', 'sb-rise', 'instant-open');
+    }
+    if (document.getElementById('settings-sub')?.classList.contains('open')) {
+      document.getElementById('settings-sub').classList.remove('open', 'closing', 'sb-rise', 'instant-open');
+      activeSettingsSubView = null;
+      settingsReturnToHub = false;
+    }
+    unallocMenuOpen = false;
+    splitMenuOpen = false;
+  }
+
+  const TUTORIAL_STEPS = [
+    {
+      tier: 'Basic', tierCls: '',
+      title: 'Your Live Spendable Cash',
+      desc: '<strong>Projected Amount</strong> shows how much money is truly free to spend across all wallets after setting aside remaining budgets, savings, and borrowed money.',
+      target: '#wallet-hero-card',
+      prepare() {
+        closeAllTutorialSurfaces();
+        setTab('wallets', true);
+        const p = document.getElementById('pane-wallets');
+        if (p) p.scrollTop = 0;
+      }
+    },
+    {
+      tier: 'Basic', tierCls: '',
+      title: 'Custom Spendable Formula',
+      desc: 'Tap <strong>Filter</strong> anytime to include or exclude Remaining Budgets (even by Daily/Weekly/Cycle), Savings, Borrowed, Lent Out, or Future Receivables.',
+      target: '#wallet-hero-card .anchor-popover',
+      fallbackTarget: '#wallet-hero-card',
+      prepare() {
+        closeAllTutorialSurfaces();
+        setTab('wallets', true);
+        unallocMenuOpen = true;
+        refreshWalletHeroInPlace();
+      }
+    },
+    {
+      tier: 'Basic', tierCls: '',
+      title: 'Wallets & Press-and-Hold',
+      desc: 'Tap any wallet card to log a transaction from it right away. <strong>Press &amp; hold</strong> a wallet to inspect its ledger, Savings/Borrowed tags, and Own Spendable Cash.',
+      target: '#wallet-groups-wrap',
+      prepare() {
+        closeAllTutorialSurfaces();
+        setTab('wallets', true);
+        renderTabInto('wallets', document.getElementById('pane-wallets'));
+        const el = document.getElementById('wallet-groups-wrap');
+        el?.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+    },
+    {
+      tier: 'Basic', tierCls: '',
+      title: 'Fast Logging, Presets & Splits',
+      desc: 'Tap <strong>+</strong> to record Expenses, Income, or Transfers. Save one-tap <strong>Presets</strong>, split group bills with <strong>Split-as-Lent</strong>, or spend directly <strong>From Borrowed</strong> funds.',
+      target: '#nav-plus-btn',
+      prepare() {
+        closeAllTutorialSurfaces();
+        setTab('wallets', true);
+      }
+    },
+    {
+      tier: 'Basic', tierCls: '',
+      title: 'Daily Budget Split',
+      desc: 'Your cycle budgets divide automatically into daily limits. Tap a category to spend, adjust, or transfer—or <strong>drag the grip handle</strong> to reorder.',
+      target: '#daily-cat-list',
+      prepare() {
+        closeAllTutorialSurfaces();
+        budgetViewMode = 'daily';
+        selectedDate = state.todayDate;
+        setTab('budget', true);
+        renderTabInto('budget', document.getElementById('pane-budget'));
+        const p = document.getElementById('pane-budget');
+        if (p) p.scrollTop = 0;
+      }
+    },
+    {
+      tier: 'Basic', tierCls: '',
+      title: 'Multi-View Donut & Date Bar',
+      desc: 'Tap the donut or swap button to switch between <strong>Daily, Weekly, Per-Cycle, and Monthly</strong> views. Pull down the top date header to scrub days quickly.',
+      target: '#pane-budget .integrated-card',
+      prepare() {
+        closeAllTutorialSurfaces();
+        budgetViewMode = 'daily';
+        selectedDate = state.todayDate;
+        setTab('budget', true);
+        renderTabInto('budget', document.getElementById('pane-budget'));
+      }
+    },
+    {
+      tier: 'Intermediate', tierCls: 'mid',
+      title: 'Unused Leftovers & Flex Buffer',
+      desc: 'Past unused daily budgets can be <strong>Banked</strong> into your <strong>Flex Buffer</strong> safety cushion or <strong>Waived</strong>. Flex Buffer absorbs overspends without shrinking future days.',
+      target: '#pane-budget .unmanaged-banner',
+      fallbackTarget: '#pane-budget .side-card',
+      prepare() {
+        closeAllTutorialSurfaces();
+        budgetViewMode = 'daily';
+        selectedDate = state.todayDate;
+        setTab('budget', true);
+        renderTabInto('budget', document.getElementById('pane-budget'));
+        const p = document.getElementById('pane-budget');
+        if (p) p.scrollTop = 0;
+      }
+    },
+    {
+      tier: 'Intermediate', tierCls: 'mid',
+      title: 'Budget Transfers (Siphon)',
+      desc: 'Short on a category today? Pull from your <strong>Flex Buffer</strong>, move leftover from a specific day, or spread a deduction across unlocked days—zero wallet cash altered.',
+      target: '#sheet-body',
+      prepare() {
+        closeAllTutorialSurfaces();
+        budgetViewMode = 'daily';
+        selectedDate = state.todayDate;
+        setTab('budget', true);
+        openSiphonModal('tc_food', { defaultDirection: 'pull', defaultScope: 'bank', dateIso: state.todayDate });
+      }
+    },
+    {
+      tier: 'Niche', tierCls: 'niche',
+      title: 'Budget Grid, Locks & Batch Edit',
+      desc: 'See your whole cycle at a glance. Tap any day to adjust or <strong>Lock</strong> it against overspend clawbacks—or <strong>press &amp; hold</strong> a tile to multi-select and batch-edit days.',
+      target: '#grid-calendar',
+      prepare() {
+        closeAllTutorialSurfaces();
+        gridViewMode = 'daily';
+        gridCatFilter = 'all';
+        gridCycleAnchorDate = state.todayDate;
+        setTab('grid', true);
+        renderTabInto('grid', document.getElementById('pane-grid'));
+        const p = document.getElementById('pane-grid');
+        if (p) p.scrollTop = 0;
+      }
+    },
+    {
+      tier: 'Intermediate', tierCls: 'mid',
+      title: 'Savings Goals & General Buckets',
+      desc: 'Create milestone <strong>Goals</strong> with target-date pace tracking or earmark <strong>General Savings</strong> inside your real wallets without moving money out of the bank.',
+      target: '#pane-pending .goals-hero-card',
+      prepare() {
+        closeAllTutorialSurfaces();
+        pendingSubTab = 'goals';
+        setTab('pending', true);
+        renderTabInto('pending', document.getElementById('pane-pending'));
+        const p = document.getElementById('pane-pending');
+        if (p) p.scrollTop = 0;
+      }
+    },
+    {
+      tier: 'Niche', tierCls: 'niche',
+      title: 'Synced Borrowed & Incoming',
+      desc: 'Sync borrowed funds to a wallet so spending deducts both automatically, tracking <strong>Unspent Left vs. Total Owed</strong>. Use <strong>Incoming</strong> to track lent splits and future payouts.',
+      target: '#pane-pending .card',
+      fallbackTarget: '#pane-pending',
+      prepare() {
+        closeAllTutorialSurfaces();
+        pendingSubTab = 'borrowed';
+        setTab('pending', true);
+        renderTabInto('pending', document.getElementById('pane-pending'));
+        const p = document.getElementById('pane-pending');
+        if (p) p.scrollTop = 0;
+      }
+    },
+    {
+      tier: 'Intermediate', tierCls: 'mid',
+      title: 'Quick-Access Push Sidebar',
+      desc: 'Swipe right from the left edge (or tap <strong>Menu</strong>) for instant projected balance, 1-tap Expense/Income/Transfer shortcuts, daily meters, and direct jumps.',
+      target: '#sidebar-drawer',
+      prepare() {
+        closeAllTutorialSurfaces();
+        setTab('wallets', true);
+        openSidebar();
+      }
+    },
+    {
+      tier: 'Niche', tierCls: 'niche',
+      title: 'Drag Categories, Audit & Rollback',
+      desc: 'In Settings, drag categories between Daily/Weekly/Cycle/Non-Budgeted, reconcile real cash with <strong>Wallet Audit</strong>, undo past actions in <strong>Change History</strong>, and rely on silent <strong>6-hour Auto-Backups</strong>.',
+      target: '#settings-sub .settings-sub-body',
+      fallbackTarget: '#settings-sub',
+      prepare() {
+        closeAllTutorialSurfaces();
+        openSettingsSubView('hub', 'instant');
+      }
+    },
+    {
+      tier: 'Niche', tierCls: 'niche',
+      title: 'Money-Change Safety Preview',
+      desc: 'Before applying any money change, BuddG previews exact wallet, budget, and Flex Buffer deltas so nothing catches you off guard. You can toggle this anytime in Preferences.',
+      target: '#settings-sub .settings-brand-hero',
+      fallbackTarget: '#settings-sub',
+      prepare() {
+        closeAllTutorialSurfaces();
+        openSettingsSubView('hub', 'instant');
+      }
+    }
+  ];
+
+  window.startGuidedTutorial = (fromFirstRun = false) => {
+    if (tutorialActive) return;
+    if (activeTipId) dismissFeatureTip();
+    flushPendingSave();
+    closeWelcomeGate();
+    closeSetupWizard();
+    closeAllTutorialSurfaces();
+
+    const chosenTheme = fromFirstRun ? (welcomeGateTheme || state?.theme || 'dark') : (state?.theme || 'dark');
+    tutorialFromFirstRun = !!fromFirstRun;
+    tutorialSavedCtx = {
+      stateJson: JSON.stringify(state),
+      activeWorkspace,
+      activeTab,
+      budgetViewMode,
+      pendingSubTab,
+      gridViewMode,
+      gridCatFilter,
+      selectedDate,
+      gridCycleAnchorDate
+    };
+
+    tutorialActive = true;
+    tutorialStepIdx = 0;
+    state = createTutorialDummyState(chosenTheme);
+    selectedDate = state.todayDate;
+    gridCycleAnchorDate = state.todayDate;
+    scheduleCache.clear();
+    _stateIndexRev = -1;
+    _unmanagedRev = -1;
+    dirtyTabs = new Set(['wallets', 'budget', 'grid', 'pending']);
+    applyTheme();
+    renderBottomNav();
+
+    const layer = document.getElementById('tut-layer');
+    if (layer) layer.classList.add('open');
+    renderTutorialStep();
+  };
+
+  function positionTutorialOverlay(step) {
+    const layer = document.getElementById('tut-layer');
+    const appEl = document.getElementById('app');
+    if (!layer || !appEl || !tutorialActive) return;
+    const appRect = appEl.getBoundingClientRect();
+    let targetEl = step.target ? document.querySelector(step.target) : null;
+    if (!targetEl || targetEl.offsetWidth === 0 || targetEl.offsetHeight === 0) {
+      targetEl = step.fallbackTarget ? document.querySelector(step.fallbackTarget) : null;
+    }
+
+    const spot = layer.querySelector('#tut-spotlight');
+    const scrim = layer.querySelector('#tut-scrim-fallback');
+    const card = layer.querySelector('#tut-card');
+    if (!card) return;
+
+    const pad = 6;
+    if (targetEl && spot) {
+      const r = targetEl.getBoundingClientRect();
+      const rawTop = r.top - appRect.top;
+      const rawLeft = r.left - appRect.left;
+      const top = Math.max(8, rawTop - pad);
+      const left = Math.max(6, rawLeft - pad);
+      const maxW = appRect.width - left - 6;
+      const maxH = appRect.height - top - 8;
+      const w = Math.min(maxW, Math.max(36, r.width + pad * 2));
+      const h = Math.min(maxH, Math.max(36, Math.min(r.height + pad * 2, appRect.height * 0.56)));
+
+      spot.style.display = 'block';
+      spot.style.top = top + 'px';
+      spot.style.left = left + 'px';
+      spot.style.width = w + 'px';
+      spot.style.height = h + 'px';
+      if (scrim) scrim.style.display = 'none';
+
+      const cardH = card.offsetHeight || 178;
+      const spaceBelow = appRect.height - (top + h);
+      const spaceAbove = top;
+      if (spaceBelow >= cardH + 22) {
+        card.style.top = Math.min(appRect.height - cardH - 14, top + h + 12) + 'px';
+        card.style.bottom = 'auto';
+      } else if (spaceAbove >= cardH + 54) {
+        card.style.top = Math.max(46, top - cardH - 12) + 'px';
+        card.style.bottom = 'auto';
+      } else {
+        card.style.top = 'auto';
+        card.style.bottom = '16px';
+      }
+    } else {
+      if (spot) spot.style.display = 'none';
+      if (scrim) scrim.style.display = 'block';
+      card.style.top = 'auto';
+      card.style.bottom = '22px';
+    }
+  }
+
+  function renderTutorialStep() {
+    const layer = document.getElementById('tut-layer');
+    if (!layer || !tutorialActive) return;
+    const step = TUTORIAL_STEPS[tutorialStepIdx];
+    if (!step) { finishGuidedTutorial(false); return; }
+
+    try { step.prepare(); } catch (_) {}
+
+    const total = TUTORIAL_STEPS.length;
+    const pct = Math.round(((tutorialStepIdx + 1) / total) * 100);
+    const isLast = tutorialStepIdx === total - 1;
+
+    layer.innerHTML = `
+      <div class="tut-scrim-fallback" id="tut-scrim-fallback" style="display:none"></div>
+      <div class="tut-spotlight" id="tut-spotlight" style="display:none"></div>
+      <div class="tut-sandbox-pill">Tutorial · Sample Data</div>
+      <div class="tut-card" id="tut-card">
+        <div class="tut-card-top">
+          <div class="tut-meta-left">
+            <span class="tut-tier ${step.tierCls}">${escHtml(step.tier)}</span>
+            <span class="tut-step-cnt">${tutorialStepIdx + 1} / ${total}</span>
+          </div>
+          <button type="button" class="tut-skip-btn" onclick="skipGuidedTutorial()">Skip Tutorial</button>
+        </div>
+        <div class="tut-prog-track"><div class="tut-prog-fill" style="width:${pct}%"></div></div>
+        <div class="tut-title">${escHtml(step.title)}</div>
+        <div class="tut-desc">${step.desc}</div>
+        <div class="tut-foot">
+          <button type="button" class="btn btn-secondary btn-sm" ${tutorialStepIdx === 0 ? 'disabled style="opacity:0.4"' : ''} onclick="prevTutorialStep()">Back</button>
+          <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="nextTutorialStep()">${isLast ? (tutorialFromFirstRun ? 'Finish Tutorial' : 'Done') : 'Next'}</button>
+        </div>
+      </div>
+    `;
+
+    requestAnimationFrame(() => {
+      positionTutorialOverlay(step);
+      setTimeout(() => positionTutorialOverlay(step), 140);
+    });
+  }
+
+  window.nextTutorialStep = () => {
+    if (!tutorialActive) return;
+    if (tutorialStepIdx < TUTORIAL_STEPS.length - 1) {
+      tutorialStepIdx++;
+      renderTutorialStep();
+    } else {
+      finishGuidedTutorial(false);
+    }
+  };
+
+  window.prevTutorialStep = () => {
+    if (!tutorialActive || tutorialStepIdx <= 0) return;
+    tutorialStepIdx--;
+    renderTutorialStep();
+  };
+
+  window.skipGuidedTutorial = () => {
+    if (!tutorialActive) return;
+    finishGuidedTutorial(true);
+  };
+
+  function finishGuidedTutorial(skipped = false) {
+    if (!tutorialActive) return;
+    const wasFirstRun = tutorialFromFirstRun;
+    const saved = tutorialSavedCtx;
+
+    closeAllTutorialSurfaces();
+    document.getElementById('tut-layer')?.classList.remove('open');
+    const layer = document.getElementById('tut-layer');
+    if (layer) layer.innerHTML = '';
+
+    tutorialActive = false;
+    tutorialSavedCtx = null;
+    tutorialFromFirstRun = false;
+
+    if (saved) {
+      activeWorkspace = saved.activeWorkspace;
+      state = JSON.parse(saved.stateJson);
+      if (wasFirstRun) {
+        state.theme = welcomeGateTheme || state.theme || 'dark';
+        state.tutorialCompleted = true;
+      }
+      activeTab = saved.activeTab;
+      budgetViewMode = saved.budgetViewMode;
+      pendingSubTab = saved.pendingSubTab;
+      gridViewMode = saved.gridViewMode;
+      gridCatFilter = saved.gridCatFilter;
+      selectedDate = saved.selectedDate;
+      gridCycleAnchorDate = saved.gridCycleAnchorDate;
+    }
+
+    scheduleCache.clear();
+    _stateIndexRev = -1;
+    _unmanagedRev = -1;
+    dirtyTabs = new Set(['wallets', 'budget', 'grid', 'pending']);
+    applyTheme();
+    renderActiveTab();
+
+    if (wasFirstRun) {
+      saveState([]);
+      openWelcomeGate('journey');
+    } else {
+      showToast(skipped ? 'Tutorial skipped — back to your workspace' : 'Tutorial complete — back to your workspace');
+    }
+  }
+
+  window.addEventListener('resize', () => {
+    if (tutorialActive && TUTORIAL_STEPS[tutorialStepIdx]) {
+      positionTutorialOverlay(TUTORIAL_STEPS[tutorialStepIdx]);
+    }
+    if (activeTipId && FEATURE_TIPS[activeTipId]) {
+      positionFeatureTip(FEATURE_TIPS[activeTipId]);
+    }
+  });
 
   /* ================= FIRST-TIME SETUP WIZARD (Polished v2.4.x UI · Zero Trash Values · Add/Delete Categories & Wallets) ================= */
   let setupCustomCatOpen = false;
@@ -13795,9 +15153,9 @@
       try {
         const parsed = migrateState(JSON.parse(reader.result));
         if (!parsed) throw new Error('Invalid');
-        parsed.setupCompleted = true; state = parsed;
+        parsed.setupCompleted = true; parsed.tutorialCompleted = true; state = parsed;
         selectedDate = state.todayDate; gridCycleAnchorDate = state.todayDate;
-        saveState(); applyTheme(); closeSetupWizard(); showToast('Backup imported'); renderActiveTab();
+        saveState(); applyTheme(); closeWelcomeGate(); closeSetupWizard(); showToast('Backup imported'); renderActiveTab();
       } catch (_) { showToast('Invalid backup JSON file'); }
     };
     reader.readAsText(file); e.target.value = '';
@@ -13810,6 +15168,8 @@
     setupNewCatDraft = { name: '', mode: 'daily', icon: 'bag', color: PALETTE[3], budgetStr: '' };
     setupDraft = JSON.parse(JSON.stringify(force ? state : createEmptyState()));
     if (!force) {
+      setupDraft.theme = (state && state.theme) || welcomeGateTheme || 'dark';
+      setupDraft.tutorialCompleted = !!(state && state.tutorialCompleted);
       setupDraft.flexBuffer = 0;
       setupDraft.wallets = [
         { id: 'w_cash', name: 'Cash', type: 'cash', balance: 0 },
@@ -13893,7 +15253,7 @@
       { val: 'weekly', title: 'Weekly', sub: '7-day cycle' },
       { val: 'biweekly', title: 'Bi-Weekly', sub: '14-day cycle' },
       { val: 'semimonthly', title: 'Semi-Monthly', sub: '15-day cycle' },
-      { val: 'monthly', title: 'Monthly', sub: 'Calendar / payday month' }
+      { val: 'monthly', title: 'Monthly', sub: 'Full month' }
     ];
     const weekOpts = [
       { value: 'mon-sun', label: 'Monday – Sunday (Default)' },
@@ -13912,7 +15272,7 @@
               <div class="setup-h1" style="margin-bottom:0">Meet BuddG</div>
             </div>
           </div>
-          <div class="setup-p" style="margin-bottom:0">A clean, private space to organize your wallets, budgets, and everyday spending—right on your device.</div>
+          <div class="setup-p" style="margin-bottom:0">Private wallets, budgets, and everyday tracking—right on your device.</div>
         </div>
 
         <div class="setup-card">
@@ -13941,7 +15301,7 @@
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
             <div>
               <div style="font-size:13px;font-weight:700">Already have a backup?</div>
-              <div style="font-size:11px;color:var(--text-muted)">Restore your JSON file to skip setup.</div>
+              <div style="font-size:11px;color:var(--text-muted)">Restore JSON to skip setup.</div>
             </div>
           </div>
           <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="document.getElementById('setup-import-json').click()">${ICONS.upload} Import Data & Skip Setup</button>
@@ -13956,13 +15316,13 @@
       body = `
         <div class="setup-brand-tag">Payday Schedule</div>
         <div class="setup-h1">Your Payday Cycle</div>
-        <div class="setup-p">Pick how often your budget resets. Current window: <strong>${escHtml(win.label)}</strong> (${days} active ${days === 1 ? 'day' : 'days'}).</div>
+        <div class="setup-p">Window: <strong>${escHtml(win.label)}</strong> (${days} active ${days === 1 ? 'day' : 'days'}).</div>
 
         <div class="setup-card">
           <div class="sec-label" style="margin-bottom:8px">Cycle Length</div>
           <div class="setup-curr-grid" style="margin-bottom:12px">
             ${cycleDefs.map(cd => `
-              <button type="button" class="choice-card ${setupDraft.cycleType === cd.val ? 'active' : ''}" style="margin:0;padding:10px" onclick="setupSetCycleType('${cd.val}')">
+              <button type="button" class="choice-card always-sub ${setupDraft.cycleType === cd.val ? 'active' : ''}" style="margin:0;padding:10px" onclick="setupSetCycleType('${cd.val}')">
                 <div class="choice-title">${cd.title}</div>
                 <div class="choice-sub">${cd.sub}</div>
               </button>
@@ -13977,11 +15337,11 @@
             <div style="font-size:13px;font-weight:700;margin-bottom:6px">Starting Mid-Cycle (${pastDays} ${pastDays === 1 ? 'day' : 'days'} passed)</div>
             <button type="button" class="choice-card ${!setupDraft.includePastCycleDays ? 'active' : ''}" onclick="setupSetMidCycle(false)">
               <div class="choice-title">Start from Today (Recommended)</div>
-              <div class="choice-sub">Splits across the remaining ${remDays} days only. Past dates stay untouched.</div>
+              <div class="choice-sub">Remaining ${remDays} days only · Past dates untouched.</div>
             </button>
             <button type="button" class="choice-card ${setupDraft.includePastCycleDays ? 'active' : ''}" style="margin-bottom:0" onclick="setupSetMidCycle(true)">
               <div class="choice-title">Include Previous Days</div>
-              <div class="choice-sub">Splits across all ${win.dates.length} days starting ${fmtDateShort(win.start)}.</div>
+              <div class="choice-sub">All ${win.dates.length} days from ${fmtDateShort(win.start)}.</div>
             </button>
           </div>
         ` : ''}
@@ -13997,7 +15357,7 @@
       body = `
         <div class="setup-brand-tag">Wallets</div>
         <div class="setup-h1">Starting Wallets</div>
-        <div class="setup-p">Enter your real balances—leave blank for <strong>${sym}0</strong>. Tap a quick tag below to add more wallets or remove any you don't use.</div>
+        <div class="setup-p">Enter starting balances (blank = <strong>${sym}0</strong>).</div>
 
         <div class="setup-hero-card" style="margin-bottom:12px">
           <div class="hero-card-bg-art" aria-hidden="true"></div>
@@ -14057,7 +15417,7 @@
       body = `
         <div class="setup-brand-tag">Budgets & Categories</div>
         <div class="setup-h1">Set Your Budgets</div>
-        <div class="setup-p" style="margin-bottom:10px">Toggle presets, add custom categories, or delete ones you don't need. Blank amounts default to <strong>${sym}0</strong>.</div>
+        <div class="setup-p" style="margin-bottom:10px">Pick or customize categories (blank = <strong>${sym}0</strong>).</div>
 
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:var(--bg-card);border:1px solid var(--border);margin-bottom:12px">
           <span style="font-size:12px;font-weight:700;color:var(--text-primary)" id="setup-budget-total">${setupDraft.categories.length} ${setupDraft.categories.length === 1 ? 'category' : 'categories'} · ${fmtSetupMoney(totalB)} planned</span>
@@ -14144,7 +15504,7 @@
 
         <div class="setup-card">
           <div style="display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;margin-bottom:4px"><span style="color:var(--text-primary)">${ICONS.shield}</span><span>Flex Buffer (Optional)</span></div>
-          <div style="font-size:11.5px;color:var(--text-secondary);line-height:1.42;margin-bottom:9px">Extra safety cushion kept outside daily limits. Leave blank for <strong>${sym}0</strong>.</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px">Safety cushion outside daily limits (blank = <strong>${sym}0</strong>).</div>
           <input class="input" type="number" step="0.01" inputmode="decimal" value="${centsToInput(setupDraft.flexBuffer)}" placeholder="0" oninput="setupUpdateFlex(this.value)" />
         </div>
       `;
@@ -14158,7 +15518,7 @@
       body = `
         <div class="setup-brand-tag">All Set</div>
         <div class="setup-h1">Ready to Track</div>
-        <div class="setup-p">Review your starting numbers below. Everything can be edited anytime from Settings or Wallets.</div>
+        <div class="setup-p">Review your setup—editable anytime in Settings.</div>
 
         <div class="setup-hero-card">
           <div class="hero-card-bg-art" aria-hidden="true"></div>
@@ -14176,7 +15536,7 @@
           <div class="list-row"><span style="color:var(--text-muted)">Flex Buffer</span><strong style="color:var(--accent-text)">${fmtSetupMoney(setupDraft.flexBuffer || 0)}</strong></div>
         </div>
 
-        ${hasZero ? `<div class="desc-box" style="margin-bottom:0">Blank or unedited fields are saved as <strong>${sym}0</strong>—zero placeholder amounts added.</div>` : ''}
+        ${hasZero ? `<div class="desc-box" style="margin-bottom:0">Blank fields save as <strong>${sym}0</strong>.</div>` : ''}
       `;
     }
 
@@ -14345,6 +15705,7 @@
     closeSetupWizard();
     shouldScrollDateStrip = true;
     renderActiveTab();
+    maybeShowTipForTab(activeTab);
   };
 
   /* ================= FACEBOOK-STYLE PUSH-SLIDE SIDEBAR + INSTANT JUMP NAVIGATION ================= */
@@ -14699,6 +16060,7 @@
     if (rerender && !sidebarOpen) renderSidebarContent();
     sidebarOpen = true;
     applySidebarOpenPosition(_cachedDrawerW);
+    maybeShowFeatureTip('screen_sidebar', 260);
   };
 
   window.closeSidebar = (instant = false, fast = false) => {
@@ -14790,8 +16152,12 @@
     app.addEventListener('touchstart', (e) => {
       if (window.__buddgDragging) { gesture = null; return; }
       if (e.touches.length !== 1) return;
+      if (tutorialActive || activeTipId) return;
+      if (document.getElementById('welcome-gate-overlay')?.classList.contains('open')) return;
       if (document.getElementById('setup-overlay')?.classList.contains('open')) return;
+      if (document.getElementById('money-confirm-overlay')?.classList.contains('open')) return;
       if (document.getElementById('tx-fullscreen')?.classList.contains('open')) return;
+      if (document.getElementById('goal-fullscreen')?.classList.contains('open')) return;
       if (document.getElementById('sheet-overlay')?.classList.contains('open')) return;
       if (document.getElementById('settings-sub')?.classList.contains('open')) return;
       if (document.getElementById('calc-overlay')?.classList.contains('open')) return;
@@ -15087,6 +16453,8 @@
         }
       });
       capApp.addListener('backButton', ({ canGoBack }) => {
+        if (tutorialActive) { skipGuidedTutorial(); return; }
+        if (activeTipId) { dismissFeatureTip(); return; }
         if (document.getElementById('money-confirm-overlay')?.classList.contains('open')) { cancelMoneyChangeConfirm(); return; }
         if (document.getElementById('calc-overlay')?.classList.contains('open')) { closeCalcModal(); return; }
         if (sidebarOpen) { closeSidebar(); return; }
@@ -15839,6 +17207,7 @@
         state.confirmMoneyChanges === false ||
         __mcBypass ||
         __mcDryRun ||
+        tutorialActive ||
         document.getElementById('setup-overlay')?.classList.contains('open')
       ) {
         return orig(...args);
