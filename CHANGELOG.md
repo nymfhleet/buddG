@@ -1,6 +1,6 @@
 # Changelog
 
-## v2.6.0
+## v2.6.1
 
 ### Added
 - Official refreshed interface with refined dark and light contrast palettes, concentric corner geometry, tabular currency alignment, and collapsing top bar title.
@@ -11,7 +11,7 @@
 - Integrated previous-notes dropdown directly inside the Note textbox (opens on tap without typing) alongside the 5 most recent quick-pick chips.
 
 ### Fixed
-- Fixed GitHub Release patch note extraction in the build workflow and added automatic `CHANGELOG.md` fallback so update patch notes always show full details.
+- Fixed in-app update detection from prerelease builds (bumped to v2.6.1 / build 35), fixed GitHub Release patch note extraction, and added automatic `CHANGELOG.md` fallback so update patch notes always show full details.
 - Restored the previous bottom tab dock coloring, icon highlight style, Menu button pill, and diagonal beveled wallet card gradient texture.
 - Optimized scrolling and tab swiping performance by removing heavy multi-layer backdrop blurs, scroll edge overlay layers, per-card blurred drop shadows, and redundant scroll DOM writes.
 - Changed the inline add-preset button color to neutral gray.

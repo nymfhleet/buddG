@@ -1,17 +1,21 @@
-BuddG v2.6.0 — Official Release (versionCode 34)
+BuddG v2.6.1 — Official Release (versionCode 35)
 
-Highlights in v2.6.0:
-- Fixed patch note publishing in GitHub Actions and added automatic CHANGELOG.md fallback in-app so update details always display.
-- Reverted the bottom tab dock (coloring & icon highlights), Menu button pill, matching top bar quick-add pill, and beveled diagonal wallet card gradient texture.
-- Integrated previous-notes dropdown directly inside the Note textbox, removed the "Past" button and "5 Most Recent Notes" label, and styled the inline add-preset button gray.
-- Replaced all sparkle icons with contextual icons and updated the Goals & Pendings tab icon to an in-theme concentric target.
-- Eliminated scroll/swipe lag by removing heavy multi-layer backdrop blurs, full-pane edge fade overlays, per-card blurred drop shadows, and redundant scroll DOM writes.
-- Promoted to official v2.6.0 release (experimental tag and experimental toggles removed).
+Version bump from v2.6.0 (build 34) -> v2.6.1 (build 35) so devices running v2.6.0-exp detect the update automatically in-app and install cleanly in place, plus a regex fix ensuring full CHANGELOG.md release notes always populate on GitHub Releases and in the What's New popup.
 
-How to update your repo (nymfhleet/creditvan):
-1. Extract buddg-update-v2.6.0.zip into your BuddG repo root (only affected files are included; choose Replace when asked).
+Included (affected files only):
+- www/index.html
+- desktop/app/pesopulse.html
+- package.json
+- www/sw.js
+- CHANGELOG.md
+- .github/workflows/build-apk.yml
+- UPDATE-GUIDE.txt
+
+How to deploy to GitHub (nymfhleet/creditvan):
+1. Extract buddg-update-v2.6.1.zip into your BuddG repo root (choose Replace when asked).
 2. Commit and push to main:
    git pull --rebase
    git add .
-   git commit -m "Release BuddG v2.6.0"
+   git commit -m "Release BuddG v2.6.1"
    git push
+3. Wait for GitHub Actions to publish BuddG-v2.6.1-release.apk, then open Menu -> Settings -> App Updates -> Scan on your phone.
