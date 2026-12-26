@@ -1,23 +1,17 @@
-BuddG v2.6.0-exp — Experimental HIG Interface Update (versionCode 34)
+BuddG v2.6.0 — Official Release (versionCode 34)
 
-Built on top of v2.5.0 (keeping all core BuddG features, partial payments, wrapped presets, note memory, and multi-version auto-updater intact).
+Highlights in v2.6.0:
+- Fixed patch note publishing in GitHub Actions and added automatic CHANGELOG.md fallback in-app so update details always display.
+- Reverted the bottom tab dock (coloring & icon highlights), Menu button pill, matching top bar quick-add pill, and beveled diagonal wallet card gradient texture.
+- Integrated previous-notes dropdown directly inside the Note textbox, removed the "Past" button and "5 Most Recent Notes" label, and styled the inline add-preset button gray.
+- Replaced all sparkle icons with contextual icons and updated the Goals & Pendings tab icon to an in-theme concentric target.
+- Eliminated scroll/swipe lag by removing heavy multi-layer backdrop blurs, full-pane edge fade overlays, per-card blurred drop shadows, and redundant scroll DOM writes.
+- Promoted to official v2.6.0 release (experimental tag and experimental toggles removed).
 
-What's in this experimental interface update:
-1. Liquid Glass Control Layer (Apple HIG 2026):
-   - Translucent refractive Liquid Glass applied strictly to floating navigation & controls (bottom tab dock, floating top bar pills, popovers, dropdowns, toasts), while keeping the content layer (cards, lists, wallets) crisp and opaque for maximum legibility.
-   - Progressive scroll edge fade effects beneath the top and bottom floating bars + collapsing inline header title on scroll.
-2. Concentricity, Typography & Color:
-   - Concentric corner radii across outer sheets, hero cards, grouped cards, inner inputs, and chips.
-   - SF Pro system font stack with tabular numerals on all currency values and Apple-calibrated semantic dark/light palettes.
-3. Quick Glance Widgets:
-   - Dashboard 3-widget strip (Today Left, Pending, Savings) with mini meters and one-tap navigation.
-4. Adaptive Layout (Mobile, Foldable / Duo, macOS Desktop):
-   - Mobile keeps the familiar edge-to-edge swipe layout.
-   - Foldable / Duo widths expand into balanced multi-column grids and centered floating modals.
-   - Desktop / macOS (>= 1024px) automatically docks a persistent translucent sidebar alongside the main canvas, with pointer hover polish and keyboard shortcuts (1-4 switch tabs, N new transaction, Esc close).
-5. Accessibility & Instant Toggle:
-   - Settings -> Appearance & Preferences now includes toggles for Liquid Glass UI (Experimental), Quick Glance Widgets, Reduce Transparency, Increase Contrast, and Dynamic Text Size (Compact / Default / Large).
-
-How to deploy:
-1. Extract buddg-update-v2.6.0-exp.zip into your BuddG repo root (replace existing files).
-2. Commit and push to main (or a feature branch if testing separately).
+How to update your repo (nymfhleet/creditvan):
+1. Extract buddg-update-v2.6.0.zip into your BuddG repo root (only affected files are included; choose Replace when asked).
+2. Commit and push to main:
+   git pull --rebase
+   git add .
+   git commit -m "Release BuddG v2.6.0"
+   git push
