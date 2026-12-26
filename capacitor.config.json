@@ -7,20 +7,20 @@
     "hostname": "pesopulse.app"
   },
   "android": {
-    "backgroundColor": "#090909",
+    "backgroundColor": "#0a0a0d",
     "allowMixedContent": false
   },
   "plugins": {
     "SplashScreen": {
       "launchShowDuration": 450,
       "launchAutoHide": true,
-      "backgroundColor": "#090909",
+      "backgroundColor": "#0a0a0d",
       "androidScaleType": "CENTER_INSIDE",
       "showSpinner": false
     },
     "StatusBar": {
       "style": "DARK",
-      "backgroundColor": "#090909",
+      "backgroundColor": "#0a0a0d",
       "overlaysWebView": false
     }
   }

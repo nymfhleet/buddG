@@ -1,30 +1,28 @@
-Budd v2.0.0 — Your budget buddy (Update Package)
+BuddG v2.5.0 — Your Budget Buddie (Update Package)
+
+What's in this update (v2.5.0 / versionCode 33):
+1. Pendings / Incoming Total & Partial Payments:
+   - Added a top Total Pending / Incoming summary card (Lent Out, Receivables, Paid, Overdue, and collection progress bar).
+   - Added partial payment support (25% / 50% / 75% / Full quick chips, live remaining preview, payment notes, and inline tappable payment history) on both Pendings/Lent cards and Transactions -> Income.
+   - Fully reconciled wallet balances, pending remaining balances, receipt edits/deletions, Change History, and Undo.
+2. Transactions Presets & Smart Note Memory:
+   - All presets now wrap cleanly into a visible grid (no horizontal scrolling) with a '+' button at the end to add presets directly.
+   - Added 5 Most Recent Notes quick-pick chips and a Past Notes dropdown accessible without typing.
+   - Added Note Memory: picking a note first auto-fills and adjusts transaction type, amount, category, wallet(s), fee, and active borrowed link from its last entry.
+3. Visual Surface Separation & History Colors:
+   - Refined dark and light surface shade tiers and card elevation shadows for clearer separation between background, cards, raised elements, and inputs.
+   - Colored deducted expenses red in Transaction History while keeping income green and leaving all other colored texts unchanged.
+4. Auto-Scan Updater & Multi-Version What's New Popup:
+   - Automatically scans GitHub Releases on app launch and displays a categorized What's New popup (Newly Added, Fixed, Removed) across all releases from your installed version to the latest.
+   - Includes Download & Install action with live progress, a per-version "Never show again" checkbox (newer server versions will still notify you), and Settings -> App Updates controls.
+   - Added CHANGELOG.md and updated .github/workflows/build-apk.yml to automatically attach release notes on GitHub Releases.
 
 How to update your GitHub repo (nymfhleet/creditvan):
-1. Extract this zip.
-2. Copy ALL files/folders from this zip (except UPDATE-GUIDE.txt and desktop/) into:
-   C:\Users\nymfh\Downloads\pesopulse-android\
-   Choose "Replace" when asked.
-   Files updated:
-   - www/index.html, www/manifest.json, www/sw.js, www/icon-192.png, www/icon-512.png
-   - assets/icon-only.png, assets/icon-foreground.png, assets/icon-background.png
-   - assets/splash.png, assets/splash-dark.png, assets/budd_splash_mark.png
-   - package.json (version 2.0.0, versionCode 4)
-   - capacitor.config.json (keeps appId com.pesopulse.app + hostname pesopulse.app, sets appName Budd, CENTER_INSIDE splash)
-   - scripts/prepare-android.mjs
-   - scripts/patch-gradle.mjs (injects BuddUpdaterPlugin.java, registers in MainActivity, adds REQUEST_INSTALL_PACKAGES + FileProvider cache path, fixes stretched splash on Android 8-16)
-   - .github/workflows/build-apk.yml (publishes Budd-v2.0.0.apk directly to Releases)
-3. Push from cmd inside pesopulse-android:
+1. Extract buddg-update-v2.5.0.zip.
+2. Copy ALL files/folders from this zip into your BuddG repo root (choose Replace when asked).
+3. Commit and push to main:
    git pull --rebase
    git add .
-   git commit -m "Update to Budd v2.0.0"
+   git commit -m "Update BuddG to v2.5.0"
    git push
-4. Wait ~2-3 minutes for GitHub Actions to finish, then grab Budd-v2.0.0.apk from Releases!
-
-Data safety note:
-- appId stays "com.pesopulse.app" and internal storage keys stay "pesopulse_v2_*", so existing data upgrades automatically to schemaVersion 4.
-- Future in-app updates via Settings -> App Updates require the SAME signing keystore across builds (configure KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD in GitHub repo Secrets once).
-- If nymfhleet/creditvan stays Private, enter a read-only GitHub Personal Access Token (Contents: Read) under Settings -> App Updates -> GitHub Token.
-
-Windows .EXE builder:
-- Copy desktop/app/pesopulse.html, desktop/build/icon.png, and desktop/build/icon.ico into your pesopulse-desktop folder, bump version in desktop package.json to 2.0.0, and run build-installer.bat.
+4. Wait ~2-3 minutes for GitHub Actions to build BuddG-v2.5.0.apk and publish it with release notes to GitHub Releases.

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <!-- pesopulse-mobile-injected -->
-<meta name="theme-color" content="#090909" />
+<meta name="theme-color" content="#0a0a0d" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -14,14 +14,14 @@
 <title>BuddG — Your Budget Buddie</title>
 <style>
   :root, [data-theme="dark"] {
-    --bg-outer: #050505;
-    --bg-primary: #090909;
-    --bg-card: #131313;
-    --bg-elevated: #1b1b1b;
-    --bg-input: #171717;
-    --bg-hover: #222222;
-    --border: #262626;
-    --border-strong: #363636;
+    --bg-outer: #040406;
+    --bg-primary: #0a0a0d;
+    --bg-card: #17171d;
+    --bg-elevated: #22222a;
+    --bg-input: #111116;
+    --bg-hover: #2c2c36;
+    --border: #2c2c36;
+    --border-strong: #40404f;
     --text-primary: #f4f4f5;
     --text-secondary: #a1a1aa;
     --text-muted: #71717a;
@@ -36,27 +36,28 @@
     --danger-dim: rgba(239, 68, 68, 0.14);
     --warn: #f59e0b;
     --warn-dim: rgba(245, 158, 11, 0.15);
-    --track: #242424;
+    --track: #292933;
     --stripe-a: #3f3f46;
     --stripe-b: #1c1c1f;
-    --shadow: 0 12px 32px rgba(0, 0, 0, 0.68);
-    --sidebar-bg: #151515;
-    --sidebar-card-bg: #1e1e1e;
-    --sidebar-card-hover: #262626;
-    --sidebar-card-border: #2c2c2c;
-    --sidebar-backdrop-bg: rgba(0, 0, 0, 0.52);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
+    --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    --sidebar-bg: #111116;
+    --sidebar-card-bg: #1c1c23;
+    --sidebar-card-hover: #262630;
+    --sidebar-card-border: #31313d;
+    --sidebar-backdrop-bg: rgba(0, 0, 0, 0.56);
     color-scheme: dark;
   }
 
   [data-theme="light"] {
-    --bg-outer: #e4e4e7;
-    --bg-primary: #f7f7f8;
+    --bg-outer: #d5d8df;
+    --bg-primary: #eceef2;
     --bg-card: #ffffff;
-    --bg-elevated: #f1f1f3;
-    --bg-input: #f4f4f5;
-    --bg-hover: #e9e9ec;
-    --border: #e4e4e7;
-    --border-strong: #d4d4d8;
+    --bg-elevated: #e3e6ed;
+    --bg-input: #f4f5f8;
+    --bg-hover: #d8dce5;
+    --border: #d4d9e2;
+    --border-strong: #bcc3d1;
     --text-primary: #111113;
     --text-secondary: #52525b;
     --text-muted: #71717a;
@@ -71,15 +72,16 @@
     --danger-dim: rgba(220, 38, 38, 0.1);
     --warn: #d97706;
     --warn-dim: rgba(217, 119, 6, 0.12);
-    --track: #e4e4e7;
+    --track: #dde1e9;
     --stripe-a: #a1a1aa;
     --stripe-b: #e4e4e7;
-    --shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
-    --sidebar-bg: #ffffff;
-    --sidebar-card-bg: #f4f4f5;
-    --sidebar-card-hover: #ececef;
-    --sidebar-card-border: #e4e4e7;
-    --sidebar-backdrop-bg: rgba(63, 63, 70, 0.28);
+    --shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+    --card-shadow: 0 2px 8px rgba(15, 23, 42, 0.065), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --sidebar-bg: #f1f3f7;
+    --sidebar-card-bg: #ffffff;
+    --sidebar-card-hover: #e7eaf0;
+    --sidebar-card-border: #d4d9e2;
+    --sidebar-backdrop-bg: rgba(15, 23, 42, 0.30);
     color-scheme: light;
   }
 
@@ -715,7 +717,7 @@
   .tx-title { font-size: 12.5px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 5px; }
   .tx-meta { font-size: 10.5px; color: var(--text-muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tx-amt { font-size: 13px; font-weight: 700; white-space: nowrap; }
-  .tx-amt.expense { color: var(--text-primary); }
+  .tx-amt.expense { color: var(--danger); }
   .tx-amt.income { color: var(--accent-text); }
   .tx-amt.transfer { color: var(--text-secondary); }
   .tx-amt.savings { color: var(--cyan); }
@@ -796,9 +798,9 @@
 
   /* Floating Pill Bottom Nav — Translucent Bg-Matched Dock + Thin Border */
   :root, [data-theme="dark"] {
-    --nav-pill-bg: #090909;
-    --nav-pill-border: rgba(38, 38, 38, 0.72);
-    --nav-dock-bg: rgba(9, 9, 9, 0.54);
+    --nav-pill-bg: #0a0a0d;
+    --nav-pill-border: rgba(64, 64, 79, 0.78);
+    --nav-dock-bg: rgba(16, 16, 22, 0.72);
     --nav-dock-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
     --nav-plus-bg: #ffffff;
     --nav-plus-fg: #090909;
@@ -815,9 +817,9 @@
     --hero-card-circle-fill: rgba(255, 255, 255, 0.045);
   }
   [data-theme="light"] {
-    --nav-pill-bg: #f7f7f8;
-    --nav-pill-border: rgba(17, 17, 19, 0.08);
-    --nav-dock-bg: rgba(247, 247, 248, 0.58);
+    --nav-pill-bg: #eceef2;
+    --nav-pill-border: rgba(15, 23, 42, 0.12);
+    --nav-dock-bg: rgba(255, 255, 255, 0.76);
     --nav-dock-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
     --nav-plus-bg: #ffffff;
     --nav-plus-fg: #111113;
@@ -1073,8 +1075,8 @@
     overflow: hidden;
     min-height: 102px;
     height: 100%;
-    background: #141416;
-    border: 1px solid #2a2a2e;
+    background: #18181f;
+    border: 1px solid #30303c;
     border-radius: 15px;
     padding: 12px;
     display: flex;
@@ -1093,7 +1095,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: #1c1c20;
+    background: #21212a;
     clip-path: polygon(0 0, 58% 0, 30% 100%, 0 100%);
     pointer-events: none;
     z-index: 0;
@@ -1102,7 +1104,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: #18181b;
+    background: #1c1c24;
     clip-path: polygon(58% 0, 74% 0, 46% 100%, 30% 100%);
     pointer-events: none;
     z-index: 0;
@@ -1110,15 +1112,15 @@
   .wallet-box * { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .wallet-box > * { position: relative; z-index: 1; }
   [data-theme="light"] .wallet-box {
-    background: #f0f0f3;
-    border-color: #dcdce1;
-    box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(0, 0, 0, 0.05), 0 3px 10px rgba(0, 0, 0, 0.05);
+    background: #ffffff;
+    border-color: #cfd5e0;
+    box-shadow: inset 0 1px 0 #ffffff, inset 0 -1px 0 rgba(15, 23, 42, 0.04), 0 3px 10px rgba(15, 23, 42, 0.07);
   }
   [data-theme="light"] .wallet-box::before {
-    background: #ffffff;
+    background: #f9fafc;
   }
   [data-theme="light"] .wallet-box::after {
-    background: #f7f7f9;
+    background: #f2f4f8;
   }
   .wallet-box:active { transform: scale(0.975); border-color: var(--border-strong); }
   .wallet-box.savings-box { border-color: rgba(6, 182, 212, 0.36); }
@@ -3354,6 +3356,326 @@
 
 
 
+  /* v2.5.0 Visual Separation Elevation & Surface Depth */
+  .card, .cat-card, .integrated-card, .side-card, .tx-item, .goal-card,
+  .weekly-graph-card, .hero-wallet-card, .goals-hero-card, .pending-hero-card,
+  .grid-day-tile, .setup-card, .setup-wallet-card, .wg-action-card {
+    box-shadow: var(--card-shadow);
+  }
+
+  /* v2.5.0 Pendings / Incoming Hero Card & Partial Payments UI */
+  .pending-hero-card {
+    position: relative;
+    background: var(--hero-card-bg);
+    border: 1px solid rgba(16, 185, 129, 0.36);
+    border-radius: 20px;
+    padding: 16px 16px 14px 16px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .pending-hero-card > *:not(.hero-card-bg-art) { position: relative; z-index: 1; }
+  .pend-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 13px;
+    margin-bottom: 10px;
+    box-shadow: var(--card-shadow);
+  }
+  .pend-card.partial { border-color: rgba(16, 185, 129, 0.34); }
+  .pend-card.overdue { border-color: rgba(239, 68, 68, 0.38); }
+  .pend-badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+  .pend-badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+  }
+  .pend-badge.lent { color: var(--warn); background: var(--warn-dim); border-color: rgba(245, 158, 11, 0.34); }
+  .pend-badge.recv { color: var(--accent-text); background: var(--accent-dim); border-color: rgba(16, 185, 129, 0.34); }
+  .pend-badge.partial { color: var(--cyan); background: var(--cyan-dim); border-color: rgba(6, 182, 212, 0.34); }
+  .pend-badge.overdue { color: var(--danger); background: var(--danger-dim); border-color: rgba(239, 68, 68, 0.34); }
+  .pend-receipts-box {
+    margin: 8px 0 9px 0;
+    padding: 7px 9px;
+    border-radius: 10px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+  }
+  .pend-receipts-hdr {
+    font-size: 9.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .pend-receipt-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 2px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    text-align: left;
+  }
+  .pend-receipt-row:last-child { border-bottom: none; padding-bottom: 1px; }
+  .pend-receipt-row:active { opacity: 0.75; }
+  .pend-preview-box {
+    padding: 9px 11px;
+    border-radius: 11px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    margin-bottom: 11px;
+    font-size: 11.5px;
+  }
+  .pend-preview-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 0;
+  }
+
+  /* v2.5.0 Wrapped Transaction Presets Grid & Add Preset Chip */
+  .tx-preset-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+  .preset-add-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    background: var(--accent-dim);
+    border: 1px dashed var(--accent);
+    color: var(--accent-text);
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .preset-add-chip:active { transform: scale(0.95); }
+
+  /* v2.5.0 Smart Note Input, 5 Recent Chips & Dropdown */
+  .note-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+  }
+  .note-input-wrap .input { flex: 1; min-width: 0; }
+  .note-drop-btn {
+    flex-shrink: 0;
+    height: 40px;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    transition: border-color 0.14s, color 0.14s, background 0.14s;
+  }
+  .note-drop-btn.open {
+    border-color: var(--accent);
+    color: var(--accent-text);
+    background: var(--accent-dim);
+  }
+  .note-drop-btn.open svg { transform: rotate(180deg); }
+  .note-recent-wrap {
+    margin-top: 7px;
+  }
+  .note-recent-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .note-recent-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .note-recent-chip {
+    max-width: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .note-recent-chip:active { transform: scale(0.96); }
+  .note-recent-chip.active {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+  .note-recent-txt {
+    max-width: 135px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .note-recent-amt {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .note-suggestions {
+    max-height: 228px;
+    overflow-y: auto;
+  }
+  .note-sug-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .note-sug-main {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .note-sug-meta {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* v2.5.0 Update Available Changelog Popup Overlay */
+  .upd-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    z-index: 146;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+  }
+  .upd-overlay.open { display: flex; opacity: 1; }
+  .upd-overlay.closing { opacity: 0; pointer-events: none; }
+  .upd-sheet {
+    width: 100%;
+    max-height: 88dvh;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-strong);
+    border-radius: 22px 22px 0 0;
+    padding: 14px 16px calc(18px + env(safe-area-inset-bottom, 0px)) 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    animation: sheetSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .upd-overlay.closing .upd-sheet {
+    animation: sheetSlideDown 0.16s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+  .upd-ver-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(16, 185, 129, 0.34);
+    color: var(--accent-text);
+    font-size: 11px;
+    font-weight: 800;
+    margin-top: 4px;
+  }
+  .upd-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    margin-bottom: 10px;
+  }
+  .upd-sec { margin-bottom: 10px; }
+  .upd-sec-hdr {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 2px 5px 2px;
+  }
+  .upd-sec-hdr.added { color: var(--accent-text); }
+  .upd-sec-hdr.fixed { color: var(--cyan); }
+  .upd-sec-hdr.removed { color: var(--danger); }
+  .upd-sec-list {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 6px 11px;
+  }
+  .upd-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-primary);
+  }
+  .upd-item:last-child { border-bottom: none; }
+  .upd-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 900;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .upd-dot.added { background: var(--accent-dim); color: var(--accent-text); }
+  .upd-dot.fixed { background: var(--cyan-dim); color: var(--cyan); }
+  .upd-dot.removed { background: var(--danger-dim); color: var(--danger); }
+  .upd-ver-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    margin-left: 5px;
+    white-space: nowrap;
+  }
+
 </style>
 </head>
 <body>
@@ -3407,6 +3729,7 @@
   <div class="setup-overlay" id="setup-overlay"></div>
   <div class="welcome-gate-overlay" id="welcome-gate-overlay"></div>
   <div class="mc-overlay" id="money-confirm-overlay" onclick="onMoneyConfirmOverlayClick(event)"><div class="mc-sheet" id="money-confirm-sheet" onclick="event.stopPropagation()"></div></div>
+  <div class="upd-overlay" id="update-popup-overlay" onclick="onUpdatePopupOverlayClick(event)"><div class="upd-sheet" id="update-popup-sheet" onclick="event.stopPropagation()"></div></div>
   <div class="tip-layer" id="tip-layer"></div>
   <div class="tut-layer" id="tut-layer"></div>
 </div>
@@ -3416,8 +3739,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '2.4.24';
-  const APP_VERSION_CODE = 32;
+  const APP_VERSION = '2.5.0';
+  const APP_VERSION_CODE = 33;
   const BRAND_ICON_URI = 'data:image/png;base64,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';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -3428,6 +3751,8 @@
   const BACKUP_MIG_KEY = 'pesopulse_pre_migration_backup';
   const UPDATE_TOKEN_KEY = 'budd_gh_token';
   const UPDATE_REPO_KEY = 'budd_update_repo';
+  const UPDATE_MUTED_VERSION_KEY = 'budd_update_muted_version';
+  const UPDATE_AUTOSCAN_OFF_KEY = 'budd_update_autoscan_off';
   const AUTO_BACKUP_LAST_KEY = 'budd_last_auto_backup_ms';
   const AUTO_BACKUP_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
@@ -5089,7 +5414,7 @@
     document.documentElement.setAttribute('data-theme', state.theme || 'dark');
     document.documentElement.classList.toggle('no-anim', !!state.reduceAnimations);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', state.theme === 'light' ? '#f7f7f8' : '#090909');
+    if (meta) meta.setAttribute('content', state.theme === 'light' ? '#eceef2' : '#0a0a0d');
   }
 
   function refreshSettingsSubViewIfOpen() {
@@ -5117,7 +5442,7 @@
     root.classList.add('theme-switching');
     root.setAttribute('data-theme', nextTheme || 'dark');
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', nextTheme === 'light' ? '#f7f7f8' : '#090909');
+    if (meta) meta.setAttribute('content', nextTheme === 'light' ? '#eceef2' : '#0a0a0d');
     void root.offsetHeight;
     requestAnimationFrame(() => root.classList.remove('theme-switching'));
   }
@@ -5419,11 +5744,11 @@
     let amtCls = tx.type === 'adjustment' ? (tx.direction === 'sub' ? 'adjustment-sub' : 'adjustment-add') : (tx.type === 'flex_adj' ? (tx.direction === 'sub' ? 'flex_adj-sub' : 'flex_adj-add') : tx.type);
 
     if (tx.type === 'expense') sub = `${cat ? cat.name : 'Expense'} · ${tx.directBorrowed ? 'Direct Borrowed' : (wallet ? wallet.name : '')}${datePart}`;
-    else if (tx.type === 'income') sub = `${tx.pendingId ? 'Receivable' : 'Income'} · ${wallet ? wallet.name : ''}${tx.fee > 0 ? ` · Fee ${fmt(tx.fee)}` : ''}${datePart}`;
+    else if (tx.type === 'income') sub = `${tx.pendingId ? (tx.isPartial ? 'Partial Receivable' : 'Receivable') : 'Income'} · ${wallet ? wallet.name : ''}${tx.fee > 0 ? ` · Fee ${fmt(tx.fee)}` : ''}${datePart}`;
     else if (tx.type === 'savings') sub = `${savLink?.bucket?.isGoal ? 'Goal' : 'Savings'}${savLink?.bucket ? ' · ' + savLink.bucket.name : ''}${wallet ? ' · ' + wallet.name : ''}${datePart}`;
     else if (tx.type === 'borrowed') sub = `Borrowed · ${wallet ? wallet.name : 'Borrowed Wallet'}${datePart}`;
     else if (tx.type === 'lent') sub = `Lent Out · ${tx.directBorrowed ? 'Direct Borrowed' : (wallet ? wallet.name : '')}${datePart}`;
-    else if (tx.type === 'lent_repay') sub = `Lent Repaid · ${wallet ? wallet.name : ''}${tx.fee > 0 ? ` · Fee ${fmt(tx.fee)}` : ''}${datePart}`;
+    else if (tx.type === 'lent_repay') sub = `${tx.isPartial ? 'Partial Loan Repaid' : 'Lent Repaid'} · ${wallet ? wallet.name : ''}${tx.fee > 0 ? ` · Fee ${fmt(tx.fee)}` : ''}${datePart}`;
     else if (tx.type === 'repay') sub = `Repayment · ${wallet ? wallet.name : ''}${tx.overflowAmount > 0 ? ' + Cash' : ''}${datePart}`;
     else if (tx.type === 'adjustment') sub = `${tx.isOpening ? 'Opening Balance' : 'Direct Edit'} · ${wallet ? wallet.name : ''}${datePart}`;
     else if (tx.type === 'bank') sub = `Flex Buffer · ${cat ? cat.name : 'Banked unused budget'}${datePart}`;
@@ -5449,7 +5774,7 @@
       sub = `${wallet ? wallet.name : ''} → ${toWallet ? toWallet.name : ''}${tFee > 0 ? ` · Fee ${fmt(tFee)}` : ''}${datePart}`;
     }
 
-    const borrowedTag = (tx.isBorrowed ? `<span class="mini-tag borrowed">Borrowed</span>` : '') + (tx.type === 'expense' && cat && isCatUnbudgeted(cat) ? `<span class="mini-tag">Unbudgeted</span>` : '');
+    const borrowedTag = (tx.isBorrowed ? `<span class="mini-tag borrowed">Borrowed</span>` : '') + (tx.isPartial ? `<span class="mini-tag savings">Partial</span>` : '') + (tx.type === 'expense' && cat && isCatUnbudgeted(cat) ? `<span class="mini-tag">Unbudgeted</span>` : '');
     const amtText = (tx.type === 'waive' && !(tx.amount > 0)) ? 'Waived' : `${amtPrefix}${fmt(tx.amount)}`;
 
     return `
@@ -7454,33 +7779,105 @@
     } else if (pendingSubTab === 'pending') {
       const active = state.pendingItems.filter(p => !p.settled);
       const settled = state.pendingItems.filter(p => p.settled);
+      const totalLentRem = active.filter(p => p.type === 'lent').reduce((s, p) => s + (p.remaining || 0), 0);
+      const totalRecvRem = active.filter(p => p.type !== 'lent').reduce((s, p) => s + (p.remaining || 0), 0);
+      const totalPendingRem = totalLentRem + totalRecvRem;
+      const activeOrigTotal = active.reduce((s, p) => s + (p.amount || 0), 0);
+      const activeCollected = Math.max(0, activeOrigTotal - totalPendingRem);
+      const overdueCount = active.filter(p => p.dueDate && p.dueDate < state.todayDate).length;
+      const activePct = activeOrigTotal > 0 ? Math.min(100, Math.round((activeCollected / activeOrigTotal) * 100)) : 0;
+
       bodyHtml = `
+        <div class="pending-hero-card">
+          <div class="hero-card-bg-art" aria-hidden="true"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <div class="hero-lbl" style="color:var(--accent-text)">Total Pending / Incoming</div>
+            <span style="color:var(--accent-text);display:flex">${ICONS.users}</span>
+          </div>
+          <div class="hero-amount" style="color:var(--accent-text);margin:4px 0 2px 0">${fmt(totalPendingRem)}</div>
+          <div class="goals-hero-stats">
+            <span>Lent Out: <strong>${fmt(totalLentRem, true)}</strong></span>
+            <span>Receivables: <strong>${fmt(totalRecvRem, true)}</strong></span>
+            ${activeCollected > 0 ? `<span style="color:var(--cyan);font-weight:700">Paid: ${fmt(activeCollected, true)}</span>` : ''}
+            ${overdueCount > 0 ? `<span style="color:var(--danger);font-weight:700">${overdueCount} overdue</span>` : ''}
+          </div>
+          ${activeOrigTotal > 0 && activeCollected > 0 ? `
+            <div style="margin-top:11px;padding-top:10px;border-top:1px solid var(--border)">
+              <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted);margin-bottom:5px">
+                <span>Active Collection Progress</span>
+                <strong style="color:var(--text-primary)">${activePct}% (${fmt(activeCollected, true)} / ${fmt(activeOrigTotal, true)})</strong>
+              </div>
+              <div class="goal-meter-track" style="height:7px">
+                <div class="goal-meter-fill" style="width:${activePct}%;background:var(--accent)"></div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+
         <div class="btn-row">
           <button class="btn btn-primary btn-full" onclick="openAddPendingModal('lent')">${ICONS.plusSm} Lend Money</button>
           <button class="btn btn-secondary btn-full" onclick="openAddPendingModal('receivable')">${ICONS.plusSm} Future Payout</button>
         </div>
-        ${active.length === 0 ? `<div class="empty-box">No incoming receivables right now.</div>` : active.map(p => {
-          const overdue = p.dueDate && p.dueDate < state.todayDate;
+
+        ${active.length === 0 ? `<div class="empty-box">No incoming receivables or lent money right now.</div>` : active.map(p => {
+          const overdue = !!(p.dueDate && p.dueDate < state.todayDate);
           const srcWal = p.walletId === 'borrowed' ? { name: 'Borrowed Wallet' } : (p.walletId ? state.wallets.find(w => w.id === p.walletId) : null);
+          const paidAmt = Math.max(0, (p.amount || 0) - (p.remaining || 0));
+          const isPartial = paidAmt > 0 && p.remaining > 0;
+          const pct = p.amount > 0 ? Math.min(100, Math.round((paidAmt / p.amount) * 100)) : 0;
+          const receipts = state.transactions
+            .filter(t => t.pendingId === p.id && (t.type === 'lent_repay' || t.type === 'income'))
+            .slice()
+            .sort((a, b) => (b.date.localeCompare(a.date) || b.id.localeCompare(a.id)));
           return `
-            <div class="card">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px">
-                <div>
-                  <div style="font-size:13.5px;font-weight:700">${escHtml(p.counterparty)}</div>
-                  <div style="font-size:11px;color:var(--text-muted);margin-top:2px">
-                    ${p.type === 'lent' ? `Lent Out${srcWal ? ' · ' + escHtml(srcWal.name) : ''}` : 'Future Receivable'}
+            <div class="pend-card ${overdue ? 'overdue' : (isPartial ? 'partial' : '')}">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px">
+                <div style="min-width:0;flex:1">
+                  <div style="font-size:14px;font-weight:700;color:var(--text-primary)">${escHtml(p.counterparty)}</div>
+                  <div class="pend-badges">
+                    <span class="pend-badge ${p.type === 'lent' ? 'lent' : 'recv'}">${p.type === 'lent' ? 'Lent Out' : 'Receivable'}</span>
+                    ${isPartial ? `<span class="pend-badge partial">Partial · ${pct}%</span>` : ''}
+                    ${overdue ? `<span class="pend-badge overdue">Overdue</span>` : ''}
+                  </div>
+                  <div style="font-size:11px;color:var(--text-muted);margin-top:4px">
+                    ${p.type === 'lent' && srcWal ? `From ${escHtml(srcWal.name)}` : (p.type === 'lent' ? 'Loan' : 'Expected income')}
                     ${p.dueDate ? ` · Due ${fmtDateShort(p.dueDate)}` : ''}
-                    ${overdue ? ` <span style="color:var(--danger);font-weight:700">(Overdue)</span>` : ''}
                   </div>
                   ${p.note ? `<div style="font-size:11px;color:var(--text-secondary);margin-top:3px">${escHtml(p.note)}</div>` : ''}
                 </div>
-                <div style="text-align:right">
-                  <div style="font-size:15px;font-weight:800;color:var(--accent-text)">${fmt(p.remaining)}</div>
-                  ${p.remaining < p.amount ? `<div style="font-size:10px;color:var(--text-muted)">of ${fmt(p.amount)}</div>` : ''}
+                <div style="text-align:right;flex-shrink:0">
+                  <div style="font-size:16px;font-weight:800;color:var(--accent-text)">${fmt(p.remaining)}</div>
+                  <div style="font-size:10px;color:var(--text-muted)">${isPartial ? `left of ${fmt(p.amount)}` : 'remaining'}</div>
                 </div>
               </div>
+              ${isPartial ? `
+                <div style="margin-bottom:8px">
+                  <div class="goal-meter-track" style="height:7px">
+                    <div class="goal-meter-fill" style="width:${pct}%;background:var(--accent)"></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted);margin-top:4px">
+                    <span>Paid <strong style="color:var(--accent-text)">${fmt(paidAmt)}</strong></span>
+                    <span>Left <strong style="color:var(--text-primary)">${fmt(p.remaining)}</strong></span>
+                  </div>
+                </div>
+              ` : ''}
+              ${receipts.length > 0 ? `
+                <div class="pend-receipts-box">
+                  <div class="pend-receipts-hdr">Payment History (${receipts.length}) · Tap to edit or undo</div>
+                  ${receipts.map(rtx => {
+                    const rw = state.wallets.find(w => w.id === rtx.walletId);
+                    const gross = rtx.grossAmount || (rtx.amount + (rtx.fee || 0));
+                    return `
+                      <button type="button" class="pend-receipt-row" onclick="openTxDetailModal('${rtx.id}')">
+                        <span style="color:var(--text-secondary);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${fmtDateShort(rtx.date)}${rw ? ' · ' + escHtml(rw.name) : ''}${rtx.fee > 0 ? ` · Fee ${fmt(rtx.fee, true)}` : ''}</span>
+                        <strong style="color:var(--accent-text);flex-shrink:0">+${fmt(gross)}</strong>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
               <div style="display:flex;gap:6px">
-                <button class="btn btn-primary btn-sm" style="flex:1" onclick="openSettlePendingModal('${p.id}')">Mark Received</button>
+                <button class="btn btn-primary btn-sm" style="flex:1" onclick="openSettlePendingModal('${p.id}')">${isPartial ? 'Receive More / Settle' : 'Receive / Partial'}</button>
                 <button class="btn btn-secondary btn-sm" onclick="openEditPendingModal('${p.id}')" title="Edit">${ICONS.edit}</button>
                 <button class="btn btn-danger btn-sm" onclick="openDeletePendingModal('${p.id}')" title="Delete">${ICONS.trash}</button>
               </div>
@@ -7489,11 +7886,13 @@
         }).join('')}
         ${settled.length > 0 ? `
           <div class="sec-label" style="margin:14px 2px 6px">Settled (${settled.length})</div>
-          <div class="card">${settled.map(p => `
+          <div class="card">${settled.map(p => {
+            const rcCount = state.transactions.filter(t => t.pendingId === p.id && (t.type === 'lent_repay' || t.type === 'income')).length;
+            return `
             <div class="list-row">
               <div style="min-width:0;flex:1">
                 <div style="font-size:12.5px;font-weight:600;color:var(--text-secondary)">${escHtml(p.counterparty)}</div>
-                <div style="font-size:10.5px;color:var(--text-muted)">${p.type === 'lent' ? 'Repaid' : 'Received'} · ${fmt(p.amount)}</div>
+                <div style="font-size:10.5px;color:var(--text-muted)">${p.type === 'lent' ? 'Repaid' : 'Received'} · ${fmt(p.amount)}${rcCount > 1 ? ` · ${rcCount} payments` : ''}</div>
               </div>
               <div style="display:flex;gap:5px;flex-shrink:0">
                 <button class="btn btn-secondary btn-sm" onclick="unsettlePendingItem('${p.id}')" title="Reopen / Reverse Receipt">${ICONS.refresh}</button>
@@ -7501,7 +7900,8 @@
                 <button class="btn btn-secondary btn-sm" onclick="openDeletePendingModal('${p.id}')" title="Delete">${ICONS.trash}</button>
               </div>
             </div>
-          `).join('')}</div>
+          `;
+          }).join('')}</div>
         ` : ''}
       `;
     } else {
@@ -8541,28 +8941,247 @@
     return 0;
   }
 
-  window.checkForAppUpdates = async () => {
+  function getMutedUpdateVersion() {
+    return (StorageAdapter.get(UPDATE_MUTED_VERSION_KEY) || '').trim();
+  }
+  function isServerVersionMuted(tag) {
+    const muted = getMutedUpdateVersion();
+    if (!muted || !tag) return false;
+    return compareSemver(tag, muted) <= 0;
+  }
+  function isAutoUpdateScanEnabled() {
+    return StorageAdapter.get(UPDATE_AUTOSCAN_OFF_KEY) !== '1';
+  }
+  window.toggleAutoUpdateScan = () => {
+    const nextOff = isAutoUpdateScanEnabled();
+    StorageAdapter.set(UPDATE_AUTOSCAN_OFF_KEY, nextOff ? '1' : '0');
+    showToast(nextOff ? 'Auto-scan on launch turned off' : 'Auto-scan on launch enabled');
+    refreshSettingsSubViewIfOpen();
+  };
+  window.clearMutedUpdateVersion = () => {
+    StorageAdapter.set(UPDATE_MUTED_VERSION_KEY, '');
+    showToast('Update reminder unmuted');
+    refreshSettingsSubViewIfOpen();
+    refreshUpdatePopupIfOpen();
+  };
+  function cleanChangelogLine(raw) {
+    return String(raw || '')
+      .replace(/^[-*•+]\s+/, '')
+      .replace(/^\d+[.)]\s+/, '')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/`([^`]+)`/g, '$1')
+      .trim();
+  }
+  function aggregateReleaseChangelogs(releases) {
+    const added = [], fixed = [], removed = [];
+    const seen = new Set();
+    const versions = [];
+    for (const rel of (releases || [])) {
+      const tag = rel.tag_name || '';
+      versions.push({ tag, name: rel.name || tag, publishedAt: rel.published_at || '' });
+      const body = String(rel.body || '').replace(/\r\n/g, '\n');
+      if (!body.trim()) continue;
+      let sec = 'auto';
+      for (const rawLine of body.split('\n')) {
+        const line = rawLine.trim();
+        if (!line || line === '---' || line === '***') continue;
+        if (/^#{1,6}\s+/.test(line) || /^(?:\*\*)?(?:added|newly added|new|features?|what'?s new|changed|improved|fixed|bug\s*fixes?|fixes|removed|deprecated)(?:\*\*)?:?$/i.test(line)) {
+          const hdr = line.replace(/^#{1,6}\s+/, '').replace(/[*:`]/g, '').trim().toLowerCase();
+          if (/\b(remov|delet|drop|deprecat|retir)/.test(hdr)) sec = 'removed';
+          else if (/\b(fix|bug|patch|repair|resolv)/.test(hdr)) sec = 'fixed';
+          else if (/\b(add|new|feat|improv|chang|enhanc|what)/.test(hdr)) sec = 'added';
+          else sec = 'auto';
+          continue;
+        }
+        if (/^\*?\*?full changelog\*?\*?:/i.test(line) || /^https?:\/\//i.test(line)) continue;
+        const isBullet = /^[-*•+]\s+/.test(line) || /^\d+[.)]\s+/.test(line);
+        let text = cleanChangelogLine(line);
+        if (!text || text.length < 3) continue;
+        let target = sec;
+        const prefixMatch = text.match(/^(added|add|new|feature|fixed|fix|bugfix|removed|remove|deleted|deprecated)\s*[:\-–]\s*(.+)$/i);
+        if (prefixMatch) {
+          const kw = prefixMatch[1].toLowerCase();
+          text = prefixMatch[2].trim();
+          if (/^(remov|delet|deprecat)/.test(kw)) target = 'removed';
+          else if (/^(fix|bug)/.test(kw)) target = 'fixed';
+          else target = 'added';
+        } else if (target === 'auto') {
+          if (!isBullet && text.length > 180) continue;
+          const low = text.toLowerCase();
+          if (/^(remov|delet|drop|deprecat|retir|eliminat)/.test(low)) target = 'removed';
+          else if (/^(fix|fixed|bug|repair|resolv|prevent|correct)/.test(low)) target = 'fixed';
+          else target = 'added';
+        }
+        const dedupeKey = `${target}|${text.toLowerCase()}`;
+        if (seen.has(dedupeKey)) continue;
+        seen.add(dedupeKey);
+        const item = { text, tag };
+        if (target === 'removed') removed.push(item);
+        else if (target === 'fixed') fixed.push(item);
+        else added.push(item);
+      }
+    }
+    return { added, fixed, removed, versions };
+  }
+
+  let updPopupCloseTimer = null;
+  function canShowStartupUpdatePopup() {
+    if (!state || activeWorkspace !== 'personal' || !state.setupCompleted) return false;
+    if (tutorialActive) return false;
+    if (document.getElementById('setup-overlay')?.classList.contains('open')) return false;
+    if (document.getElementById('welcome-gate-overlay')?.classList.contains('open')) return false;
+    if (document.getElementById('money-confirm-overlay')?.classList.contains('open')) return false;
+    return true;
+  }
+  function renderUpdatePopupContent() {
+    const sheet = document.getElementById('update-popup-sheet');
+    const lu = updateState.latest;
+    if (!sheet || !lu) return;
+    const cl = lu.changelog || { added: [], fixed: [], removed: [], versions: [] };
+    const multiVer = (cl.versions || []).length > 1;
+    const renderGroup = (key, title, symbol, items) => {
+      if (!items || items.length === 0) return '';
+      return `
+        <div class="upd-sec">
+          <div class="upd-sec-hdr ${key}">${title} (${items.length})</div>
+          <div class="upd-sec-list">
+            ${items.map(it => `
+              <div class="upd-item">
+                <span class="upd-dot ${key}">${symbol}</span>
+                <div style="flex:1;min-width:0">${escHtml(it.text)}${multiVer && it.tag ? `<span class="upd-ver-tag">${escHtml(it.tag)}</span>` : ''}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    };
+    const groupsHtml =
+      renderGroup('added', 'Newly Added', '+', cl.added) +
+      renderGroup('fixed', 'Fixed', '✓', cl.fixed) +
+      renderGroup('removed', 'Removed', '−', cl.removed);
+
+    const fallbackHtml = !groupsHtml ? `
+      <div class="desc-box" style="margin-bottom:8px">
+        <strong>${escHtml(lu.name || lu.tag)}</strong> is ready to install.${multiVer ? `<br/>Includes ${cl.versions.length} releases: ${cl.versions.map(v => escHtml(v.tag)).join(', ')}.` : ''}<br/>No detailed changelog notes were attached on GitHub for these releases.
+      </div>
+    ` : '';
+
+    const isMutedForThis = isServerVersionMuted(lu.tag);
+
+    sheet.innerHTML = `
+      <div class="sheet-handle"></div>
+      <div class="sheet-head" style="margin-bottom:10px">
+        <div style="min-width:0">
+          <div class="sheet-title">Update Available</div>
+          <div class="upd-ver-pill">v${APP_VERSION} → ${escHtml(lu.tag)}${multiVer ? ` · ${cl.versions.length} updates` : ''}${lu.sizeLabel ? ` · ${escHtml(lu.sizeLabel)}` : ''}</div>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeUpdateAvailablePopup()">${ICONS.close}</button>
+      </div>
+      <div class="upd-body">
+        ${groupsHtml || fallbackHtml}
+        ${updateState.statusMsg ? `<div style="font-size:11.5px;color:var(--text-primary);margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border);font-weight:600;line-height:1.4">${escHtml(updateState.statusMsg)}</div>` : ''}
+        ${updateState.downloading ? `
+          <div style="margin-top:8px;padding:9px 11px;border-radius:11px;background:var(--bg-elevated);border:1px solid var(--border)">
+            <div style="font-size:11.5px;color:var(--text-primary);margin-bottom:5px;font-weight:700">Downloading APK... ${updateState.progress}%</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${updateState.progress}%;background:var(--accent)"></div></div>
+          </div>
+        ` : ''}
+      </div>
+      <label class="mc-never-row" style="margin-bottom:10px">
+        <input type="checkbox" id="upd-never-again" ${isMutedForThis ? 'checked' : ''} onchange="onUpdateNeverAgainToggle(this.checked)" />
+        <div>
+          <div class="mc-never-title">Never show again for ${escHtml(lu.tag)}</div>
+          <div class="mc-never-sub">Skips auto-prompts for this version · Newer server releases will still notify you</div>
+        </div>
+      </label>
+      <div class="mc-foot">
+        <button type="button" class="btn btn-secondary" onclick="closeUpdateAvailablePopup()">Later</button>
+        ${updateState.downloading
+          ? `<button type="button" class="btn btn-primary btn-full" disabled style="opacity:0.65">Downloading ${updateState.progress}%...</button>`
+          : updateState.needsPermission
+            ? `<button type="button" class="btn btn-primary btn-full" onclick="installCachedUpdate(true)">Install Downloaded APK</button>
+               <button type="button" class="btn btn-secondary" style="white-space:nowrap" onclick="openInstallPermSettings()">Permission</button>`
+            : `<button type="button" class="btn btn-primary btn-full" onclick="installLatestUpdate(false)">${ICONS.download} Download &amp; Install</button>`}
+      </div>
+    `;
+  }
+  window.onUpdateNeverAgainToggle = (checked) => {
+    const tag = updateState.latest?.tag || '';
+    StorageAdapter.set(UPDATE_MUTED_VERSION_KEY, checked && tag ? tag : '');
+    refreshSettingsSubViewIfOpen();
+  };
+  window.openUpdateAvailablePopup = () => {
+    if (__mcDryRun || !updateState.latest || !updateState.latest.hasUpdate) return;
+    const ov = document.getElementById('update-popup-overlay');
+    if (!ov) return;
+    renderUpdatePopupContent();
+    clearTimeout(updPopupCloseTimer);
+    ov.classList.remove('closing');
+    ov.classList.add('open');
+  };
+  window.closeUpdateAvailablePopup = () => {
+    const ov = document.getElementById('update-popup-overlay');
+    const cb = document.getElementById('upd-never-again');
+    const tag = updateState.latest?.tag || '';
+    if (cb && tag) {
+      if (cb.checked) StorageAdapter.set(UPDATE_MUTED_VERSION_KEY, tag);
+      else if (getMutedUpdateVersion() === tag) StorageAdapter.set(UPDATE_MUTED_VERSION_KEY, '');
+    }
+    if (!ov || !ov.classList.contains('open')) return;
+    if (state?.reduceAnimations) { ov.classList.remove('open', 'closing'); return; }
+    ov.classList.add('closing');
+    clearTimeout(updPopupCloseTimer);
+    updPopupCloseTimer = setTimeout(() => { ov.classList.remove('open', 'closing'); }, 160);
+  };
+  window.onUpdatePopupOverlayClick = (e) => {
+    if (e.target && e.target.id === 'update-popup-overlay') closeUpdateAvailablePopup();
+  };
+  function refreshUpdatePopupIfOpen() {
+    const ov = document.getElementById('update-popup-overlay');
+    if (ov && ov.classList.contains('open')) renderUpdatePopupContent();
+  }
+
+  let _startupUpdateChecked = false;
+  function scheduleStartupUpdateCheck() {
+    if (_startupUpdateChecked) return;
+    _startupUpdateChecked = true;
+    setTimeout(() => {
+      if (!isAutoUpdateScanEnabled()) return;
+      if (!canShowStartupUpdatePopup()) return;
+      checkForAppUpdates({ silent: true, openPopup: true });
+    }, 1600);
+  }
+
+  window.checkForAppUpdates = async (opts = {}) => {
+    const silent = !!(opts && opts.silent);
+    const shouldOpenPopup = opts && typeof opts.openPopup === 'boolean' ? opts.openPopup : true;
     const repo = (StorageAdapter.get(UPDATE_REPO_KEY) || DEFAULT_UPDATE_REPO).trim();
     const token = (StorageAdapter.get(UPDATE_TOKEN_KEY) || '').trim();
-    updateState = { checking: true, latest: null, error: '', downloading: false, progress: 0 };
-    refreshSettingsSubViewIfOpen();
+    if (!silent) {
+      updateState = { checking: true, latest: null, error: '', downloading: false, progress: 0, needsPermission: false, statusMsg: '' };
+      refreshSettingsSubViewIfOpen();
+    }
     try {
       const headers = { Accept: 'application/vnd.github+json' };
       if (token) headers.Authorization = `Bearer ${token}`;
-      let res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers });
-      if (res.status === 404) res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=1`, { headers });
+      let res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=30`, { headers });
+      if (res.status === 404) res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers });
       if (!res.ok) {
         if (res.status === 404) throw new Error('Release not found. If this repo is Private, enter a read-only GitHub token below.');
         if (res.status === 401 || res.status === 403) throw new Error('Access denied or rate limited. Check your GitHub token.');
         throw new Error(`Update check failed (HTTP ${res.status}).`);
       }
       const data = await res.json();
-      const rel = Array.isArray(data) ? data[0] : data;
-      if (!rel || !rel.tag_name) throw new Error('No releases published yet.');
+      const rawList = Array.isArray(data) ? data.filter(r => r && !r.draft && r.tag_name) : (data && data.tag_name ? [data] : []);
+      if (!rawList.length) throw new Error('No releases published yet.');
+      rawList.sort((a, b) => compareSemver(b.tag_name, a.tag_name));
+      const newerReleases = rawList.filter(r => compareSemver(r.tag_name, APP_VERSION) > 0);
+      const rel = newerReleases[0] || rawList[0];
       const apkAsset = (rel.assets || []).find(a => String(a.name || '').toLowerCase().endsWith('.apk'));
-      const hasUpdate = compareSemver(rel.tag_name, APP_VERSION) > 0;
+      const hasUpdate = newerReleases.length > 0;
+      const changelog = hasUpdate ? aggregateReleaseChangelogs(newerReleases) : { added: [], fixed: [], removed: [], versions: [] };
       updateState = {
-        checking: false, error: '', downloading: false, progress: 0,
+        checking: false, error: '', downloading: false, progress: 0, needsPermission: false, statusMsg: '',
         latest: {
           tag: rel.tag_name, name: rel.name || rel.tag_name, notes: rel.body || '',
           hasUpdate, htmlUrl: rel.html_url || '',
@@ -8570,11 +9189,20 @@
           apkBrowserUrl: apkAsset ? apkAsset.browser_download_url : rel.html_url,
           apkName: apkAsset ? apkAsset.name : `BuddG-${rel.tag_name}.apk`,
           sizeLabel: apkAsset && apkAsset.size ? `${(apkAsset.size / 1048576).toFixed(1)} MB` : '',
-          useToken: !!token
+          useToken: !!token,
+          changelog,
+          versionSpanCount: newerReleases.length
         }
       };
+      if (hasUpdate && shouldOpenPopup) {
+        if (!silent || (!isServerVersionMuted(rel.tag_name) && canShowStartupUpdatePopup())) {
+          openUpdateAvailablePopup();
+        }
+      }
     } catch (err) {
-      updateState = { checking: false, latest: null, downloading: false, progress: 0, error: err?.message || 'Unable to scan for updates.' };
+      if (!silent) {
+        updateState = { checking: false, latest: null, downloading: false, progress: 0, needsPermission: false, statusMsg: '', error: err?.message || 'Unable to scan for updates.' };
+      }
     }
     refreshSettingsSubViewIfOpen();
   };
@@ -8607,6 +9235,7 @@
         updateState.statusMsg = 'Permission still off — enable once or tap Install Downloaded APK.';
       }
       refreshSettingsSubViewIfOpen();
+      refreshUpdatePopupIfOpen();
     }).catch?.(() => {});
   }
 
@@ -8665,6 +9294,7 @@
           showToast('Installer launched');
         }
         refreshSettingsSubViewIfOpen();
+        refreshUpdatePopupIfOpen();
         return;
       } catch (err) {
         showToast(err?.message || 'Could not launch cached APK — trying download');
@@ -8684,6 +9314,7 @@
       updateState.progress = 1;
       updateState.statusMsg = '';
       refreshSettingsSubViewIfOpen();
+      refreshUpdatePopupIfOpen();
       let listenerHandle = null;
       try {
         if (updater.addListener) {
@@ -8691,6 +9322,7 @@
             if (ev && typeof ev.percent === 'number') {
               updateState.progress = Math.max(1, Math.min(100, ev.percent));
               refreshSettingsSubViewIfOpen();
+              refreshUpdatePopupIfOpen();
             }
           });
         }
@@ -8725,6 +9357,7 @@
       } finally {
         try { await listenerHandle?.remove?.(); } catch (_) {}
         refreshSettingsSubViewIfOpen();
+        refreshUpdatePopupIfOpen();
       }
       return;
     }
@@ -9035,7 +9668,10 @@
                       <button class="btn btn-primary btn-full btn-sm" onclick="installCachedUpdate(true)">Install Downloaded APK</button>
                       <button class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="openInstallPermSettings()">Permission</button>
                     </div>`
-                  : `<button class="btn btn-primary btn-full btn-sm" style="margin-top:10px" onclick="installLatestUpdate(false)">${ICONS.download} Download & Install Update</button>`}
+                  : `<div class="btn-row" style="margin:10px 0 0 0">
+                      <button class="btn btn-primary btn-full btn-sm" onclick="installLatestUpdate(false)">${ICONS.download} Download &amp; Install</button>
+                      <button class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="openUpdateAvailablePopup()">What's New</button>
+                    </div>`}
             </div>
           `;
         } else {
@@ -9064,6 +9700,24 @@
                   <div style="font-size:10px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(lastDownloadedApk.savedPath)}</div>
                 </div>
                 <button class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="openDownloadedApkFolder()">Open Folder</button>
+              </div>
+            ` : ''}
+          </div>
+          <div class="card">
+            <div class="list-row" style="padding:2px 0">
+              <div style="min-width:0;flex:1">
+                <div style="font-size:13px;font-weight:700">Auto-scan on app launch</div>
+                <div style="font-size:11px;color:var(--text-muted)">Automatically check for updates and prompt when a newer version is released</div>
+              </div>
+              <button type="button" class="switch ${isAutoUpdateScanEnabled() ? 'on' : ''}" onclick="toggleAutoUpdateScan()" aria-label="Toggle auto update scan"></button>
+            </div>
+            ${getMutedUpdateVersion() ? `
+              <div class="list-row" style="padding:8px 0 2px 0">
+                <div style="min-width:0;flex:1">
+                  <div style="font-size:12px;font-weight:700">Muted version: ${escHtml(getMutedUpdateVersion())}</div>
+                  <div style="font-size:10.5px;color:var(--text-muted)">Newer server releases will still notify you</div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="clearMutedUpdateVersion()">Unmute</button>
               </div>
             ` : ''}
           </div>
@@ -9649,6 +10303,7 @@
 
   document.addEventListener('click', (e) => {
     if (openCSelectId && !e.target.closest('.cselect-wrap')) closeOpenCSelect();
+    if (txForm && txForm.noteDropdownOpen && !e.target.closest('.note-field-wrap')) hideNoteSuggestions();
     if (splitMenuOpen && !e.target.closest('.int-swap-btn') && !e.target.closest('.anchor-popover')) {
       splitMenuOpen = false;
       refreshBudgetSplitMenuInPlace();
@@ -11596,6 +12251,9 @@
           const gross = tx.grossAmount || (tx.amount + (tx.fee || 0));
           p.remaining = Math.max(0, (p.remaining || 0) - gross);
           p.settled = p.remaining <= 0;
+          if (!Array.isArray(p.receipts)) p.receipts = [];
+          p.receipts = p.receipts.filter(r => r.txId !== tx.id);
+          p.receipts.push({ id: uid('rc'), txId: tx.id, gross, fee: tx.fee || 0, netCredit: tx.amount, walletId: tx.walletId, date: tx.date, note: tx.note || '' });
         }
       }
     } else if (tx.type === 'lent') {
@@ -11616,6 +12274,9 @@
           const gross = tx.grossAmount || (tx.amount + (tx.fee || 0));
           p.remaining = Math.max(0, (p.remaining || 0) - gross);
           p.settled = p.remaining <= 0;
+          if (!Array.isArray(p.receipts)) p.receipts = [];
+          p.receipts = p.receipts.filter(r => r.txId !== tx.id);
+          p.receipts.push({ id: uid('rc'), txId: tx.id, gross, fee: tx.fee || 0, netCredit: tx.amount, walletId: tx.walletId, date: tx.date, note: tx.note || '' });
         }
       }
     } else if (tx.type === 'transfer') {
@@ -11669,13 +12330,49 @@
   /* ================= FULL-SCREEN TRANSACTION MODAL (ADD & EDIT + BORROWED SYNC + INCOME-AS-BORROWED) ================= */
   let txForm = null;
 
-  function getUniquePastNotes() {
+  function getPastNoteMemories(opts = {}) {
     const seen = new Set(), out = [];
+    const allowedTypes = opts.lockedCat ? ['expense'] : ['expense', 'income', 'transfer'];
     for (let i = state.transactions.length - 1; i >= 0; i--) {
-      const n = (state.transactions[i].note || '').trim();
-      if (n && !seen.has(n.toLowerCase())) { seen.add(n.toLowerCase()); out.push(n); }
+      const tx = state.transactions[i];
+      if (!tx || !allowedTypes.includes(tx.type)) continue;
+      if (opts.lockedCat && opts.categoryId && tx.categoryId !== opts.categoryId) continue;
+      const n = (tx.note || '').trim();
+      if (!n) continue;
+      const key = n.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({
+        note: n,
+        type: tx.type,
+        amount: tx.amount || 0,
+        categoryId: tx.categoryId || null,
+        walletId: tx.walletId || null,
+        toWalletId: tx.toWalletId || null,
+        fee: tx.type === 'transfer' ? getTransferFee(tx) : (tx.fee || 0),
+        isBorrowed: !!tx.isBorrowed,
+        borrowedId: tx.borrowedId || null,
+        directBorrowed: !!tx.directBorrowed,
+        date: tx.date || ''
+      });
     }
     return out;
+  }
+  function getUniquePastNotes() {
+    return getPastNoteMemories().map(m => m.note);
+  }
+  function formatNoteMemoryMeta(mem) {
+    if (!mem) return '';
+    if (mem.type === 'expense') {
+      const cat = state.categories.find(c => c.id === mem.categoryId);
+      return `${cat ? cat.name + ' · ' : ''}${fmt(mem.amount, true)}`;
+    }
+    if (mem.type === 'income') return `Income · ${fmt(mem.amount, true)}`;
+    if (mem.type === 'transfer') {
+      const tw = state.wallets.find(w => w.id === mem.toWalletId);
+      return `Transfer${tw ? ' → ' + tw.name : ''} · ${fmt(mem.amount, true)}`;
+    }
+    return fmt(mem.amount, true);
   }
 
   window.openTxModal = (opts = {}) => {
@@ -11686,6 +12383,7 @@
       ? opts.walletId
       : (state.wallets[0]?.id || '');
     const defaultToWal = (state.wallets.find(w => w.id !== defaultWal) || state.wallets[0])?.id || '';
+    const firstActivePend = state.pendingItems.find(p => !p.settled);
     txForm = {
       isEdit: false,
       editId: null,
@@ -11705,6 +12403,8 @@
       toWalletId: defaultToWal,
       feeStr: '',
       note: '',
+      noteDropdownOpen: false,
+      configManuallyTouched: false,
       splitOpen: false,
       splitItems: [{ id: uid('sp'), person: '', amountStr: '' }],
       borrowedOpen: false,
@@ -11715,6 +12415,9 @@
       incomeIsBorrowed: false,
       incomeLender: '',
       incomeDueDate: addDays(state.todayDate, 14),
+      incomeIsPending: false,
+      incomePendingId: firstActivePend ? firstActivePend.id : '',
+      incomePendingFeeStr: '',
       savingsId: '',
       savingsAction: 'add'
     };
@@ -11851,6 +12554,8 @@
     if (g('bor-due')) txForm.borrowedDueDate = g('bor-due').value;
     if (g('inc-bor-lender')) txForm.incomeLender = g('inc-bor-lender').value;
     if (g('inc-bor-due')) txForm.incomeDueDate = g('inc-bor-due').value;
+    if (g('inc-pend-id')) txForm.incomePendingId = g('inc-pend-id').value;
+    if (g('inc-pend-fee')) txForm.incomePendingFeeStr = g('inc-pend-fee').value;
   }
 
   let txfCloseTimer = null;
@@ -11865,7 +12570,18 @@
     clearTimeout(txfCloseTimer);
     txfCloseTimer = setTimeout(() => { el.classList.remove('open', 'closing'); }, 160);
   };
-  window.setTxFormType = (t) => { syncTxFormFields(); txForm.type = t; txForm.splitOpen = false; txForm.borrowedOpen = false; txForm.incomeIsBorrowed = false; txForm.catPickerOpen = false; txForm.unbAddOpen = false; renderFullscreenTx(); };
+  window.setTxFormType = (t) => {
+    syncTxFormFields();
+    txForm.type = t;
+    txForm.splitOpen = false;
+    txForm.borrowedOpen = false;
+    txForm.incomeIsBorrowed = false;
+    txForm.incomeIsPending = false;
+    txForm.catPickerOpen = false;
+    txForm.unbAddOpen = false;
+    txForm.noteDropdownOpen = false;
+    renderFullscreenTx();
+  };
   window.toggleTxSplit = (open) => {
     syncTxFormFields();
     txForm.splitOpen = !!open;
@@ -11944,7 +12660,78 @@
     if (m === 'existing' && txForm.borrowedRecordId) syncWalletToBorrowedRecord(txForm.borrowedRecordId);
     renderFullscreenTx();
   };
-  window.toggleTxIncomeBorrowed = (open) => { syncTxFormFields(); txForm.incomeIsBorrowed = !!open; renderFullscreenTx(); };
+  window.toggleTxIncomeBorrowed = (open) => {
+    syncTxFormFields();
+    txForm.incomeIsBorrowed = !!open;
+    if (txForm.incomeIsBorrowed) txForm.incomeIsPending = false;
+    renderFullscreenTx();
+  };
+  window.toggleTxIncomePending = (open) => {
+    syncTxFormFields();
+    txForm.incomeIsPending = !!open;
+    if (txForm.incomeIsPending) {
+      txForm.incomeIsBorrowed = false;
+      const activePends = state.pendingItems.filter(p => !p.settled);
+      if (activePends.length > 0 && !activePends.some(p => p.id === txForm.incomePendingId)) {
+        txForm.incomePendingId = activePends[0].id;
+      }
+      const selP = activePends.find(p => p.id === txForm.incomePendingId);
+      if (selP && selP.walletId && state.wallets.some(w => w.id === selP.walletId) && !txForm.configManuallyTouched) {
+        txForm.walletId = selP.walletId;
+      }
+    }
+    renderFullscreenTx();
+  };
+  window.setTxIncomePendingAmount = (cents) => {
+    if (!txForm) return;
+    txForm.amountStr = centsToInput(cents);
+    const inp = document.getElementById('tx-amount');
+    if (inp) inp.value = txForm.amountStr;
+    updateTxIncomePendingPreview();
+  };
+  window.updateTxIncomePendingPreview = () => {
+    const box = document.getElementById('tx-inc-pend-preview');
+    const submitBtn = document.getElementById('tx-submit-btn');
+    if (!txForm || !txForm.incomeIsPending || !box) return;
+    const pId = document.getElementById('inc-pend-id')?.value || txForm.incomePendingId;
+    const p = state.pendingItems.find(x => x.id === pId && !x.settled);
+    if (!p) { box.innerHTML = ''; return; }
+    const rawRecv = toCents(document.getElementById('tx-amount')?.value);
+    const fee = toCents(document.getElementById('inc-pend-fee')?.value);
+    if (rawRecv <= 0) {
+      box.innerHTML = `<div style="color:var(--text-muted)">Enter any amount up to <strong>${fmt(p.remaining)}</strong> for partial or full payment.</div>`;
+      if (submitBtn) submitBtn.textContent = 'Record Pending Payment';
+      return;
+    }
+    if (rawRecv > p.remaining) {
+      box.innerHTML = `<div style="color:var(--danger);font-weight:700">Amount exceeds remaining ${fmt(p.remaining)} for ${escHtml(p.counterparty)}.</div>`;
+      if (submitBtn) submitBtn.textContent = 'Amount Exceeds Remaining';
+      return;
+    }
+    if (fee >= rawRecv) {
+      box.innerHTML = `<div style="color:var(--danger);font-weight:700">Fee must be less than received amount.</div>`;
+      if (submitBtn) submitBtn.textContent = 'Check Fee Amount';
+      return;
+    }
+    const netCredit = rawRecv - fee;
+    const nextRem = Math.max(0, p.remaining - rawRecv);
+    const isPartial = nextRem > 0;
+    box.innerHTML = `
+      <div class="pend-preview-row">
+        <span style="color:var(--text-secondary)">Mode</span>
+        <strong style="color:${isPartial ? 'var(--cyan)' : 'var(--accent-text)'}">${isPartial ? 'Partial Payment' : 'Full Settlement'}</strong>
+      </div>
+      <div class="pend-preview-row">
+        <span style="color:var(--text-secondary)">Deposit to Wallet</span>
+        <strong style="color:var(--accent-text)">+${fmt(netCredit)}</strong>
+      </div>
+      <div class="pend-preview-row">
+        <span style="color:var(--text-secondary)">${escHtml(p.counterparty)} Left After</span>
+        <strong style="color:var(--text-primary)">${fmt(nextRem)}</strong>
+      </div>
+    `;
+    if (submitBtn) submitBtn.textContent = isPartial ? `Save Partial Payment (${fmt(rawRecv)})` : `Settle ${p.counterparty} (${fmt(rawRecv)})`;
+  };
   window.toggleTxCatPicker = () => {
     syncTxFormFields();
     if (!txForm) return;
@@ -11956,6 +12743,7 @@
     syncTxFormFields();
     if (!txForm) return;
     txForm.categoryId = catId;
+    txForm.configManuallyTouched = true;
     txForm.catPickerOpen = false;
     txForm.unbAddOpen = false;
     renderFullscreenTx();
@@ -12058,19 +12846,22 @@
 
         <div class="txf-hero-amt">
           <span class="txf-sym">${curSym()}</span>
-          <input class="txf-amt-input" id="tx-amount" type="number" step="0.01" inputmode="decimal" placeholder="0.00" value="${escHtml(txForm.amountStr)}" oninput="updateTxSplitSummary()" />
+          <input class="txf-amt-input" id="tx-amount" type="number" step="0.01" inputmode="decimal" placeholder="0.00" value="${escHtml(txForm.amountStr)}" oninput="updateTxSplitSummary();updateTxIncomePendingPreview()" />
         </div>
 
-        ${(!txForm.isEdit && relevantPresets.length > 0) ? `
-          <div class="preset-row">${relevantPresets.map(pr => `<button type="button" class="preset-chip" onclick="applyPresetToTx('${pr.id}')">${escHtml(pr.label)} · ${fmt(pr.amount)}</button>`).join('')}</div>
+        ${(!txForm.isEdit && ['expense','income','transfer'].includes(txForm.type)) ? `
+          <div class="tx-preset-grid">
+            ${relevantPresets.map(pr => `<button type="button" class="preset-chip" onclick="applyPresetToTx('${pr.id}')">${escHtml(pr.label)} · ${fmt(pr.amount)}</button>`).join('')}
+            <button type="button" class="preset-add-chip" onclick="openAddPresetFromTx()" title="Add new preset">${ICONS.plusSm}${relevantPresets.length === 0 ? ' Add Preset' : ''}</button>
+          </div>
         ` : ''}
 
         <div class="field-grid">
           <div class="field"><label>Date</label><input class="input" id="tx-date" type="date" value="${escHtml(txForm.date)}" /></div>
           ${txForm.type === 'expense' ? `
-            <div class="field"><label>Pay From</label>${renderInlineSelect('tx-wallet', expWalOpts, expWalOpts.some(o => o.value === txForm.walletId) ? txForm.walletId : expWalOpts[0]?.value, (v) => { txForm.walletId = v; })}</div>
+            <div class="field"><label>Pay From</label>${renderInlineSelect('tx-wallet', expWalOpts, expWalOpts.some(o => o.value === txForm.walletId) ? txForm.walletId : expWalOpts[0]?.value, (v) => { txForm.walletId = v; txForm.configManuallyTouched = true; })}</div>
           ` : (txForm.type === 'income' || txForm.type === 'lent_repay') ? `
-            <div class="field"><label>Deposit Into</label>${renderInlineSelect('tx-wallet', walOpts, walOpts.some(o => o.value === txForm.walletId) ? txForm.walletId : walOpts[0]?.value, (v) => { txForm.walletId = v; })}</div>
+            <div class="field"><label>Deposit Into</label>${renderInlineSelect('tx-wallet', walOpts, walOpts.some(o => o.value === txForm.walletId) ? txForm.walletId : walOpts[0]?.value, (v) => { txForm.walletId = v; txForm.configManuallyTouched = true; })}</div>
           ` : txForm.type === 'borrowed' ? `
             <div class="field"><label>Deposit Into</label>${renderInlineSelect('tx-wallet', [...walOpts, { value: 'borrowed', label: 'Standalone Borrowed Wallet' }], txForm.walletId === 'borrowed' ? 'borrowed' : (walOpts.some(o => o.value === txForm.walletId) ? txForm.walletId : walOpts[0]?.value), (v) => { txForm.walletId = v; })}</div>
           ` : (txForm.type === 'repay' || txForm.type === 'lent') ? `
@@ -12178,11 +12969,33 @@
           ${savOpts.length > 0 ? `<div class="field"><label>Savings Bucket</label>${renderInlineSelect('tx-sav-bucket', savOpts, savOpts.some(o => o.value === txForm.savingsId) ? txForm.savingsId : savOpts[0].value)}</div>` : ''}
         ` : ''}
 
-        <div class="field">
-          <label>Note</label>
-          <input class="input" id="tx-note" type="text" autocomplete="off" value="${escHtml(txForm.note)}" placeholder="Optional note..." oninput="onNoteInput(this.value)" onblur="setTimeout(hideNoteSuggestions, 150)" />
-          <div class="note-suggestions" id="note-suggestions" style="display:none"></div>
-        </div>
+        ${(() => {
+          const allNoteMems = !txForm.isEdit ? getPastNoteMemories({ lockedCat: txForm.lockedCat, categoryId: txForm.categoryId }) : [];
+          const recentFive = allNoteMems.slice(0, 5);
+          return `
+            <div class="field note-field-wrap">
+              <label>Note${!txForm.isEdit && allNoteMems.length > 0 ? ' <span style="color:var(--text-muted);font-weight:500">(pick first to auto-fill)</span>' : ''}</label>
+              <div class="note-input-wrap">
+                <input class="input" id="tx-note" type="text" autocomplete="off" value="${escHtml(txForm.note)}" placeholder="Optional note..." oninput="onNoteInput(this.value)" onfocus="onNoteFocus()" />
+                ${allNoteMems.length > 0 ? `<button type="button" class="note-drop-btn ${txForm.noteDropdownOpen ? 'open' : ''}" id="tx-note-drop-btn" onclick="toggleNoteDropdown()" title="See previous notes"><span>Past</span>${ICONS.chevDown}</button>` : ''}
+              </div>
+              <div class="note-suggestions" id="note-suggestions" style="display:none"></div>
+              ${(!txForm.isEdit && recentFive.length > 0) ? `
+                <div class="note-recent-wrap">
+                  <div class="note-recent-lbl"><span>5 Most Recent Notes</span></div>
+                  <div class="note-recent-row">
+                    ${recentFive.map(mem => `
+                      <button type="button" class="note-recent-chip ${txForm.note && txForm.note.trim().toLowerCase() === mem.note.toLowerCase() ? 'active' : ''}" data-note="${escHtml(mem.note)}" onclick="pickNoteSuggestion(this.dataset.note)">
+                        <span class="note-recent-txt">${escHtml(mem.note)}</span>
+                        <span class="note-recent-amt">${fmt(mem.amount, true)}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        })()}
 
         ${txForm.type === 'expense' ? `
           ${!txForm.isEdit ? (!txForm.splitOpen ? `
@@ -12240,27 +13053,72 @@
           `}
         ` : ''}
 
-        ${(!txForm.isEdit && txForm.type === 'income') ? `
-          ${!txForm.incomeIsBorrowed ? `
-            <button type="button" class="split-trigger-btn" onclick="toggleTxIncomeBorrowed(true)">
-              <span style="display:flex;align-items:center;gap:7px">${ICONS.loan} This is borrowed money</span><span>${ICONS.plusSm}</span>
-            </button>
-          ` : `
-            <div class="split-active-box borrowed">
-              <label class="split-check-row"><input type="checkbox" checked onchange="toggleTxIncomeBorrowed(this.checked)" /><span>Record as Borrowed Money (synced to wallet)</span></label>
-              <div class="field-grid">
-                <div class="field" style="margin-bottom:0"><label>Lender Name</label><input class="input" id="inc-bor-lender" value="${escHtml(txForm.incomeLender)}" placeholder="Person / App" /></div>
-                <div class="field" style="margin-bottom:0"><label>Due Date</label><input class="input" id="inc-bor-due" type="date" value="${escHtml(txForm.incomeDueDate)}" /></div>
+        ${(!txForm.isEdit && txForm.type === 'income') ? (() => {
+          const activePends = state.pendingItems.filter(p => !p.settled);
+          const pendOpts = activePends.map(p => ({
+            value: p.id,
+            label: `${p.counterparty} · ${p.type === 'lent' ? 'Lent' : 'Receivable'} (${fmt(p.remaining, true)} left)`
+          }));
+          const selPend = activePends.find(p => p.id === txForm.incomePendingId) || activePends[0] || null;
+          if (selPend && txForm.incomePendingId !== selPend.id) txForm.incomePendingId = selPend.id;
+          return `
+            ${!txForm.incomeIsPending ? `
+              <button type="button" class="split-trigger-btn" onclick="toggleTxIncomePending(true)">
+                <span style="display:flex;align-items:center;gap:7px">${ICONS.users} Receive from pending / lent (partial or full)</span><span>${ICONS.plusSm}</span>
+              </button>
+            ` : `
+              <div class="split-active-box" style="border-color:rgba(16,185,129,0.42)">
+                <label class="split-check-row"><input type="checkbox" checked onchange="toggleTxIncomePending(this.checked)" /><span>Payment for Pending / Lent Entry</span></label>
+                ${activePends.length === 0 ? `
+                  <div style="font-size:11.5px;color:var(--text-muted)">No active lent or receivable records to collect from.</div>
+                ` : `
+                  <div class="field" style="margin-bottom:8px">
+                    <label>Select Pending / Lent Entry</label>
+                    ${renderInlineSelect('inc-pend-id', pendOpts, selPend.id, (v) => {
+                      txForm.incomePendingId = v;
+                      const chosen = state.pendingItems.find(x => x.id === v);
+                      if (chosen && chosen.walletId && state.wallets.some(w => w.id === chosen.walletId) && !txForm.configManuallyTouched) {
+                        txForm.walletId = chosen.walletId;
+                      }
+                      renderFullscreenTx();
+                    })}
+                  </div>
+                  <div class="goal-quick-chips" style="margin-bottom:8px">
+                    ${selPend.remaining >= 400 ? `<button type="button" class="preset-chip" onclick="setTxIncomePendingAmount(${Math.round(selPend.remaining * 0.25)})">25% (${fmt(Math.round(selPend.remaining * 0.25), true)})</button>` : ''}
+                    ${selPend.remaining >= 200 ? `<button type="button" class="preset-chip" onclick="setTxIncomePendingAmount(${Math.round(selPend.remaining * 0.50)})">50% (${fmt(Math.round(selPend.remaining * 0.50), true)})</button>` : ''}
+                    ${selPend.remaining >= 400 ? `<button type="button" class="preset-chip" onclick="setTxIncomePendingAmount(${Math.round(selPend.remaining * 0.75)})">75% (${fmt(Math.round(selPend.remaining * 0.75), true)})</button>` : ''}
+                    <button type="button" class="preset-chip selected" onclick="setTxIncomePendingAmount(${selPend.remaining})">Full (${fmt(selPend.remaining, true)})</button>
+                  </div>
+                  <div class="field" style="margin-bottom:8px">
+                    <label>Fee (Optional, ${curSym()})</label>
+                    <input class="input" id="inc-pend-fee" type="number" step="0.01" inputmode="decimal" value="${escHtml(txForm.incomePendingFeeStr)}" placeholder="0" oninput="updateTxIncomePendingPreview()" />
+                  </div>
+                  <div class="pend-preview-box" id="tx-inc-pend-preview" style="margin-bottom:0"></div>
+                `}
               </div>
-              <div style="font-size:10.5px;color:var(--text-muted);margin-top:6px">Adds to wallet as a liability (excluded from Income).</div>
-            </div>
-          `}
-        ` : ''}
+            `}
+
+            ${!txForm.incomeIsBorrowed ? `
+              <button type="button" class="split-trigger-btn" onclick="toggleTxIncomeBorrowed(true)">
+                <span style="display:flex;align-items:center;gap:7px">${ICONS.loan} This is borrowed money</span><span>${ICONS.plusSm}</span>
+              </button>
+            ` : `
+              <div class="split-active-box borrowed">
+                <label class="split-check-row"><input type="checkbox" checked onchange="toggleTxIncomeBorrowed(this.checked)" /><span>Record as Borrowed Money (synced to wallet)</span></label>
+                <div class="field-grid">
+                  <div class="field" style="margin-bottom:0"><label>Lender Name</label><input class="input" id="inc-bor-lender" value="${escHtml(txForm.incomeLender)}" placeholder="Person / App" /></div>
+                  <div class="field" style="margin-bottom:0"><label>Due Date</label><input class="input" id="inc-bor-due" type="date" value="${escHtml(txForm.incomeDueDate)}" /></div>
+                </div>
+                <div style="font-size:10.5px;color:var(--text-muted);margin-top:6px">Adds to wallet as a liability (excluded from Income).</div>
+              </div>
+            `}
+          `;
+        })() : ''}
       </div>
 
       <div class="txf-foot">
-        <button type="button" class="btn btn-primary btn-full" onclick="submitTxForm()">
-          ${txForm.isEdit ? 'Save Changes' : (txForm.type === 'income' && txForm.incomeIsBorrowed ? 'Save Borrowed Inflow' : `Save ${txForm.type === 'expense' ? 'Expense' : txForm.type === 'income' ? 'Income' : 'Transfer'}`)}
+        <button type="button" class="btn btn-primary btn-full" id="tx-submit-btn" onclick="submitTxForm()">
+          ${txForm.isEdit ? 'Save Changes' : (txForm.type === 'income' && txForm.incomeIsBorrowed ? 'Save Borrowed Inflow' : (txForm.type === 'income' && txForm.incomeIsPending ? 'Record Pending Payment' : `Save ${txForm.type === 'expense' ? 'Expense' : txForm.type === 'income' ? 'Income' : 'Transfer'}`))}
         </button>
         ${(!txForm.isEdit && ['expense','income','transfer'].includes(txForm.type)) ? `<button type="button" class="btn btn-secondary" style="white-space:nowrap" onclick="saveCurrentAsPreset()">+ Preset</button>` : ''}
       </div>
@@ -12276,19 +13134,173 @@
     el.classList.add('open');
     attachCalcButtons(el);
     updateTxSplitSummary();
+    updateTxIncomePendingPreview();
   }
 
-  window.onNoteInput = (val) => {
-    const box = document.getElementById('note-suggestions'); if (!box) return;
-    const q = (val || '').trim().toLowerCase();
-    if (!q) { box.style.display = 'none'; box.innerHTML = ''; return; }
-    const matches = getUniquePastNotes().filter(n => n.toLowerCase().includes(q) && n.toLowerCase() !== q).sort((a, b) => (b.toLowerCase().startsWith(q) ? 1 : 0) - (a.toLowerCase().startsWith(q) ? 1 : 0)).slice(0, 5);
-    if (!matches.length) { box.style.display = 'none'; box.innerHTML = ''; return; }
-    box.innerHTML = matches.map(m => `<button type="button" class="note-sug-item" data-note="${escHtml(m)}" onmousedown="pickNoteSuggestion(this.dataset.note)">${escHtml(m)}</button>`).join('');
+  function renderNoteDropdownList(query = '', showAllWhenEmpty = false) {
+    const box = document.getElementById('note-suggestions');
+    const btn = document.getElementById('tx-note-drop-btn');
+    if (!box || !txForm) return;
+    const allMems = getPastNoteMemories({ lockedCat: txForm.lockedCat, categoryId: txForm.categoryId });
+    const q = (query || '').trim().toLowerCase();
+    let matches = [];
+    if (!q) {
+      if (!showAllWhenEmpty) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        txForm.noteDropdownOpen = false;
+        if (btn) btn.classList.remove('open');
+        return;
+      }
+      matches = allMems.slice(0, 40);
+    } else {
+      matches = allMems
+        .filter(m => m.note.toLowerCase().includes(q))
+        .sort((a, b) => (b.note.toLowerCase().startsWith(q) ? 1 : 0) - (a.note.toLowerCase().startsWith(q) ? 1 : 0))
+        .slice(0, 20);
+    }
+    if (!matches.length) {
+      box.style.display = 'none';
+      box.innerHTML = '';
+      txForm.noteDropdownOpen = false;
+      if (btn) btn.classList.remove('open');
+      return;
+    }
+    box.innerHTML = matches.map(m => `
+      <button type="button" class="note-sug-item" data-note="${escHtml(m.note)}" onmousedown="event.preventDefault()" onclick="pickNoteSuggestion(this.dataset.note)">
+        <span class="note-sug-main">${escHtml(m.note)}</span>
+        <span class="note-sug-meta">${escHtml(formatNoteMemoryMeta(m))}</span>
+      </button>
+    `).join('');
     box.style.display = 'block';
+    txForm.noteDropdownOpen = true;
+    if (btn) btn.classList.add('open');
+  }
+  window.onNoteInput = (val) => {
+    if (txForm) txForm.note = val || '';
+    renderNoteDropdownList(val, false);
   };
-  window.pickNoteSuggestion = (txt) => { const inp = document.getElementById('tx-note'); if (inp) inp.value = txt; hideNoteSuggestions(); };
-  window.hideNoteSuggestions = () => { const box = document.getElementById('note-suggestions'); if (box) box.style.display = 'none'; };
+  window.onNoteFocus = () => {
+    if (!txForm || txForm.isEdit) return;
+    const curVal = document.getElementById('tx-note')?.value || '';
+    if (curVal.trim()) renderNoteDropdownList(curVal, false);
+  };
+  window.toggleNoteDropdown = () => {
+    if (!txForm) return;
+    const box = document.getElementById('note-suggestions');
+    const isOpen = !!(box && box.style.display === 'block');
+    if (isOpen) {
+      hideNoteSuggestions();
+    } else {
+      const curVal = document.getElementById('tx-note')?.value || '';
+      renderNoteDropdownList(curVal, true);
+    }
+  };
+  window.pickNoteSuggestion = (txt) => {
+    if (!txForm) return;
+    syncTxFormFields();
+    const noteText = (txt || '').trim();
+    txForm.note = noteText;
+    hideNoteSuggestions();
+    if (txForm.isEdit) {
+      const inp = document.getElementById('tx-note');
+      if (inp) inp.value = noteText;
+      return;
+    }
+    const allMems = getPastNoteMemories({ lockedCat: txForm.lockedCat, categoryId: txForm.categoryId });
+    const mem = allMems.find(m => m.note.toLowerCase() === noteText.toLowerCase());
+    if (!mem) {
+      const inp = document.getElementById('tx-note');
+      if (inp) inp.value = noteText;
+      return;
+    }
+    const hadAmount = toCents(txForm.amountStr) > 0;
+    if (!hadAmount) {
+      if (!txForm.lockedCat && ['expense', 'income', 'transfer'].includes(mem.type)) {
+        txForm.type = mem.type;
+      }
+      if (mem.amount > 0) txForm.amountStr = centsToInput(mem.amount);
+      if (txForm.type === 'expense') {
+        if (!txForm.lockedCat && mem.categoryId && state.categories.some(c => c.id === mem.categoryId)) {
+          txForm.categoryId = mem.categoryId;
+        }
+        txForm.catPickerOpen = false;
+        txForm.splitOpen = false;
+        txForm.incomeIsBorrowed = false;
+        txForm.incomeIsPending = false;
+        if (mem.walletId && (state.wallets.some(w => w.id === mem.walletId) || (mem.walletId === 'borrowed' && state.borrowedAvailable > 0))) {
+          txForm.walletId = mem.walletId;
+        }
+        const activeBor = mem.isBorrowed && mem.borrowedId
+          ? state.borrowedItems.find(b => b.id === mem.borrowedId && !b.settled)
+          : null;
+        if (activeBor) {
+          txForm.borrowedOpen = true;
+          txForm.borrowedMode = 'existing';
+          txForm.borrowedRecordId = activeBor.id;
+          syncWalletToBorrowedRecord(activeBor.id);
+        } else {
+          txForm.borrowedOpen = false;
+        }
+      } else if (txForm.type === 'income') {
+        txForm.borrowedOpen = false;
+        txForm.splitOpen = false;
+        txForm.incomeIsBorrowed = false;
+        txForm.incomeIsPending = false;
+        if (mem.walletId && state.wallets.some(w => w.id === mem.walletId)) {
+          txForm.walletId = mem.walletId;
+        }
+      } else if (txForm.type === 'transfer') {
+        txForm.borrowedOpen = false;
+        txForm.splitOpen = false;
+        txForm.incomeIsBorrowed = false;
+        txForm.incomeIsPending = false;
+        if (mem.walletId && state.wallets.some(w => w.id === mem.walletId)) txForm.walletId = mem.walletId;
+        if (mem.toWalletId && state.wallets.some(w => w.id === mem.toWalletId)) txForm.toWalletId = mem.toWalletId;
+        txForm.feeStr = mem.fee > 0 ? centsToInput(mem.fee) : '';
+      }
+      renderFullscreenTx();
+      showToast(`Auto-filled from "${mem.note}"`);
+    } else {
+      if (!txForm.configManuallyTouched && mem.type === txForm.type) {
+        if (txForm.type === 'expense' && !txForm.lockedCat && mem.categoryId && state.categories.some(c => c.id === mem.categoryId)) {
+          txForm.categoryId = mem.categoryId;
+        }
+        if (mem.walletId && (state.wallets.some(w => w.id === mem.walletId) || (mem.walletId === 'borrowed' && state.borrowedAvailable > 0))) {
+          txForm.walletId = mem.walletId;
+        }
+        if (txForm.type === 'transfer' && mem.toWalletId && state.wallets.some(w => w.id === mem.toWalletId)) {
+          txForm.toWalletId = mem.toWalletId;
+        }
+        renderFullscreenTx();
+      } else {
+        const inp = document.getElementById('tx-note');
+        if (inp) inp.value = noteText;
+      }
+    }
+  };
+  window.hideNoteSuggestions = () => {
+    const box = document.getElementById('note-suggestions');
+    const btn = document.getElementById('tx-note-drop-btn');
+    if (box) box.style.display = 'none';
+    if (btn) btn.classList.remove('open');
+    if (txForm) txForm.noteDropdownOpen = false;
+  };
+  window.openAddPresetFromTx = () => {
+    if (!txForm) return;
+    syncTxFormFields();
+    openPresetEditorModal(null, {
+      fromTx: true,
+      type: txForm.type || 'expense',
+      label: (txForm.note || '').trim(),
+      amountStr: txForm.amountStr || '',
+      categoryId: txForm.categoryId || state.categories[0]?.id || '',
+      walletId: (txForm.walletId && txForm.walletId !== 'borrowed') ? txForm.walletId : (state.wallets[0]?.id || ''),
+      toWalletId: txForm.toWalletId || (state.wallets[1] || state.wallets[0])?.id || '',
+      feeStr: txForm.feeStr || '',
+      note: (txForm.note || '').trim()
+    });
+  };
 
   window.applyPresetToTx = (presetId) => {
     const pr = state.presets.find(p => p.id === presetId); if (!pr) return;
@@ -12388,12 +13400,37 @@
         }
       } else if (txForm.type === 'income') {
         updated.walletId = txForm.walletId;
-        if (oldTx.pendingId) { updated.pendingId = oldTx.pendingId; updated.fee = oldTx.fee || 0; updated.grossAmount = totalAmt + (oldTx.fee || 0); }
+        if (oldTx.pendingId) {
+          const feeVal = oldTx.fee || 0;
+          const newGross = totalAmt + feeVal;
+          const p = state.pendingItems.find(x => x.id === oldTx.pendingId);
+          const oldGross = oldTx.grossAmount || (oldTx.amount + feeVal);
+          if (p && newGross > (p.remaining + oldGross)) {
+            showToast(`Max receivable for ${p.counterparty} is ${fmt(Math.max(0, p.remaining + oldGross - feeVal))}`);
+            return;
+          }
+          updated.pendingId = oldTx.pendingId;
+          updated.fee = feeVal;
+          updated.grossAmount = newGross;
+          updated.isPartial = p ? ((p.remaining + oldGross - newGross) > 0) : !!oldTx.isPartial;
+        }
       } else if (txForm.type === 'lent' || txForm.type === 'lent_repay') {
         updated.walletId = txForm.walletId || oldTx.walletId;
         if (oldTx.pendingId) updated.pendingId = oldTx.pendingId;
         if (oldTx.splitTxId) updated.splitTxId = oldTx.splitTxId;
-        if (txForm.type === 'lent_repay') { updated.fee = oldTx.fee || 0; updated.grossAmount = totalAmt + (oldTx.fee || 0); }
+        if (txForm.type === 'lent_repay') {
+          const feeVal = oldTx.fee || 0;
+          const newGross = totalAmt + feeVal;
+          const p = oldTx.pendingId ? state.pendingItems.find(x => x.id === oldTx.pendingId) : null;
+          const oldGross = oldTx.grossAmount || (oldTx.amount + feeVal);
+          if (p && newGross > (p.remaining + oldGross)) {
+            showToast(`Max repayment for ${p.counterparty} is ${fmt(Math.max(0, p.remaining + oldGross - feeVal))}`);
+            return;
+          }
+          updated.fee = feeVal;
+          updated.grossAmount = newGross;
+          updated.isPartial = p ? ((p.remaining + oldGross - newGross) > 0) : !!oldTx.isPartial;
+        }
       } else if (txForm.type === 'transfer') {
         if (txForm.walletId === txForm.toWalletId) { showToast('Pick two different wallets'); return; }
         updated.walletId = txForm.walletId;
@@ -12582,8 +13619,50 @@
       return;
     }
 
-    // ===== NEW INCOME OR INCOME-AS-BORROWED =====
+    // ===== NEW INCOME, PENDING PARTIAL/FULL RECEIPT, OR INCOME-AS-BORROWED =====
     if (txForm.type === 'income') {
+      if (txForm.incomeIsPending) {
+        const p = state.pendingItems.find(x => x.id === txForm.incomePendingId && !x.settled);
+        if (!p) { showToast('Select an active pending or lent entry'); return; }
+        const fee = toCents(txForm.incomePendingFeeStr);
+        if (totalAmt > p.remaining) { showToast(`Cannot exceed remaining balance (${fmt(p.remaining)})`); return; }
+        if (fee >= totalAmt) { showToast('Fee must be less than received amount'); return; }
+        const netCredit = Math.max(0, totalAmt - fee);
+        const nextRem = Math.max(0, p.remaining - totalAmt);
+        const isPartial = nextRem > 0;
+        pushUndo(
+          isPartial
+            ? `Partial payment ${fmt(netCredit)} from ${p.counterparty} (${fmt(nextRem)} left)`
+            : `Received ${fmt(netCredit)} from ${p.counterparty}`,
+          'Pending'
+        );
+        const w = state.wallets.find(x => x.id === txForm.walletId);
+        if (w) w.balance += netCredit;
+        p.remaining = nextRem;
+        p.settled = p.remaining <= 0;
+        const txId = uid('tx');
+        const defaultNote = p.type === 'lent'
+          ? `${isPartial ? 'Partial repayment' : 'Repaid'} by ${p.counterparty}${p.note ? ' · ' + p.note : ''}`
+          : `${isPartial ? 'Partial payment · ' : ''}${p.counterparty}${p.note ? ' · ' + p.note : ''}`;
+        const finalNote = note ? `${note} (${p.counterparty})` : defaultNote;
+        state.transactions.push({
+          id: txId,
+          type: p.type === 'lent' ? 'lent_repay' : 'income',
+          amount: netCredit,
+          grossAmount: totalAmt,
+          fee,
+          isPartial,
+          categoryId: null,
+          walletId: txForm.walletId,
+          pendingId: p.id,
+          date,
+          note: finalNote
+        });
+        if (!Array.isArray(p.receipts)) p.receipts = [];
+        p.receipts.push({ id: uid('rc'), txId, gross: totalAmt, fee, netCredit, walletId: txForm.walletId, date, note });
+        saveState(); closeFullscreenTx(); renderActiveTab();
+        return;
+      }
       if (txForm.incomeIsBorrowed) {
         const lender = (txForm.incomeLender || note || `Borrowed · ${fmtDateShort(date)}`).trim();
         const dueDate = txForm.incomeDueDate || '';
@@ -12977,45 +14056,128 @@
   window.openSettlePendingModal = (id) => {
     const p = state.pendingItems.find(x => x.id === id); if (!p) return;
     const defaultWal = (p.walletId && state.wallets.some(w => w.id === p.walletId)) ? p.walletId : (state.wallets[0]?.id || '');
+    const paidSoFar = Math.max(0, (p.amount || 0) - (p.remaining || 0));
+    const q25 = Math.max(100, Math.round(p.remaining * 0.25));
+    const q50 = Math.max(100, Math.round(p.remaining * 0.50));
+    const q75 = Math.max(100, Math.round(p.remaining * 0.75));
     openSheet(`
       <div class="sheet-handle"></div>
-      <div class="sheet-head"><div class="sheet-title">Receive from ${escHtml(p.counterparty)}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-      <div class="field-grid"><div class="field"><label>Amount Received (${curSym()})</label><input class="input" id="sp-amt" type="number" step="0.01" value="${centsToInput(p.remaining)}" /></div><div class="field"><label>Fee (${curSym()})</label><input class="input" id="sp-fee" type="number" step="0.01" placeholder="0" /></div></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">Receive from ${escHtml(p.counterparty)}</div>
+          <div class="sheet-sub">${p.type === 'lent' ? 'Lent Out' : 'Receivable'} · Remaining <strong>${fmt(p.remaining)}</strong> of ${fmt(p.amount)}${paidSoFar > 0 ? ` (${fmt(paidSoFar)} paid)` : ''}</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
+      <div class="goal-quick-chips" id="sp-quick-chips">
+        ${p.remaining >= 400 ? `<button type="button" class="preset-chip" onclick="setSettlePendingAmount('${p.id}', ${q25})">25% (${fmt(q25, true)})</button>` : ''}
+        ${p.remaining >= 200 ? `<button type="button" class="preset-chip" onclick="setSettlePendingAmount('${p.id}', ${q50})">50% (${fmt(q50, true)})</button>` : ''}
+        ${p.remaining >= 400 ? `<button type="button" class="preset-chip" onclick="setSettlePendingAmount('${p.id}', ${q75})">75% (${fmt(q75, true)})</button>` : ''}
+        <button type="button" class="preset-chip selected" onclick="setSettlePendingAmount('${p.id}', ${p.remaining})">Full (${fmt(p.remaining, true)})</button>
+      </div>
       <div class="field-grid">
-        <div class="field"><label>Deposit Into Wallet</label>${renderInlineSelect('sp-wallet', state.wallets.map(w => ({ value: w.id, label: w.name })), defaultWal)}</div>
+        <div class="field"><label>Amount Received (${curSym()})</label><input class="input" id="sp-amt" type="number" step="0.01" inputmode="decimal" value="${centsToInput(p.remaining)}" oninput="updateSettlePendingPreview('${p.id}')" /></div>
+        <div class="field"><label>Fee (${curSym()})</label><input class="input" id="sp-fee" type="number" step="0.01" inputmode="decimal" placeholder="0" oninput="updateSettlePendingPreview('${p.id}')" /></div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label>Deposit Into Wallet</label>${renderInlineSelect('sp-wallet', state.wallets.map(w => ({ value: w.id, label: `${w.name} (${fmt(w.balance, true)})` })), defaultWal)}</div>
         <div class="field"><label>Date Received</label><input class="input" id="sp-date" type="date" value="${state.todayDate}" /></div>
       </div>
-      <button class="btn btn-primary btn-full" onclick="executeSettlePending('${p.id}')">Confirm Receipt</button>
+      <div class="field"><label>Payment Note (Optional)</label><input class="input" id="sp-note" type="text" placeholder="e.g. 1st installment, partial GCash" /></div>
+      <div class="pend-preview-box" id="sp-preview"></div>
+      <button class="btn btn-primary btn-full" id="sp-submit-btn" onclick="executeSettlePending('${p.id}')">Confirm Full Receipt</button>
     `);
+    updateSettlePendingPreview(p.id);
+  };
+  window.setSettlePendingAmount = (id, cents) => {
+    const inp = document.getElementById('sp-amt');
+    if (inp) inp.value = centsToInput(cents);
+    updateSettlePendingPreview(id);
+  };
+  window.updateSettlePendingPreview = (id) => {
+    const p = state.pendingItems.find(x => x.id === id);
+    const box = document.getElementById('sp-preview');
+    const btn = document.getElementById('sp-submit-btn');
+    if (!p || !box) return;
+    const rawRecv = toCents(document.getElementById('sp-amt')?.value);
+    const fee = toCents(document.getElementById('sp-fee')?.value);
+    if (rawRecv <= 0) {
+      box.innerHTML = `<div style="color:var(--text-muted)">Enter any amount up to <strong>${fmt(p.remaining)}</strong> for a partial or full payment.</div>`;
+      if (btn) btn.textContent = 'Record Payment';
+      return;
+    }
+    if (rawRecv > p.remaining) {
+      box.innerHTML = `<div style="color:var(--danger);font-weight:700">Amount exceeds remaining balance (${fmt(p.remaining)}).</div>`;
+      if (btn) btn.textContent = 'Amount Exceeds Balance';
+      return;
+    }
+    if (fee >= rawRecv) {
+      box.innerHTML = `<div style="color:var(--danger);font-weight:700">Fee cannot equal or exceed the received amount.</div>`;
+      if (btn) btn.textContent = 'Check Fee Amount';
+      return;
+    }
+    const netCredit = rawRecv - fee;
+    const nextRem = Math.max(0, p.remaining - rawRecv);
+    const isPartial = nextRem > 0;
+    box.innerHTML = `
+      <div class="pend-preview-row">
+        <span style="color:var(--text-secondary)">Payment Type</span>
+        <strong style="color:${isPartial ? 'var(--cyan)' : 'var(--accent-text)'}">${isPartial ? 'Partial Payment' : 'Full Settlement'}</strong>
+      </div>
+      <div class="pend-preview-row">
+        <span style="color:var(--text-secondary)">Wallet Deposit${fee > 0 ? ` (after ${fmt(fee)} fee)` : ''}</span>
+        <strong style="color:var(--accent-text)">+${fmt(netCredit)}</strong>
+      </div>
+      <div class="pend-preview-row">
+        <span style="color:var(--text-secondary)">Remaining After Payment</span>
+        <strong style="color:var(--text-primary)">${fmt(nextRem)}</strong>
+      </div>
+    `;
+    if (btn) btn.textContent = isPartial ? `Record Partial (${fmt(rawRecv)})` : `Settle Full (${fmt(rawRecv)})`;
   };
   window.executeSettlePending = (id) => {
     const p = state.pendingItems.find(x => x.id === id); if (!p) return;
-    const recv = Math.min(p.remaining, toCents(document.getElementById('sp-amt')?.value));
+    const rawRecv = toCents(document.getElementById('sp-amt')?.value);
     const fee = toCents(document.getElementById('sp-fee')?.value);
     const wId = document.getElementById('sp-wallet')?.value;
     const recvDate = document.getElementById('sp-date')?.value || state.todayDate;
-    if (recv <= 0) { showToast('Enter a valid amount'); return; }
+    const customNote = (document.getElementById('sp-note')?.value || '').trim();
+    if (rawRecv <= 0) { showToast('Enter a valid amount'); return; }
+    if (rawRecv > p.remaining) { showToast(`Cannot exceed remaining balance (${fmt(p.remaining)})`); return; }
+    if (fee >= rawRecv) { showToast('Fee must be less than received amount'); return; }
+    const recv = rawRecv;
     const netCredit = Math.max(0, recv - fee);
-    pushUndo(`Received ${fmt(netCredit)} from ${p.counterparty}`, 'Pending');
+    const nextRem = Math.max(0, p.remaining - recv);
+    const isPartial = nextRem > 0;
+    pushUndo(
+      isPartial
+        ? `Partial payment ${fmt(netCredit)} from ${p.counterparty} (${fmt(nextRem)} left)`
+        : `Received ${fmt(netCredit)} from ${p.counterparty}`,
+      'Pending'
+    );
     const w = state.wallets.find(x => x.id === wId); if (w) w.balance += netCredit;
-    p.remaining -= recv; if (p.remaining <= 0) { p.remaining = 0; p.settled = true; }
+    p.remaining = nextRem;
+    p.settled = p.remaining <= 0;
     const txId = uid('tx');
+    const baseNote = p.type === 'lent'
+      ? `${isPartial ? 'Partial repayment' : 'Repaid'} by ${p.counterparty}`
+      : `${isPartial ? 'Partial payment · ' : ''}${p.counterparty}`;
+    const tail = customNote || p.note || '';
     state.transactions.push({
       id: txId,
       type: p.type === 'lent' ? 'lent_repay' : 'income',
       amount: netCredit,
       grossAmount: recv,
       fee,
+      isPartial,
       categoryId: null,
       walletId: wId,
       pendingId: p.id,
       date: recvDate,
-      note: p.type === 'lent'
-        ? `Repaid by ${p.counterparty}${p.note ? ' · ' + p.note : ''}`
-        : `${p.counterparty}${p.note ? ' · ' + p.note : ''}`
+      note: `${baseNote}${tail ? ' · ' + tail : ''}`
     });
     if (!Array.isArray(p.receipts)) p.receipts = [];
-    p.receipts.push({ id: uid('rc'), txId, gross: recv, fee, netCredit, walletId: wId, date: recvDate });
+    p.receipts.push({ id: uid('rc'), txId, gross: recv, fee, netCredit, walletId: wId, date: recvDate, note: customNote });
     saveState(); closeSheet(); renderActiveTab();
   };
 
@@ -13949,18 +15111,19 @@
   };
 
   let presetDraft = null;
-  window.openPresetEditorModal = (presetId = null) => {
+  window.openPresetEditorModal = (presetId = null, prefill = null) => {
     const pr = presetId ? state.presets.find(p => p.id === presetId) : null;
     presetDraft = {
       id: presetId || '',
-      type: pr?.type || 'expense',
-      label: pr ? pr.label : '',
-      amountStr: pr ? centsToInput(pr.amount) : '',
-      categoryId: pr?.categoryId || state.categories[0]?.id || '',
-      walletId: pr?.walletId || state.wallets[0]?.id || '',
-      toWalletId: pr?.toWalletId || (state.wallets[1] || state.wallets[0])?.id || '',
-      feeStr: pr?.fee ? centsToInput(pr.fee) : '',
-      note: pr ? (pr.note || '') : ''
+      fromTx: !!(prefill && prefill.fromTx),
+      type: pr?.type || prefill?.type || 'expense',
+      label: pr ? pr.label : (prefill?.label || ''),
+      amountStr: pr ? centsToInput(pr.amount) : (prefill?.amountStr || ''),
+      categoryId: pr?.categoryId || prefill?.categoryId || state.categories[0]?.id || '',
+      walletId: pr?.walletId || prefill?.walletId || state.wallets[0]?.id || '',
+      toWalletId: pr?.toWalletId || prefill?.toWalletId || (state.wallets[1] || state.wallets[0])?.id || '',
+      feeStr: pr?.fee ? centsToInput(pr.fee) : (prefill?.feeStr || ''),
+      note: pr ? (pr.note || '') : (prefill?.note || '')
     };
     renderPresetEditorSheet();
   };
@@ -14028,8 +15191,15 @@
     const payload = { type: pType, label, amount, categoryId, walletId, toWalletId, fee, note };
     if (presetId) { const pr = state.presets.find(p => p.id === presetId); if (pr) Object.assign(pr, payload); }
     else state.presets.push(Object.assign({ id: uid('pr') }, payload));
+    const refreshTx = !!(presetDraft && presetDraft.fromTx && txForm);
     presetDraft = null;
-    saveState([]); closeSheet(); renderActiveTab();
+    saveState([]); closeSheet();
+    if (refreshTx) {
+      showToast(`Added preset "${label}"`);
+      renderFullscreenTx();
+    } else {
+      renderActiveTab();
+    }
   };
   window.deletePreset = (id) => { state.presets = state.presets.filter(p => p.id !== id); saveState([]); renderActiveTab(); };
 
@@ -16455,6 +17625,7 @@
       capApp.addListener('backButton', ({ canGoBack }) => {
         if (tutorialActive) { skipGuidedTutorial(); return; }
         if (activeTipId) { dismissFeatureTip(); return; }
+        if (document.getElementById('update-popup-overlay')?.classList.contains('open')) { closeUpdateAvailablePopup(); return; }
         if (document.getElementById('money-confirm-overlay')?.classList.contains('open')) { cancelMoneyChangeConfirm(); return; }
         if (document.getElementById('calc-overlay')?.classList.contains('open')) { closeCalcModal(); return; }
         if (sidebarOpen) { closeSidebar(); return; }
@@ -16481,6 +17652,7 @@
       } catch (_) {}
     }
     try { startAutoBackupScheduler(); } catch (e) { console.error('Backup scheduler error:', e); }
+    try { scheduleStartupUpdateCheck(); } catch (e) { console.error('Startup update scan error:', e); }
   });
 
   /* ================= UNIVERSAL MONEY-CHANGE CONFIRMATION ENGINE ================= */
