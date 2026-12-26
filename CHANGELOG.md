@@ -1,5 +1,19 @@
 # Changelog
 
+## v2.6.0-exp
+
+### Added
+- Experimental Apple Human Interface Guidelines (2026) UI layer with Liquid Glass materials reserved strictly for floating navigation and controls (bottom tab dock, top menu & quick-add pills, popovers, dropdowns, and toast banners) while keeping content cards crisp and opaque.
+- Scroll edge fade effects and a sticky collapsing inline header title in the floating top bar.
+- Concentric corner geometry tokens across cards, nested containers, buttons, inputs, and modal sheets.
+- Quick Glance Widgets strip on the Dashboard (Today Left, Pending, and Savings) with one-tap deep links.
+- Adaptive multi-device layouts supporting phones, wider foldable / Duo screens, and a persistent translucent macOS-style desktop split-view sidebar with keyboard shortcuts (`1`–`4`, `N`, `M`, `Esc`) and hover polish.
+- Accessibility controls in Settings → Appearance & Preferences: Liquid Glass UI toggle, Quick Glance Widgets toggle, Reduce Transparency, Increase Contrast, and Dynamic Text Size (Compact / Default / Large).
+
+### Fixed
+- Enforced tabular numerals (`tabular-nums`) across all currency figures, balances, and meters for clean vertical alignment.
+- Standardized comfortable tap target heights and crisp keyboard focus rings across controls.
+
 ## v2.5.0
 
 ### Added

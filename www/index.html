@@ -3676,6 +3676,695 @@
     white-space: nowrap;
   }
 
+  /* ==========================================================================
+     EXPERIMENTAL APPLE HIG (2026) DESIGN LAYER — html.hig-exp
+     - Liquid Glass strictly in Control/Navigation Layer (never Content Layer)
+     - Concentric Corner Geometry (--r-sheet / --r-hero / --r-card / --r-inner)
+     - SF Pro System Typography + Tabular Numerals
+     - Scroll Edge Effects & Collapsing Inline Header Title
+     - Accessibility (Reduce Transparency, High Contrast, Dynamic Type, Focus Rings)
+     - Adaptive Layout for Phone, Foldable / iPhone Duo, and macOS Split View
+     - Quick Glance Widgets & Pointing Device Polish
+     ========================================================================== */
+
+  html.hig-exp {
+    --r-sheet: 28px;
+    --r-hero: 24px;
+    --r-card: 18px;
+    --r-inner: 12px;
+    --r-chip: 9px;
+    --r-pill: 999px;
+  }
+
+  /* Semantic Apple-Calibrated Colors & Layered Content Surfaces (Dark Mode) */
+  html.hig-exp, html.hig-exp[data-theme="dark"] {
+    --bg-outer: #000000;
+    --bg-primary: #000000;
+    --bg-card: #1c1c1e;
+    --bg-elevated: #2c2c2e;
+    --bg-input: #141416;
+    --bg-hover: #3a3a3c;
+    --border: rgba(84, 84, 88, 0.46);
+    --border-strong: rgba(120, 120, 128, 0.52);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(235, 235, 245, 0.70);
+    --text-muted: rgba(235, 235, 245, 0.46);
+    --accent: #30d158;
+    --accent-dim: rgba(48, 209, 88, 0.16);
+    --accent-text: #32d74b;
+    --cyan: #64d2ff;
+    --cyan-dim: rgba(100, 210, 255, 0.16);
+    --purple: #bf5af2;
+    --orange: #ff9f0a;
+    --danger: #ff453a;
+    --danger-dim: rgba(255, 69, 58, 0.16);
+    --warn: #ffd60a;
+    --warn-dim: rgba(255, 214, 10, 0.16);
+    --track: rgba(120, 120, 128, 0.28);
+    --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 4px 16px rgba(0, 0, 0, 0.34);
+    --sidebar-bg: rgba(24, 24, 27, 0.86);
+    --sidebar-card-bg: #242426;
+    --sidebar-card-hover: #313135;
+    --sidebar-card-border: rgba(255, 255, 255, 0.10);
+    /* Liquid Glass Control Layer Tokens */
+    --lg-bg: rgba(34, 34, 38, 0.56);
+    --lg-bg-strong: rgba(36, 36, 40, 0.74);
+    --lg-border: rgba(255, 255, 255, 0.22);
+    --lg-rim-top: rgba(255, 255, 255, 0.34);
+    --lg-rim-bot: rgba(255, 255, 255, 0.08);
+    --lg-shadow: 0 12px 34px rgba(0, 0, 0, 0.58), 0 2px 6px rgba(0, 0, 0, 0.32), inset 0 1px 0 var(--lg-rim-top), inset 0 -1px 0 var(--lg-rim-bot);
+    --lg-btn-shadow: 0 8px 24px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+    --nav-pill-bg: #000000;
+    --nav-plus-bg: rgba(255, 255, 255, 0.92);
+    --nav-plus-fg: #0a0a0c;
+    --nav-plus-border: rgba(255, 255, 255, 0.55);
+    --nav-plus-shadow: 0 10px 26px rgba(0, 0, 0, 0.56), inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+    --edge-fade-color: #000000;
+  }
+
+  /* Semantic Apple-Calibrated Colors & Layered Content Surfaces (Light Mode) */
+  html.hig-exp[data-theme="light"] {
+    --bg-outer: #e5e5ea;
+    --bg-primary: #f2f2f7;
+    --bg-card: #ffffff;
+    --bg-elevated: #e8e8ed;
+    --bg-input: #f2f2f7;
+    --bg-hover: #dcdce2;
+    --border: rgba(60, 60, 67, 0.16);
+    --border-strong: rgba(60, 60, 67, 0.28);
+    --text-primary: #000000;
+    --text-secondary: rgba(60, 60, 67, 0.72);
+    --text-muted: rgba(60, 60, 67, 0.52);
+    --accent: #00a854;
+    --accent-dim: rgba(0, 168, 84, 0.12);
+    --accent-text: #008744;
+    --cyan: #007aff;
+    --cyan-dim: rgba(0, 122, 255, 0.12);
+    --purple: #af52de;
+    --orange: #ff9500;
+    --danger: #ff3b30;
+    --danger-dim: rgba(255, 59, 48, 0.11);
+    --warn: #d97706;
+    --warn-dim: rgba(217, 119, 6, 0.12);
+    --track: rgba(120, 120, 128, 0.18);
+    --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 4px 14px rgba(15, 23, 42, 0.045);
+    --sidebar-bg: rgba(242, 242, 247, 0.84);
+    --sidebar-card-bg: #ffffff;
+    --sidebar-card-hover: #ececf2;
+    --sidebar-card-border: rgba(60, 60, 67, 0.14);
+    /* Liquid Glass Control Layer Tokens (Light) */
+    --lg-bg: rgba(255, 255, 255, 0.66);
+    --lg-bg-strong: rgba(255, 255, 255, 0.82);
+    --lg-border: rgba(255, 255, 255, 0.78);
+    --lg-rim-top: rgba(255, 255, 255, 0.96);
+    --lg-rim-bot: rgba(60, 60, 67, 0.10);
+    --lg-shadow: 0 10px 30px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 0 var(--lg-rim-top), inset 0 -1px 0 var(--lg-rim-bot);
+    --lg-btn-shadow: 0 6px 18px rgba(15, 23, 42, 0.10), inset 0 1px 0 var(--lg-rim-top), inset 0 -1px 0 var(--lg-rim-bot);
+    --nav-pill-bg: #f2f2f7;
+    --nav-plus-bg: rgba(255, 255, 255, 0.92);
+    --nav-plus-fg: #000000;
+    --nav-plus-border: rgba(255, 255, 255, 0.95);
+    --nav-plus-shadow: 0 8px 22px rgba(15, 23, 42, 0.16), inset 0 1.5px 0 #ffffff;
+    --edge-fade-color: #f2f2f7;
+  }
+
+  /* Typography & Tabular Numerals */
+  html.hig-exp, html.hig-exp body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+  html.hig-exp .hero-amount,
+  html.hig-exp .wb-bal,
+  html.hig-exp .wgroup-total,
+  html.hig-exp .tx-amt,
+  html.hig-exp .cat-rem,
+  html.hig-exp .cat-limit,
+  html.hig-exp .donut-val,
+  html.hig-exp .flex-val,
+  html.hig-exp .sum-val,
+  html.hig-exp .gdt-amt,
+  html.hig-exp .gdt-spent,
+  html.hig-exp .sb-proj-amt,
+  html.hig-exp .sb-budget-amt,
+  html.hig-exp .txf-amt-input,
+  html.hig-exp .calc-val,
+  html.hig-exp .hig-widget-val,
+  html.hig-exp .goal-pct-badge {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Dynamic Type Scaling (Accessibility) */
+  html.hig-exp.text-scale-compact { font-size: 14.5px; }
+  html.hig-exp.text-scale-compact .dashboard-title { font-size: 26px; }
+  html.hig-exp.text-scale-compact .hero-amount { font-size: 28px; }
+  html.hig-exp.text-scale-large { font-size: 17.5px; }
+  html.hig-exp.text-scale-large .tx-title,
+  html.hig-exp.text-scale-large .cat-name,
+  html.hig-exp.text-scale-large .wb-name,
+  html.hig-exp.text-scale-large .sb-row-title { font-size: 15px; }
+  html.hig-exp.text-scale-large .tx-meta,
+  html.hig-exp.text-scale-large .wb-sub,
+  html.hig-exp.text-scale-large .goal-sub,
+  html.hig-exp.text-scale-large .side-card-sub { font-size: 12px; }
+  html.hig-exp.text-scale-large .tx-amt,
+  html.hig-exp.text-scale-large .cat-rem { font-size: 15px; }
+  html.hig-exp.text-scale-large .btn { font-size: 14px; }
+  html.hig-exp.text-scale-large .input { font-size: 15.5px; }
+
+  /* Accessibility: Increase Contrast */
+  html.hig-exp.high-contrast[data-theme="dark"] {
+    --border: rgba(174, 174, 178, 0.56);
+    --border-strong: rgba(229, 229, 234, 0.72);
+    --text-secondary: rgba(242, 242, 247, 0.88);
+    --text-muted: rgba(229, 229, 234, 0.72);
+    --lg-border: rgba(255, 255, 255, 0.48);
+  }
+  html.hig-exp.high-contrast[data-theme="light"] {
+    --border: rgba(60, 60, 67, 0.36);
+    --border-strong: rgba(28, 28, 30, 0.58);
+    --text-secondary: rgba(28, 28, 30, 0.86);
+    --text-muted: rgba(60, 60, 67, 0.74);
+    --lg-border: rgba(28, 28, 30, 0.32);
+  }
+
+  /* Accessibility: Reduce Transparency (also auto-honors OS preference) */
+  html.hig-exp.reduce-transparency .bottom-nav,
+  html.hig-exp.reduce-transparency .sidebar-menu-btn,
+  html.hig-exp.reduce-transparency .topbar-glass-btn,
+  html.hig-exp.reduce-transparency .anchor-popover,
+  html.hig-exp.reduce-transparency .cselect-menu,
+  html.hig-exp.reduce-transparency .note-suggestions,
+  html.hig-exp.reduce-transparency .toast,
+  html.hig-exp.reduce-transparency .grid-select-bar,
+  html.hig-exp.reduce-transparency .sidebar-drawer {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--bg-card) !important;
+    border-color: var(--border-strong) !important;
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    html.hig-exp .bottom-nav,
+    html.hig-exp .sidebar-menu-btn,
+    html.hig-exp .topbar-glass-btn,
+    html.hig-exp .anchor-popover,
+    html.hig-exp .cselect-menu,
+    html.hig-exp .toast {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--bg-card);
+    }
+  }
+
+  /* Keyboard / Pointing Device Focus Rings */
+  html.hig-exp button:focus-visible,
+  html.hig-exp input:focus-visible,
+  html.hig-exp textarea:focus-visible,
+  html.hig-exp [tabindex]:focus-visible {
+    outline: 2px solid var(--accent) !important;
+    outline-offset: 2px;
+  }
+
+  /* ==========================================================================
+     LIQUID GLASS CONTROL LAYER (Floating Top Bar, Tab Dock, Popovers, Toasts)
+     ========================================================================== */
+  html.hig-exp .app-topbar {
+    position: absolute;
+    top: calc(env(safe-area-inset-top, 0px));
+    left: 0;
+    right: 0;
+    height: 54px;
+    padding: 8px 14px 4px 14px;
+    background: transparent;
+    pointer-events: none;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    z-index: 30;
+  }
+  html.hig-exp .demo-ribbon.show ~ .app-topbar {
+    top: calc(env(safe-area-inset-top, 0px) + 27px);
+  }
+  html.hig-exp .app-topbar > * { pointer-events: auto; }
+  html.hig-exp .sidebar-menu-btn {
+    height: 38px;
+    padding: 0 14px 0 11px;
+    border-radius: var(--r-pill);
+    background: var(--lg-bg);
+    border: 0.5px solid var(--lg-border);
+    box-shadow: var(--lg-btn-shadow);
+    backdrop-filter: blur(22px) saturate(185%);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  html.hig-exp .topbar-inline-title {
+    text-align: center;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  html.hig-exp .app-topbar.scrolled .topbar-inline-title {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .topbar-right-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .topbar-glass-btn {
+    display: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    background: var(--lg-bg);
+    border: 0.5px solid var(--lg-border);
+    box-shadow: var(--lg-btn-shadow);
+    backdrop-filter: blur(22px) saturate(185%);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    color: var(--text-primary);
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background 0.14s ease;
+  }
+  html.hig-exp .topbar-glass-btn { display: inline-flex; }
+  html.hig-exp .topbar-glass-btn:active { transform: scale(0.92); }
+  html.hig-exp .topbar-glass-btn svg { width: 17px; height: 17px; }
+
+  /* Scroll Edge Effect (Edge-to-Edge Content Extending Underneath Floating Bars) */
+  html.hig-exp .tab-pane {
+    padding: 58px 16px 124px 16px;
+  }
+  html.hig-exp .main-scroll::before,
+  html.hig-exp .main-scroll::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    z-index: 22;
+  }
+  html.hig-exp .main-scroll::before {
+    top: 0;
+    height: 54px;
+    background: linear-gradient(to bottom, var(--edge-fade-color) 0%, transparent 100%);
+    opacity: 0.88;
+  }
+  html.hig-exp .main-scroll::after {
+    bottom: 0;
+    height: 92px;
+    background: linear-gradient(to top, var(--edge-fade-color) 10%, transparent 100%);
+    opacity: 0.92;
+  }
+
+  /* Floating Liquid Glass Bottom Tab Bar */
+  html.hig-exp .bottom-nav {
+    left: 18px;
+    right: 18px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    height: 62px;
+    background: var(--lg-bg);
+    border: 0.5px solid var(--lg-border);
+    box-shadow: var(--lg-shadow);
+    backdrop-filter: blur(26px) saturate(195%);
+    -webkit-backdrop-filter: blur(26px) saturate(195%);
+    padding: 4px 8px;
+  }
+  html.hig-exp .nav-btn {
+    position: relative;
+    height: 52px;
+    border-radius: var(--r-pill);
+    color: var(--text-primary);
+    opacity: 0.55;
+    transition: opacity 0.18s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, color 0.18s ease;
+  }
+  html.hig-exp .nav-btn.active {
+    opacity: 1;
+    color: var(--accent-text);
+    background: var(--accent-dim);
+    transform: scale(1);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  html.hig-exp .nav-plus-btn {
+    width: 58px;
+    height: 58px;
+    background: var(--nav-plus-bg);
+    color: var(--nav-plus-fg);
+    border: 1px solid var(--nav-plus-border);
+    box-shadow: var(--nav-plus-shadow);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    transform: translateY(-10px);
+  }
+  html.hig-exp .nav-plus-btn:active { transform: translateY(-10px) scale(0.92); }
+
+  /* Floating Liquid Glass Menus, Popovers, Toasts, Selection Bar */
+  html.hig-exp .anchor-popover,
+  html.hig-exp .cselect-menu,
+  html.hig-exp .note-suggestions,
+  html.hig-exp .toast,
+  html.hig-exp .nav-tooltip,
+  html.hig-exp .grid-select-bar {
+    background: var(--lg-bg-strong);
+    border: 0.5px solid var(--lg-border);
+    box-shadow: var(--lg-shadow);
+    backdrop-filter: blur(26px) saturate(190%);
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    border-radius: 16px;
+  }
+
+  /* ==========================================================================
+     CONCENTRICITY & CONTENT LAYER REFINEMENTS
+     ========================================================================== */
+  html.hig-exp .dashboard-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    margin: 2px 2px 14px 2px;
+  }
+  html.hig-exp .hero-wallet-card,
+  html.hig-exp .goals-hero-card,
+  html.hig-exp .pending-hero-card,
+  html.hig-exp .setup-hero-card {
+    border-radius: var(--r-hero);
+    padding: 18px 18px 16px 18px;
+  }
+  html.hig-exp .hero-card-bg-art { border-radius: var(--r-hero); }
+  html.hig-exp .card,
+  html.hig-exp .goal-card,
+  html.hig-exp .pend-card,
+  html.hig-exp .integrated-card,
+  html.hig-exp .weekly-graph-card,
+  html.hig-exp .setup-card,
+  html.hig-exp .wg-action-card {
+    border-radius: var(--r-card);
+    padding: 14px;
+  }
+  html.hig-exp .cat-card,
+  html.hig-exp .side-card,
+  html.hig-exp .tx-item {
+    border-radius: 16px;
+  }
+  html.hig-exp .wallet-box {
+    border-radius: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    box-shadow: var(--card-shadow);
+  }
+  html.hig-exp .wallet-box::before,
+  html.hig-exp .wallet-box::after { opacity: 0.42; }
+  html.hig-exp .sheet,
+  html.hig-exp .mc-sheet,
+  html.hig-exp .upd-sheet,
+  html.hig-exp .calc-sheet {
+    border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+  }
+  html.hig-exp .btn {
+    min-height: 42px;
+    border-radius: var(--r-inner);
+    font-weight: 600;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease, background 0.14s ease;
+  }
+  html.hig-exp .btn-sm {
+    min-height: 34px;
+    border-radius: 10px;
+  }
+  html.hig-exp .input,
+  html.hig-exp .cselect-btn,
+  html.hig-exp .tx-cat-trigger {
+    min-height: 42px;
+    border-radius: var(--r-inner);
+  }
+  html.hig-exp .seg-tabs {
+    border-radius: 14px;
+    padding: 3px;
+  }
+  html.hig-exp .seg-tab {
+    border-radius: 11px;
+    min-height: 34px;
+    font-weight: 600;
+  }
+  html.hig-exp .seg-tab.active {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+  html.hig-exp .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+  }
+  html.hig-exp .tx-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  html.hig-exp .cat-icon-box {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+  }
+  html.hig-exp .switch {
+    width: 48px;
+    height: 28px;
+  }
+  html.hig-exp .switch::after {
+    width: 22px;
+    height: 22px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.24);
+  }
+  html.hig-exp .switch.on::after { transform: translateX(20px); }
+
+  /* ==========================================================================
+     QUICK GLANCE WIDGETS (HIG "Widgets")
+     ========================================================================== */
+  .hig-widgets-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .hig-widget {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--r-card, 18px);
+    padding: 11px 10px 10px 10px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    text-align: left;
+    min-height: 92px;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.14s ease;
+  }
+  .hig-widget:active { transform: scale(0.96); }
+  .hig-widget-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .hig-widget-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hig-widget-ico {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    background: var(--bg-elevated);
+    flex-shrink: 0;
+  }
+  .hig-widget-val {
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hig-widget-sub {
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hig-widget-bar {
+    height: 4px;
+    width: 100%;
+    border-radius: 99px;
+    background: var(--track);
+    overflow: hidden;
+  }
+  .hig-widget-fill { height: 100%; border-radius: 99px; }
+
+  /* Pointing Device Hover Polish (macOS / Trackpad / Mouse) */
+  @media (hover: hover) and (pointer: fine) {
+    html.hig-exp .hig-widget:hover,
+    html.hig-exp .wallet-box:hover,
+    html.hig-exp .cat-card:hover,
+    html.hig-exp .tx-item:hover,
+    html.hig-exp .pend-card:hover,
+    html.hig-exp .goal-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+    html.hig-exp .sidebar-menu-btn:hover,
+    html.hig-exp .topbar-glass-btn:hover {
+      background: var(--lg-bg-strong);
+    }
+    html.hig-exp .nav-btn:not(.active):hover {
+      opacity: 0.86;
+      background: rgba(120, 120, 128, 0.14);
+    }
+  }
+
+  /* ==========================================================================
+     ADAPTIVE MULTI-DEVICE LAYOUTS
+     1. Foldable / iPhone Duo / Tablet (>= 681px)
+     2. macOS / Desktop Split View (>= 1024px)
+     ========================================================================== */
+  @media (min-width: 681px) {
+    html.hig-exp .app-shell {
+      max-width: 780px;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+    html.hig-exp .tab-pane {
+      padding: 62px 24px 128px 24px;
+    }
+    html.hig-exp .bottom-nav {
+      left: 50%;
+      right: auto;
+      width: 420px;
+      transform: translateX(-50%) translateZ(0);
+    }
+    html.hig-exp .wallet-boxes-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 11px;
+    }
+    html.hig-exp .hig-widgets-strip {
+      gap: 11px;
+    }
+    html.hig-exp .hig-widget {
+      padding: 13px 13px 12px 13px;
+      min-height: 102px;
+    }
+    html.hig-exp .hig-widget-val { font-size: 17px; }
+    html.hig-exp .grid-calendar {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+    html.hig-exp .grid-calendar.cols-2 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    html.hig-exp .grid-calendar.cols-3 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    html.hig-exp .budget-split {
+      grid-template-columns: 58% minmax(0, 1fr);
+      gap: 14px;
+    }
+    html.hig-exp .sheet-overlay,
+    html.hig-exp .mc-overlay,
+    html.hig-exp .upd-overlay,
+    html.hig-exp .calc-overlay {
+      align-items: center;
+      padding: 20px;
+    }
+    html.hig-exp .sheet,
+    html.hig-exp .mc-sheet,
+    html.hig-exp .upd-sheet,
+    html.hig-exp .calc-sheet {
+      max-width: 500px;
+      max-height: 82dvh;
+      border-radius: var(--r-sheet);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      padding-bottom: 18px;
+    }
+    html.hig-exp .sheet-handle { display: none; }
+    html.hig-exp .txf-scroll,
+    html.hig-exp .settings-sub-body,
+    html.hig-exp .setup-body,
+    html.hig-exp .wg-scroll {
+      max-width: 640px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    html.hig-exp .toast {
+      left: 50%;
+      right: auto;
+      width: 420px;
+      transform: translate3d(-50%, -18px, 0);
+    }
+    html.hig-exp .toast.show {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    html.hig-exp body {
+      padding: 0;
+    }
+    html.hig-exp .app-shell {
+      max-width: 1320px;
+      flex-direction: row;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+    html.hig-exp .sidebar-drawer {
+      position: relative;
+      top: auto;
+      bottom: auto;
+      left: auto;
+      width: 300px;
+      max-width: 300px;
+      flex-shrink: 0;
+      transform: none !important;
+      pointer-events: auto !important;
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border-right: 1px solid var(--border);
+      z-index: 40;
+    }
+    html.hig-exp .app-stage {
+      flex: 1 1 0%;
+      min-width: 0;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+    html.hig-exp .sidebar-backdrop { display: none !important; }
+    html.hig-exp .sidebar-menu-btn { visibility: hidden; pointer-events: none; }
+    html.hig-exp .tab-pane {
+      padding: 62px 32px 128px 32px;
+    }
+    html.hig-exp .tx-fullscreen,
+    html.hig-exp .settings-sub {
+      left: 300px;
+      border-left: 1px solid var(--border);
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -3688,11 +4377,17 @@
       <button onclick="switchWorkspace('personal')">Back to My App</button>
     </div>
 
-    <div class="app-topbar">
+    <div class="app-topbar" id="app-topbar">
       <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" onclick="openSidebar()" aria-label="Open menu">
         <span id="sidebar-menu-ico" style="display:flex"></span>
         <span>Menu</span>
       </button>
+      <div class="topbar-inline-title" id="topbar-inline-title" aria-live="polite"></div>
+      <div class="topbar-right-actions">
+        <button type="button" class="topbar-glass-btn" id="topbar-quick-add" onclick="openTxModal({ mode: 'global' })" aria-label="Quick Add Transaction" title="New Transaction (N)">
+          <span id="topbar-plus-ico" style="display:flex"></span>
+        </button>
+      </div>
     </div>
 
     <main class="main-scroll" id="main-content">
@@ -3739,8 +4434,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '2.5.0';
-  const APP_VERSION_CODE = 33;
+  const APP_VERSION = '2.6.0-exp';
+  const APP_VERSION_CODE = 34;
   const BRAND_ICON_URI = 'data:image/png;base64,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';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -4166,6 +4861,11 @@
       changeHistory: [],
       monthlyBudgets: {},
       reduceAnimations: false,
+      higExperimental: true,
+      reduceTransparency: false,
+      highContrast: false,
+      textScale: 'default',
+      showWidgets: true,
       confirmMoneyChanges: true,
       defaultTab: 'wallets',
       sidebarHiddenCats: {},
@@ -4230,6 +4930,11 @@
       changeHistory: [],
       monthlyBudgets: {},
       reduceAnimations: false,
+      higExperimental: true,
+      reduceTransparency: false,
+      highContrast: false,
+      textScale: 'default',
+      showWidgets: true,
       confirmMoneyChanges: true,
       defaultTab: 'wallets',
       sidebarHiddenCats: {},
@@ -4320,6 +5025,11 @@
     }
     merged.monthlyBudgets = raw.monthlyBudgets && typeof raw.monthlyBudgets === 'object' ? raw.monthlyBudgets : {};
     merged.reduceAnimations = !!raw.reduceAnimations;
+    merged.higExperimental = typeof raw.higExperimental === 'boolean' ? raw.higExperimental : true;
+    merged.reduceTransparency = !!raw.reduceTransparency;
+    merged.highContrast = !!raw.highContrast;
+    merged.textScale = ['compact', 'default', 'large'].includes(raw.textScale) ? raw.textScale : 'default';
+    merged.showWidgets = typeof raw.showWidgets === 'boolean' ? raw.showWidgets : true;
     merged.confirmMoneyChanges = typeof raw.confirmMoneyChanges === 'boolean' ? raw.confirmMoneyChanges : true;
     merged.tutorialCompleted = typeof raw.tutorialCompleted === 'boolean' ? raw.tutorialCompleted : !!merged.setupCompleted;
     merged.featureTipsEnabled = typeof raw.featureTipsEnabled === 'boolean' ? raw.featureTipsEnabled : true;
@@ -5411,10 +6121,19 @@
   /* ================= THEME, NAV & FAST PERSISTENT TAB SWITCHING ================= */
   function applyTheme() {
     if (__mcDryRun) return;
-    document.documentElement.setAttribute('data-theme', state.theme || 'dark');
-    document.documentElement.classList.toggle('no-anim', !!state.reduceAnimations);
+    const root = document.documentElement;
+    const isHig = state.higExperimental !== false;
+    root.setAttribute('data-theme', state.theme || 'dark');
+    root.classList.toggle('no-anim', !!state.reduceAnimations);
+    root.classList.toggle('hig-exp', isHig);
+    root.classList.toggle('reduce-transparency', !!state.reduceTransparency);
+    root.classList.toggle('high-contrast', !!state.highContrast);
+    root.classList.toggle('text-scale-compact', state.textScale === 'compact');
+    root.classList.toggle('text-scale-large', state.textScale === 'large');
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', state.theme === 'light' ? '#eceef2' : '#0a0a0d');
+    const darkHex = isHig ? '#000000' : '#0a0a0d';
+    const lightHex = isHig ? '#f2f2f7' : '#eceef2';
+    if (meta) meta.setAttribute('content', state.theme === 'light' ? lightHex : darkHex);
   }
 
   function refreshSettingsSubViewIfOpen() {
@@ -5442,7 +6161,8 @@
     root.classList.add('theme-switching');
     root.setAttribute('data-theme', nextTheme || 'dark');
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', nextTheme === 'light' ? '#eceef2' : '#0a0a0d');
+    const isHig = state?.higExperimental !== false;
+    if (meta) meta.setAttribute('content', nextTheme === 'light' ? (isHig ? '#f2f2f7' : '#eceef2') : (isHig ? '#000000' : '#0a0a0d'));
     void root.offsetHeight;
     requestAnimationFrame(() => root.classList.remove('theme-switching'));
   }
@@ -5451,6 +6171,38 @@
     state.reduceAnimations = !state.reduceAnimations;
     document.documentElement.classList.toggle('no-anim', !!state.reduceAnimations);
     document.querySelectorAll('[data-anim-switch]').forEach(el => el.classList.toggle('on', !!state.reduceAnimations));
+    persistStateDeferred();
+  };
+  window.toggleHigExperimental = () => {
+    state.higExperimental = state.higExperimental === false ? true : false;
+    applyTheme();
+    document.querySelectorAll('[data-hig-switch]').forEach(el => el.classList.toggle('on', state.higExperimental !== false));
+    persistStateDeferred();
+    showToast(state.higExperimental !== false ? 'Experimental HIG UI enabled' : 'Classic UI restored');
+    if (activeSettingsSubView === 'preferences') renderSettingsSubViewContent('preferences');
+    renderActiveTab();
+  };
+  window.toggleReduceTransparency = () => {
+    state.reduceTransparency = !state.reduceTransparency;
+    applyTheme();
+    document.querySelectorAll('[data-transp-switch]').forEach(el => el.classList.toggle('on', !!state.reduceTransparency));
+    persistStateDeferred();
+  };
+  window.toggleHighContrast = () => {
+    state.highContrast = !state.highContrast;
+    applyTheme();
+    document.querySelectorAll('[data-contrast-switch]').forEach(el => el.classList.toggle('on', !!state.highContrast));
+    persistStateDeferred();
+  };
+  window.toggleShowWidgets = () => {
+    state.showWidgets = state.showWidgets === false ? true : false;
+    document.querySelectorAll('[data-widgets-switch]').forEach(el => el.classList.toggle('on', state.showWidgets !== false));
+    saveState(['wallets']);
+    renderActiveTab();
+  };
+  window.setTextScale = (v) => {
+    state.textScale = ['compact', 'default', 'large'].includes(v) ? v : 'default';
+    applyTheme();
     persistStateDeferred();
   };
   window.toggleConfirmMoneyChanges = () => {
@@ -5624,6 +6376,7 @@
       if (pane) pane.scrollTop = 0;
       scheduleIdleWarmup();
     }
+    updateTopbarInlineTitle();
     maybeShowTipForTab(tab);
   };
 
@@ -5631,6 +6384,10 @@
     if (__mcDryRun) return;
     const menuIco = document.getElementById('sidebar-menu-ico');
     if (menuIco && !menuIco.innerHTML) menuIco.innerHTML = ICONS.menu;
+    const topPlus = document.getElementById('topbar-plus-ico');
+    if (topPlus && !topPlus.innerHTML) topPlus.innerHTML = ICONS.plusSm;
+    updateTopbarInlineTitle();
+    if (isDesktopSplitView()) renderSidebarContent();
     renderBottomNav();
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + activeTab));
     const pane = document.getElementById('pane-' + activeTab);
@@ -8241,11 +8998,73 @@
       </div>
     `;
 
+    const widgetsHtml = state.showWidgets !== false ? (() => {
+      const todayWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
+      const dailyCats = getSortedCategories(isCatInDaily);
+      let dayLim = 0, daySpent = 0;
+      for (const c of dailyCats) {
+        const info = computeCategoryCycleSchedule(c, todayWin).days[state.todayDate];
+        if (info && info.active) { dayLim += info.effectiveLimit; daySpent += info.spent; }
+      }
+      const dayRem = dayLim - daySpent;
+      const dayPct = dayLim > 0 ? Math.max(0, Math.min(100, Math.round((Math.max(0, dayRem) / dayLim) * 100))) : 0;
+
+      const activePends = state.pendingItems.filter(p => !p.settled);
+      const pendTotal = activePends.reduce((s, p) => s + (p.remaining || 0), 0);
+      const pendOverdue = activePends.filter(p => p.dueDate && p.dueDate < state.todayDate).length;
+
+      const savGoals = (state.savingsItems || []).filter(s => s.isGoal && s.target > 0);
+      const gSaved = savGoals.reduce((s, g) => s + (g.amount || 0), 0);
+      const gTarget = savGoals.reduce((s, g) => s + (g.target || 0), 0);
+      const savPct = gTarget > 0 ? Math.min(100, Math.round((gSaved / gTarget) * 100)) : (totalSavings > 0 ? 100 : 0);
+
+      return `
+        <div class="hig-widgets-strip" aria-label="Quick Glance Widgets">
+          <button type="button" class="hig-widget" onclick="selectedDate=state.todayDate;budgetViewMode='daily';setTab('budget')">
+            <div class="hig-widget-top">
+              <span class="hig-widget-lbl">Today Left</span>
+              <span class="hig-widget-ico" style="color:${dayRem < 0 ? 'var(--danger)' : 'var(--accent-text)'}">${ICONS.pie}</span>
+            </div>
+            <div>
+              <div class="hig-widget-val" style="color:${dayRem < 0 ? 'var(--danger)' : 'var(--text-primary)'}">${fmt(dayRem, true)}</div>
+              <div class="hig-widget-sub">${dayLim > 0 ? `of ${fmt(dayLim, true)}` : 'No daily cap'}</div>
+            </div>
+            <div class="hig-widget-bar"><div class="hig-widget-fill" style="width:${dayPct}%;background:${dayRem < 0 ? 'var(--danger)' : 'var(--accent)'}"></div></div>
+          </button>
+
+          <button type="button" class="hig-widget" onclick="setPendingSubTab('pending');setTab('pending')">
+            <div class="hig-widget-top">
+              <span class="hig-widget-lbl">Pending</span>
+              <span class="hig-widget-ico" style="color:${pendOverdue > 0 ? 'var(--danger)' : 'var(--warn)'}">${ICONS.users}</span>
+            </div>
+            <div>
+              <div class="hig-widget-val" style="color:${pendTotal > 0 ? 'var(--accent-text)' : 'var(--text-primary)'}">${fmt(pendTotal, true)}</div>
+              <div class="hig-widget-sub">${pendOverdue > 0 ? `${pendOverdue} overdue` : `${activePends.length} active`}</div>
+            </div>
+            <div class="hig-widget-bar"><div class="hig-widget-fill" style="width:${pendTotal > 0 ? 100 : 0}%;background:${pendOverdue > 0 ? 'var(--danger)' : 'var(--warn)'}"></div></div>
+          </button>
+
+          <button type="button" class="hig-widget" onclick="setPendingSubTab('goals');setTab('pending')">
+            <div class="hig-widget-top">
+              <span class="hig-widget-lbl">Savings</span>
+              <span class="hig-widget-ico" style="color:var(--cyan)">${ICONS.piggy}</span>
+            </div>
+            <div>
+              <div class="hig-widget-val" style="color:var(--cyan)">${fmt(totalSavings, true)}</div>
+              <div class="hig-widget-sub">${gTarget > 0 ? `${savPct}% of goals` : `${(state.savingsItems || []).length} buckets`}</div>
+            </div>
+            <div class="hig-widget-bar"><div class="hig-widget-fill" style="width:${savPct}%;background:var(--cyan)"></div></div>
+          </button>
+        </div>
+      `;
+    })() : '';
+
     container.innerHTML = `
       <div class="dashboard-title">Dashboard</div>
       <div class="hero-wallet-card ${unallocMenuOpen ? 'filter-open' : ''}" id="wallet-hero-card">
         ${buildProjectedHeroInnerHTML()}
       </div>
+      ${widgetsHtml}
 
       <div class="budget-sec-header">
         <span class="sec-label">Wallets</span>
@@ -9637,6 +10456,46 @@
             <div class="field" style="margin:0">
               <label>Currency</label>
               ${renderInlineSelect('set-currency', currOpts, state.currency, (v) => updateSetting('currency', v))}
+            </div>
+          </div>
+
+          <div class="sec-label" style="margin:14px 2px 7px">Experimental Interface &amp; Accessibility (HIG)</div>
+          <div class="card">
+            <div class="list-row" style="padding-top:0">
+              <div style="min-width:0;flex:1">
+                <div style="font-size:13px;font-weight:700">Liquid Glass UI (Experimental)</div>
+                <div style="font-size:11px;color:var(--text-muted)">Refractive floating controls, concentric corners &amp; adaptive layout</div>
+              </div>
+              <button class="switch ${state.higExperimental !== false ? 'on' : ''}" data-hig-switch="1" onclick="toggleHigExperimental()" aria-label="Toggle Experimental HIG UI"></button>
+            </div>
+            <div class="list-row">
+              <div style="min-width:0;flex:1">
+                <div style="font-size:13px;font-weight:700">Quick Glance Widgets</div>
+                <div style="font-size:11px;color:var(--text-muted)">Show today's budget, pending &amp; savings widgets on Dashboard</div>
+              </div>
+              <button class="switch ${state.showWidgets !== false ? 'on' : ''}" data-widgets-switch="1" onclick="toggleShowWidgets()" aria-label="Toggle Quick Glance Widgets"></button>
+            </div>
+            <div class="list-row">
+              <div style="min-width:0;flex:1">
+                <div style="font-size:13px;font-weight:700">Reduce Transparency</div>
+                <div style="font-size:11px;color:var(--text-muted)">Replace translucent glass with solid high-legibility controls</div>
+              </div>
+              <button class="switch ${state.reduceTransparency ? 'on' : ''}" data-transp-switch="1" onclick="toggleReduceTransparency()" aria-label="Toggle Reduce Transparency"></button>
+            </div>
+            <div class="list-row">
+              <div style="min-width:0;flex:1">
+                <div style="font-size:13px;font-weight:700">Increase Contrast</div>
+                <div style="font-size:11px;color:var(--text-muted)">Stronger borders, dividers &amp; secondary text contrast</div>
+              </div>
+              <button class="switch ${state.highContrast ? 'on' : ''}" data-contrast-switch="1" onclick="toggleHighContrast()" aria-label="Toggle Increase Contrast"></button>
+            </div>
+            <div class="field" style="margin:10px 0 0 0">
+              <label>Dynamic Text Size</label>
+              ${renderInlineSelect('set-text-scale', [
+                { value: 'compact', label: 'Compact' },
+                { value: 'default', label: 'Default (Recommended)' },
+                { value: 'large', label: 'Large (Accessibility)' }
+              ], state.textScale || 'default', (v) => setTextScale(v))}
             </div>
           </div>
         </div>
@@ -15696,6 +16555,11 @@
       ],
       monthlyBudgets: {},
       reduceAnimations: false,
+      higExperimental: true,
+      reduceTransparency: false,
+      highContrast: false,
+      textScale: 'default',
+      showWidgets: true,
       confirmMoneyChanges: true,
       defaultTab: 'wallets',
       sidebarHiddenCats: {},
@@ -17225,7 +18089,74 @@
     bd.classList.add('open');
   }
 
+  function isDesktopSplitView() {
+    return !!(document.documentElement.classList.contains('hig-exp') && window.innerWidth >= 1024);
+  }
+  const TOPBAR_TAB_TITLES = {
+    wallets: 'Dashboard',
+    budget: 'Budgets',
+    grid: 'Budget Grid',
+    pending: 'Goals & Pending'
+  };
+  function updateTopbarInlineTitle() {
+    const bar = document.getElementById('app-topbar');
+    const titleEl = document.getElementById('topbar-inline-title');
+    const pane = document.getElementById('pane-' + activeTab);
+    if (!bar || !titleEl) return;
+    titleEl.textContent = TOPBAR_TAB_TITLES[activeTab] || 'BuddG';
+    const scrolled = !!(pane && pane.scrollTop > 28);
+    bar.classList.toggle('scrolled', scrolled || activeTab !== 'wallets');
+  }
+  function bindHigTopbarAndShortcuts() {
+    TAB_ORDER.forEach(t => {
+      const pane = document.getElementById('pane-' + t);
+      if (pane && !pane.dataset.topbarScrollBound) {
+        pane.dataset.topbarScrollBound = '1';
+        pane.addEventListener('scroll', () => {
+          if (activeTab === t) updateTopbarInlineTitle();
+        }, { passive: true });
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (isDesktopSplitView()) {
+        if (sidebarOpen) closeSidebar(true);
+        renderSidebarContent();
+      }
+      refreshCachedShellMetrics();
+    }, { passive: true });
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+      const inEditable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable;
+      if (e.key === 'Escape') {
+        if (document.getElementById('update-popup-overlay')?.classList.contains('open')) { closeUpdateAvailablePopup(); return; }
+        if (document.getElementById('money-confirm-overlay')?.classList.contains('open')) { cancelMoneyChangeConfirm(); return; }
+        if (document.getElementById('calc-overlay')?.classList.contains('open')) { closeCalcModal(); return; }
+        if (document.getElementById('sheet-overlay')?.classList.contains('open')) { closeSheet(); return; }
+        if (document.getElementById('goal-fullscreen')?.classList.contains('open')) { closeFullscreenGoal(); return; }
+        if (document.getElementById('tx-fullscreen')?.classList.contains('open')) { closeFullscreenTx(); return; }
+        if (document.getElementById('settings-sub')?.classList.contains('open')) { closeSettingsSubView(); return; }
+        if (sidebarOpen && !isDesktopSplitView()) { closeSidebar(); return; }
+        return;
+      }
+      if (inEditable || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (!state || !state.setupCompleted || tutorialActive) return;
+      if (document.getElementById('sheet-overlay')?.classList.contains('open') ||
+          document.getElementById('tx-fullscreen')?.classList.contains('open') ||
+          document.getElementById('goal-fullscreen')?.classList.contains('open') ||
+          document.getElementById('settings-sub')?.classList.contains('open')) return;
+      if (e.key === 'n' || e.key === 'N') { e.preventDefault(); openTxModal({ mode: 'global' }); }
+      else if (e.key === '1') setTab('wallets');
+      else if (e.key === '2') setTab('budget');
+      else if (e.key === '3') setTab('grid');
+      else if (e.key === '4') setTab('pending');
+      else if ((e.key === 'm' || e.key === 'M') && !isDesktopSplitView()) {
+        if (sidebarOpen) closeSidebar(); else openSidebar();
+      }
+    });
+  }
+
   window.openSidebar = (rerender = true) => {
+    if (isDesktopSplitView()) { renderSidebarContent(); return; }
     closeFloatingPopovers();
     if (rerender && !sidebarOpen) renderSidebarContent();
     sidebarOpen = true;
@@ -17611,6 +18542,7 @@
     bindMainScrollGuard();
     bindUpdaterStatusListener();
     bindNumericCalculators();
+    bindHigTopbarAndShortcuts();
     window.addEventListener('focus', () => { if (activeWorkspace === 'personal') syncCurrentPhtDate(true); });
     window.addEventListener('pageshow', () => { if (activeWorkspace === 'personal') syncCurrentPhtDate(true); });
     setInterval(() => { if (!document.hidden && activeWorkspace === 'personal') syncCurrentPhtDate(true); }, 15000);
