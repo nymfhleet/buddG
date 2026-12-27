@@ -4246,6 +4246,113 @@
     color: var(--text-secondary);
   }
 
+  /* ==========================================================================
+     BuddG v2.7.3 — Topbar Quick-Add Liquid Glass Popover
+     ========================================================================== */
+  .app-topbar.qa-open { z-index: 55; }
+  .topbar-add-anchor {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .topbar-add-btn.qa-active {
+    background: var(--bg-elevated);
+    border-color: var(--border-strong);
+    color: var(--accent-text);
+  }
+  .topbar-add-btn.qa-active svg {
+    transform: rotate(45deg);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .topbar-add-btn svg {
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .anchor-popover.liquid-glass {
+    right: 0;
+    top: calc(100% + 8px);
+    min-width: 236px;
+    max-width: calc(100vw - 28px);
+    max-height: min(74dvh, 470px);
+    overflow-y: auto;
+    padding: 7px;
+    border-radius: 16px;
+    background: rgba(26, 26, 30, 0.62);
+    border: 0.5px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56), 0 2px 8px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(22px) saturate(185%);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    z-index: 60;
+  }
+  [data-theme="light"] .anchor-popover.liquid-glass {
+    background: rgba(255, 255, 255, 0.68);
+    border: 0.5px solid rgba(255, 255, 255, 0.86);
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.15), 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(60, 60, 67, 0.09);
+  }
+  .qa-pop-sec {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 4px 8px 3px 8px;
+  }
+  .qa-pop-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+    padding: 8px 9px;
+    border-radius: 10px;
+    text-align: left;
+    color: var(--text-primary);
+    transition: background 0.12s ease;
+  }
+  .qa-pop-item:active { background: rgba(120, 120, 128, 0.22); }
+  @media (hover: hover) and (pointer: fine) {
+    .qa-pop-item:hover { background: rgba(120, 120, 128, 0.18); }
+  }
+  .qa-pop-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    flex: 1;
+  }
+  .qa-pop-ico {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: rgba(120, 120, 128, 0.16);
+    border: 0.5px solid rgba(255, 255, 255, 0.12);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  [data-theme="light"] .qa-pop-ico {
+    background: rgba(60, 60, 67, 0.07);
+    border-color: rgba(60, 60, 67, 0.10);
+  }
+  .qa-pop-lbl {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .qa-pop-sub {
+    font-size: 10px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .qa-pop-sep {
+    height: 1px;
+    background: rgba(120, 120, 128, 0.24);
+    margin: 4px 6px;
+  }
+
 </style>
 </head>
 <body>
@@ -4268,9 +4375,12 @@
         <button type="button" class="topbar-add-btn" id="topbar-privacy-btn" onclick="togglePrivacyMode()" aria-label="Toggle Privacy Mode" title="Mask / Show Amounts (P)">
           <span id="topbar-eye-ico" style="display:flex"></span>
         </button>
-        <button type="button" class="topbar-add-btn" id="topbar-quick-add" onclick="openTxModal({ mode: 'global' })" aria-label="Quick Add Transaction" title="New Transaction (N)">
-          <span id="topbar-plus-ico" style="display:flex"></span>
-        </button>
+        <div class="topbar-add-anchor" id="topbar-add-anchor">
+          <button type="button" class="topbar-add-btn" id="topbar-quick-add" onclick="event.stopPropagation();toggleQuickAddMenu()" aria-label="Quick Add Menu" aria-haspopup="true" aria-expanded="false" title="Quick Add">
+            <span id="topbar-plus-ico" style="display:flex"></span>
+          </button>
+          <div id="topbar-quick-add-slot" style="display:contents"></div>
+        </div>
       </div>
     </div>
 
@@ -4319,8 +4429,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '2.7.1';
-  const APP_VERSION_CODE = 37;
+  const APP_VERSION = '2.7.3';
+  const APP_VERSION_CODE = 39;
   const BRAND_ICON_URI = 'data:image/png;base64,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';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -5074,6 +5184,8 @@
   let pendingSubTab = 'goals';
   let unallocMenuOpen = false;
   let splitMenuOpen = false;
+  let quickAddMenuOpen = false;
+  let quickAddJustOpened = false;
   let walletTxFilterDate = ''; // '' = all dates grouped by date
   let walletSheetFilterDate = '';
   let undoSnapshot = null;
@@ -6282,6 +6394,7 @@
     activeTab = tab;
     splitMenuOpen = false;
     unallocMenuOpen = false;
+    if (quickAddMenuOpen) closeQuickAddMenu();
     ensurePaneRendered(tab);
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + tab));
     renderBottomNav();
@@ -11251,7 +11364,82 @@
   };
   window.onOverlayClick = (e) => { if (e.target.id === 'sheet-overlay') closeSheet(); };
 
+  function buildQuickAddPopoverHTML() {
+    const item = (key, icon, icoCol, label, sub = '') => `
+      <button type="button" class="qa-pop-item" onclick="pickQuickAddAction('${key}')">
+        <span class="qa-pop-left">
+          <span class="qa-pop-ico" style="color:${icoCol}">${icon}</span>
+          <span class="qa-pop-lbl">${label}</span>
+        </span>
+        ${sub ? `<span class="qa-pop-sub">${sub}</span>` : ''}
+      </button>
+    `;
+    return `
+      <div class="anchor-popover liquid-glass ${quickAddJustOpened ? 'just-opened' : ''}" role="menu" onclick="event.stopPropagation()">
+        <div class="qa-pop-sec">Transactions</div>
+        ${item('expense', ICONS.arrowUp, 'var(--danger)', 'Expense', 'Spend')}
+        ${item('income', ICONS.arrowDown, 'var(--accent-text)', 'Income', 'Earn')}
+        ${item('transfer', ICONS.swap, 'var(--text-secondary)', 'Transfer', 'Move')}
+        <div class="qa-pop-sep"></div>
+        <div class="qa-pop-sec">Scheduled &amp; Tracking</div>
+        ${item('recurring', ICONS.repeat, 'var(--orange)', 'Recurring Bill / Income', 'Auto')}
+        ${item('lent', ICONS.users, 'var(--warn)', 'Lend Money', 'Loan out')}
+        ${item('receivable', ICONS.arrowDown, 'var(--accent-text)', 'Incoming / Receivable', 'Future')}
+        ${item('borrowed', ICONS.loan, 'var(--danger)', 'Borrowed Money', 'Liability')}
+        <div class="qa-pop-sep"></div>
+        <div class="qa-pop-sec">Goals &amp; Accounts</div>
+        ${item('goal', ICONS.target, 'var(--cyan)', 'Savings Goal', 'Target')}
+        ${item('savings', ICONS.piggy, 'var(--cyan)', 'General Savings', 'Stash')}
+        ${item('wallet', ICONS.wallet, 'var(--text-primary)', 'Wallet / Credit Card', 'Account')}
+        ${item('category', ICONS.pie, 'var(--purple)', 'Budget Category', 'Limit')}
+      </div>
+    `;
+  }
+  function refreshQuickAddMenuInPlace() {
+    const slot = document.getElementById('topbar-quick-add-slot');
+    const btn = document.getElementById('topbar-quick-add');
+    const bar = document.getElementById('app-topbar');
+    if (btn) {
+      btn.classList.toggle('qa-active', !!quickAddMenuOpen);
+      btn.setAttribute('aria-expanded', quickAddMenuOpen ? 'true' : 'false');
+    }
+    if (bar) bar.classList.toggle('qa-open', !!quickAddMenuOpen);
+    if (slot) slot.innerHTML = quickAddMenuOpen ? buildQuickAddPopoverHTML() : '';
+    quickAddJustOpened = false;
+  }
+  function closeQuickAddMenu() {
+    if (!quickAddMenuOpen) return;
+    quickAddMenuOpen = false;
+    quickAddJustOpened = false;
+    refreshQuickAddMenuInPlace();
+  }
+  window.toggleQuickAddMenu = () => {
+    const opening = !quickAddMenuOpen;
+    if (opening) {
+      if (splitMenuOpen) { splitMenuOpen = false; splitJustOpened = false; refreshBudgetSplitMenuInPlace(); }
+      if (unallocMenuOpen) { unallocMenuOpen = false; unallocJustOpened = false; refreshWalletHeroInPlace(); }
+    }
+    quickAddMenuOpen = opening;
+    quickAddJustOpened = opening;
+    refreshQuickAddMenuInPlace();
+  };
+  window.pickQuickAddAction = (action) => {
+    closeQuickAddMenu();
+    if (action === 'expense') openTxModal({ mode: 'global' });
+    else if (action === 'income') openTxModal({ mode: 'income' });
+    else if (action === 'transfer') openTxModal({ mode: 'transfer' });
+    else if (action === 'recurring') openRecurringEditorModal();
+    else if (action === 'lent') openAddPendingModal('lent');
+    else if (action === 'receivable') openAddPendingModal('receivable');
+    else if (action === 'borrowed') openBorrowModal();
+    else if (action === 'goal') openGoalModal({ isGoal: true });
+    else if (action === 'savings') openGoalModal({ isGoal: false });
+    else if (action === 'wallet') openWalletEditorModal();
+    else if (action === 'category') openCategoryEditorModal();
+  };
+
   function closeFloatingPopovers() {
+    if (quickAddMenuOpen) closeQuickAddMenu();
     if (splitMenuOpen) {
       splitMenuOpen = false;
       splitJustOpened = false;
@@ -11265,6 +11453,9 @@
   }
 
   document.addEventListener('pointerdown', (e) => {
+    if (quickAddMenuOpen && !e.target.closest('#topbar-add-anchor')) {
+      closeQuickAddMenu();
+    }
     if (splitMenuOpen && !e.target.closest('.int-swap-btn') && !e.target.closest('.anchor-popover')) {
       splitMenuOpen = false;
       splitJustOpened = false;
@@ -11280,6 +11471,9 @@
   document.addEventListener('click', (e) => {
     if (openCSelectId && !e.target.closest('.cselect-wrap')) closeOpenCSelect();
     if (txForm && txForm.noteDropdownOpen && !e.target.closest('.note-field-wrap')) hideNoteSuggestions();
+    if (quickAddMenuOpen && !e.target.closest('#topbar-add-anchor')) {
+      closeQuickAddMenu();
+    }
     if (splitMenuOpen && !e.target.closest('.int-swap-btn') && !e.target.closest('.anchor-popover')) {
       splitMenuOpen = false;
       refreshBudgetSplitMenuInPlace();
@@ -11291,9 +11485,10 @@
     }
   });
 
-  ['pane-wallets', 'pane-budget'].forEach(pid => {
+  ['pane-wallets', 'pane-budget', 'pane-grid', 'pane-pending'].forEach(pid => {
     const p = document.getElementById(pid);
     if (p) p.addEventListener('scroll', () => {
+      if (quickAddMenuOpen) closeQuickAddMenu();
       if (pid === 'pane-wallets' && unallocMenuOpen) {
         unallocMenuOpen = false;
         unallocJustOpened = false;
@@ -17616,14 +17811,28 @@
         </div>
 
         <div class="setup-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
-            <div>
-              <div style="font-size:13px;font-weight:700">Already have a backup?</div>
-              <div style="font-size:11px;color:var(--text-muted)">Restore JSON to skip setup.</div>
+          ${cloudSyncState.session ? `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                <div class="sb-acc-avatar" style="width:32px;height:32px;font-size:12px">${escHtml(String(cloudSyncState.session.user?.email || 'U').charAt(0).toUpperCase())}</div>
+                <div style="min-width:0">
+                  <div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(cloudSyncState.session.user?.email || 'Signed In')}</div>
+                  <div style="font-size:10.5px;color:var(--accent-text);font-weight:600"><span class="sync-dot ok"></span>Cloud sync linked</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openAccountLoginFromSetup('signin')">Account</button>
             </div>
+          ` : `
+            <div style="margin-bottom:9px">
+              <div style="font-size:13px;font-weight:700">Account &amp; Sync</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:1px">Sign in with email to restore synced data, or create an account for cross-device sync.</div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm btn-full" style="margin-bottom:8px" onclick="openAccountLoginFromSetup('signin')">${ICONS.cloud} Sign In / Create Account with Email</button>
+          `}
+          <div style="${cloudSyncState.session ? 'margin-top:10px;padding-top:10px;border-top:1px solid var(--border)' : ''}">
+            <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="document.getElementById('setup-import-json').click()">${ICONS.upload} Import JSON Backup &amp; Skip Setup</button>
+            <input type="file" id="setup-import-json" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importSetupBackupJSON(event)" />
           </div>
-          <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="document.getElementById('setup-import-json').click()">${ICONS.upload} Import Data & Skip Setup</button>
-          <input type="file" id="setup-import-json" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importSetupBackupJSON(event)" />
         </div>
       `;
     } else if (setupStep === 1) {
@@ -17854,6 +18063,22 @@
           <div class="list-row"><span style="color:var(--text-muted)">Flex Buffer</span><strong style="color:var(--accent-text)">${fmtSetupMoney(setupDraft.flexBuffer || 0)}</strong></div>
         </div>
 
+        <div class="setup-card" style="margin-bottom:${hasZero ? '10px' : '0'}">
+          ${cloudSyncState.session ? `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <div style="min-width:0">
+                <div style="font-size:12.5px;font-weight:700">Cloud Sync Connected</div>
+                <div style="font-size:11px;color:var(--accent-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(cloudSyncState.session.user?.email || 'Signed In')} · Will sync automatically</div>
+              </div>
+              <span class="mini-tag savings">Ready</span>
+            </div>
+          ` : `
+            <div style="font-size:13px;font-weight:700;margin-bottom:2px">Sync Across Devices (Optional)</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-bottom:9px;line-height:1.4">Sign in or create an account with email to back up this setup to the cloud automatically.</div>
+            <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="openAccountLoginFromSetup('signup')">${ICONS.cloud} Sign In / Create Account with Email</button>
+          `}
+        </div>
+
         ${hasZero ? `<div class="desc-box" style="margin-bottom:0">Blank fields save as <strong>${sym}0</strong>.</div>` : ''}
       `;
     }
@@ -18023,6 +18248,7 @@
     closeSetupWizard();
     shouldScrollDateStrip = true;
     renderActiveTab();
+    if (cloudSyncState.session && activeWorkspace === 'personal') syncCloudNow(true);
     maybeShowTipForTab(activeTab);
   };
 
@@ -18424,6 +18650,7 @@
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
       const inEditable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable;
       if (e.key === 'Escape') {
+        if (quickAddMenuOpen) { closeQuickAddMenu(); return; }
         if (document.getElementById('update-popup-overlay')?.classList.contains('open')) { closeUpdateAvailablePopup(); return; }
         if (document.getElementById('money-confirm-overlay')?.classList.contains('open')) { cancelMoneyChangeConfirm(); return; }
         if (document.getElementById('calc-overlay')?.classList.contains('open')) { closeCalcModal(); return; }
@@ -18864,6 +19091,7 @@
         }
       });
       capApp.addListener('backButton', ({ canGoBack }) => {
+        if (quickAddMenuOpen) { closeQuickAddMenu(); return; }
         if (tutorialActive) { skipGuidedTutorial(); return; }
         if (activeTipId) { dismissFeatureTip(); return; }
         if (document.getElementById('update-popup-overlay')?.classList.contains('open')) { closeUpdateAvailablePopup(); return; }
@@ -20110,12 +20338,17 @@
         if (state.setupCompleted) {
           closeWelcomeGate();
           closeSetupWizard();
-          if (cloudSyncState.openedFromWelcome) {
+          if (cloudSyncState.openedFromWelcome || cloudSyncState.openedFromSetup) {
             cloudSyncState.openedFromWelcome = false;
+            cloudSyncState.openedFromSetup = false;
             closeSettingsSubView(true);
           }
         }
         renderActiveTab();
+      } else if (cloudSyncState.openedFromSetup && document.getElementById('setup-overlay')?.classList.contains('open')) {
+        cloudSyncState.openedFromSetup = false;
+        closeSettingsSubView(true);
+        renderSetupWizard();
       }
       // 2. Push merged records via PostgREST upsert (on_conflict=user_id,record_key)
       const upsertPayload = allRows.map(r => ({
@@ -20152,7 +20385,17 @@
 
   window.openAccountLoginFromWelcome = () => {
     cloudSyncState.openedFromWelcome = true;
+    cloudSyncState.openedFromSetup = false;
     cloudSyncState.authMode = 'signin';
+    cloudSyncState.msg = '';
+    cloudSyncState.msgType = '';
+    cloudSyncState.otpSentTo = '';
+    openSettingsSubView('account', 'above-welcome');
+  };
+  window.openAccountLoginFromSetup = (mode = 'signin') => {
+    cloudSyncState.openedFromSetup = true;
+    cloudSyncState.openedFromWelcome = false;
+    cloudSyncState.authMode = mode === 'signup' ? 'signup' : 'signin';
     cloudSyncState.msg = '';
     cloudSyncState.msgType = '';
     cloudSyncState.otpSentTo = '';
@@ -20359,6 +20602,7 @@
     showToast('Signed out · Local data kept safely on device');
     refreshSettingsSubViewIfOpen();
     if (sidebarOpen || isDesktopSplitView()) renderSidebarContent(true);
+    if (document.getElementById('setup-overlay')?.classList.contains('open')) renderSetupWizard();
   };
   window.confirmEraseCloudDataModal = () => {
     if (!cloudSyncState.session) return;
@@ -20458,7 +20702,7 @@
 
     sub.innerHTML = `
       <div class="txf-top">
-        <button type="button" class="icon-btn" onclick="cloudSyncState.openedFromWelcome=false;closeSettingsSubView()">${ICONS.back}</button>
+        <button type="button" class="icon-btn" onclick="cloudSyncState.openedFromWelcome=false;cloudSyncState.openedFromSetup=false;closeSettingsSubView()">${ICONS.back}</button>
         <div class="txf-title">${mode === 'signup' ? 'Create Account' : 'Sign In'}</div>
         <div style="width:32px"></div>
       </div>
@@ -20526,7 +20770,7 @@
             `}
           </div>
 
-          <button type="button" class="auth-footer-link" onclick="cloudSyncState.openedFromWelcome=false;closeSettingsSubView()">
+          <button type="button" class="auth-footer-link" onclick="cloudSyncState.openedFromWelcome=false;cloudSyncState.openedFromSetup=false;closeSettingsSubView()">
             Continue offline without an account
           </button>
         </div>
@@ -20546,7 +20790,7 @@
     d.setMonth(d.getMonth() + 1);
     const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
     d.setDate(Math.min(day, lastDay));
-    return formatISO(d);
+    return toISO(d);
   }
   function renderRecurringSettingsSubView(sub) {
     const items = (state.recurringItems || []).slice().sort((a, b) => (a.nextDueDate || '').localeCompare(b.nextDueDate || ''));
@@ -20688,7 +20932,7 @@
     for (let offset = 5; offset >= 0; offset--) {
       const md = new Date(todayD.getFullYear(), todayD.getMonth() - offset, 1);
       const ym = `${md.getFullYear()}-${pad2(md.getMonth() + 1)}`;
-      months.push({ ym, lbl: MONTHS_SHORT[md.getMonth()], inc: 0, exp: 0 });
+      months.push({ ym, lbl: _MONTH_NAMES[md.getMonth()], inc: 0, exp: 0 });
     }
     const monthMap = new Map(months.map(m => [m.ym, m]));
     const curYm = months[months.length - 1].ym;
@@ -20942,7 +21186,7 @@
       return `${y}-${pad2(mo)}-${pad2(da)}`;
     }
     const parsed = new Date(s);
-    if (!Number.isNaN(parsed.getTime())) return formatISO(parsed);
+    if (!Number.isNaN(parsed.getTime())) return toISO(parsed);
     return state.todayDate;
   }
   window.handleCsvFileUpload = (ev) => {

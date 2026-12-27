@@ -1,5 +1,19 @@
 # Changelog
 
+## v2.7.3
+
+### Added
+- Upgraded the top-bar `+` button into a Liquid Glass floating quick-add popover (matching the Filter popover animation and layout) letting you choose directly from Expense, Income, Transfer, Recurring Bill / Income, Lend Money, Incoming / Receivable, Borrowed Money, Savings Goal, General Savings, Wallet / Credit Card, and Budget Category.
+
+## v2.7.2
+
+### Added
+- Added Email Sign In / Create Account directly inside the Setup Wizard (on both Step 1 Welcome and the final Step 5 Review screen) so users can restore an existing cloud account to skip setup or link a new account that syncs immediately upon completion.
+
+### Fixed
+- Fixed Net Worth & Financial Insights failing to open when tapped (resolved an undefined month-label reference `MONTHS_SHORT` → `_MONTH_NAMES`).
+- Fixed date formatting helper references (`formatISO` → `toISO`) in Monthly Recurring Bills advancement and CSV Statement date normalization.
+
 ## v2.7.1
 
 ### Added
