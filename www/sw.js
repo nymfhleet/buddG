@@ -1,4 +1,4 @@
-const CACHE_NAME = 'buddg-v2.7.4';
+const CACHE_NAME = 'buddg-v2.7.5';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {

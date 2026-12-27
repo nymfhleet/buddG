@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.7.5
+
+### Fixed
+- Fixed signing in on a new desktop browser or phone getting stuck in Setup instead of opening the Dashboard: fresh un-setup devices now perform a clean cloud pull and never overwrite cloud `setupCompleted` or wallet balances with local `Date.now()` defaults.
+- Added automatic per-record change-timestamp stamping and delete tombstone tracking on save so cross-device delta merges stay strictly accurate across edits and deletions.
+- Added automatic recovery if a previous desktop login accidentally wrote `setupCompleted: false` over a populated cloud account, immediately transporting signed-in users straight to their Dashboard.
+
 ## v2.7.4
 
 ### Fixed

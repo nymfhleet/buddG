@@ -1,18 +1,19 @@
-BuddG v2.7.4 — Notification Overlap Fix & Streamlined Email Login (versionCode 40)
+BuddG v2.7.5 — Cross-Device Sign-In & Auto-Dashboard Sync Fix (versionCode 41)
 
 Included (affected files only):
 - www/index.html
 - desktop/app/pesopulse.html
-- package.json (2.7.4 / build 40)
+- package.json (2.7.5 / build 41)
 - www/sw.js
 - CHANGELOG.md
 - UPDATE-GUIDE.txt
 
-What's fixed & removed:
-- Removed the 6-digit email code (OTP) option from Sign In.
-- Moved top toast notifications cleanly below the header bar with an instant close '×' button so they never cover the Back, Menu, or Sync buttons.
-- Kept the Account sync status pill compact and moved sync error details into a clean inline alert box without duplicate toasts.
+What's fixed:
+- Fresh devices (like a new desktop browser) no longer stamp empty ₱0 defaults / setupCompleted:false with Date.now() during sign-in—they pull your cloud state cleanly and jump straight to your Dashboard.
+- Added automatic per-record updatedAt stamping and deletion tombstones on every local save so phone <-> desktop merges stay accurate.
+- Auto-heals cloud meta:core if an earlier desktop login already overwrote setupCompleted to false.
 
 Deploy:
-1. Extract buddg-update-v2.7.4.zip into your BuddG repo root (choose Replace).
-2. Commit and push to main (triggers Android APK v2.7.4 + Vercel web redeploy).
+1. Extract buddg-update-v2.7.5.zip into your BuddG repo root (choose Replace).
+2. Commit and push to main (updates Android APK v2.7.5 + Vercel web app).
+3. Tap Sync once on your phone (where your data lives), then sign in or refresh on Desktop—you'll go straight to your Dashboard.
