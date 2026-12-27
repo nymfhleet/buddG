@@ -1,5 +1,18 @@
 # Changelog
 
+## v2.7.1
+
+### Added
+- Redesigned Sign In, Create Account, and 6-Digit Email Code screens with a centered brand header, Sign In / Create Account pill switcher, password visibility toggle, confirm password validation, inline feedback banners, loading states, and Enter-key submission.
+- Added a clean Account Profile screen with live sync status pill, Sync Now, Update Password, Sign Out, and two-step Erase Cloud Data confirmation.
+- Added direct "Sign In to Sync Account" button right on the Welcome screen so new devices and desktop browsers can restore synced accounts immediately.
+
+### Fixed
+- Pre-configured BuddG's Supabase cloud backend directly inside the app so devices connect and sync out of the box without manually pasting URLs or API keys.
+
+### Removed
+- Removed the manual Supabase server URL / API key input card and unconfigured Google/Phone SMS auth tabs for a cleaner login experience.
+
 ## v2.7.0
 
 ### Added

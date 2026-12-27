@@ -4075,22 +4075,176 @@
   }
   .csv-row:last-child { border-bottom: none; }
   .csv-row.dup { opacity: 0.55; }
-  .auth-google-btn {
+  .settings-sub.above-welcome {
+    z-index: 125 !important;
+    left: 0 !important;
+    border-left: none !important;
+  }
+  /* Clean Modern App Login & Account Profile UI */
+  .auth-wrap {
+    max-width: 390px;
     width: 100%;
-    min-height: 42px;
+    margin: 8px auto 16px auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .auth-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 10px 0 20px 0;
+  }
+  .auth-brand-mark {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    object-fit: cover;
+    border: 1px solid var(--border-strong);
+    margin-bottom: 12px;
+  }
+  .auth-title {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+  .auth-sub {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 5px;
+    line-height: 1.4;
+    max-width: 300px;
+  }
+  .auth-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px 16px;
+  }
+  .auth-pass-wrap {
+    position: relative;
+    width: 100%;
+  }
+  .auth-pass-wrap .input { padding-right: 40px; }
+  .auth-pass-eye {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    color: var(--text-muted);
+  }
+  .auth-pass-eye:active { color: var(--text-primary); }
+  .auth-otp-input {
+    text-align: center;
+    font-size: 22px !important;
+    font-weight: 800;
+    letter-spacing: 0.36em;
+    font-variant-numeric: tabular-nums;
+    padding-left: 18px !important;
+  }
+  .auth-msg {
+    padding: 9px 11px;
+    border-radius: 11px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+  .auth-msg.err {
+    background: var(--danger-dim);
+    border: 1px solid rgba(255, 69, 58, 0.34);
+    color: var(--danger);
+  }
+  .auth-msg.ok {
+    background: var(--accent-dim);
+    border: 1px solid rgba(48, 209, 88, 0.34);
+    color: var(--accent-text);
+  }
+  .auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .auth-divider::before, .auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .auth-alt-btn {
+    width: 100%;
+    min-height: 40px;
     border-radius: var(--r-inner, 12px);
     background: var(--bg-elevated);
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--border);
     color: var(--text-primary);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 7px;
+  }
+  .auth-alt-btn:active { transform: scale(0.985); }
+  .auth-footer-link {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 14px;
+    padding: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .auth-footer-link:active { color: var(--text-primary); }
+  .auth-profile-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 18px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .auth-profile-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--accent-dim);
+    border: 1.5px solid rgba(48, 209, 88, 0.42);
+    color: var(--accent-text);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: 800;
     margin-bottom: 10px;
   }
-  .auth-google-btn:active { transform: scale(0.985); }
+  .auth-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 7px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
 
 </style>
 </head>
@@ -4165,8 +4319,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '2.7.0';
-  const APP_VERSION_CODE = 36;
+  const APP_VERSION = '2.7.1';
+  const APP_VERSION_CODE = 37;
   const BRAND_ICON_URI = 'data:image/png;base64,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';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -10185,7 +10339,7 @@
     activeSettingsSubView = null;
     settingsReturnToHub = false;
     if (!sub || !sub.classList.contains('open')) return;
-    sub.classList.remove('instant-open', 'sb-rise', 'sub-push', 'sub-pop');
+    sub.classList.remove('instant-open', 'sb-rise', 'sub-push', 'sub-pop', 'above-welcome');
     if (state?.reduceAnimations) { sub.classList.remove('open', 'closing'); return; }
     sub.classList.add('closing');
     clearTimeout(settingsSubCloseTimer);
@@ -10967,6 +11121,8 @@
     const prevView = activeSettingsSubView;
     const alreadyOpen = sub.classList.contains('open') && !sub.classList.contains('closing');
     const fromSidebar = mode === 'from-sidebar';
+    const aboveWelcome = mode === 'above-welcome';
+    sub.classList.toggle('above-welcome', aboveWelcome);
     const backToHub = mode === 'back-to-hub';
     const drillFromHub = !fromSidebar && !backToHub && alreadyOpen && prevView === 'hub' && view !== 'hub';
     const isInstant = mode === true || (alreadyOpen && prevView === view && !fromSidebar);
@@ -16872,7 +17028,8 @@
 
         <div class="wg-action-card">
           <div style="font-size:13.5px;font-weight:800;color:var(--text-primary);margin-bottom:3px">Already have an account?</div>
-          <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px">Restore your BuddG JSON backup to jump straight back in.</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px">Sign in to restore your synced wallets and budgets, or import a JSON backup.</div>
+          <button type="button" class="btn btn-primary btn-full" style="margin-bottom:8px" onclick="openAccountLoginFromWelcome()">${ICONS.cloud} Sign In to Sync Account</button>
           <div class="btn-row" style="margin-bottom:0">
             <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="document.getElementById('wg-import-json').click()">${ICONS.upload} Import JSON</button>
             <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="openWelcomeRestorePaste()">Paste JSON</button>
@@ -19625,27 +19782,30 @@
 
   /* ==========================================================================
      CROSS-PLATFORM ACCOUNTS & OFFLINE-FIRST CLOUD SYNC (SUPABASE AUTH + REST)
-     - Supports Google OAuth (Web + Android buddg://auth-callback), Email+Password,
-       Email OTP, Phone SMS OTP, and Local-Only Guest Mode.
+     - Supports Email+Password, 6-Digit Email Code (OTP), and Local-Only Guest Mode.
      - Per-record timestamp + tombstone delta sync (buddg_user_records + RLS).
      ========================================================================== */
   const CLOUD_URL_KEY = 'budd_supabase_url';
   const CLOUD_ANON_KEY = 'budd_supabase_anon';
   const CLOUD_SESSION_KEY = 'budd_supabase_session';
   const CLOUD_LAST_SYNC_KEY = 'budd_cloud_last_sync';
-  // Optional deploy defaults: fill these in once your Supabase project is created so every install connects automatically!
-  const DEFAULT_SUPABASE_URL = '';
-  const DEFAULT_SUPABASE_ANON_KEY = '';
+  // Pre-configured BuddG Supabase Cloud Backend (Row Level Security enforced per user)
+  const DEFAULT_SUPABASE_URL = 'https://yyrmdduawteygeihntrz.supabase.co';
+  const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_O9M_RAHRTQ9XC5X7PUQePw_GtnlcCOE';
 
   let cloudSyncState = {
     session: null,
     status: 'local', // 'local' | 'synced' | 'syncing' | 'error'
     lastSyncAt: 0,
     error: '',
-    authTab: 'email', // 'email' | 'otp' | 'phone'
+    authMode: 'signin', // 'signin' | 'signup' | 'otp'
+    busy: false,
+    msg: '',
+    msgType: '', // 'err' | 'ok'
+    emailDraft: '',
+    showPass: false,
     otpSentTo: '',
-    otpChannel: 'email',
-    configOpen: false
+    openedFromWelcome: false
   };
   let _cloudSyncTimer = null;
   let _cloudSyncRunning = false;
@@ -19661,9 +19821,7 @@
     else StorageAdapter.set(CLOUD_SESSION_KEY, '');
   }
   function getCloudSyncStatusSubtitle() {
-    const cfg = getCloudConfig();
-    if (!cfg.configured) return 'Local-only · Tap to connect Supabase sync';
-    if (!cloudSyncState.session) return 'Sign in with Google, Email, or Phone to sync';
+    if (!cloudSyncState.session) return 'Sign in to sync across devices';
     if (cloudSyncState.status === 'syncing') return 'Syncing across devices...';
     if (cloudSyncState.status === 'error') return cloudSyncState.error || 'Sync paused (offline)';
     if (cloudSyncState.lastSyncAt) {
@@ -19949,6 +20107,14 @@
         StorageAdapter.set(WS_KEY_PERSONAL, JSON.stringify(state));
         applyTheme();
         markStateMutated();
+        if (state.setupCompleted) {
+          closeWelcomeGate();
+          closeSetupWizard();
+          if (cloudSyncState.openedFromWelcome) {
+            cloudSyncState.openedFromWelcome = false;
+            closeSettingsSubView(true);
+          }
+        }
         renderActiveTab();
       }
       // 2. Push merged records via PostgREST upsert (on_conflict=user_id,record_key)
@@ -19984,47 +20150,71 @@
     }
   };
 
-  window.saveCloudConfig = () => {
-    const url = (document.getElementById('cloud-sb-url')?.value || '').trim().replace(/\/+$/, '');
-    const anon = (document.getElementById('cloud-sb-anon')?.value || '').trim();
-    if (!url || !anon || !/^https?:\/\//i.test(url)) {
-      showToast('Enter a valid https://...supabase.co URL and Anon Key');
-      return;
-    }
-    StorageAdapter.set(CLOUD_URL_KEY, url);
-    StorageAdapter.set(CLOUD_ANON_KEY, anon);
-    cloudSyncState.configOpen = false;
-    showToast('Supabase backend connected');
-    refreshSettingsSubViewIfOpen();
-  };
-  window.toggleCloudConfigBox = () => {
-    cloudSyncState.configOpen = !cloudSyncState.configOpen;
-    refreshSettingsSubViewIfOpen();
-  };
-  window.setCloudAuthTab = (t) => {
-    cloudSyncState.authTab = t;
+  window.openAccountLoginFromWelcome = () => {
+    cloudSyncState.openedFromWelcome = true;
+    cloudSyncState.authMode = 'signin';
+    cloudSyncState.msg = '';
+    cloudSyncState.msgType = '';
     cloudSyncState.otpSentTo = '';
+    openSettingsSubView('account', 'above-welcome');
+  };
+  window.setCloudAuthMode = (mode) => {
+    const emailInp = document.getElementById('auth-email') || document.getElementById('auth-otp-email');
+    if (emailInp && emailInp.value) cloudSyncState.emailDraft = emailInp.value.trim();
+    cloudSyncState.authMode = mode;
+    cloudSyncState.msg = '';
+    cloudSyncState.msgType = '';
+    cloudSyncState.showPass = false;
+    if (mode !== 'otp') cloudSyncState.otpSentTo = '';
     refreshSettingsSubViewIfOpen();
   };
-  window.signInWithGoogleCloud = () => {
-    const { url, configured } = getCloudConfig();
-    if (!configured) {
-      cloudSyncState.configOpen = true;
-      showToast('Connect your Supabase project URL & Anon Key first');
+  window.toggleAuthPassVis = () => {
+    cloudSyncState.showPass = !cloudSyncState.showPass;
+    ['auth-pass', 'auth-pass-confirm'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.type = cloudSyncState.showPass ? 'text' : 'password';
+    });
+    const btn = document.getElementById('auth-pass-eye-btn');
+    if (btn) btn.innerHTML = cloudSyncState.showPass ? ICONS.eyeOff : ICONS.eye;
+  };
+  window.onAuthEnterKey = (ev, actionFn) => {
+    if (ev && ev.key === 'Enter') {
+      ev.preventDefault();
+      if (typeof actionFn === 'function') actionFn();
+    }
+  };
+  window.submitCloudAuthForm = async () => {
+    if (cloudSyncState.busy) return;
+    const isSignUp = cloudSyncState.authMode === 'signup';
+    const email = (document.getElementById('auth-email')?.value || '').trim();
+    const password = (document.getElementById('auth-pass')?.value || '');
+    const confirmPass = isSignUp ? (document.getElementById('auth-pass-confirm')?.value || '') : password;
+    cloudSyncState.emailDraft = email;
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      cloudSyncState.msg = 'Enter a valid email address.';
+      cloudSyncState.msgType = 'err';
       refreshSettingsSubViewIfOpen();
       return;
     }
-    const redirectTo = window.Capacitor
-      ? 'buddg://auth-callback'
-      : (window.location.origin + window.location.pathname);
-    const authUrl = `${url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
-    if (window.Capacitor) window.open(authUrl, '_system');
-    else window.location.href = authUrl;
-  };
-  window.signInEmailPasswordCloud = async (isSignUp = false) => {
-    const email = (document.getElementById('auth-email')?.value || '').trim();
-    const password = (document.getElementById('auth-pass')?.value || '');
-    if (!email || password.length < 6) { showToast('Enter a valid email and 6+ character password'); return; }
+    if (password.length < 6) {
+      cloudSyncState.msg = 'Password must be at least 6 characters.';
+      cloudSyncState.msgType = 'err';
+      refreshSettingsSubViewIfOpen();
+      return;
+    }
+    if (isSignUp && password !== confirmPass) {
+      cloudSyncState.msg = 'Passwords do not match.';
+      cloudSyncState.msgType = 'err';
+      refreshSettingsSubViewIfOpen();
+      return;
+    }
+
+    cloudSyncState.busy = true;
+    cloudSyncState.msg = '';
+    cloudSyncState.msgType = '';
+    refreshSettingsSubViewIfOpen();
+
     try {
       const endpoint = isSignUp ? 'signup' : 'token?grant_type=password';
       const data = await supabaseAuthFetch(endpoint, { email, password });
@@ -20035,53 +20225,124 @@
           expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600)),
           user: data.user || { email }
         });
-        showToast(isSignUp ? 'Account created & signed in' : 'Signed in');
+        cloudSyncState.busy = false;
+        cloudSyncState.msg = '';
+        cloudSyncState.msgType = '';
+        showToast(isSignUp ? 'Account created & signed in' : 'Welcome back!');
         refreshSettingsSubViewIfOpen();
+        if (sidebarOpen || isDesktopSplitView()) renderSidebarContent(true);
         await syncCloudNow(false);
-      } else if (isSignUp) {
-        showToast('Verification email sent — check your inbox then sign in');
+        return;
       }
-    } catch (err) {
-      showToast(err?.message || 'Sign in failed');
-    }
-  };
-  window.sendCloudOtp = async (channel) => {
-    const val = (document.getElementById(channel === 'phone' ? 'auth-phone' : 'auth-otp-email')?.value || '').trim();
-    if (!val) { showToast(channel === 'phone' ? 'Enter phone number (e.g. +639...)' : 'Enter your email'); return; }
-    try {
-      const payload = channel === 'phone' ? { phone: val } : { email: val, create_user: true };
-      await supabaseAuthFetch('otp', payload);
-      cloudSyncState.otpSentTo = val;
-      cloudSyncState.otpChannel = channel;
-      showToast(`6-digit code sent to ${val}`);
+      cloudSyncState.busy = false;
+      if (isSignUp) {
+        cloudSyncState.authMode = 'signin';
+        cloudSyncState.msg = 'Confirmation email sent — verify your email, then sign in.';
+        cloudSyncState.msgType = 'ok';
+      } else {
+        cloudSyncState.msg = 'Unable to sign in. Please check your credentials.';
+        cloudSyncState.msgType = 'err';
+      }
       refreshSettingsSubViewIfOpen();
     } catch (err) {
-      showToast(err?.message || 'Could not send OTP code');
+      cloudSyncState.busy = false;
+      cloudSyncState.msg = err?.message || 'Sign in failed. Please try again.';
+      cloudSyncState.msgType = 'err';
+      refreshSettingsSubViewIfOpen();
     }
   };
-  window.verifyCloudOtp = async () => {
-    const tokenCode = (document.getElementById('auth-otp-code')?.value || '').trim();
-    if (!tokenCode || !cloudSyncState.otpSentTo) { showToast('Enter the 6-digit verification code'); return; }
+  window.sendCloudEmailOtp = async () => {
+    if (cloudSyncState.busy) return;
+    const email = (document.getElementById('auth-otp-email')?.value || cloudSyncState.otpSentTo || '').trim();
+    cloudSyncState.emailDraft = email;
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      cloudSyncState.msg = 'Enter a valid email address.';
+      cloudSyncState.msgType = 'err';
+      refreshSettingsSubViewIfOpen();
+      return;
+    }
+    cloudSyncState.busy = true;
+    cloudSyncState.msg = '';
+    cloudSyncState.msgType = '';
+    refreshSettingsSubViewIfOpen();
     try {
-      const isPhone = cloudSyncState.otpChannel === 'phone';
-      const body = isPhone
-        ? { phone: cloudSyncState.otpSentTo, token: tokenCode, type: 'sms' }
-        : { email: cloudSyncState.otpSentTo, token: tokenCode, type: 'email' };
-      const data = await supabaseAuthFetch('verify', body);
+      await supabaseAuthFetch('otp', { email, create_user: true });
+      cloudSyncState.busy = false;
+      cloudSyncState.otpSentTo = email;
+      cloudSyncState.msg = `6-digit sign-in code sent to ${email}.`;
+      cloudSyncState.msgType = 'ok';
+      refreshSettingsSubViewIfOpen();
+    } catch (err) {
+      cloudSyncState.busy = false;
+      cloudSyncState.msg = err?.message || 'Could not send email code.';
+      cloudSyncState.msgType = 'err';
+      refreshSettingsSubViewIfOpen();
+    }
+  };
+  window.verifyCloudEmailOtp = async () => {
+    if (cloudSyncState.busy) return;
+    const tokenCode = (document.getElementById('auth-otp-code')?.value || '').trim().replace(/\s+/g, '');
+    if (tokenCode.length < 6 || !cloudSyncState.otpSentTo) {
+      cloudSyncState.msg = 'Enter the 6-digit code from your email.';
+      cloudSyncState.msgType = 'err';
+      refreshSettingsSubViewIfOpen();
+      return;
+    }
+    cloudSyncState.busy = true;
+    cloudSyncState.msg = '';
+    cloudSyncState.msgType = '';
+    refreshSettingsSubViewIfOpen();
+    try {
+      const data = await supabaseAuthFetch('verify', { email: cloudSyncState.otpSentTo, token: tokenCode, type: 'email' });
       if (data && data.access_token) {
         saveCloudSession({
           access_token: data.access_token,
           refresh_token: data.refresh_token || '',
           expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600)),
-          user: data.user || (isPhone ? { phone: cloudSyncState.otpSentTo } : { email: cloudSyncState.otpSentTo })
+          user: data.user || { email: cloudSyncState.otpSentTo }
         });
+        cloudSyncState.busy = false;
         cloudSyncState.otpSentTo = '';
+        cloudSyncState.authMode = 'signin';
         showToast('Signed in successfully');
         refreshSettingsSubViewIfOpen();
+        if (sidebarOpen || isDesktopSplitView()) renderSidebarContent(true);
         await syncCloudNow(false);
+        return;
       }
+      cloudSyncState.busy = false;
+      cloudSyncState.msg = 'Verification failed. Request a new code.';
+      cloudSyncState.msgType = 'err';
+      refreshSettingsSubViewIfOpen();
     } catch (err) {
-      showToast(err?.message || 'Invalid or expired code');
+      cloudSyncState.busy = false;
+      cloudSyncState.msg = err?.message || 'Invalid or expired code.';
+      cloudSyncState.msgType = 'err';
+      refreshSettingsSubViewIfOpen();
+    }
+  };
+  window.openChangePasswordModal = () => {
+    if (!cloudSyncState.session) return;
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div class="sheet-title">Update Password</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
+      <div class="field"><label>New Password (6+ characters)</label><input class="input" id="chg-pass-1" type="password" placeholder="Enter new password" /></div>
+      <div class="field"><label>Confirm New Password</label><input class="input" id="chg-pass-2" type="password" placeholder="Re-enter new password" /></div>
+      <button type="button" class="btn btn-primary btn-full" onclick="executeChangePassword()">Save New Password</button>
+    `);
+  };
+  window.executeChangePassword = async () => {
+    const p1 = document.getElementById('chg-pass-1')?.value || '';
+    const p2 = document.getElementById('chg-pass-2')?.value || '';
+    if (p1.length < 6) { showToast('Password must be at least 6 characters'); return; }
+    if (p1 !== p2) { showToast('Passwords do not match'); return; }
+    try {
+      const token = await ensureFreshCloudToken();
+      await supabaseAuthFetch('user', { password: p1 }, 'PUT', token);
+      closeSheet();
+      showToast('Password updated');
+    } catch (err) {
+      showToast(err?.message || 'Could not update password');
     }
   };
   window.signOutCloudAccount = async () => {
@@ -20093,9 +20354,23 @@
     saveCloudSession(null);
     cloudSyncState.status = 'local';
     cloudSyncState.error = '';
+    cloudSyncState.msg = '';
+    cloudSyncState.msgType = '';
     showToast('Signed out · Local data kept safely on device');
     refreshSettingsSubViewIfOpen();
     if (sidebarOpen || isDesktopSplitView()) renderSidebarContent(true);
+  };
+  window.confirmEraseCloudDataModal = () => {
+    if (!cloudSyncState.session) return;
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div class="sheet-title">Erase Cloud Data?</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
+      <div class="desc-box">This permanently deletes your synced BuddG records from the cloud and signs you out. Data currently stored on this device will remain untouched.</div>
+      <div class="btn-row" style="margin-bottom:0">
+        <button type="button" class="btn btn-secondary btn-full" onclick="closeSheet()">Cancel</button>
+        <button type="button" class="btn btn-danger btn-full" onclick="deleteCloudAccountData()">Erase &amp; Sign Out</button>
+      </div>
+    `);
   };
   window.deleteCloudAccountData = async () => {
     const cfg = getCloudConfig();
@@ -20108,6 +20383,7 @@
         headers: { apikey: cfg.anonKey, Authorization: `Bearer ${token}` }
       });
       if (!res.ok) throw new Error(`Delete failed (HTTP ${res.status})`);
+      closeSheet();
       await signOutCloudAccount();
       showToast('Cloud synced data erased & signed out');
     } catch (err) {
@@ -20116,91 +20392,144 @@
   };
 
   function renderAccountSettingsSubView(sub) {
-    const cfg = getCloudConfig();
     const sess = cloudSyncState.session;
     const user = sess?.user || null;
-    const showCfg = !cfg.configured || cloudSyncState.configOpen;
+    const mode = cloudSyncState.authMode || 'signin';
+    const busy = !!cloudSyncState.busy;
+
+    if (sess) {
+      const displayName = user?.user_metadata?.full_name || user?.email || 'BuddG Account';
+      const emailSub = user?.email && user?.user_metadata?.full_name ? user.email : 'Cloud Sync Active';
+      const initial = String(displayName).trim().charAt(0).toUpperCase();
+      const dotCls = cloudSyncState.status === 'syncing' ? 'busy' : (cloudSyncState.status === 'error' ? 'warn' : 'ok');
+
+      sub.innerHTML = `
+        <div class="txf-top">
+          <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
+          <div class="txf-title">Account</div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="syncCloudNow(false)" ${cloudSyncState.status === 'syncing' ? 'disabled style="opacity:0.65"' : ''}>${ICONS.refresh} Sync</button>
+        </div>
+        <div class="settings-sub-body">
+          <div class="auth-wrap" style="margin-top:4px">
+            <div class="auth-profile-hero">
+              <div class="auth-profile-avatar">${escHtml(initial)}</div>
+              <div style="font-size:16px;font-weight:800;color:var(--text-primary);word-break:break-word">${escHtml(displayName)}</div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px">${escHtml(emailSub)}</div>
+              <div class="auth-status-pill"><span class="sync-dot ${dotCls}" style="margin-right:0"></span><span>${escHtml(getCloudSyncStatusSubtitle())}</span></div>
+            </div>
+
+            <div class="card" style="margin-bottom:10px">
+              <button type="button" class="settings-menu-row" onclick="syncCloudNow(false)">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                  <div class="settings-ico">${ICONS.refresh}</div>
+                  <div>
+                    <div style="font-size:13.5px;font-weight:700">Sync Now</div>
+                    <div style="font-size:11px;color:var(--text-muted)">Merge latest wallets, budgets &amp; transactions</div>
+                  </div>
+                </div>
+                <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
+              </button>
+              <button type="button" class="settings-menu-row" onclick="openChangePasswordModal()">
+                <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                  <div class="settings-ico">${ICONS.lock}</div>
+                  <div>
+                    <div style="font-size:13.5px;font-weight:700">Update Password</div>
+                    <div style="font-size:11px;color:var(--text-muted)">Change your account sign-in password</div>
+                  </div>
+                </div>
+                <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
+              </button>
+            </div>
+
+            <button type="button" class="btn btn-secondary btn-full" style="margin-bottom:8px" onclick="signOutCloudAccount()">Sign Out</button>
+            <button type="button" class="auth-footer-link" style="color:var(--danger);margin-top:4px" onclick="confirmEraseCloudDataModal()">Erase Cloud Data &amp; Sign Out</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const heading = mode === 'signup' ? 'Create your account' : (mode === 'otp' ? 'Sign in with a code' : 'Welcome back');
+    const subtext = mode === 'signup'
+      ? 'Back up and sync your budgets across phone and desktop.'
+      : (mode === 'otp'
+        ? 'We will email you a 6-digit one-time code to sign in without a password.'
+        : 'Sign in to access your synced wallets, budgets, and history.');
+
     sub.innerHTML = `
       <div class="txf-top">
-        <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
-        <div class="txf-title">Account &amp; Cloud Sync</div>
-        ${sess ? `<button type="button" class="btn btn-primary btn-sm" onclick="syncCloudNow(false)">${ICONS.refresh} Sync</button>` : `<div style="width:32px"></div>`}
+        <button type="button" class="icon-btn" onclick="cloudSyncState.openedFromWelcome=false;closeSettingsSubView()">${ICONS.back}</button>
+        <div class="txf-title">${mode === 'signup' ? 'Create Account' : 'Sign In'}</div>
+        <div style="width:32px"></div>
       </div>
       <div class="settings-sub-body">
-        ${sess ? `
-          <div class="card">
-            <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
-              <div class="sb-acc-avatar" style="width:42px;height:42px;font-size:16px">${escHtml(String(user?.email || user?.phone || 'U').charAt(0).toUpperCase())}</div>
-              <div style="min-width:0;flex:1">
-                <div style="font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(user?.user_metadata?.full_name || user?.email || user?.phone || 'Signed In')}</div>
-                <div style="font-size:11px;color:var(--accent-text);font-weight:600">${escHtml(getCloudSyncStatusSubtitle())}</div>
-              </div>
-            </div>
-            <div style="font-size:11px;color:var(--text-muted);line-height:1.4;margin-bottom:10px">
-              Your wallets, budgets, transactions, credit cards, goals, and recurring bills automatically merge across your Android app and desktop browser whenever online.
-            </div>
-            <div class="btn-row" style="margin-bottom:8px">
-              <button type="button" class="btn btn-primary btn-sm btn-full" onclick="syncCloudNow(false)">${ICONS.refresh} Sync Now</button>
-              <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="signOutCloudAccount()">Sign Out</button>
-            </div>
-            <button type="button" class="btn btn-danger btn-sm btn-full" onclick="deleteCloudAccountData()">Erase Cloud Data &amp; Sign Out</button>
+        <div class="auth-wrap">
+          <div class="auth-brand">
+            <img class="auth-brand-mark" src="${BRAND_ICON_URI}" alt="BuddG" />
+            <div class="auth-title">${heading}</div>
+            <div class="auth-sub">${subtext}</div>
           </div>
-        ` : `
-          <div class="card">
-            <div style="font-size:14px;font-weight:800;margin-bottom:3px">Sign in to sync cross-platform</div>
-            <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:12px;line-height:1.4">
-              Open the same BuddG account on your phone and desktop browser with offline-first merge sync.
-            </div>
-            <button type="button" class="auth-google-btn" onclick="signInWithGoogleCloud()">
-              <span>Continue with Google / Gmail</span>
-            </button>
-            <div class="seg-tabs three" style="margin-bottom:10px">
-              <button type="button" class="seg-tab ${cloudSyncState.authTab === 'email' ? 'active' : ''}" onclick="setCloudAuthTab('email')">Email</button>
-              <button type="button" class="seg-tab ${cloudSyncState.authTab === 'otp' ? 'active' : ''}" onclick="setCloudAuthTab('otp')">Email OTP</button>
-              <button type="button" class="seg-tab ${cloudSyncState.authTab === 'phone' ? 'active' : ''}" onclick="setCloudAuthTab('phone')">Phone SMS</button>
-            </div>
-            ${cloudSyncState.authTab === 'email' ? `
-              <div class="field"><label>Email Address</label><input class="input" id="auth-email" type="email" placeholder="you@gmail.com" /></div>
-              <div class="field"><label>Password (6+ characters)</label><input class="input" id="auth-pass" type="password" placeholder="••••••••" /></div>
-              <div class="btn-row" style="margin-bottom:0">
-                <button type="button" class="btn btn-primary btn-full btn-sm" onclick="signInEmailPasswordCloud(false)">Sign In</button>
-                <button type="button" class="btn btn-secondary btn-full btn-sm" onclick="signInEmailPasswordCloud(true)">Create Account</button>
+
+          <div class="auth-card">
+            ${mode !== 'otp' ? `
+              <div class="seg-tabs" style="margin-bottom:14px">
+                <button type="button" class="seg-tab ${mode === 'signin' ? 'active' : ''}" onclick="setCloudAuthMode('signin')">Sign In</button>
+                <button type="button" class="seg-tab ${mode === 'signup' ? 'active' : ''}" onclick="setCloudAuthMode('signup')">Create Account</button>
               </div>
-            ` : cloudSyncState.authTab === 'otp' ? `
-              <div class="field"><label>Email Address</label><input class="input" id="auth-otp-email" type="email" value="${escHtml(cloudSyncState.otpSentTo)}" placeholder="you@gmail.com" /></div>
+            ` : ''}
+
+            ${cloudSyncState.msg ? `<div class="auth-msg ${cloudSyncState.msgType === 'ok' ? 'ok' : 'err'}">${escHtml(cloudSyncState.msg)}</div>` : ''}
+
+            ${mode === 'otp' ? `
+              <div class="field">
+                <label>Email</label>
+                <input class="input" id="auth-otp-email" type="email" autocomplete="email" value="${escHtml(cloudSyncState.otpSentTo || cloudSyncState.emailDraft)}" placeholder="name@email.com" ${cloudSyncState.otpSentTo ? 'readonly style="opacity:0.75"' : ''} onkeydown="onAuthEnterKey(event, sendCloudEmailOtp)" />
+              </div>
               ${cloudSyncState.otpSentTo ? `
-                <div class="field"><label>6-Digit Email Code</label><input class="input" id="auth-otp-code" type="text" inputmode="numeric" placeholder="123456" /></div>
-                <button type="button" class="btn btn-primary btn-full btn-sm" onclick="verifyCloudOtp()">Verify &amp; Sign In</button>
-              ` : `<button type="button" class="btn btn-primary btn-full btn-sm" onclick="sendCloudOtp('email')">Send 6-Digit Email Code</button>`}
+                <div class="field">
+                  <label>6-Digit Verification Code</label>
+                  <input class="input auth-otp-input" id="auth-otp-code" type="text" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="000000" onkeydown="onAuthEnterKey(event, verifyCloudEmailOtp)" />
+                </div>
+                <button type="button" class="btn btn-primary btn-full" onclick="verifyCloudEmailOtp()" ${busy ? 'disabled style="opacity:0.65"' : ''}>${busy ? 'Verifying...' : 'Verify & Continue'}</button>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+                  <button type="button" style="font-size:11.5px;font-weight:700;color:var(--text-muted)" onclick="cloudSyncState.otpSentTo='';cloudSyncState.msg='';refreshSettingsSubViewIfOpen()">Change email</button>
+                  <button type="button" style="font-size:11.5px;font-weight:700;color:var(--accent-text)" onclick="sendCloudEmailOtp()">Resend code</button>
+                </div>
+              ` : `
+                <button type="button" class="btn btn-primary btn-full" onclick="sendCloudEmailOtp()" ${busy ? 'disabled style="opacity:0.65"' : ''}>${busy ? 'Sending code...' : 'Send Sign-In Code'}</button>
+              `}
+              <div class="auth-divider">or</div>
+              <button type="button" class="auth-alt-btn" onclick="setCloudAuthMode('signin')">Back to Password Sign In</button>
             ` : `
-              <div class="field"><label>Phone Number (with country code)</label><input class="input" id="auth-phone" type="tel" value="${escHtml(cloudSyncState.otpSentTo)}" placeholder="+639171234567" /></div>
-              ${cloudSyncState.otpSentTo ? `
-                <div class="field"><label>6-Digit SMS Code</label><input class="input" id="auth-otp-code" type="text" inputmode="numeric" placeholder="123456" /></div>
-                <button type="button" class="btn btn-primary btn-full btn-sm" onclick="verifyCloudOtp()">Verify &amp; Sign In</button>
-              ` : `<button type="button" class="btn btn-primary btn-full btn-sm" onclick="sendCloudOtp('phone')">Send SMS OTP</button>`}
-              <div style="font-size:10.5px;color:var(--text-muted);margin-top:7px">Requires an SMS provider enabled in Supabase Auth → Providers → Phone.</div>
+              <div class="field">
+                <label>Email</label>
+                <input class="input" id="auth-email" type="email" autocomplete="email" value="${escHtml(cloudSyncState.emailDraft)}" placeholder="name@email.com" onkeydown="onAuthEnterKey(event, submitCloudAuthForm)" />
+              </div>
+              <div class="field">
+                <label>Password</label>
+                <div class="auth-pass-wrap">
+                  <input class="input" id="auth-pass" type="${cloudSyncState.showPass ? 'text' : 'password'}" autocomplete="${mode === 'signup' ? 'new-password' : 'current-password'}" placeholder="${mode === 'signup' ? 'At least 6 characters' : 'Enter your password'}" onkeydown="onAuthEnterKey(event, submitCloudAuthForm)" />
+                  <button type="button" class="auth-pass-eye" id="auth-pass-eye-btn" onclick="toggleAuthPassVis()" aria-label="Toggle password visibility">${cloudSyncState.showPass ? ICONS.eyeOff : ICONS.eye}</button>
+                </div>
+              </div>
+              ${mode === 'signup' ? `
+                <div class="field">
+                  <label>Confirm Password</label>
+                  <input class="input" id="auth-pass-confirm" type="${cloudSyncState.showPass ? 'text' : 'password'}" autocomplete="new-password" placeholder="Re-enter your password" onkeydown="onAuthEnterKey(event, submitCloudAuthForm)" />
+                </div>
+              ` : ''}
+              <button type="button" class="btn btn-primary btn-full" onclick="submitCloudAuthForm()" ${busy ? 'disabled style="opacity:0.65"' : ''}>
+                ${busy ? (mode === 'signup' ? 'Creating account...' : 'Signing in...') : (mode === 'signup' ? 'Create Account' : 'Sign In')}
+              </button>
+              <div class="auth-divider">or</div>
+              <button type="button" class="auth-alt-btn" onclick="setCloudAuthMode('otp')">Sign in with 6-digit email code</button>
             `}
           </div>
-        `}
 
-        <div class="sec-label" style="margin:12px 2px 7px;display:flex;justify-content:space-between;align-items:center">
-          <span>Supabase Cloud Server</span>
-          ${cfg.configured ? `<button type="button" style="font-size:10.5px;font-weight:700;color:var(--accent-text)" onclick="toggleCloudConfigBox()">${cloudSyncState.configOpen ? 'Hide' : 'Configure'}</button>` : ''}
+          <button type="button" class="auth-footer-link" onclick="cloudSyncState.openedFromWelcome=false;closeSettingsSubView()">
+            Continue offline without an account
+          </button>
         </div>
-        ${showCfg ? `
-          <div class="card">
-            <div style="font-size:11px;color:var(--text-muted);margin-bottom:9px;line-height:1.4">
-              Connect your free Supabase project (run <strong>supabase-schema.sql</strong> once in Supabase SQL Editor).
-            </div>
-            <div class="field"><label>Project URL</label><input class="input" id="cloud-sb-url" value="${escHtml(cfg.url)}" placeholder="https://xxxx.supabase.co" /></div>
-            <div class="field"><label>Publishable / Anon Key</label><input class="input" id="cloud-sb-anon" type="password" value="${escHtml(cfg.anonKey)}" placeholder="eyJhbGciOi..." /></div>
-            <button type="button" class="btn btn-secondary btn-full btn-sm" onclick="saveCloudConfig()">Save Server Config</button>
-          </div>
-        ` : `
-          <div class="card" style="padding:10px 13px">
-            <div style="font-size:11.5px;color:var(--text-secondary)">Connected to <strong>${escHtml(cfg.url.replace(/^https?:\/\//, ''))}</strong></div>
-          </div>
-        `}
       </div>
     `;
   }
