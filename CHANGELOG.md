@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.7.4
+
+### Fixed
+- Positioned top toast notifications below the navigation header bar and added a dismiss `×` button so alerts never overlap or block the Back, Menu, or Sync buttons.
+- Cleaned up the Account profile status pill to stay compact and single-line, moving detailed cloud sync error notices into a dedicated inline alert box without duplicate toast popups.
+
+### Removed
+- Removed the 6-digit email verification code (OTP) sign-in option so authentication stays streamlined with Email + Password.
+
 ## v2.7.3
 
 ### Added

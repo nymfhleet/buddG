@@ -1,17 +1,18 @@
-BuddG v2.7.3 — Liquid Glass Top-Bar Quick-Add Popover (versionCode 39)
+BuddG v2.7.4 — Notification Overlap Fix & Streamlined Email Login (versionCode 40)
 
 Included (affected files only):
 - www/index.html
 - desktop/app/pesopulse.html
-- package.json (2.7.3 / build 39)
+- package.json (2.7.4 / build 40)
 - www/sw.js
 - CHANGELOG.md
 - UPDATE-GUIDE.txt
 
-What's new:
-- Tapping the top-bar '+' button now opens a floating Liquid Glass popover (matching the Filter popover expand animation and layout) with instant shortcuts for Expense, Income, Transfer, Recurring Bill / Income, Lend Money, Incoming / Receivable, Borrowed Money, Savings Goal, General Savings, Wallet / Credit Card, and Budget Category.
-- Dismisses cleanly on outside tap, scroll, tab switch, Escape key, or Android back button.
+What's fixed & removed:
+- Removed the 6-digit email code (OTP) option from Sign In.
+- Moved top toast notifications cleanly below the header bar with an instant close '×' button so they never cover the Back, Menu, or Sync buttons.
+- Kept the Account sync status pill compact and moved sync error details into a clean inline alert box without duplicate toasts.
 
 Deploy:
-1. Extract buddg-update-v2.7.3.zip into your BuddG repo root (choose Replace).
-2. Commit and push to main (triggers Android APK v2.7.3 + Vercel web redeploy).
+1. Extract buddg-update-v2.7.4.zip into your BuddG repo root (choose Replace).
+2. Commit and push to main (triggers Android APK v2.7.4 + Vercel web redeploy).
