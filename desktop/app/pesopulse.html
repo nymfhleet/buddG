@@ -3900,6 +3900,198 @@
     .tab-pane { padding: 14px 32px 124px 32px; }
     .tx-fullscreen, .settings-sub { left: 300px; border-left: 1px solid var(--border); }
   }
+  /* ==========================================================================
+     BuddG v2.7.0 — Cloud Sync, Credit Cards, Recurring Bills, Insights, PIN & CSV
+     ========================================================================== */
+  .topbar-add-btn.active {
+    background: var(--bg-elevated);
+    border-color: var(--border-strong);
+    color: var(--accent-text);
+  }
+  .sb-account-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--sidebar-card-bg);
+    border: 1px solid var(--sidebar-card-border);
+    margin-bottom: 10px;
+    text-align: left;
+    transition: background 0.14s ease, border-color 0.14s ease;
+  }
+  .sb-account-card:active { transform: scale(0.985); }
+  .sb-acc-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--accent-dim);
+    border: 1px solid rgba(48, 209, 88, 0.34);
+    color: var(--accent-text);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .sb-acc-avatar.guest {
+    background: var(--bg-elevated);
+    border-color: var(--border-strong);
+    color: var(--text-secondary);
+  }
+  .sync-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .sync-dot.ok { background: var(--accent); }
+  .sync-dot.busy { background: var(--cyan); }
+  .sync-dot.warn { background: var(--warn); }
+  .sync-dot.off { background: var(--text-muted); }
+
+  /* Credit Card Utilization Meter inside Beveled Wallet Box */
+  .cc-util-track {
+    height: 4px;
+    width: 100%;
+    border-radius: 99px;
+    background: var(--track);
+    overflow: hidden;
+    margin: 4px 0 3px 0;
+  }
+  .cc-util-fill { height: 100%; border-radius: 99px; }
+  .cc-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 9.5px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Insights 6-Month Cashflow Bars */
+  .ins-bars-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    align-items: end;
+    height: 124px;
+    padding-top: 8px;
+  }
+  .ins-bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .ins-bar-pair {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 86px;
+    width: 100%;
+    justify-content: center;
+  }
+  .ins-bar {
+    width: 11px;
+    min-height: 3px;
+    border-radius: 4px 4px 2px 2px;
+  }
+  .ins-bar.inc { background: var(--accent); }
+  .ins-bar.exp { background: var(--danger); }
+  .ins-bar-lbl { font-size: 10px; font-weight: 700; color: var(--text-muted); }
+
+  /* PIN Lock Fullscreen Overlay */
+  .pin-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 220;
+    background: var(--bg-primary);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px;
+  }
+  .pin-overlay.open { display: flex; }
+  .pin-dots {
+    display: flex;
+    gap: 14px;
+    margin: 18px 0 26px 0;
+  }
+  .pin-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--border-strong);
+    background: transparent;
+    transition: background 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+  }
+  .pin-dot.filled {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.1);
+  }
+  .pin-dot.err {
+    background: var(--danger);
+    border-color: var(--danger);
+  }
+  .pin-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 72px);
+    gap: 12px;
+  }
+  .pin-key {
+    width: 72px;
+    height: 58px;
+    border-radius: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: 21px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .pin-key:active { background: var(--bg-elevated); transform: scale(0.94); }
+  .pin-key.muted { font-size: 13px; color: var(--text-secondary); }
+
+  /* CSV Preview Rows & Auth Provider Tabs */
+  .csv-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 11.5px;
+  }
+  .csv-row:last-child { border-bottom: none; }
+  .csv-row.dup { opacity: 0.55; }
+  .auth-google-btn {
+    width: 100%;
+    min-height: 42px;
+    border-radius: var(--r-inner, 12px);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .auth-google-btn:active { transform: scale(0.985); }
+
 </style>
 </head>
 <body>
@@ -3919,6 +4111,9 @@
       </button>
       <div class="topbar-inline-title" id="topbar-inline-title" aria-live="polite"></div>
       <div class="topbar-right-actions">
+        <button type="button" class="topbar-add-btn" id="topbar-privacy-btn" onclick="togglePrivacyMode()" aria-label="Toggle Privacy Mode" title="Mask / Show Amounts (P)">
+          <span id="topbar-eye-ico" style="display:flex"></span>
+        </button>
         <button type="button" class="topbar-add-btn" id="topbar-quick-add" onclick="openTxModal({ mode: 'global' })" aria-label="Quick Add Transaction" title="New Transaction (N)">
           <span id="topbar-plus-ico" style="display:flex"></span>
         </button>
@@ -3960,6 +4155,7 @@
   <div class="welcome-gate-overlay" id="welcome-gate-overlay"></div>
   <div class="mc-overlay" id="money-confirm-overlay" onclick="onMoneyConfirmOverlayClick(event)"><div class="mc-sheet" id="money-confirm-sheet" onclick="event.stopPropagation()"></div></div>
   <div class="upd-overlay" id="update-popup-overlay" onclick="onUpdatePopupOverlayClick(event)"><div class="upd-sheet" id="update-popup-sheet" onclick="event.stopPropagation()"></div></div>
+  <div class="pin-overlay" id="pin-lock-overlay" aria-modal="true" role="dialog"></div>
   <div class="tip-layer" id="tip-layer"></div>
   <div class="tut-layer" id="tut-layer"></div>
 </div>
@@ -3969,8 +4165,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '2.6.1';
-  const APP_VERSION_CODE = 35;
+  const APP_VERSION = '2.7.0';
+  const APP_VERSION_CODE = 36;
   const BRAND_ICON_URI = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAANhklEQVR42u1cbawc51k953ln9uPuvdefN3Va0qSx3cSJnSYOkAhSWkFCGkQLipoqKbQSIAQqUkGUj1AqEEJQUSEEiagKJUIg0iARVIuIlAJS3dJGLXESEqX5KLVdmzRp7Dh27Ot7d2fmfQ8/Znd29suOk7lhU3Y0utrduzu775nnPc95zvPOMEkSzLbJm80gmAE0A2gG0AygGUAzgGYAzQCabTOAZgDNAJoBNANoBtAMoP9XW7RGxw0KQTIaCQkCARhEnuOBBECQAIEGEuDrG6AgAajX6r3nATQwQMrkMg0HLXMQJsFDsvyBLIPPQIL2ugTIh9Co1wF8bf/T9z2276HDB46vnK5F8dZa5z1zx2+svTCnTqLIDcOi7h8OvwZzrLXC/BYtvRVv3K0tO1lvQkDS7gXU2m6s0JPO0Xn62Wd+/d6/vu/px5B2ENgdAwniMr70B+sP/eTCiZDRIEAQACKfh0VEAd05VSAlD0DxXNi4NVzyLr3t/VzaCh+QJTD3+gAoR2fvN77+3k/90bGXXmRrwdEkdeNCAuCDg/EPNx7+reb+zNOxh1xvNnahFAbiq8s7hDzSVWTt0DrPv+02XfcrXFhCp72mGFUDUFCoxbXH/+fgdX/yOyd9Eke1NM0GZ0tO0iDhM/fn65780OK3vWI3TMhnZCQANNDgU7RP+E3b/U2f4KU3IumsHXlXQ3VG897//N1/cXL5ZBTFg+j0p02AJJllv7a8dX9YZwyhN4VKuLD0d4SSFBAy0NBacqeeje65TV+6Q7X6wJScNoB8CHEc//PjD3/t4NNRayEbRqcMlAJk1Crrf7p6AYkcoWEgNBJH4iBigs/gmlZrxf96O/794+hiNMVC8TP7vtxNKZoU6oQMQCCJsGd58XQWRzY0LOU4vjyJ5AFxbnO89/fxwKdQqyP4qQNIQORcp9N55PBBuSggTKACFbpGgBS+ncb/ndXBkRgai87oi13OERTY3OD+7WM68BXUG5Vj9KojSHK0U53VE0kbMEkTAGJ3nJQgYxDtCGugJkfcyz5HdAa5z/2G2stwrloyqmKKEUEKEGyUYQe5U4bA7v+NHlbNWORRW3DPPcL/vAtRPI7YpqhYZU/+DaWwMhP1GFfj89UrEhoZ6vP20F1aPoYorpCw16Ki4WR0CkbpaT+YYF11U+wDrziYm4iiSo+ipnvxAJ+6H85BlQVRVDE0IpgX3zwbcQA+QXoaioqBqiece8RM+AwQaougdaX2pFJXAiN76v5w9QcqrNEqr+Y1UnROEMTt1fDO38b2t2RJKuYDUpGuWATfyjE8eb89scdcDHMDBRoHs5sCooZ959Fw8ggWlpCllcAUVTeteMZpNTIJfcbzr8SFO/OhatLUAbTrZv/ke6N/+pBLV8EeRhx3bqIYp4/g2Dew7jwgAG6qOEj9wvJshZHyCj5dgTw6K0jaE/dOm+0V2/Eu/86PqXPqLDYQiZDgxKFhjKeGpDU+Bsa+zQgz0J1lNweLkGXYdUvYuA1Z+8wThxBPH0V1CFm18VOcybGjKAoqQudQf5MIHs0FLF0Kn0ysZnsvWroyhY6iBk6axp8+MZTeq3PjOAEhGZSg43+GWGXmqSyCWORajQhoFBlHoGAQiKCXi1HwcA4nnsFzjyJq9j+lUW4nYGFuY3UCtHId1D+RHFNqssh36pYIIUPIznKeXE3O8YE7bPkomutz+3VCWStZhMU3TeEUK/1YDvmIgwlO3ZoeRjbXwSI2ozOQigC0T9jeO91jf4O5xQnFenFiMsXz2LgVQlVaMao4eHL7nT03XiV27v5oQYCEWn35wbvbB1un0jSijeMkguSp79i3vuhOHHCt9REV9ZoAA5Or+6WGdFVbLtHGi5ilVfWFKiNpTYwAlpAqcp1gUfLg3R0920bXNeMg1efamjTETUXreSqQMKIWoRmjEWOQ75mLoLD9RxnXKnTyK+SgMkTsUvJQPamCbYggNhcs2gTFzAsFWqnQAHPUKIRAeJJBSMW0g5VENadWnXMxUSiGkIX6Blx2M6TprcVYrjvLzjLH1BIKQT5Avgdk6H2mh1BfLrBXwokmiEnKToqVGtY3EUUQI5w+7nfegi2XIOlU2HetNM33euhQfmQO6yQOCIBcTapnxfaJByMP+w4rgxhAGJ0hyXR0GasJoCSrL+rtH0Go2Lpfg1KDhWbWwOxjyRIZEnskIRKkBIl5+EwSSuwJQpDywJEVpsun4+s/qjdejrRTbdu+0lJDmFBql7UPxmjIgT4qJtbrLKWt3oEycDPTe9tv+LPO9jpQeVsjqpiB+l129QW0ekInlNUjy6lLIBBK+qV3HI7BiHmUASlsk+nxMP/LftcL9/zl9oXFH9t9bbvTcTZ9HDSsngdGFSD10SFGHOkcDuvVuIWmLLAuMO7XFym4if4JLrzP735BDTP9zP1/99zJ41EUhSn1pKWBjC4CoEjZ+Fayus5QN3BYkkmShv3JPjQZaMAS08+lG969sutwaETI3OaNR8Lqb35hT+ScppWki2H31G5gGbRxJbj6bfXuZ3vcXBj4IgSBAchAARuYwbnfy7bf2rniaBpFIck2zGetmqs17n7kK/sOfbMex1UFUXVpnoMzrf9UKksjqt/zocEiuIgugjmao0Vdh6z3gDQzI82gOWqzZQDuSd5ww+ruT2RbYXQN8xvmUY8VAoWQdu7ct5ekKgJoDYrVgp8Hiqa8rVh6lxHJsjpHA2p5hKiAsk9WyidfVGtk0fxjvrHXNt+bLH293YQxqvuw2ArNmqC8WegRMDd336Ennz95Yqm1mPmMr1pSV1issmdIC2X6oMY1CImQ1a+5rbbUaqYh4nCpUsKVR9Pwj986/OknDh62BTQWEcOtEyLn6zVFlvNdV6ZSLoqPn3rxC4eevnXXNSGTmx6AupOrv5aOJU3H4VLDiPZq6/t+qnnpDnfG5oOA9cCHPd6878sf/vxnVhAUucy6i40QPAo5XrQLMv/FA0/duusaTdMU05gsX0wYYmTpGAGE1ZMIWeh0eDbZ0qR98Jrrljatf/ff3ynlK2dLiqlc8inI3ONHn0WQVVGyWmUzbLi5pT475fuIE0tX8PHZdtpKu33Ttp03XrgjJKtdHaiSjMqtkPykOPdc+/Rq0nFmmhqAMLgodYJr37f+ztmRICnohm2Xw0QCQRObjc6d8slKlrjy4tn/a4BGfmw3nXNAH+UBpYKfeK5f0ojryFcQg2M/nZe8XvJSJb59hSTNvhrkWLu+K37IIoPrXEhOJB96Zj+8xxmqGkhSg1Y3J+jVQ1Rhb15n+N0jziMhhSCv4BXOCpQPodVoHnzhyD88sY9x3Q+vOh+YiQh+U6M1X2v4EIhpSfMjOrFvcWiCbcRWre5orXrz5Yzi0ItH37fn0y9lHYtroSj0xy1dhM+2rt/s4ihNOu5Ve0NV2x3DMaWJcEbxV58/pLl6p5OYG0nYvZXAJFez9KuH99/18JeOdpat3gjdzg/HRFCe+334/vMvLLz8qQGIQ9CEMRHWe0+QGMUf3bsH/+HgA6xnRat8rQZ6Jr+QecQ1F9e994Vb1uuYlLSp4H2wWuP6t+wAYJwqktZQqh9dmqiS9ywFORniuuJuH415+mahmfqSnDWG4H2+sG7ISCslciND0t79pq1Xnf/mJE2nDCD2FFC3OXGmkj8ffgCgIPlhc61vDKnIhMOLhUev65BopjT9hSt+0EVR0ulEVfiKFUcQSZ1hpX2ZLZhbPSW9162qNKLFxzHZyJeYmU86l5x/0fuvuDbLsqpc16qOQleYopOb7OOUpCZEWanfSIx/5yBMBshnf/zDN881Gpn3VXUOXzVApA9hsTm3qdWCAieNZCxkNjhJuiRVXsfH0m6DT/vtHwCxi7LTJ3/uqnf8+I6r2sk0mfYEUu9rtdr3XrSNPrMzW44FGoEwB3J4YW+/IuGYvuNQ4PRIPDaXrp76gYsvv+Om25IstUovHLNK2BnAbVdeqxA0ubehcociiI0azDhaDOhss3PQFYjNpcsvXXXehXtu+aVGXFMQOWUAObMkTW+87Mrrtu3MVpZjF/fS2VA1XjrzzjDfHFq3NxmP8Xg7mpmlKyd/5OJdn//ARza3FtKKUnv1JC0Fmv3VT//ixvUb06Qdu3jkyFLBtyFwcU6R5V1m8Wz5aeTfzszM/MppdTq3/9BP/MsHf3VTaz7JErPqr6yo+KLeB/Y/dfMnP/788WNcWHRmyo3RYoWZBygutjTf7LqCAza9BhbCDkYTwe5lRT5DlsK567/nrb/7jvdcd/GlaZoGydbmEvHqLwvf//yzt3/2bz/7xH/51RUgJ+PQHWoUYd08GnX4rOQWjas4NfQv9fpltrm5eP3FO35299tv2Ho5iHanY2Zrd/k8q72Xqw+hUauBfPjQN+979MGHDh881l6Rkc5UjxHHIvJLcQRMCpUh44RkI463tNZdunnL1eddcPWWC7as3wggSZIAuTW+BQMrv9ltkAD1b03RvXSegF7h4p1C+HS/ILSzFIB7Te5OwTW6G3CQggLJAVXySmeC1O3WM1/hwNfu/iZrdfcXI42V3RCBBPia3vSl4jT/XbzNAJoBNANoBtAMoBlAM4BmAM0Amm0zgGYAzQCaATQDaAbQd9n2v+gqdkuzROGcAAAAAElFTkSuQmCC';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -4052,6 +4248,12 @@
     palette: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.72 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"/></svg>`,
     compass: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
     navGoals: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>`,
+    eye: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+    eyeOff: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`,
+    lock: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+    cloud: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`,
+    repeat: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
+    chart: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
     paw: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="4" cy="11" r="2"/><path d="M12 11a4 4 0 0 1 4 4c0 2-1.5 4-4 4s-4-2-4-4a4 4 0 0 1 4-4z"/></svg>`,
     dots: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>`,
     arrowDown: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>`,
@@ -4401,7 +4603,10 @@
       changeHistory: [],
       monthlyBudgets: {},
       reduceAnimations: false,
+      privacyMode: false,
       confirmMoneyChanges: true,
+      recurringItems: [],
+      deletedRecords: {},
       defaultTab: 'wallets',
       sidebarHiddenCats: {},
       unallocSubDeduct: { daily: true, weekly: true, cycle: true, monthly: true },
@@ -4465,7 +4670,10 @@
       changeHistory: [],
       monthlyBudgets: {},
       reduceAnimations: false,
+      privacyMode: false,
       confirmMoneyChanges: true,
+      recurringItems: [],
+      deletedRecords: {},
       defaultTab: 'wallets',
       sidebarHiddenCats: {},
       unallocSubDeduct: { daily: true, weekly: true, cycle: true, monthly: true },
@@ -4555,7 +4763,22 @@
     }
     merged.monthlyBudgets = raw.monthlyBudgets && typeof raw.monthlyBudgets === 'object' ? raw.monthlyBudgets : {};
     merged.reduceAnimations = !!raw.reduceAnimations;
+    merged.privacyMode = !!raw.privacyMode;
     merged.confirmMoneyChanges = typeof raw.confirmMoneyChanges === 'boolean' ? raw.confirmMoneyChanges : true;
+    merged.recurringItems = Array.isArray(raw.recurringItems) ? raw.recurringItems.map(r => ({
+      id: r.id || uid('rec'),
+      type: r.type === 'income' ? 'income' : 'expense',
+      name: r.name || 'Recurring',
+      amount: Number.isFinite(r.amount) ? r.amount : 0,
+      frequency: ['weekly', 'biweekly', 'monthly'].includes(r.frequency) ? r.frequency : 'monthly',
+      nextDueDate: r.nextDueDate || merged.todayDate,
+      walletId: r.walletId || (Array.isArray(raw.wallets) && raw.wallets[0]?.id) || base.wallets[0]?.id || '',
+      categoryId: r.categoryId || (Array.isArray(raw.categories) && raw.categories[0]?.id) || base.categories[0]?.id || '',
+      note: r.note || '',
+      active: r.active !== false,
+      updatedAt: r.updatedAt || 0
+    })) : [];
+    merged.deletedRecords = (raw.deletedRecords && typeof raw.deletedRecords === 'object') ? Object.assign({}, raw.deletedRecords) : {};
     merged.tutorialCompleted = typeof raw.tutorialCompleted === 'boolean' ? raw.tutorialCompleted : !!merged.setupCompleted;
     merged.featureTipsEnabled = typeof raw.featureTipsEnabled === 'boolean' ? raw.featureTipsEnabled : true;
     merged.dismissedTips = raw.dismissedTips && typeof raw.dismissedTips === 'object' ? raw.dismissedTips : {};
@@ -4566,6 +4789,8 @@
     merged.collapsedWalletGroups = raw.collapsedWalletGroups && typeof raw.collapsedWalletGroups === 'object' ? raw.collapsedWalletGroups : {};
     merged.unallocFilters = Object.assign({}, base.unallocFilters, raw.unallocFilters || {});
     if (typeof merged.unallocFilters.deductBudget !== 'boolean') merged.unallocFilters.deductBudget = true;
+    if (typeof merged.unallocFilters.deductCredit !== 'boolean') merged.unallocFilters.deductCredit = true;
+    if (typeof merged.unallocFilters.deductRecurring !== 'boolean') merged.unallocFilters.deductRecurring = false;
     // Retire double-deducting deductLoan flag; preserve includePending intent onto includeLent for pre-v9 states
     if (prevVer < 9) {
       merged.unallocFilters.deductLoan = false;
@@ -4575,7 +4800,32 @@
     }
     merged.borrowedAvailable = Math.max(0, Math.round(Number(merged.borrowedAvailable || 0)));
 
-    merged.wallets = Array.isArray(merged.wallets) ? merged.wallets : base.wallets;
+    merged.wallets = (Array.isArray(merged.wallets) ? merged.wallets : base.wallets).map((w, i) => {
+      const wType = w.type || 'cash';
+      const item = {
+        id: w.id || uid('w'),
+        name: w.name || `Wallet ${i + 1}`,
+        type: wType,
+        balance: Number.isFinite(w.balance) ? w.balance : 0,
+        updatedAt: w.updatedAt || 0
+      };
+      if (wType === 'credit') {
+        item.creditLimit = Number.isFinite(w.creditLimit) ? Math.max(0, w.creditLimit) : 0;
+        item.statementDay = Number.isFinite(w.statementDay) ? Math.max(1, Math.min(31, w.statementDay)) : 15;
+        item.dueDay = Number.isFinite(w.dueDay) ? Math.max(1, Math.min(31, w.dueDay)) : 5;
+        item.installments = Array.isArray(w.installments) ? w.installments.map(ins => ({
+          id: ins.id || uid('ins'),
+          name: ins.name || 'Installment',
+          totalAmount: Number.isFinite(ins.totalAmount) ? ins.totalAmount : 0,
+          monthlyAmount: Number.isFinite(ins.monthlyAmount) ? ins.monthlyAmount : 0,
+          monthsTotal: Math.max(1, Number(ins.monthsTotal) || 1),
+          monthsPaid: Math.max(0, Number(ins.monthsPaid) || 0),
+          categoryId: ins.categoryId || null,
+          startDate: ins.startDate || merged.todayDate
+        })) : [];
+      }
+      return item;
+    });
     merged.savingsItems = (Array.isArray(raw.savingsItems) ? raw.savingsItems : []).map((s) => {
       const target = Math.max(0, Math.round(Number(s.target || 0)));
       const amount = Math.max(0, Math.round(Number(s.amount || 0)));
@@ -4772,6 +5022,7 @@
       state.schemaVersion = SCHEMA_VERSION;
       state.appVersion = APP_VERSION;
       StorageAdapter.set(k, JSON.stringify(state));
+      if (k === WS_KEY_PERSONAL) scheduleCloudSyncPush();
     }
   }
 
@@ -5018,7 +5269,7 @@
 
   /* ================= FORMATTING ================= */
   function curSym() { return CURRENCIES[state.currency] || '₱'; }
-  function fmt(cents, compact = false) {
+  function fmtRaw(cents, compact = false) {
     const neg = cents < 0;
     const abs = Math.abs(Math.round(cents));
     const whole = Math.floor(abs / 100);
@@ -5028,6 +5279,32 @@
     else if (rem === 0) numStr = whole.toLocaleString('en-US');
     else numStr = whole.toLocaleString('en-US') + '.' + pad2(rem);
     return `${neg ? '-' : ''}${curSym()}${numStr}`;
+  }
+  function fmt(cents, compact = false) {
+    if (state && state.privacyMode && !__mcDryRun) {
+      return `${cents < 0 ? '-' : ''}${curSym()}••••`;
+    }
+    return fmtRaw(cents, compact);
+  }
+  window.togglePrivacyMode = () => {
+    if (!state) return;
+    state.privacyMode = !state.privacyMode;
+    updateTopbarPrivacyIcon();
+    persistStateDeferred();
+    dirtyTabs = new Set(['wallets', 'budget', 'grid', 'pending']);
+    renderActiveTab();
+    if (isDesktopSplitView() || sidebarOpen) renderSidebarContent(true);
+    if (activeSettingsSubView && document.getElementById('settings-sub')?.classList.contains('open')) {
+      renderSettingsSubViewContent(activeSettingsSubView);
+    }
+    showToast(state.privacyMode ? 'Privacy Mode On — amounts hidden' : 'Privacy Mode Off');
+  };
+  function updateTopbarPrivacyIcon() {
+    const ico = document.getElementById('topbar-eye-ico');
+    const btn = document.getElementById('topbar-privacy-btn');
+    const masked = !!(state && state.privacyMode);
+    if (ico) ico.innerHTML = masked ? ICONS.eyeOff : ICONS.eye;
+    if (btn) btn.classList.toggle('active', masked);
   }
   function parseMoneyInput(val) {
     const s = String(val == null ? '' : val).replace(/,/g, '').trim();
@@ -5870,6 +6147,7 @@
     if (menuIco && !menuIco.innerHTML) menuIco.innerHTML = ICONS.menu;
     const topPlus = document.getElementById('topbar-plus-ico');
     if (topPlus && !topPlus.innerHTML) topPlus.innerHTML = ICONS.plusSm;
+    updateTopbarPrivacyIcon();
     updateTopbarInlineTitle();
     if (isDesktopSplitView() && _lastSidebarSig !== getSidebarSig()) renderSidebarContent();
     renderBottomNav();
@@ -8236,8 +8514,35 @@
   window.setPendingSubTab = (t) => { pendingSubTab = t; renderTabInto('pending', document.getElementById('pane-pending')); maybeShowTipForTab('pending'); };
 
   /* ================= TAB 4: WALLETS (Zero-Flicker In-Place Filter & Group Updates) ================= */
+  function getCreditCardMetrics(w) {
+    const limit = Math.max(0, Number(w?.creditLimit) || 0);
+    const owed = Math.max(0, -(Number(w?.balance) || 0));
+    const creditOverpay = Math.max(0, Number(w?.balance) || 0);
+    const unpostedHold = Array.isArray(w?.installments)
+      ? w.installments.reduce((s, ins) => {
+          const remM = Math.max(0, (ins.monthsTotal || 0) - (ins.monthsPaid || 0));
+          return s + (remM * (ins.monthlyAmount || 0));
+        }, 0)
+      : 0;
+    const usedTotal = owed + unpostedHold;
+    const available = limit > 0 ? Math.max(0, limit - usedTotal + creditOverpay) : 0;
+    const utilPct = limit > 0 ? Math.min(100, Math.round((usedTotal / limit) * 100)) : (owed > 0 ? 100 : 0);
+    return { limit, owed, creditOverpay, unpostedHold, usedTotal, available, utilPct, statementDay: w?.statementDay || 15, dueDay: w?.dueDay || 5 };
+  }
+  function getTotalCreditOwed() {
+    return (state.wallets || []).filter(w => w.type === 'credit').reduce((s, w) => s + Math.max(0, -(w.balance || 0)), 0);
+  }
+  function getUpcomingRecurringBills30d() {
+    const horizon = addDays(state.todayDate, 30);
+    return (state.recurringItems || [])
+      .filter(r => r.active !== false && r.type === 'expense' && r.nextDueDate && r.nextDueDate <= horizon)
+      .reduce((s, r) => s + (r.amount || 0), 0);
+  }
+
   function computeProjectedOverview() {
-    const totalLiquid = state.wallets.reduce((s, w) => s + w.balance, 0);
+    const totalLiquid = state.wallets.filter(w => w.type !== 'credit').reduce((s, w) => s + w.balance, 0);
+    const totalCreditOwed = getTotalCreditOwed();
+    const totalUpcomingBills = getUpcomingRecurringBills30d();
     const subF = Object.assign({ daily: true, weekly: true, cycle: true, monthly: true }, state.unallocSubDeduct || {});
     const budgetBd = getProjectedBudgetBreakdown();
     const budgetedRem = getTotalCurrentCycleBudgetRemaining();
@@ -8247,12 +8552,14 @@
     const totalPendingAll = totalLoanLent + totalReceivables;
     const totalSavings = getTotalSavings();
 
-    const f = state.unallocFilters || { deductBudget: true, deductBorrowed: true, includeLent: false, deductSavings: true, includePending: false };
-    const isNoneSelected = !f.deductBudget && !f.deductBorrowed && !f.includeLent && !f.deductSavings && !f.includePending;
+    const f = Object.assign({ deductBudget: true, deductBorrowed: true, deductCredit: true, deductRecurring: false, includeLent: false, deductSavings: true, includePending: false }, state.unallocFilters || {});
+    const isNoneSelected = !f.deductBudget && !f.deductBorrowed && !f.deductCredit && !f.deductRecurring && !f.includeLent && !f.deductSavings && !f.includePending;
 
     let unallocated = totalLiquid;
     if (f.deductBudget) unallocated -= budgetedRem;
     if (f.deductBorrowed) unallocated -= totalBorrowedOwed;
+    if (f.deductCredit) unallocated -= totalCreditOwed;
+    if (f.deductRecurring) unallocated -= totalUpcomingBills;
     if (f.deductSavings) unallocated -= totalSavings;
     if (f.includeLent) unallocated += totalLoanLent;
     if (f.includePending) unallocated += totalReceivables;
@@ -8260,12 +8567,14 @@
     const activeTags = [];
     if (f.deductBudget) activeTags.push('− Budgeted');
     if (f.deductBorrowed) activeTags.push('− Borrowed');
+    if (f.deductCredit && totalCreditOwed > 0) activeTags.push('− Credit');
+    if (f.deductRecurring && totalUpcomingBills > 0) activeTags.push('− Bills');
     if (f.deductSavings) activeTags.push('− Savings');
     if (f.includeLent) activeTags.push('+ Lent');
     if (f.includePending) activeTags.push('+ Receivables');
 
     return {
-      totalLiquid, subF, budgetBd, budgetedRem, totalBorrowedOwed,
+      totalLiquid, totalCreditOwed, totalUpcomingBills, subF, budgetBd, budgetedRem, totalBorrowedOwed,
       totalLoanLent, totalReceivables, totalPendingAll, totalSavings, f, isNoneSelected,
       unallocated, activeTags
     };
@@ -8273,7 +8582,7 @@
 
   function buildProjectedHeroInnerHTML() {
     const {
-      totalLiquid, subF, budgetBd, budgetedRem, totalBorrowedOwed,
+      totalLiquid, totalCreditOwed, totalUpcomingBills, subF, budgetBd, budgetedRem, totalBorrowedOwed,
       totalLoanLent, totalReceivables, totalPendingAll, totalSavings, f, isNoneSelected,
       unallocated, activeTags
     } = computeProjectedOverview();
@@ -8282,6 +8591,8 @@
     if (f.deductBudget && budgetedRem > 0) graphParts.push({ label: 'Budgeted', val: budgetedRem, color: 'var(--orange)' });
     if (f.deductSavings && totalSavings > 0) graphParts.push({ label: 'Savings', val: totalSavings, color: 'var(--cyan)' });
     if (f.deductBorrowed && totalBorrowedOwed > 0) graphParts.push({ label: 'Borrowed', val: totalBorrowedOwed, color: 'var(--danger)' });
+    if (f.deductCredit && totalCreditOwed > 0) graphParts.push({ label: 'Credit Owed', val: totalCreditOwed, color: '#f43f5e' });
+    if (f.deductRecurring && totalUpcomingBills > 0) graphParts.push({ label: 'Upcoming Bills', val: totalUpcomingBills, color: '#eab308' });
     if (f.includeLent && totalLoanLent > 0) graphParts.push({ label: 'Lent Out', val: totalLoanLent, color: 'var(--warn)' });
     if (f.includePending && totalReceivables > 0) graphParts.push({ label: 'Receivables', val: totalReceivables, color: 'var(--purple)' });
 
@@ -8340,6 +8651,24 @@
                 </div>
                 <span style="color:var(--danger);font-weight:700">-${fmt(totalBorrowedOwed, true)}</span>
               </div>
+              ${totalCreditOwed > 0 ? `
+                <div class="alloc-opt-row" onclick="toggleUnallocOption('deductCredit')">
+                  <div class="alloc-opt-left">
+                    <div class="alloc-check ${f.deductCredit ? 'checked' : ''}">${f.deductCredit ? ICONS.check : ''}</div>
+                    <span>Deduct Credit Card Owed</span>
+                  </div>
+                  <span style="color:var(--danger);font-weight:700">-${fmt(totalCreditOwed, true)}</span>
+                </div>
+              ` : ''}
+              ${totalUpcomingBills > 0 ? `
+                <div class="alloc-opt-row" onclick="toggleUnallocOption('deductRecurring')">
+                  <div class="alloc-opt-left">
+                    <div class="alloc-check ${f.deductRecurring ? 'checked' : ''}">${f.deductRecurring ? ICONS.check : ''}</div>
+                    <span>Deduct Upcoming Bills (30d)</span>
+                  </div>
+                  <span style="color:var(--warn);font-weight:700">-${fmt(totalUpcomingBills, true)}</span>
+                </div>
+              ` : ''}
               <div class="alloc-opt-row" onclick="toggleUnallocOption('deductSavings')">
                 <div class="alloc-opt-left">
                   <div class="alloc-check ${f.deductSavings ? 'checked' : ''}">${f.deductSavings ? ICONS.check : ''}</div>
@@ -8383,7 +8712,10 @@
     return groupDefs.map(g => {
       const walletsInG = state.wallets.filter(w => w.type === g.key);
       if (walletsInG.length === 0) return '';
-      const groupTotal = walletsInG.reduce((s, w) => s + w.balance, 0);
+      const isCreditGrp = g.key === 'credit';
+      const groupTotal = isCreditGrp
+        ? walletsInG.reduce((s, w) => s + Math.max(0, -(w.balance || 0)), 0)
+        : walletsInG.reduce((s, w) => s + w.balance, 0);
       const collapsed = !!(state.collapsedWalletGroups && state.collapsedWalletGroups[g.key]);
       const animCls = (!collapsed && lastOpenedWalletGroup === g.key) ? 'just-opened' : '';
       return `
@@ -8391,14 +8723,36 @@
           <button type="button" class="wgroup-hdr ${collapsed ? 'collapsed' : ''}" onclick="toggleWalletGroup('${g.key}')">
             <div class="wgroup-left">
               ${ICONS.chevDown}
-              <span>${g.label}</span>
+              <span>${isCreditGrp ? 'Credit Cards & BNPL' : g.label}</span>
               <span class="wgroup-count">(${walletsInG.length})</span>
             </div>
-            <span class="wgroup-total">${fmt(groupTotal)}</span>
+            <span class="wgroup-total" style="${isCreditGrp && groupTotal > 0 ? 'color:var(--danger)' : ''}">${isCreditGrp ? (groupTotal > 0 ? `Owed ${fmt(groupTotal)}` : fmt(0)) : fmt(groupTotal)}</span>
           </button>
           ${!collapsed ? `
             <div class="wallet-boxes-grid ${animCls}">
               ${walletsInG.map(w => {
+                if (w.type === 'credit') {
+                  const cc = getCreditCardMetrics(w);
+                  const barCol = cc.utilPct >= 80 ? 'var(--danger)' : (cc.utilPct >= 50 ? 'var(--warn)' : 'var(--accent)');
+                  return `
+                    <div class="wallet-box" data-wallet-card-id="${w.id}">
+                      <div class="wb-head">
+                        <span class="wb-name">${escHtml(w.name)}</span>
+                        <span style="color:${cc.owed > 0 ? 'var(--danger)' : 'var(--text-muted)'}">${getWalletTypeIcon(w.type)}</span>
+                      </div>
+                      <div>
+                        <div class="wb-bal" style="color:${cc.owed > 0 ? 'var(--danger)' : 'var(--text-primary)'}">${cc.owed > 0 ? fmt(cc.owed) : fmt(0)}</div>
+                        <div style="font-size:9.5px;color:var(--text-muted);font-weight:600">${cc.owed > 0 ? 'Owed' : 'No balance owed'}${cc.unpostedHold > 0 ? ` · +${fmt(cc.unpostedHold, true)} inst.` : ''}</div>
+                      </div>
+                      <div class="wb-sub">
+                        ${cc.limit > 0 ? `
+                          <div class="cc-util-track"><div class="cc-util-fill" style="width:${cc.utilPct}%;background:${barCol}"></div></div>
+                          <div class="cc-meta-row"><span>Avail ${fmt(cc.available, true)}</span><span>Due ${cc.dueDay}th</span></div>
+                        ` : `<div class="cc-meta-row"><span>Cutoff ${cc.statementDay} · Due ${cc.dueDay}</span><span>Hold to manage</span></div>`}
+                      </div>
+                    </div>
+                  `;
+                }
                 const wSav = getSavingsForWallet(w.id);
                 const wBor = getBorrowedUnspentForWallet(w.id);
                 const ownAmt = w.balance - wSav - wBor;
@@ -8626,7 +8980,7 @@
   window.toggleUnallocOption = (key) => {
     if (!state.unallocFilters) state.unallocFilters = { deductBudget: true, deductBorrowed: true, deductLoan: false, includeLent: false, deductSavings: true, includePending: false };
     if (key === 'none') {
-      state.unallocFilters = { deductBudget: false, deductBorrowed: false, deductLoan: false, includeLent: false, deductSavings: false, includePending: false };
+      state.unallocFilters = { deductBudget: false, deductBorrowed: false, deductCredit: false, deductRecurring: false, deductLoan: false, includeLent: false, deductSavings: false, includePending: false };
     } else {
       state.unallocFilters[key] = !state.unallocFilters[key];
     }
@@ -8666,12 +9020,59 @@
     const borRecords = state.borrowedItems.filter(b => !b.settled && b.synced && b.walletId === w.id);
     const wTxs = state.transactions.filter(tx => (tx.walletId === w.id || tx.toWalletId === w.id || tx.overflowWalletId === w.id) && (!walletSheetFilterDate || tx.date === walletSheetFilterDate));
 
+    const isCC = w.type === 'credit';
+    const cc = isCC ? getCreditCardMetrics(w) : null;
+    const ccInsts = isCC && Array.isArray(w.installments) ? w.installments : [];
+    const ccCardHtml = isCC ? `
+      <div class="card" style="background:var(--bg-elevated)">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+          <div>
+            <div style="font-size:10px;color:var(--text-muted);font-weight:700;text-transform:uppercase">Current Owed</div>
+            <div style="font-size:18px;font-weight:800;color:${cc.owed > 0 ? 'var(--danger)' : 'var(--text-primary)'}">${fmt(cc.owed)}</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:10px;color:var(--text-muted);font-weight:700;text-transform:uppercase">Available Credit</div>
+            <div style="font-size:18px;font-weight:800;color:var(--accent-text)">${cc.limit > 0 ? fmt(cc.available) : 'No limit'}</div>
+          </div>
+        </div>
+        ${cc.limit > 0 ? `
+          <div class="cc-util-track" style="height:6px;margin-bottom:5px"><div class="cc-util-fill" style="width:${cc.utilPct}%;background:${cc.utilPct >= 80 ? 'var(--danger)' : cc.utilPct >= 50 ? 'var(--warn)' : 'var(--accent)'}"></div></div>
+          <div class="cc-meta-row" style="font-size:10.5px;margin-bottom:9px">
+            <span>Limit: <strong>${fmt(cc.limit, true)}</strong> (${cc.utilPct}% used)</span>
+            <span>Cutoff ${cc.statementDay} · Due ${cc.dueDay}</span>
+          </div>
+        ` : `<div style="font-size:11px;color:var(--text-muted);margin-bottom:9px">Statement Cutoff: Day ${cc.statementDay} · Payment Due: Day ${cc.dueDay}</div>`}
+        <div class="btn-row" style="margin-bottom:0">
+          <button type="button" class="btn btn-primary btn-sm btn-full" onclick="openPayCreditCardModal('${w.id}')">Pay Card Bill</button>
+          <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="openAddInstallmentModal('${w.id}')">+ Installment</button>
+        </div>
+      </div>
+      ${ccInsts.length > 0 ? `
+        <div class="sec-label" style="margin-bottom:6px">Installment Plans (${ccInsts.length})</div>
+        <div class="card" style="margin-bottom:10px">
+          ${ccInsts.map(ins => {
+            const done = (ins.monthsPaid || 0) >= (ins.monthsTotal || 1);
+            return `
+              <div class="list-row">
+                <div style="min-width:0;flex:1">
+                  <div style="font-size:12.5px;font-weight:700">${escHtml(ins.name)}</div>
+                  <div style="font-size:10.5px;color:var(--text-muted)">${fmt(ins.monthlyAmount)}/mo · ${ins.monthsPaid}/${ins.monthsTotal} paid · Total ${fmt(ins.totalAmount, true)}</div>
+                </div>
+                ${!done ? `<button type="button" class="btn btn-primary btn-sm" onclick="postCreditInstallmentMonth('${w.id}','${ins.id}')">Post Mo</button>` : `<span class="mini-tag savings">Done</span>`}
+                <button type="button" class="btn btn-secondary btn-sm" onclick="deleteCreditInstallment('${w.id}','${ins.id}')" title="Remove">${ICONS.trash}</button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : ''}
+    ` : '';
+
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div>
           <div class="sheet-title">${escHtml(w.name)}</div>
-          <div style="font-size:11px;color:var(--text-muted);text-transform:capitalize">${escHtml(w.type)} · Balance ${fmt(w.balance)}</div>
+          <div style="font-size:11px;color:var(--text-muted);text-transform:capitalize">${isCC ? 'Credit Card / BNPL' : escHtml(w.type)} · ${isCC ? `Owed ${fmt(cc.owed)}` : `Balance ${fmt(w.balance)}`}</div>
         </div>
         <div style="display:flex;gap:6px">
           <button class="icon-btn" onclick="openWalletEditorModal('${w.id}')" title="Edit Wallet">${ICONS.edit}</button>
@@ -8679,7 +9080,9 @@
         </div>
       </div>
 
-      ${(wSav > 0 || wBor > 0) ? `
+      ${ccCardHtml}
+
+      ${(!isCC && (wSav > 0 || wBor > 0)) ? `
         <div class="card" style="background:var(--bg-elevated)">
           ${wSav > 0 ? `<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:${wBor > 0 ? '6px' : '4px'}"><span style="color:var(--cyan);font-weight:700">Savings (${savBuckets.map(s => escHtml(s.name)).join(', ')})</span><strong style="color:var(--cyan)">${fmt(wSav)}</strong></div>` : ''}
           ${wBor > 0 ? `<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="color:var(--warn);font-weight:700">Borrowed Unspent (${borRecords.map(b => escHtml(b.lender)).join(', ')})</span><strong style="color:var(--warn)">${fmt(wBor)}</strong></div>` : ''}
@@ -9120,6 +9523,44 @@
           </div>
         </div>
         <span class="settings-ver-pill">v${APP_VERSION}</span>
+      </div>
+
+      <div class="sec-label" style="margin:12px 2px 7px">Account & Cross-Platform Sync</div>
+      <div class="card">
+        <button type="button" class="settings-menu-row" onclick="openSettingsSubView('account')">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <div class="settings-ico">${ICONS.cloud}</div>
+            <div style="min-width:0">
+              <div style="font-size:13.5px;font-weight:700">${cloudSyncState.session ? escHtml(cloudSyncState.session.user?.email || cloudSyncState.session.user?.phone || 'Signed In') : 'Account & Cloud Sync'}</div>
+              <div style="font-size:11px;color:${cloudSyncState.session ? 'var(--accent-text)' : 'var(--text-muted)'}">${escHtml(getCloudSyncStatusSubtitle())}</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
+        </button>
+      </div>
+
+      <div class="sec-label" style="margin:12px 2px 7px">Analytics & Automation</div>
+      <div class="card">
+        <button type="button" class="settings-menu-row" onclick="openSettingsSubView('insights')">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <div class="settings-ico">${ICONS.chart}</div>
+            <div style="min-width:0">
+              <div style="font-size:13.5px;font-weight:700">Net Worth & Financial Insights</div>
+              <div style="font-size:11px;color:var(--text-muted)">Net worth breakdown, 6-month cashflow &amp; top spending</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
+        </button>
+        <button type="button" class="settings-menu-row" onclick="openSettingsSubView('recurring')">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <div class="settings-ico">${ICONS.repeat}</div>
+            <div style="min-width:0">
+              <div style="font-size:13.5px;font-weight:700">Recurring Bills & Scheduled Income</div>
+              <div style="font-size:11px;color:var(--text-muted)">${(state.recurringItems || []).filter(r => r.active !== false).length} active scheduled items · 1-tap logging</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
+        </button>
       </div>
 
       <div class="sec-label" style="margin:12px 2px 7px">Budgeting & Schedule</div>
@@ -9982,7 +10423,28 @@
             </div>
           </div>
 
-
+          <div class="sec-label" style="margin:12px 2px 7px">Privacy & Security</div>
+          <div class="card">
+            <div class="list-row" style="padding-top:0">
+              <div>
+                <div style="font-size:13px;font-weight:700">Privacy Mode</div>
+                <div style="font-size:11px;color:var(--text-muted)">Mask currency figures on screen (top-bar eye icon)</div>
+              </div>
+              <button class="switch ${state.privacyMode ? 'on' : ''}" onclick="togglePrivacyMode()" aria-label="Toggle Privacy Mode"></button>
+            </div>
+            <div class="list-row" style="padding-bottom:0">
+              <div>
+                <div style="font-size:13px;font-weight:700">4-Digit PIN App Lock</div>
+                <div style="font-size:11px;color:var(--text-muted)">${hasAppPin() ? 'Active · Locks on launch & after 2 min away' : 'Protect balances & ledger on launch'}</div>
+              </div>
+              <div style="display:flex;gap:6px">
+                ${hasAppPin() ? `
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="openPinSetupModal('change')">Change</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="disableAppPinPrompt()">Off</button>
+                ` : `<button type="button" class="btn btn-primary btn-sm" onclick="openPinSetupModal('set')">Enable PIN</button>`}
+              </div>
+            </div>
+          </div>
         </div>
       `;
     } else if (view === 'updates') {
@@ -10098,6 +10560,14 @@
             </div>
             <button class="btn btn-secondary btn-full btn-sm" onclick="openPasteImportModal()">Paste JSON Backup</button>
           </div>
+          <div class="sec-label" style="margin:12px 2px 7px">Statement Import (CSV)</div>
+          <div class="card">
+            <div style="font-size:11px;color:var(--text-muted);margin-bottom:9px;line-height:1.4">
+              Import bank or e-wallet CSV statements (GCash, Maya, BPI, BDO, UnionBank, SeaBank, or generic Date/Description/Amount CSV) with automatic duplicate detection.
+            </div>
+            <button type="button" class="btn btn-secondary btn-full btn-sm" onclick="document.getElementById('import-csv-input').click()">${ICONS.upload} Import CSV Statement</button>
+            <input type="file" id="import-csv-input" accept=".csv,text/csv,text/plain,*/*" style="display:none" onchange="handleCsvFileUpload(event)" />
+          </div>
           <div class="sec-label" style="margin:12px 2px 7px">Accounting Audit</div>
           <div class="card">
             <div style="font-size:11px;color:var(--text-muted);margin-bottom:9px;line-height:1.35">
@@ -10151,6 +10621,12 @@
           ${blocks || '<div class="empty-box">No recorded changes yet.</div>'}
         </div>
       `;
+    } else if (view === 'account') {
+      renderAccountSettingsSubView(sub);
+    } else if (view === 'recurring') {
+      renderRecurringSettingsSubView(sub);
+    } else if (view === 'insights') {
+      renderInsightsSettingsSubView(sub);
     }
     attachCalcButtons(sub);
   }
@@ -15013,29 +15489,63 @@
   };
 
   /* --- Wallet & Category & Preset Editors --- */
+  window.onWalletTypeEditorChange = (v) => {
+    const box = document.getElementById('w-credit-fields');
+    const balLbl = document.getElementById('w-bal-label');
+    if (box) box.style.display = v === 'credit' ? 'block' : 'none';
+    if (balLbl) balLbl.textContent = v === 'credit' ? `Current Owed (${curSym()})` : `Balance (${curSym()})`;
+  };
   window.openWalletEditorModal = (walletId = null) => {
     const w = walletId ? state.wallets.find(x => x.id === walletId) : null;
-    const typeOpts = [{ value: 'cash', label: 'Cash' }, { value: 'ewallet', label: 'E-Wallet' }, { value: 'bank', label: 'Bank' }, { value: 'credit', label: 'Credit' }];
+    const isCC = w ? w.type === 'credit' : false;
+    const typeOpts = [
+      { value: 'cash', label: 'Cash' },
+      { value: 'ewallet', label: 'E-Wallet' },
+      { value: 'bank', label: 'Bank' },
+      { value: 'credit', label: 'Credit Card / BNPL' }
+    ];
+    const initBalVal = w ? centsToInput(isCC ? Math.max(0, -(w.balance || 0)) : w.balance) : '0';
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head"><div class="sheet-title">${w ? 'Edit / Reconcile Wallet' : 'Add Wallet'}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-      <div class="field"><label>Wallet Name</label><input class="input" id="w-name" value="${w ? escHtml(w.name) : ''}" placeholder="e.g. Cash, Maya, BDO" /></div>
-      <div class="field-grid"><div class="field"><label>Type</label>${renderInlineSelect('w-type', typeOpts, w ? w.type : 'cash')}</div><div class="field"><label>Balance (${curSym()})</label><input class="input" id="w-bal" type="number" step="0.01" value="${w ? centsToInput(w.balance) : '0'}" /></div></div>
+      <div class="field"><label>Account Name</label><input class="input" id="w-name" value="${w ? escHtml(w.name) : ''}" placeholder="e.g. Cash, GCash, BPI CC, SPayLater" /></div>
+      <div class="field-grid">
+        <div class="field"><label>Type</label>${renderInlineSelect('w-type', typeOpts, w ? w.type : 'cash', (v) => onWalletTypeEditorChange(v))}</div>
+        <div class="field"><label id="w-bal-label">${isCC ? `Current Owed (${curSym()})` : `Balance (${curSym()})`}</label><input class="input" id="w-bal" type="number" step="0.01" value="${initBalVal}" /></div>
+      </div>
+      <div id="w-credit-fields" style="display:${isCC ? 'block' : 'none'}">
+        <div class="field"><label>Credit Limit (${curSym()})</label><input class="input" id="w-climit" type="number" step="0.01" value="${w && w.creditLimit ? centsToInput(w.creditLimit) : ''}" placeholder="e.g. 30000" /></div>
+        <div class="field-grid">
+          <div class="field"><label>Statement Cutoff Day (1–31)</label><input class="input" id="w-cstmt" type="number" min="1" max="31" value="${w && w.statementDay ? w.statementDay : 15}" /></div>
+          <div class="field"><label>Payment Due Day (1–31)</label><input class="input" id="w-cdue" type="number" min="1" max="31" value="${w && w.dueDay ? w.dueDay : 5}" /></div>
+        </div>
+        <div style="font-size:10.5px;color:var(--text-muted);margin:-4px 0 10px 0;line-height:1.35">Credit card spending increases owed debt without touching liquid cash. Pay your card via transfer to avoid double-counting expenses.</div>
+      </div>
       <div class="btn-row"><button class="btn btn-primary btn-full" onclick="saveWallet('${walletId || ''}')">Save Wallet</button>${w && state.wallets.length > 1 ? `<button class="btn btn-danger" onclick="deleteWallet('${w.id}')">${ICONS.trash}</button>` : ''}</div>
     `);
   };
   window.saveWallet = (walletId) => {
     const name = (document.getElementById('w-name')?.value || '').trim();
     const type = document.getElementById('w-type')?.value || 'cash';
-    const parsedBal = toCentsSigned(document.getElementById('w-bal')?.value);
-    const balance = Number.isFinite(parsedBal) ? parsedBal : 0;
+    const parsedRaw = toCentsSigned(document.getElementById('w-bal')?.value);
+    const rawCents = Number.isFinite(parsedRaw) ? parsedRaw : 0;
+    const balance = type === 'credit' ? -Math.abs(rawCents) : rawCents;
+    const creditLimit = type === 'credit' ? toCents(document.getElementById('w-climit')?.value) : 0;
+    const statementDay = type === 'credit' ? Math.max(1, Math.min(31, parseInt(document.getElementById('w-cstmt')?.value || '15', 10) || 15)) : 15;
+    const dueDay = type === 'credit' ? Math.max(1, Math.min(31, parseInt(document.getElementById('w-cdue')?.value || '5', 10) || 5)) : 5;
     if (!name) { showToast('Enter wallet name'); return; }
     if (walletId) {
       const w = state.wallets.find(x => x.id === walletId);
       if (w) {
         const delta = balance - w.balance;
         if (delta !== 0) pushUndo(`Adjusted ${name} balance (${delta > 0 ? '+' : '-'}${fmt(Math.abs(delta))})`, 'Wallets');
-        w.name = name; w.type = type; w.balance = balance;
+        w.name = name; w.type = type; w.balance = balance; w.updatedAt = Date.now();
+        if (type === 'credit') {
+          w.creditLimit = creditLimit;
+          w.statementDay = statementDay;
+          w.dueDay = dueDay;
+          if (!Array.isArray(w.installments)) w.installments = [];
+        }
         if (delta !== 0) {
           state.transactions.push({
             id: uid('tx'),
@@ -15052,7 +15562,14 @@
     } else {
       const newId = uid('w');
       pushUndo(`Added wallet ${name}`, 'Wallets');
-      state.wallets.push({ id: newId, name, type, balance });
+      const newW = { id: newId, name, type, balance, updatedAt: Date.now() };
+      if (type === 'credit') {
+        newW.creditLimit = creditLimit;
+        newW.statementDay = statementDay;
+        newW.dueDay = dueDay;
+        newW.installments = [];
+      }
+      state.wallets.push(newW);
       if (balance !== 0) {
         state.transactions.push({
           id: uid('tx'),
@@ -15062,11 +15579,139 @@
           categoryId: null,
           walletId: newId,
           date: state.todayDate,
-          note: `Opening balance (${name})`
+          note: type === 'credit' ? `Opening card balance (${name})` : `Opening balance (${name})`
         });
       }
     }
     saveState(); closeSheet(); renderActiveTab();
+  };
+
+  window.openPayCreditCardModal = (cardId) => {
+    const card = state.wallets.find(w => w.id === cardId && w.type === 'credit');
+    if (!card) return;
+    const paySources = state.wallets.filter(w => w.id !== cardId && w.type !== 'credit');
+    if (paySources.length === 0) { showToast('Add a Cash, E-Wallet, or Bank wallet to pay from'); return; }
+    const cc = getCreditCardMetrics(card);
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">Pay ${escHtml(card.name)}</div>
+          <div class="sheet-sub">Current Owed: <strong>${fmt(cc.owed)}</strong> · Non-double-counted transfer</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label>Amount to Pay (${curSym()})</label><input class="input" id="ccp-amt" type="number" step="0.01" value="${cc.owed > 0 ? centsToInput(cc.owed) : ''}" placeholder="0.00" /></div>
+        <div class="field"><label>Fee (Optional, ${curSym()})</label><input class="input" id="ccp-fee" type="number" step="0.01" placeholder="0" /></div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label>Pay From Wallet</label>${renderInlineSelect('ccp-from', paySources.map(w => ({ value: w.id, label: `${w.name} (${fmt(w.balance, true)})` })), paySources[0].id)}</div>
+        <div class="field"><label>Date</label><input class="input" id="ccp-date" type="date" value="${state.todayDate}" /></div>
+      </div>
+      <div class="field"><label>Note</label><input class="input" id="ccp-note" value="Credit card payment · ${escHtml(card.name)}" /></div>
+      <button type="button" class="btn btn-primary btn-full" onclick="executePayCreditCard('${card.id}')">Confirm Card Payment</button>
+    `);
+  };
+  window.executePayCreditCard = (cardId) => {
+    const card = state.wallets.find(w => w.id === cardId && w.type === 'credit');
+    const fromId = document.getElementById('ccp-from')?.value;
+    const fromW = state.wallets.find(w => w.id === fromId);
+    const amt = toCents(document.getElementById('ccp-amt')?.value);
+    const fee = toCents(document.getElementById('ccp-fee')?.value);
+    const date = document.getElementById('ccp-date')?.value || state.todayDate;
+    const note = (document.getElementById('ccp-note')?.value || `Card payment · ${card?.name || ''}`).trim();
+    if (!card || !fromW || amt <= 0) { showToast('Enter a valid payment amount'); return; }
+    pushUndo(`Paid ${fmt(amt)} to ${card.name} from ${fromW.name}`, 'Wallets');
+    fromW.balance -= (amt + fee);
+    card.balance += amt;
+    fromW.updatedAt = Date.now();
+    card.updatedAt = Date.now();
+    state.transactions.push({
+      id: uid('tx'),
+      type: 'transfer',
+      amount: amt,
+      fee,
+      feeAmount: fee,
+      walletId: fromW.id,
+      toWalletId: card.id,
+      categoryId: null,
+      date,
+      note
+    });
+    saveState(); closeSheet(); renderActiveTab();
+    showToast(`Paid ${fmt(amt)} toward ${card.name}`);
+  };
+
+  window.openAddInstallmentModal = (cardId) => {
+    const card = state.wallets.find(w => w.id === cardId && w.type === 'credit');
+    if (!card) return;
+    const catOpts = state.categories.map(c => ({ value: c.id, label: c.name }));
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">Add Installment Plan</div>
+          <div class="sheet-sub">${escHtml(card.name)} · Reserves available credit limit</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
+      <div class="field"><label>Item / Plan Name</label><input class="input" id="cci-name" placeholder="e.g. Phone 0% 12 mos" /></div>
+      <div class="field-grid">
+        <div class="field"><label>Total Amount (${curSym()})</label><input class="input" id="cci-total" type="number" step="0.01" placeholder="12000" /></div>
+        <div class="field"><label>Months</label><input class="input" id="cci-months" type="number" min="2" max="60" value="6" /></div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label>Budget Category</label>${renderInlineSelect('cci-cat', catOpts, catOpts[0]?.value || '')}</div>
+        <div class="field"><label>Start Date</label><input class="input" id="cci-date" type="date" value="${state.todayDate}" /></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-full" onclick="saveCreditInstallment('${card.id}')">Save Installment Plan</button>
+    `);
+  };
+  window.saveCreditInstallment = (cardId) => {
+    const card = state.wallets.find(w => w.id === cardId && w.type === 'credit');
+    if (!card) return;
+    const name = (document.getElementById('cci-name')?.value || '').trim();
+    const totalAmount = toCents(document.getElementById('cci-total')?.value);
+    const monthsTotal = Math.max(1, parseInt(document.getElementById('cci-months')?.value || '6', 10) || 6);
+    const categoryId = document.getElementById('cci-cat')?.value || state.categories[0]?.id || null;
+    const startDate = document.getElementById('cci-date')?.value || state.todayDate;
+    if (!name || totalAmount <= 0) { showToast('Enter plan name and total amount'); return; }
+    const monthlyAmount = Math.round(totalAmount / monthsTotal);
+    pushUndo(`Added installment ${name} (${fmt(monthlyAmount)}/mo)`, 'Wallets');
+    if (!Array.isArray(card.installments)) card.installments = [];
+    card.installments.push({ id: uid('ins'), name, totalAmount, monthlyAmount, monthsTotal, monthsPaid: 0, categoryId, startDate });
+    card.updatedAt = Date.now();
+    saveState(); openWalletDetailSheet(card.id); renderActiveTab();
+  };
+  window.postCreditInstallmentMonth = (cardId, insId) => {
+    const card = state.wallets.find(w => w.id === cardId && w.type === 'credit');
+    if (!card || !Array.isArray(card.installments)) return;
+    const ins = card.installments.find(i => i.id === insId);
+    if (!ins || ins.monthsPaid >= ins.monthsTotal) return;
+    const nextNum = ins.monthsPaid + 1;
+    pushUndo(`Posted ${ins.name} (${nextNum}/${ins.monthsTotal}) on ${card.name}`, 'Wallets');
+    ins.monthsPaid = nextNum;
+    card.balance -= ins.monthlyAmount;
+    card.updatedAt = Date.now();
+    state.transactions.push({
+      id: uid('tx'),
+      type: 'expense',
+      amount: ins.monthlyAmount,
+      categoryId: ins.categoryId || state.categories[0]?.id || null,
+      walletId: card.id,
+      date: state.todayDate,
+      note: `${ins.name} (${nextNum}/${ins.monthsTotal})`
+    });
+    saveState(); openWalletDetailSheet(card.id); renderActiveTab();
+    showToast(`Posted month ${nextNum}/${ins.monthsTotal} (${fmt(ins.monthlyAmount)})`);
+  };
+  window.deleteCreditInstallment = (cardId, insId) => {
+    const card = state.wallets.find(w => w.id === cardId && w.type === 'credit');
+    if (!card || !Array.isArray(card.installments)) return;
+    card.installments = card.installments.filter(i => i.id !== insId);
+    card.updatedAt = Date.now();
+    saveState(); openWalletDetailSheet(card.id); renderActiveTab();
   };
   window.deleteWallet = (walletId) => {
     if (state.wallets.length <= 1) { showToast('You must keep at least one wallet'); return; }
@@ -16039,7 +16684,10 @@
       ],
       monthlyBudgets: {},
       reduceAnimations: false,
+      privacyMode: false,
       confirmMoneyChanges: true,
+      recurringItems: [],
+      deletedRecords: {},
       defaultTab: 'wallets',
       sidebarHiddenCats: {},
       unallocSubDeduct: { daily: true, weekly: true, cycle: true, monthly: true },
@@ -17332,7 +17980,7 @@
   };
 
   function getSidebarSig() {
-    return `${stateRev}|${selectedDate}|${sidebarBudgetFilterOpen ? 1 : 0}|${updateState.latest?.tag || ''}|${updateState.latest?.hasUpdate ? 1 : 0}`;
+    return `${stateRev}|${selectedDate}|${sidebarBudgetFilterOpen ? 1 : 0}|${updateState.latest?.tag || ''}|${updateState.latest?.hasUpdate ? 1 : 0}|${state?.privacyMode ? 1 : 0}|${cloudSyncState?.session?.user?.id || ''}|${cloudSyncState?.status || ''}`;
   }
 
   window.toggleSidebarBudgetFilter = () => {
@@ -17432,6 +18080,7 @@
 
     drawer.innerHTML = `
       <div class="sidebar-body">
+        ${buildSidebarAccountCardHTML()}
         <div class="sb-top-heading">Quick Access</div>
         <button type="button" class="sb-proj-card" onclick="sidebarJump('wallets')" aria-label="Open Projected Amount dashboard">
           <div class="sb-proj-art" aria-hidden="true"></div>
@@ -17460,6 +18109,8 @@
         </div>
 
         <div class="sb-flat-list">
+          ${row(ICONS.chart, 'Net Worth & Insights', 'settings-sub', 'insights')}
+          ${row(ICONS.repeat, 'Recurring Bills', 'settings-sub', 'recurring', (state.recurringItems || []).filter(r => r.active !== false).length > 0 ? String((state.recurringItems || []).filter(r => r.active !== false).length) : '')}
           ${row(ICONS.shield, 'Flex Buffer', 'flex', '', fmt(state.flexBuffer, true), state.flexBuffer > 0 ? 'accent' : '')}
           ${row(ICONS.piggy, 'Savings', 'savings', '', fmt(getTotalSavings(), true))}
           ${unmCount > 0 ? row(ICONS.alert, 'Unmanaged Past Days', 'unmanaged', '', String(unmCount), 'warn') : ''}
@@ -17531,6 +18182,7 @@
 
         ${expGroup('settings', ICONS.settings, 'Settings &amp; tools', `
           ${row(ICONS.sliders, 'All Settings', 'settings-sub', 'hub')}
+          ${row(ICONS.cloud, 'Account & Cloud Sync', 'settings-sub', 'account', cloudSyncState.session ? 'Synced' : 'Local', cloudSyncState.session ? 'accent' : '')}
           ${row(ICONS.calendar, 'Payday & Cycle', 'settings-sub', 'cycle', state.cycleType)}
           ${row(ICONS.pie, 'Categories', 'settings-sub', 'categories', String(state.categories.length))}
           ${row(ICONS.bolt, 'Quick Presets', 'settings-sub', 'presets', String(state.presets.length))}
@@ -17632,6 +18284,7 @@
           document.getElementById('goal-fullscreen')?.classList.contains('open') ||
           document.getElementById('settings-sub')?.classList.contains('open')) return;
       if (e.key === 'n' || e.key === 'N') { e.preventDefault(); openTxModal({ mode: 'global' }); }
+      else if (e.key === 'p' || e.key === 'P') { e.preventDefault(); togglePrivacyMode(); }
       else if (e.key === '1') setTab('wallets');
       else if (e.key === '2') setTab('budget');
       else if (e.key === '3') setTab('grid');
@@ -18013,11 +18666,16 @@
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.Capacitor) {
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
   }
+  let _lastBgTimestamp = 0;
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) flushPendingSave();
-    else {
+    if (document.hidden) {
+      _lastBgTimestamp = Date.now();
+      flushPendingSave();
+    } else {
       if (activeWorkspace === 'personal') syncCurrentPhtDate(true);
       maybeRunAutoBackup();
+      if (_lastBgTimestamp && (Date.now() - _lastBgTimestamp) > 120000) checkAndShowPinLock();
+      if (cloudSyncState.session && activeWorkspace === 'personal') syncCloudNow(true);
     }
   });
   window.addEventListener('pagehide', flushPendingSave);
@@ -18035,10 +18693,17 @@
     setInterval(() => { if (!document.hidden && activeWorkspace === 'personal') syncCurrentPhtDate(true); }, 15000);
     const capApp = window.Capacitor?.Plugins?.App;
     if (capApp?.addListener) {
+      capApp.addListener('appUrlOpen', ({ url }) => {
+        if (url) handleCloudOAuthRedirectUrl(url);
+      });
       capApp.addListener('appStateChange', ({ isActive }) => {
-        if (isActive) {
+        if (!isActive) {
+          _lastBgTimestamp = Date.now();
+        } else {
           if (activeWorkspace === 'personal') syncCurrentPhtDate(true);
           maybeRunAutoBackup();
+          if (_lastBgTimestamp && (Date.now() - _lastBgTimestamp) > 120000) checkAndShowPinLock();
+          if (cloudSyncState.session && activeWorkspace === 'personal') syncCloudNow(true);
         }
       });
       capApp.addListener('backButton', ({ canGoBack }) => {
@@ -18072,6 +18737,8 @@
     }
     try { startAutoBackupScheduler(); } catch (e) { console.error('Backup scheduler error:', e); }
     try { scheduleStartupUpdateCheck(); } catch (e) { console.error('Startup update scan error:', e); }
+    try { initCloudAuthAndSync(); } catch (e) { console.error('Cloud sync init error:', e); }
+    try { checkAndShowPinLock(); } catch (e) { console.error('PIN lock init error:', e); }
   });
 
   /* ================= UNIVERSAL MONEY-CHANGE CONFIRMATION ENGINE ================= */
@@ -18955,6 +19622,1121 @@
       wrapMoneyMutationHandler(fnName, title, !!isDest);
     }
   }
+
+  /* ==========================================================================
+     CROSS-PLATFORM ACCOUNTS & OFFLINE-FIRST CLOUD SYNC (SUPABASE AUTH + REST)
+     - Supports Google OAuth (Web + Android buddg://auth-callback), Email+Password,
+       Email OTP, Phone SMS OTP, and Local-Only Guest Mode.
+     - Per-record timestamp + tombstone delta sync (buddg_user_records + RLS).
+     ========================================================================== */
+  const CLOUD_URL_KEY = 'budd_supabase_url';
+  const CLOUD_ANON_KEY = 'budd_supabase_anon';
+  const CLOUD_SESSION_KEY = 'budd_supabase_session';
+  const CLOUD_LAST_SYNC_KEY = 'budd_cloud_last_sync';
+  // Optional deploy defaults: fill these in once your Supabase project is created so every install connects automatically!
+  const DEFAULT_SUPABASE_URL = '';
+  const DEFAULT_SUPABASE_ANON_KEY = '';
+
+  let cloudSyncState = {
+    session: null,
+    status: 'local', // 'local' | 'synced' | 'syncing' | 'error'
+    lastSyncAt: 0,
+    error: '',
+    authTab: 'email', // 'email' | 'otp' | 'phone'
+    otpSentTo: '',
+    otpChannel: 'email',
+    configOpen: false
+  };
+  let _cloudSyncTimer = null;
+  let _cloudSyncRunning = false;
+
+  function getCloudConfig() {
+    const url = (StorageAdapter.get(CLOUD_URL_KEY) || DEFAULT_SUPABASE_URL || '').trim().replace(/\/+$/, '');
+    const anonKey = (StorageAdapter.get(CLOUD_ANON_KEY) || DEFAULT_SUPABASE_ANON_KEY || '').trim();
+    return { url, anonKey, configured: !!(url && anonKey && /^https?:\/\//i.test(url)) };
+  }
+  function saveCloudSession(sess) {
+    cloudSyncState.session = sess || null;
+    if (sess) StorageAdapter.set(CLOUD_SESSION_KEY, JSON.stringify(sess));
+    else StorageAdapter.set(CLOUD_SESSION_KEY, '');
+  }
+  function getCloudSyncStatusSubtitle() {
+    const cfg = getCloudConfig();
+    if (!cfg.configured) return 'Local-only · Tap to connect Supabase sync';
+    if (!cloudSyncState.session) return 'Sign in with Google, Email, or Phone to sync';
+    if (cloudSyncState.status === 'syncing') return 'Syncing across devices...';
+    if (cloudSyncState.status === 'error') return cloudSyncState.error || 'Sync paused (offline)';
+    if (cloudSyncState.lastSyncAt) {
+      const diffSec = Math.max(0, Math.round((Date.now() - cloudSyncState.lastSyncAt) / 1000));
+      const ago = diffSec < 60 ? 'Just now' : (diffSec < 3600 ? `${Math.floor(diffSec / 60)}m ago` : `${Math.floor(diffSec / 3600)}h ago`);
+      return `Synced · ${ago}`;
+    }
+    return 'Signed in · Ready to sync';
+  }
+  function buildSidebarAccountCardHTML() {
+    const sess = cloudSyncState.session;
+    const u = sess?.user || null;
+    const label = u ? (u.user_metadata?.full_name || u.email || u.phone || 'BuddG Account') : 'Local Guest Mode';
+    const initial = u ? String(label).trim().charAt(0).toUpperCase() : 'G';
+    const dotCls = !sess ? 'off' : (cloudSyncState.status === 'syncing' ? 'busy' : (cloudSyncState.status === 'error' ? 'warn' : 'ok'));
+    return `
+      <button type="button" class="sb-account-card" onclick="sidebarJump('settings-sub','account')">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+          <div class="sb-acc-avatar ${sess ? '' : 'guest'}">${escHtml(initial)}</div>
+          <div style="min-width:0;flex:1">
+            <div style="font-size:12.5px;font-weight:700;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(label)}</div>
+            <div style="font-size:10.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span class="sync-dot ${dotCls}"></span>${escHtml(getCloudSyncStatusSubtitle())}</div>
+          </div>
+        </div>
+        <span style="color:var(--text-muted);display:flex;flex-shrink:0">${ICONS.chevRight}</span>
+      </button>
+    `;
+  }
+
+  async function supabaseAuthFetch(path, body = null, method = 'POST', accessToken = '') {
+    const { url, anonKey, configured } = getCloudConfig();
+    if (!configured) throw new Error('Enter your Supabase Project URL and Anon Key first.');
+    const headers = { apikey: anonKey, 'Content-Type': 'application/json' };
+    if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
+    const res = await fetch(`${url}/auth/v1/${path}`, {
+      method,
+      headers,
+      body: body !== null ? JSON.stringify(body) : undefined
+    });
+    const text = await res.text();
+    let json = {};
+    try { json = text ? JSON.parse(text) : {}; } catch (_) {}
+    if (!res.ok) {
+      throw new Error(json.error_description || json.msg || json.message || json.error || `Auth failed (HTTP ${res.status})`);
+    }
+    return json;
+  }
+
+  async function ensureFreshCloudToken() {
+    const sess = cloudSyncState.session;
+    if (!sess || !sess.access_token) return null;
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (sess.expires_at && sess.expires_at > nowSec + 90) return sess.access_token;
+    if (!sess.refresh_token) return sess.access_token;
+    try {
+      const refreshed = await supabaseAuthFetch('token?grant_type=refresh_token', { refresh_token: sess.refresh_token });
+      if (refreshed && refreshed.access_token) {
+        const nextSess = {
+          access_token: refreshed.access_token,
+          refresh_token: refreshed.refresh_token || sess.refresh_token,
+          expires_at: refreshed.expires_at || (Math.floor(Date.now() / 1000) + (refreshed.expires_in || 3600)),
+          user: refreshed.user || sess.user
+        };
+        saveCloudSession(nextSess);
+        return nextSess.access_token;
+      }
+    } catch (e) {
+      console.warn('Token refresh failed:', e);
+    }
+    return sess.access_token;
+  }
+
+  async function handleCloudOAuthRedirectUrl(rawUrl) {
+    try {
+      const str = String(rawUrl || '');
+      if (!str.includes('access_token=') && !str.includes('refresh_token=')) return false;
+      const hashPart = str.includes('#') ? str.split('#')[1] : (str.includes('?') ? str.split('?')[1] : '');
+      const params = new URLSearchParams(hashPart);
+      const access_token = params.get('access_token');
+      const refresh_token = params.get('refresh_token') || '';
+      const expires_in = parseInt(params.get('expires_in') || '3600', 10) || 3600;
+      if (!access_token) return false;
+      const user = await supabaseAuthFetch('user', null, 'GET', access_token);
+      saveCloudSession({
+        access_token,
+        refresh_token,
+        expires_at: Math.floor(Date.now() / 1000) + expires_in,
+        user
+      });
+      if (!window.Capacitor && window.history && window.location.hash && window.location.hash.includes('access_token=')) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      showToast(`Signed in as ${user?.email || user?.phone || 'User'}`);
+      refreshSettingsSubViewIfOpen();
+      if (sidebarOpen || isDesktopSplitView()) renderSidebarContent(true);
+      await syncCloudNow(false);
+      return true;
+    } catch (err) {
+      showToast(err?.message || 'Could not complete sign-in');
+      return false;
+    }
+  }
+
+  function initCloudAuthAndSync() {
+    const rawSess = StorageAdapter.get(CLOUD_SESSION_KEY);
+    const lastSync = parseInt(StorageAdapter.get(CLOUD_LAST_SYNC_KEY) || '0', 10) || 0;
+    cloudSyncState.lastSyncAt = lastSync;
+    if (rawSess) {
+      try {
+        const parsed = JSON.parse(rawSess);
+        if (parsed && parsed.access_token) {
+          cloudSyncState.session = parsed;
+          cloudSyncState.status = 'synced';
+        }
+      } catch (_) {}
+    }
+    if (window.location && (window.location.hash.includes('access_token=') || window.location.search.includes('access_token='))) {
+      handleCloudOAuthRedirectUrl(window.location.href);
+    } else if (cloudSyncState.session && activeWorkspace === 'personal') {
+      setTimeout(() => syncCloudNow(true), 1200);
+    }
+  }
+
+  // Convert BuddG state <-> per-record rows for conflict-safe cross-device delta merging
+  function buildCloudRecordsFromState(st) {
+    const now = Date.now();
+    const rows = [];
+    const pushArr = (type, arr) => {
+      for (const item of (arr || [])) {
+        if (!item || !item.id) continue;
+        rows.push({
+          record_key: `${type}:${item.id}`,
+          record_type: type,
+          payload: item,
+          updated_at: Number(item.updatedAt) || now,
+          deleted_at: null
+        });
+      }
+    };
+    pushArr('wallet', st.wallets);
+    pushArr('category', st.categories);
+    pushArr('tx', st.transactions);
+    pushArr('saving', st.savingsItems);
+    pushArr('borrowed', st.borrowedItems);
+    pushArr('pending', st.pendingItems);
+    pushArr('preset', st.presets);
+    pushArr('recurring', st.recurringItems);
+    const metaPayload = {
+      currency: st.currency,
+      theme: st.theme,
+      cycleType: st.cycleType,
+      cycleStartDate: st.cycleStartDate,
+      weekMode: st.weekMode,
+      budgetStartDate: st.budgetStartDate,
+      includePastCycleDays: st.includePastCycleDays,
+      enabledPastDays: st.enabledPastDays || {},
+      waivedPastDays: st.waivedPastDays || {},
+      configuredCycles: st.configuredCycles || {},
+      cycleBudgetOverrides: st.cycleBudgetOverrides || {},
+      monthlyBudgets: st.monthlyBudgets || {},
+      flexBuffer: st.flexBuffer || 0,
+      borrowedAvailable: st.borrowedAvailable || 0,
+      unallocFilters: st.unallocFilters || {},
+      unallocSubDeduct: st.unallocSubDeduct || {},
+      defaultTab: st.defaultTab || 'wallets',
+      setupCompleted: !!st.setupCompleted,
+      tutorialCompleted: !!st.tutorialCompleted
+    };
+    rows.push({
+      record_key: 'meta:core',
+      record_type: 'meta',
+      payload: metaPayload,
+      updated_at: Number(st._metaUpdatedAt) || now,
+      deleted_at: null
+    });
+    const tombstones = st.deletedRecords || {};
+    for (const [k, ts] of Object.entries(tombstones)) {
+      if (!ts) continue;
+      rows.push({
+        record_key: k,
+        record_type: k.split(':')[0] || 'unknown',
+        payload: {},
+        updated_at: Number(ts),
+        deleted_at: Number(ts)
+      });
+    }
+    return rows;
+  }
+
+  function mergeCloudRowsIntoState(localSt, remoteRows) {
+    const localRows = buildCloudRecordsFromState(localSt);
+    const mergedMap = new Map();
+    for (const r of localRows) mergedMap.set(r.record_key, r);
+    let remoteChangedLocal = false;
+    for (const rr of (remoteRows || [])) {
+      if (!rr || !rr.record_key) continue;
+      const lr = mergedMap.get(rr.record_key);
+      const rTime = Number(rr.updated_at) || 0;
+      const lTime = lr ? (Number(lr.updated_at) || 0) : -1;
+      if (!lr || rTime > lTime) {
+        mergedMap.set(rr.record_key, rr);
+        remoteChangedLocal = true;
+      }
+    }
+    const buckets = { wallet: [], category: [], tx: [], saving: [], borrowed: [], pending: [], preset: [], recurring: [] };
+    const nextDeleted = Object.assign({}, localSt.deletedRecords || {});
+    let nextMeta = null;
+    let nextMetaTs = localSt._metaUpdatedAt || 0;
+
+    for (const rec of mergedMap.values()) {
+      if (rec.deleted_at) {
+        nextDeleted[rec.record_key] = Math.max(Number(nextDeleted[rec.record_key] || 0), Number(rec.deleted_at));
+        continue;
+      }
+      if (rec.record_key === 'meta:core' && rec.payload && typeof rec.payload === 'object') {
+        nextMeta = rec.payload;
+        nextMetaTs = Number(rec.updated_at) || nextMetaTs;
+      } else if (buckets[rec.record_type] && rec.payload && rec.payload.id) {
+        const payload = Object.assign({}, rec.payload, { updatedAt: Number(rec.updated_at) || Date.now() });
+        buckets[rec.record_type].push(payload);
+      }
+    }
+
+    if (!remoteChangedLocal) return { changed: false, allRows: Array.from(mergedMap.values()) };
+
+    const mergedRaw = Object.assign({}, localSt, nextMeta || {}, {
+      wallets: buckets.wallet.length > 0 ? buckets.wallet : localSt.wallets,
+      categories: buckets.category.length > 0 ? buckets.category : localSt.categories,
+      transactions: buckets.tx,
+      savingsItems: buckets.saving,
+      borrowedItems: buckets.borrowed,
+      pendingItems: buckets.pending,
+      presets: buckets.preset,
+      recurringItems: buckets.recurring,
+      deletedRecords: nextDeleted,
+      _metaUpdatedAt: nextMetaTs
+    });
+    const migrated = migrateState(mergedRaw);
+    migrated._metaUpdatedAt = nextMetaTs;
+    return { changed: true, nextState: migrated, allRows: Array.from(mergedMap.values()) };
+  }
+
+  function scheduleCloudSyncPush() {
+    if (!cloudSyncState.session || activeWorkspace !== 'personal' || tutorialActive) return;
+    if (state) state._metaUpdatedAt = Date.now();
+    clearTimeout(_cloudSyncTimer);
+    _cloudSyncTimer = setTimeout(() => syncCloudNow(true), 2200);
+  }
+
+  window.syncCloudNow = async (silent = false) => {
+    const cfg = getCloudConfig();
+    if (!cfg.configured || !cloudSyncState.session || activeWorkspace !== 'personal') {
+      if (!silent) showToast('Sign in to sync your account');
+      return;
+    }
+    if (_cloudSyncRunning) return;
+    _cloudSyncRunning = true;
+    cloudSyncState.status = 'syncing';
+    cloudSyncState.error = '';
+    if (!silent) refreshSettingsSubViewIfOpen();
+    try {
+      const token = await ensureFreshCloudToken();
+      const userId = cloudSyncState.session?.user?.id;
+      if (!token || !userId) throw new Error('Session expired — please sign in again.');
+      const headers = {
+        apikey: cfg.anonKey,
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      };
+      // 1. Pull remote rows for this user (RLS-scoped)
+      const pullRes = await fetch(`${cfg.url}/rest/v1/buddg_user_records?user_id=eq.${encodeURIComponent(userId)}&select=record_key,record_type,payload,updated_at,deleted_at`, { headers });
+      if (!pullRes.ok) {
+        const errTxt = await pullRes.text();
+        if (pullRes.status === 404 || errTxt.includes('buddg_user_records')) {
+          throw new Error('Table buddg_user_records not found — run supabase-schema.sql in Supabase SQL Editor.');
+        }
+        throw new Error(`Sync pull failed (HTTP ${pullRes.status})`);
+      }
+      const remoteRows = await pullRes.json();
+      const { changed, nextState, allRows } = mergeCloudRowsIntoState(state, remoteRows);
+      if (changed && nextState) {
+        state = nextState;
+        StorageAdapter.set(WS_KEY_PERSONAL, JSON.stringify(state));
+        applyTheme();
+        markStateMutated();
+        renderActiveTab();
+      }
+      // 2. Push merged records via PostgREST upsert (on_conflict=user_id,record_key)
+      const upsertPayload = allRows.map(r => ({
+        user_id: userId,
+        record_key: r.record_key,
+        record_type: r.record_type,
+        payload: r.payload || {},
+        updated_at: Number(r.updated_at) || Date.now(),
+        deleted_at: r.deleted_at ? Number(r.deleted_at) : null
+      }));
+      if (upsertPayload.length > 0) {
+        const pushRes = await fetch(`${cfg.url}/rest/v1/buddg_user_records?on_conflict=user_id,record_key`, {
+          method: 'POST',
+          headers: Object.assign({}, headers, { Prefer: 'resolution=merge-duplicates,return=minimal' }),
+          body: JSON.stringify(upsertPayload)
+        });
+        if (!pushRes.ok) throw new Error(`Sync push failed (HTTP ${pushRes.status})`);
+      }
+      cloudSyncState.status = 'synced';
+      cloudSyncState.lastSyncAt = Date.now();
+      cloudSyncState.error = '';
+      StorageAdapter.set(CLOUD_LAST_SYNC_KEY, String(cloudSyncState.lastSyncAt));
+      if (!silent) showToast(changed ? 'Synced & merged latest cloud updates' : 'Cloud sync complete');
+    } catch (err) {
+      cloudSyncState.status = 'error';
+      cloudSyncState.error = err?.message || 'Offline — changes saved locally';
+      if (!silent) showToast(cloudSyncState.error);
+    } finally {
+      _cloudSyncRunning = false;
+      refreshSettingsSubViewIfOpen();
+      if (sidebarOpen || isDesktopSplitView()) renderSidebarContent(true);
+    }
+  };
+
+  window.saveCloudConfig = () => {
+    const url = (document.getElementById('cloud-sb-url')?.value || '').trim().replace(/\/+$/, '');
+    const anon = (document.getElementById('cloud-sb-anon')?.value || '').trim();
+    if (!url || !anon || !/^https?:\/\//i.test(url)) {
+      showToast('Enter a valid https://...supabase.co URL and Anon Key');
+      return;
+    }
+    StorageAdapter.set(CLOUD_URL_KEY, url);
+    StorageAdapter.set(CLOUD_ANON_KEY, anon);
+    cloudSyncState.configOpen = false;
+    showToast('Supabase backend connected');
+    refreshSettingsSubViewIfOpen();
+  };
+  window.toggleCloudConfigBox = () => {
+    cloudSyncState.configOpen = !cloudSyncState.configOpen;
+    refreshSettingsSubViewIfOpen();
+  };
+  window.setCloudAuthTab = (t) => {
+    cloudSyncState.authTab = t;
+    cloudSyncState.otpSentTo = '';
+    refreshSettingsSubViewIfOpen();
+  };
+  window.signInWithGoogleCloud = () => {
+    const { url, configured } = getCloudConfig();
+    if (!configured) {
+      cloudSyncState.configOpen = true;
+      showToast('Connect your Supabase project URL & Anon Key first');
+      refreshSettingsSubViewIfOpen();
+      return;
+    }
+    const redirectTo = window.Capacitor
+      ? 'buddg://auth-callback'
+      : (window.location.origin + window.location.pathname);
+    const authUrl = `${url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
+    if (window.Capacitor) window.open(authUrl, '_system');
+    else window.location.href = authUrl;
+  };
+  window.signInEmailPasswordCloud = async (isSignUp = false) => {
+    const email = (document.getElementById('auth-email')?.value || '').trim();
+    const password = (document.getElementById('auth-pass')?.value || '');
+    if (!email || password.length < 6) { showToast('Enter a valid email and 6+ character password'); return; }
+    try {
+      const endpoint = isSignUp ? 'signup' : 'token?grant_type=password';
+      const data = await supabaseAuthFetch(endpoint, { email, password });
+      if (data && data.access_token) {
+        saveCloudSession({
+          access_token: data.access_token,
+          refresh_token: data.refresh_token || '',
+          expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600)),
+          user: data.user || { email }
+        });
+        showToast(isSignUp ? 'Account created & signed in' : 'Signed in');
+        refreshSettingsSubViewIfOpen();
+        await syncCloudNow(false);
+      } else if (isSignUp) {
+        showToast('Verification email sent — check your inbox then sign in');
+      }
+    } catch (err) {
+      showToast(err?.message || 'Sign in failed');
+    }
+  };
+  window.sendCloudOtp = async (channel) => {
+    const val = (document.getElementById(channel === 'phone' ? 'auth-phone' : 'auth-otp-email')?.value || '').trim();
+    if (!val) { showToast(channel === 'phone' ? 'Enter phone number (e.g. +639...)' : 'Enter your email'); return; }
+    try {
+      const payload = channel === 'phone' ? { phone: val } : { email: val, create_user: true };
+      await supabaseAuthFetch('otp', payload);
+      cloudSyncState.otpSentTo = val;
+      cloudSyncState.otpChannel = channel;
+      showToast(`6-digit code sent to ${val}`);
+      refreshSettingsSubViewIfOpen();
+    } catch (err) {
+      showToast(err?.message || 'Could not send OTP code');
+    }
+  };
+  window.verifyCloudOtp = async () => {
+    const tokenCode = (document.getElementById('auth-otp-code')?.value || '').trim();
+    if (!tokenCode || !cloudSyncState.otpSentTo) { showToast('Enter the 6-digit verification code'); return; }
+    try {
+      const isPhone = cloudSyncState.otpChannel === 'phone';
+      const body = isPhone
+        ? { phone: cloudSyncState.otpSentTo, token: tokenCode, type: 'sms' }
+        : { email: cloudSyncState.otpSentTo, token: tokenCode, type: 'email' };
+      const data = await supabaseAuthFetch('verify', body);
+      if (data && data.access_token) {
+        saveCloudSession({
+          access_token: data.access_token,
+          refresh_token: data.refresh_token || '',
+          expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600)),
+          user: data.user || (isPhone ? { phone: cloudSyncState.otpSentTo } : { email: cloudSyncState.otpSentTo })
+        });
+        cloudSyncState.otpSentTo = '';
+        showToast('Signed in successfully');
+        refreshSettingsSubViewIfOpen();
+        await syncCloudNow(false);
+      }
+    } catch (err) {
+      showToast(err?.message || 'Invalid or expired code');
+    }
+  };
+  window.signOutCloudAccount = async () => {
+    try {
+      if (cloudSyncState.session?.access_token) {
+        await supabaseAuthFetch('logout', {}, 'POST', cloudSyncState.session.access_token).catch(() => {});
+      }
+    } catch (_) {}
+    saveCloudSession(null);
+    cloudSyncState.status = 'local';
+    cloudSyncState.error = '';
+    showToast('Signed out · Local data kept safely on device');
+    refreshSettingsSubViewIfOpen();
+    if (sidebarOpen || isDesktopSplitView()) renderSidebarContent(true);
+  };
+  window.deleteCloudAccountData = async () => {
+    const cfg = getCloudConfig();
+    if (!cfg.configured || !cloudSyncState.session) return;
+    try {
+      const token = await ensureFreshCloudToken();
+      const userId = cloudSyncState.session?.user?.id;
+      const res = await fetch(`${cfg.url}/rest/v1/buddg_user_records?user_id=eq.${encodeURIComponent(userId)}`, {
+        method: 'DELETE',
+        headers: { apikey: cfg.anonKey, Authorization: `Bearer ${token}` }
+      });
+      if (!res.ok) throw new Error(`Delete failed (HTTP ${res.status})`);
+      await signOutCloudAccount();
+      showToast('Cloud synced data erased & signed out');
+    } catch (err) {
+      showToast(err?.message || 'Could not erase cloud data');
+    }
+  };
+
+  function renderAccountSettingsSubView(sub) {
+    const cfg = getCloudConfig();
+    const sess = cloudSyncState.session;
+    const user = sess?.user || null;
+    const showCfg = !cfg.configured || cloudSyncState.configOpen;
+    sub.innerHTML = `
+      <div class="txf-top">
+        <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
+        <div class="txf-title">Account &amp; Cloud Sync</div>
+        ${sess ? `<button type="button" class="btn btn-primary btn-sm" onclick="syncCloudNow(false)">${ICONS.refresh} Sync</button>` : `<div style="width:32px"></div>`}
+      </div>
+      <div class="settings-sub-body">
+        ${sess ? `
+          <div class="card">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+              <div class="sb-acc-avatar" style="width:42px;height:42px;font-size:16px">${escHtml(String(user?.email || user?.phone || 'U').charAt(0).toUpperCase())}</div>
+              <div style="min-width:0;flex:1">
+                <div style="font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(user?.user_metadata?.full_name || user?.email || user?.phone || 'Signed In')}</div>
+                <div style="font-size:11px;color:var(--accent-text);font-weight:600">${escHtml(getCloudSyncStatusSubtitle())}</div>
+              </div>
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);line-height:1.4;margin-bottom:10px">
+              Your wallets, budgets, transactions, credit cards, goals, and recurring bills automatically merge across your Android app and desktop browser whenever online.
+            </div>
+            <div class="btn-row" style="margin-bottom:8px">
+              <button type="button" class="btn btn-primary btn-sm btn-full" onclick="syncCloudNow(false)">${ICONS.refresh} Sync Now</button>
+              <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="signOutCloudAccount()">Sign Out</button>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm btn-full" onclick="deleteCloudAccountData()">Erase Cloud Data &amp; Sign Out</button>
+          </div>
+        ` : `
+          <div class="card">
+            <div style="font-size:14px;font-weight:800;margin-bottom:3px">Sign in to sync cross-platform</div>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:12px;line-height:1.4">
+              Open the same BuddG account on your phone and desktop browser with offline-first merge sync.
+            </div>
+            <button type="button" class="auth-google-btn" onclick="signInWithGoogleCloud()">
+              <span>Continue with Google / Gmail</span>
+            </button>
+            <div class="seg-tabs three" style="margin-bottom:10px">
+              <button type="button" class="seg-tab ${cloudSyncState.authTab === 'email' ? 'active' : ''}" onclick="setCloudAuthTab('email')">Email</button>
+              <button type="button" class="seg-tab ${cloudSyncState.authTab === 'otp' ? 'active' : ''}" onclick="setCloudAuthTab('otp')">Email OTP</button>
+              <button type="button" class="seg-tab ${cloudSyncState.authTab === 'phone' ? 'active' : ''}" onclick="setCloudAuthTab('phone')">Phone SMS</button>
+            </div>
+            ${cloudSyncState.authTab === 'email' ? `
+              <div class="field"><label>Email Address</label><input class="input" id="auth-email" type="email" placeholder="you@gmail.com" /></div>
+              <div class="field"><label>Password (6+ characters)</label><input class="input" id="auth-pass" type="password" placeholder="••••••••" /></div>
+              <div class="btn-row" style="margin-bottom:0">
+                <button type="button" class="btn btn-primary btn-full btn-sm" onclick="signInEmailPasswordCloud(false)">Sign In</button>
+                <button type="button" class="btn btn-secondary btn-full btn-sm" onclick="signInEmailPasswordCloud(true)">Create Account</button>
+              </div>
+            ` : cloudSyncState.authTab === 'otp' ? `
+              <div class="field"><label>Email Address</label><input class="input" id="auth-otp-email" type="email" value="${escHtml(cloudSyncState.otpSentTo)}" placeholder="you@gmail.com" /></div>
+              ${cloudSyncState.otpSentTo ? `
+                <div class="field"><label>6-Digit Email Code</label><input class="input" id="auth-otp-code" type="text" inputmode="numeric" placeholder="123456" /></div>
+                <button type="button" class="btn btn-primary btn-full btn-sm" onclick="verifyCloudOtp()">Verify &amp; Sign In</button>
+              ` : `<button type="button" class="btn btn-primary btn-full btn-sm" onclick="sendCloudOtp('email')">Send 6-Digit Email Code</button>`}
+            ` : `
+              <div class="field"><label>Phone Number (with country code)</label><input class="input" id="auth-phone" type="tel" value="${escHtml(cloudSyncState.otpSentTo)}" placeholder="+639171234567" /></div>
+              ${cloudSyncState.otpSentTo ? `
+                <div class="field"><label>6-Digit SMS Code</label><input class="input" id="auth-otp-code" type="text" inputmode="numeric" placeholder="123456" /></div>
+                <button type="button" class="btn btn-primary btn-full btn-sm" onclick="verifyCloudOtp()">Verify &amp; Sign In</button>
+              ` : `<button type="button" class="btn btn-primary btn-full btn-sm" onclick="sendCloudOtp('phone')">Send SMS OTP</button>`}
+              <div style="font-size:10.5px;color:var(--text-muted);margin-top:7px">Requires an SMS provider enabled in Supabase Auth → Providers → Phone.</div>
+            `}
+          </div>
+        `}
+
+        <div class="sec-label" style="margin:12px 2px 7px;display:flex;justify-content:space-between;align-items:center">
+          <span>Supabase Cloud Server</span>
+          ${cfg.configured ? `<button type="button" style="font-size:10.5px;font-weight:700;color:var(--accent-text)" onclick="toggleCloudConfigBox()">${cloudSyncState.configOpen ? 'Hide' : 'Configure'}</button>` : ''}
+        </div>
+        ${showCfg ? `
+          <div class="card">
+            <div style="font-size:11px;color:var(--text-muted);margin-bottom:9px;line-height:1.4">
+              Connect your free Supabase project (run <strong>supabase-schema.sql</strong> once in Supabase SQL Editor).
+            </div>
+            <div class="field"><label>Project URL</label><input class="input" id="cloud-sb-url" value="${escHtml(cfg.url)}" placeholder="https://xxxx.supabase.co" /></div>
+            <div class="field"><label>Publishable / Anon Key</label><input class="input" id="cloud-sb-anon" type="password" value="${escHtml(cfg.anonKey)}" placeholder="eyJhbGciOi..." /></div>
+            <button type="button" class="btn btn-secondary btn-full btn-sm" onclick="saveCloudConfig()">Save Server Config</button>
+          </div>
+        ` : `
+          <div class="card" style="padding:10px 13px">
+            <div style="font-size:11.5px;color:var(--text-secondary)">Connected to <strong>${escHtml(cfg.url.replace(/^https?:\/\//, ''))}</strong></div>
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  /* ==========================================================================
+     RECURRING BILLS & SCHEDULED INCOME
+     ========================================================================== */
+  function advanceRecurringDate(dateIso, freq) {
+    if (freq === 'weekly') return addDays(dateIso, 7);
+    if (freq === 'biweekly') return addDays(dateIso, 14);
+    const d = parseISO(dateIso);
+    const day = d.getDate();
+    d.setDate(1);
+    d.setMonth(d.getMonth() + 1);
+    const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    d.setDate(Math.min(day, lastDay));
+    return formatISO(d);
+  }
+  function renderRecurringSettingsSubView(sub) {
+    const items = (state.recurringItems || []).slice().sort((a, b) => (a.nextDueDate || '').localeCompare(b.nextDueDate || ''));
+    const activeExp = items.filter(r => r.active !== false && r.type === 'expense').reduce((s, r) => s + r.amount, 0);
+    const activeInc = items.filter(r => r.active !== false && r.type === 'income').reduce((s, r) => s + r.amount, 0);
+    sub.innerHTML = `
+      <div class="txf-top">
+        <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
+        <div class="txf-title">Recurring Bills &amp; Income</div>
+        <button type="button" class="icon-btn" onclick="openRecurringEditorModal()" title="Add Recurring">${ICONS.plusSm}</button>
+      </div>
+      <div class="settings-sub-body">
+        <div class="card" style="margin-bottom:10px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div>
+              <div style="font-size:10px;color:var(--text-muted);font-weight:700;text-transform:uppercase">Scheduled Bills</div>
+              <div style="font-size:17px;font-weight:800;color:var(--danger)">${fmt(activeExp)}</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:10px;color:var(--text-muted);font-weight:700;text-transform:uppercase">Scheduled Income</div>
+              <div style="font-size:17px;font-weight:800;color:var(--accent-text)">${fmt(activeInc)}</div>
+            </div>
+          </div>
+        </div>
+        ${items.length === 0 ? `<div class="empty-box">No recurring bills or income yet.<br/>Tap <strong>+</strong> to add rent, Wi-Fi, subscriptions, or payday income.</div>` : items.map(r => {
+          const w = state.wallets.find(x => x.id === r.walletId);
+          const c = state.categories.find(x => x.id === r.categoryId);
+          const isDue = r.active !== false && r.nextDueDate <= state.todayDate;
+          return `
+            <div class="card" style="margin-bottom:8px;opacity:${r.active === false ? '0.58' : '1'}">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px">
+                <div style="min-width:0;flex:1">
+                  <div style="font-size:13.5px;font-weight:700">${escHtml(r.name)}</div>
+                  <div style="font-size:11px;color:var(--text-muted);margin-top:2px">
+                    ${r.frequency.charAt(0).toUpperCase() + r.frequency.slice(1)} · ${w ? escHtml(w.name) : ''}${r.type === 'expense' && c ? ' · ' + escHtml(c.name) : ''}
+                  </div>
+                  <div style="font-size:11px;margin-top:2px;color:${isDue ? 'var(--warn)' : 'var(--text-secondary)'};font-weight:${isDue ? '700' : '500'}">
+                    Next: ${fmtDateShort(r.nextDueDate)}${isDue ? ' (Due now)' : ''}
+                  </div>
+                </div>
+                <div style="font-size:15px;font-weight:800;color:${r.type === 'income' ? 'var(--accent-text)' : 'var(--danger)'}">${r.type === 'income' ? '+' : '-'}${fmt(r.amount)}</div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="logRecurringNow('${r.id}')">${r.type === 'income' ? 'Log Income Now' : 'Pay / Log Now'}</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openRecurringEditorModal('${r.id}')" title="Edit">${ICONS.edit}</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteRecurringItem('${r.id}')" title="Delete">${ICONS.trash}</button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+  window.openRecurringEditorModal = (recId = null) => {
+    const r = recId ? (state.recurringItems || []).find(x => x.id === recId) : null;
+    const typeOpts = [{ value: 'expense', label: 'Recurring Bill / Expense' }, { value: 'income', label: 'Recurring Income / Payday' }];
+    const freqOpts = [{ value: 'monthly', label: 'Monthly' }, { value: 'biweekly', label: 'Bi-Weekly (14d)' }, { value: 'weekly', label: 'Weekly (7d)' }];
+    const walOpts = state.wallets.map(w => ({ value: w.id, label: w.name }));
+    const catOpts = state.categories.map(c => ({ value: c.id, label: c.name }));
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head"><div class="sheet-title">${r ? 'Edit Recurring Item' : 'Add Recurring Bill / Income'}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
+      <div class="field"><label>Type</label>${renderInlineSelect('rec-type', typeOpts, r ? r.type : 'expense')}</div>
+      <div class="field"><label>Name</label><input class="input" id="rec-name" value="${r ? escHtml(r.name) : ''}" placeholder="e.g. Internet, Rent, Spotify, Allowance" /></div>
+      <div class="field-grid">
+        <div class="field"><label>Amount (${curSym()})</label><input class="input" id="rec-amt" type="number" step="0.01" value="${r ? centsToInput(r.amount) : ''}" placeholder="0.00" /></div>
+        <div class="field"><label>Frequency</label>${renderInlineSelect('rec-freq', freqOpts, r ? r.frequency : 'monthly')}</div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label>Next Due Date</label><input class="input" id="rec-due" type="date" value="${r ? r.nextDueDate : state.todayDate}" /></div>
+        <div class="field"><label>Wallet</label>${renderInlineSelect('rec-wal', walOpts, r ? r.walletId : (walOpts[0]?.value || ''))}</div>
+      </div>
+      <div class="field"><label>Category (for Bills)</label>${renderInlineSelect('rec-cat', catOpts, r ? r.categoryId : (catOpts[0]?.value || ''))}</div>
+      <button type="button" class="btn btn-primary btn-full" onclick="saveRecurringItem('${recId || ''}')">Save Recurring Item</button>
+    `);
+  };
+  window.saveRecurringItem = (recId) => {
+    const type = document.getElementById('rec-type')?.value === 'income' ? 'income' : 'expense';
+    const name = (document.getElementById('rec-name')?.value || '').trim();
+    const amount = toCents(document.getElementById('rec-amt')?.value);
+    const frequency = document.getElementById('rec-freq')?.value || 'monthly';
+    const nextDueDate = document.getElementById('rec-due')?.value || state.todayDate;
+    const walletId = document.getElementById('rec-wal')?.value || state.wallets[0]?.id || '';
+    const categoryId = document.getElementById('rec-cat')?.value || state.categories[0]?.id || '';
+    if (!name || amount <= 0) { showToast('Enter a name and valid amount'); return; }
+    if (!Array.isArray(state.recurringItems)) state.recurringItems = [];
+    if (recId) {
+      const r = state.recurringItems.find(x => x.id === recId);
+      if (r) Object.assign(r, { type, name, amount, frequency, nextDueDate, walletId, categoryId, updatedAt: Date.now() });
+    } else {
+      state.recurringItems.push({ id: uid('rec'), type, name, amount, frequency, nextDueDate, walletId, categoryId, note: '', active: true, updatedAt: Date.now() });
+    }
+    saveState(); closeSheet(); refreshSettingsSubViewIfOpen(); renderActiveTab();
+    showToast(`Saved "${name}"`);
+  };
+  window.logRecurringNow = (recId) => {
+    const r = (state.recurringItems || []).find(x => x.id === recId);
+    if (!r) return;
+    const w = state.wallets.find(x => x.id === r.walletId);
+    if (!w) { showToast('Assigned wallet not found'); return; }
+    pushUndo(`Logged recurring ${r.name} (${fmt(r.amount)})`, 'Recurring');
+    if (r.type === 'income') {
+      w.balance += r.amount;
+      state.transactions.push({ id: uid('tx'), type: 'income', amount: r.amount, categoryId: null, walletId: w.id, date: state.todayDate, note: r.name, updatedAt: Date.now() });
+    } else {
+      w.balance -= r.amount;
+      state.transactions.push({ id: uid('tx'), type: 'expense', amount: r.amount, categoryId: r.categoryId || state.categories[0]?.id || null, walletId: w.id, date: state.todayDate, note: r.name, updatedAt: Date.now() });
+    }
+    w.updatedAt = Date.now();
+    r.nextDueDate = advanceRecurringDate(r.nextDueDate || state.todayDate, r.frequency);
+    r.updatedAt = Date.now();
+    saveState(); refreshSettingsSubViewIfOpen(); renderActiveTab();
+    showToast(`Logged ${r.name} · Next due ${fmtDateShort(r.nextDueDate)}`);
+  };
+  window.deleteRecurringItem = (recId) => {
+    const r = (state.recurringItems || []).find(x => x.id === recId);
+    if (!r) return;
+    state.recurringItems = (state.recurringItems || []).filter(x => x.id !== recId);
+    if (!state.deletedRecords) state.deletedRecords = {};
+    state.deletedRecords[`recurring:${recId}`] = Date.now();
+    saveState(); refreshSettingsSubViewIfOpen(); renderActiveTab();
+    showToast(`Deleted "${r.name}"`);
+  };
+
+  /* ==========================================================================
+     NET WORTH & FINANCIAL INSIGHTS
+     ========================================================================== */
+  function renderInsightsSettingsSubView(sub) {
+    const liquid = state.wallets.filter(w => w.type !== 'credit').reduce((s, w) => s + w.balance, 0);
+    const creditDebt = getTotalCreditOwed();
+    const borrowedDebt = getTotalBorrowedOwed();
+    const pendingReceivables = state.pendingItems.filter(p => !p.settled).reduce((s, p) => s + (p.remaining || 0), 0);
+    const totalSavings = getTotalSavings();
+    const netWorth = liquid + pendingReceivables - creditDebt - borrowedDebt;
+
+    // 6-Month Cashflow (pure CSS bars)
+    const todayD = parseISO(state.todayDate);
+    const months = [];
+    for (let offset = 5; offset >= 0; offset--) {
+      const md = new Date(todayD.getFullYear(), todayD.getMonth() - offset, 1);
+      const ym = `${md.getFullYear()}-${pad2(md.getMonth() + 1)}`;
+      months.push({ ym, lbl: MONTHS_SHORT[md.getMonth()], inc: 0, exp: 0 });
+    }
+    const monthMap = new Map(months.map(m => [m.ym, m]));
+    const curYm = months[months.length - 1].ym;
+    const catTotals = new Map();
+    for (const tx of (state.transactions || [])) {
+      const ym = String(tx.date || '').slice(0, 7);
+      const bucket = monthMap.get(ym);
+      if (bucket) {
+        if (tx.type === 'income') bucket.inc += (tx.amount || 0);
+        else if (tx.type === 'expense') bucket.exp += (tx.amount || 0);
+      }
+      if (ym === curYm && tx.type === 'expense') {
+        const cid = tx.categoryId || 'uncat';
+        catTotals.set(cid, (catTotals.get(cid) || 0) + (tx.amount || 0));
+      }
+    }
+    const maxBar = Math.max(100, ...months.map(m => Math.max(m.inc, m.exp)));
+    const curMo = months[months.length - 1];
+    const curNet = curMo.inc - curMo.exp;
+    const saveRate = curMo.inc > 0 ? Math.round((curNet / curMo.inc) * 100) : 0;
+
+    const topCats = Array.from(catTotals.entries())
+      .map(([cid, amt]) => ({ cat: state.categories.find(c => c.id === cid) || { name: 'Other', color: '#71717a', icon: 'dots' }, amt }))
+      .sort((a, b) => b.amt - a.amt)
+      .slice(0, 6);
+    const totCurExp = Math.max(1, curMo.exp);
+
+    sub.innerHTML = `
+      <div class="txf-top">
+        <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
+        <div class="txf-title">Net Worth &amp; Insights</div>
+        <div style="width:32px"></div>
+      </div>
+      <div class="settings-sub-body">
+        <div class="hero-wallet-card" style="margin-bottom:12px">
+          <div class="hero-card-bg-art" aria-hidden="true"></div>
+          <div class="hero-lbl">Estimated Net Worth</div>
+          <div class="hero-amount ${netWorth < 0 ? 'neg' : ''}" style="margin:4px 0 8px 0">${fmt(netWorth)}</div>
+          <div class="alloc-legend">
+            <div class="alloc-leg-item"><div class="alloc-leg-left"><span class="sum-dot" style="background:var(--accent)"></span><span class="sum-name">Liquid Wallets</span></div><span class="alloc-leg-val">${fmt(liquid, true)}</span></div>
+            <div class="alloc-leg-item"><div class="alloc-leg-left"><span class="sum-dot" style="background:var(--cyan)"></span><span class="sum-name">Savings Earmark</span></div><span class="alloc-leg-val">${fmt(totalSavings, true)}</span></div>
+            <div class="alloc-leg-item"><div class="alloc-leg-left"><span class="sum-dot" style="background:var(--purple)"></span><span class="sum-name">Lent &amp; Incoming</span></div><span class="alloc-leg-val">+${fmt(pendingReceivables, true)}</span></div>
+            <div class="alloc-leg-item"><div class="alloc-leg-left"><span class="sum-dot" style="background:var(--danger)"></span><span class="sum-name">Credit + Borrowed</span></div><span class="alloc-leg-val">-${fmt(creditDebt + borrowedDebt, true)}</span></div>
+          </div>
+        </div>
+
+        <div class="sec-label" style="margin:4px 2px 7px">This Month (${curMo.lbl})</div>
+        <div class="card" style="margin-bottom:12px">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center">
+            <div>
+              <div style="font-size:10px;color:var(--text-muted);font-weight:700">INCOME</div>
+              <div style="font-size:14.5px;font-weight:800;color:var(--accent-text);margin-top:2px">${fmt(curMo.inc, true)}</div>
+            </div>
+            <div>
+              <div style="font-size:10px;color:var(--text-muted);font-weight:700">EXPENSES</div>
+              <div style="font-size:14.5px;font-weight:800;color:var(--danger);margin-top:2px">${fmt(curMo.exp, true)}</div>
+            </div>
+            <div>
+              <div style="font-size:10px;color:var(--text-muted);font-weight:700">NET (${saveRate}%)</div>
+              <div style="font-size:14.5px;font-weight:800;color:${curNet >= 0 ? 'var(--text-primary)' : 'var(--danger)'};margin-top:2px">${fmt(curNet, true)}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-label" style="margin:4px 2px 7px">6-Month Cashflow</div>
+        <div class="card" style="margin-bottom:12px">
+          <div class="ins-bars-grid">
+            ${months.map(m => {
+              const incH = Math.max(3, Math.round((m.inc / maxBar) * 82));
+              const expH = Math.max(3, Math.round((m.exp / maxBar) * 82));
+              return `
+                <div class="ins-bar-col">
+                  <div class="ins-bar-pair">
+                    <div class="ins-bar inc" style="height:${incH}px" title="Income ${fmt(m.inc)}"></div>
+                    <div class="ins-bar exp" style="height:${expH}px" title="Expense ${fmt(m.exp)}"></div>
+                  </div>
+                  <div class="ins-bar-lbl">${m.lbl}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          <div style="display:flex;justify-content:center;gap:14px;font-size:10.5px;color:var(--text-muted);margin-top:8px">
+            <span><span class="sum-dot" style="background:var(--accent);display:inline-block;margin-right:4px"></span>Income</span>
+            <span><span class="sum-dot" style="background:var(--danger);display:inline-block;margin-right:4px"></span>Expenses</span>
+          </div>
+        </div>
+
+        <div class="sec-label" style="margin:4px 2px 7px">Top Spending Categories (${curMo.lbl})</div>
+        <div class="card">
+          ${topCats.length === 0 ? `<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:8px 0">No expenses logged this month yet.</div>` : topCats.map(item => {
+            const pct = Math.round((item.amt / totCurExp) * 100);
+            return `
+              <div style="margin-bottom:10px">
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+                  <span style="font-weight:700;display:flex;align-items:center;gap:6px"><span class="sum-dot" style="background:${item.cat.color}"></span>${escHtml(item.cat.name)}</span>
+                  <span style="font-weight:700">${fmt(item.amt, true)} <span style="color:var(--text-muted);font-weight:600">(${pct}%)</span></span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${item.cat.color}"></div></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  /* ==========================================================================
+     4-DIGIT PIN APP LOCK (Salted SHA-256)
+     ========================================================================== */
+  const APP_PIN_HASH_KEY = 'budd_app_pin_hash';
+  let pinLockState = { mode: 'unlock', buffer: '', firstEntry: '', error: '' };
+  function hasAppPin() { return !!(StorageAdapter.get(APP_PIN_HASH_KEY) || '').trim(); }
+  async function hashPinCode(pin) {
+    const raw = `buddg_pin_v1:${pin}`;
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    let h = 2166136261;
+    for (let i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return 'fnv_' + (h >>> 0).toString(16);
+  }
+  function renderPinLockOverlay() {
+    const ov = document.getElementById('pin-lock-overlay');
+    if (!ov) return;
+    const titles = {
+      unlock: 'Unlock BuddG',
+      set: pinLockState.firstEntry ? 'Confirm New PIN' : 'Create 4-Digit PIN',
+      change: pinLockState.firstEntry ? 'Confirm New PIN' : 'Enter New 4-Digit PIN',
+      disable: 'Enter Current PIN to Disable'
+    };
+    const sub = pinLockState.error || (pinLockState.mode === 'unlock' ? 'Enter your 4-digit PIN to continue' : 'Protects balances on app launch');
+    ov.innerHTML = `
+      <div style="color:var(--accent-text);margin-bottom:8px;transform:scale(1.35)">${ICONS.lock}</div>
+      <div style="font-size:19px;font-weight:800;letter-spacing:-0.02em">${titles[pinLockState.mode] || 'Enter PIN'}</div>
+      <div style="font-size:12px;color:${pinLockState.error ? 'var(--danger)' : 'var(--text-muted)'};margin-top:4px;font-weight:600">${escHtml(sub)}</div>
+      <div class="pin-dots">
+        ${[0, 1, 2, 3].map(i => `<div class="pin-dot ${pinLockState.error ? 'err' : (i < pinLockState.buffer.length ? 'filled' : '')}"></div>`).join('')}
+      </div>
+      <div class="pin-pad">
+        ${['1','2','3','4','5','6','7','8','9'].map(d => `<button type="button" class="pin-key" onclick="pressPinKey('${d}')">${d}</button>`).join('')}
+        ${pinLockState.mode !== 'unlock' ? `<button type="button" class="pin-key muted" onclick="closePinOverlay()">Cancel</button>` : `<div style="width:72px"></div>`}
+        <button type="button" class="pin-key" onclick="pressPinKey('0')">0</button>
+        <button type="button" class="pin-key muted" onclick="pressPinKey('back')">⌫</button>
+      </div>
+    `;
+  }
+  function checkAndShowPinLock() {
+    if (!hasAppPin() || tutorialActive) return;
+    pinLockState = { mode: 'unlock', buffer: '', firstEntry: '', error: '' };
+    const ov = document.getElementById('pin-lock-overlay');
+    if (ov) { renderPinLockOverlay(); ov.classList.add('open'); }
+  }
+  window.openPinSetupModal = (mode = 'set') => {
+    pinLockState = { mode, buffer: '', firstEntry: '', error: '' };
+    const ov = document.getElementById('pin-lock-overlay');
+    if (ov) { renderPinLockOverlay(); ov.classList.add('open'); }
+  };
+  window.disableAppPinPrompt = () => openPinSetupModal('disable');
+  window.closePinOverlay = () => {
+    const ov = document.getElementById('pin-lock-overlay');
+    if (ov) ov.classList.remove('open');
+  };
+  window.pressPinKey = async (k) => {
+    if (k === 'back') {
+      pinLockState.buffer = pinLockState.buffer.slice(0, -1);
+      pinLockState.error = '';
+      renderPinLockOverlay();
+      return;
+    }
+    if (pinLockState.buffer.length >= 4) return;
+    pinLockState.buffer += k;
+    pinLockState.error = '';
+    renderPinLockOverlay();
+    if (pinLockState.buffer.length < 4) return;
+    const entered = pinLockState.buffer;
+    const h = await hashPinCode(entered);
+    if (pinLockState.mode === 'unlock') {
+      if (h === StorageAdapter.get(APP_PIN_HASH_KEY)) {
+        closePinOverlay();
+      } else {
+        pinLockState.buffer = '';
+        pinLockState.error = 'Incorrect PIN — try again';
+        renderPinLockOverlay();
+      }
+    } else if (pinLockState.mode === 'disable') {
+      if (h === StorageAdapter.get(APP_PIN_HASH_KEY)) {
+        StorageAdapter.set(APP_PIN_HASH_KEY, '');
+        closePinOverlay();
+        refreshSettingsSubViewIfOpen();
+        showToast('PIN Lock disabled');
+      } else {
+        pinLockState.buffer = '';
+        pinLockState.error = 'Incorrect PIN';
+        renderPinLockOverlay();
+      }
+    } else {
+      if (!pinLockState.firstEntry) {
+        pinLockState.firstEntry = entered;
+        pinLockState.buffer = '';
+        renderPinLockOverlay();
+      } else if (pinLockState.firstEntry === entered) {
+        StorageAdapter.set(APP_PIN_HASH_KEY, h);
+        closePinOverlay();
+        refreshSettingsSubViewIfOpen();
+        showToast('4-Digit PIN Lock enabled');
+      } else {
+        pinLockState.firstEntry = '';
+        pinLockState.buffer = '';
+        pinLockState.error = 'PINs did not match — start over';
+        renderPinLockOverlay();
+      }
+    }
+  };
+
+  /* ==========================================================================
+     CSV STATEMENT IMPORTER (Duplicate Detection + Review Sheet)
+     ========================================================================== */
+  let csvImportDraft = null;
+  function parseCsvTextRows(text) {
+    const rows = [];
+    let cur = '', row = [], inQ = false;
+    const s = String(text || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (inQ) {
+        if (ch === '"' && s[i + 1] === '"') { cur += '"'; i++; }
+        else if (ch === '"') inQ = false;
+        else cur += ch;
+      } else {
+        if (ch === '"') inQ = true;
+        else if (ch === ',') { row.push(cur.trim()); cur = ''; }
+        else if (ch === '\n') { row.push(cur.trim()); if (row.some(c => c !== '')) rows.push(row); row = []; cur = ''; }
+        else cur += ch;
+      }
+    }
+    if (cur.length > 0 || row.length > 0) { row.push(cur.trim()); if (row.some(c => c !== '')) rows.push(row); }
+    return rows;
+  }
+  function normalizeCsvDate(raw) {
+    const s = String(raw || '').trim();
+    const iso = s.match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+    if (iso) return `${iso[1]}-${pad2(parseInt(iso[2], 10))}-${pad2(parseInt(iso[3], 10))}`;
+    const mdy = s.match(/(\d{1,2})[-\/](\d{1,2})[-\/](\d{2,4})/);
+    if (mdy) {
+      let y = parseInt(mdy[3], 10);
+      if (y < 100) y += 2000;
+      const a = parseInt(mdy[1], 10), b = parseInt(mdy[2], 10);
+      const mo = a > 12 ? b : a;
+      const da = a > 12 ? a : b;
+      return `${y}-${pad2(mo)}-${pad2(da)}`;
+    }
+    const parsed = new Date(s);
+    if (!Number.isNaN(parsed.getTime())) return formatISO(parsed);
+    return state.todayDate;
+  }
+  window.handleCsvFileUpload = (ev) => {
+    const file = ev?.target?.files?.[0];
+    if (ev?.target) ev.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const rows = parseCsvTextRows(reader.result);
+        if (rows.length < 2) { showToast('CSV file has no transaction rows'); return; }
+        const hdr = rows[0].map(h => h.toLowerCase());
+        const findCol = (pats) => hdr.findIndex(h => pats.some(p => h.includes(p)));
+        let dateCol = findCol(['date', 'time', 'posted']);
+        let descCol = findCol(['desc', 'note', 'merchant', 'detail', 'particular', 'narrative', 'memo', 'reference']);
+        let amtCol = findCol(['amount', 'value', 'total', 'php']);
+        let debitCol = findCol(['debit', 'withdraw', 'out', 'spent', 'dr']);
+        let creditCol = findCol(['credit', 'deposit', 'in', 'cr']);
+        if (dateCol < 0) dateCol = 0;
+        if (descCol < 0) descCol = Math.min(1, hdr.length - 1);
+        if (amtCol < 0 && debitCol < 0 && creditCol < 0) amtCol = Math.min(2, hdr.length - 1);
+
+        const existingKeys = new Set((state.transactions || []).map(t => `${t.date}|${t.type}|${t.amount}`));
+        const parsed = [];
+        for (let i = 1; i < rows.length && parsed.length < 150; i++) {
+          const r = rows[i];
+          const date = normalizeCsvDate(r[dateCol] || '');
+          const note = String(r[descCol] || 'Imported transaction').slice(0, 80);
+          let type = 'expense', amount = 0;
+          if (debitCol >= 0 || creditCol >= 0) {
+            const dr = toCents(String(r[debitCol] || '').replace(/[^\d.-]/g, ''));
+            const cr = toCents(String(r[creditCol] || '').replace(/[^\d.-]/g, ''));
+            if (cr > 0 && dr <= 0) { type = 'income'; amount = cr; }
+            else if (dr > 0) { type = 'expense'; amount = dr; }
+          } else if (amtCol >= 0) {
+            const rawNum = parseMoneyInput(String(r[amtCol] || '').replace(/[^\d.,-]/g, ''));
+            if (Number.isFinite(rawNum) && rawNum !== 0) {
+              type = rawNum > 0 ? 'income' : 'expense';
+              amount = Math.round(Math.abs(rawNum) * 100);
+            }
+          }
+          if (amount <= 0) continue;
+          const isDup = existingKeys.has(`${date}|${type}|${amount}`);
+          parsed.push({ idx: i, date, note, type, amount, isDup, checked: !isDup });
+        }
+        if (parsed.length === 0) { showToast('No valid transaction amounts detected in CSV'); return; }
+        csvImportDraft = {
+          fileName: file.name,
+          walletId: state.wallets[0]?.id || '',
+          categoryId: state.categories[0]?.id || '',
+          rows: parsed
+        };
+        renderCsvImportReviewSheet();
+      } catch (err) {
+        showToast('Could not read CSV file');
+      }
+    };
+    reader.readAsText(file);
+  };
+  function renderCsvImportReviewSheet() {
+    if (!csvImportDraft) return;
+    const selCount = csvImportDraft.rows.filter(r => r.checked).length;
+    const dupCount = csvImportDraft.rows.filter(r => r.isDup).length;
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">Import CSV Statement</div>
+          <div class="sheet-sub">${escHtml(csvImportDraft.fileName)} · ${csvImportDraft.rows.length} rows${dupCount > 0 ? ` (${dupCount} possible dups unchecked)` : ''}</div>
+        </div>
+        <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label>Target Wallet</label>${renderInlineSelect('csv-wal', state.wallets.map(w => ({ value: w.id, label: w.name })), csvImportDraft.walletId, (v) => { csvImportDraft.walletId = v; })}</div>
+        <div class="field"><label>Default Category</label>${renderInlineSelect('csv-cat', state.categories.map(c => ({ value: c.id, label: c.name })), csvImportDraft.categoryId, (v) => { csvImportDraft.categoryId = v; })}</div>
+      </div>
+      <div style="max-height:240px;overflow-y:auto;margin-bottom:12px;border:1px solid var(--border);border-radius:12px;padding:4px 10px;background:var(--bg-elevated)">
+        ${csvImportDraft.rows.map((r, idx) => `
+          <label class="csv-row ${r.isDup ? 'dup' : ''}">
+            <input type="checkbox" ${r.checked ? 'checked' : ''} onchange="toggleCsvImportRow(${idx}, this.checked)" />
+            <div style="min-width:0;flex:1">
+              <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(r.note)}</div>
+              <div style="font-size:10px;color:var(--text-muted)">${fmtDateShort(r.date)}${r.isDup ? ' · Duplicate' : ''}</div>
+            </div>
+            <strong style="color:${r.type === 'income' ? 'var(--accent-text)' : 'var(--danger)'};white-space:nowrap">${r.type === 'income' ? '+' : '-'}${fmt(r.amount, true)}</strong>
+          </label>
+        `).join('')}
+      </div>
+      <button type="button" class="btn btn-primary btn-full" onclick="confirmCsvImport()">Import ${selCount} Selected ${selCount === 1 ? 'Transaction' : 'Transactions'}</button>
+    `);
+  }
+  window.toggleCsvImportRow = (idx, checked) => {
+    if (csvImportDraft && csvImportDraft.rows[idx]) {
+      csvImportDraft.rows[idx].checked = !!checked;
+      renderCsvImportReviewSheet();
+    }
+  };
+  window.confirmCsvImport = () => {
+    if (!csvImportDraft) return;
+    const chosen = csvImportDraft.rows.filter(r => r.checked);
+    if (chosen.length === 0) { showToast('Select at least one row to import'); return; }
+    const w = state.wallets.find(x => x.id === csvImportDraft.walletId);
+    if (!w) { showToast('Select a wallet'); return; }
+    pushUndo(`Imported ${chosen.length} CSV transactions into ${w.name}`, 'Backup');
+    for (const r of chosen) {
+      if (r.type === 'income') w.balance += r.amount;
+      else w.balance -= r.amount;
+      state.transactions.push({
+        id: uid('tx'),
+        type: r.type,
+        amount: r.amount,
+        categoryId: r.type === 'expense' ? (csvImportDraft.categoryId || state.categories[0]?.id || null) : null,
+        walletId: w.id,
+        date: r.date,
+        note: r.note,
+        updatedAt: Date.now()
+      });
+    }
+    w.updatedAt = Date.now();
+    csvImportDraft = null;
+    saveState(); closeSheet(); renderActiveTab();
+    showToast(`Imported ${chosen.length} transactions into ${w.name}`);
+  };
 
 })();
 </script>

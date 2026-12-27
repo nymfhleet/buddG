@@ -1,21 +1,28 @@
-BuddG v2.6.1 — Official Release (versionCode 35)
+BuddG v2.7.0 — Cross-Platform Sync, Credit Cards, Recurring, Insights & Privacy (versionCode 36)
 
-Version bump from v2.6.0 (build 34) -> v2.6.1 (build 35) so devices running v2.6.0-exp detect the update automatically in-app and install cleanly in place, plus a regex fix ensuring full CHANGELOG.md release notes always populate on GitHub Releases and in the What's New popup.
+Note: In-app GitHub Releases auto-updates (BuddUpdaterPlugin) remain fully active.
 
-Included (affected files only):
-- www/index.html
-- desktop/app/pesopulse.html
-- package.json
-- www/sw.js
-- CHANGELOG.md
-- .github/workflows/build-apk.yml
-- UPDATE-GUIDE.txt
+What's new in v2.7.0:
+1. Cross-Platform Accounts & Offline-First Cloud Sync:
+   - Sign in via Google/Gmail OAuth, Email+Password, Email OTP, or Phone SMS OTP (or stay in Local Guest Mode).
+   - Quick Supabase Setup:
+     a) Create a free project at https://supabase.com and run `supabase-schema.sql` in SQL Editor.
+     b) In Supabase Auth -> URL Configuration -> Redirect URLs, add:
+        - buddg://auth-callback (for Android APK)
+        - Your Vercel web URL (e.g. https://buddg.vercel.app) for Desktop/Web
+     c) Enable Google (and optionally Phone SMS) under Supabase Auth -> Providers.
+     d) Enter your Supabase Project URL & Anon Key inside BuddG -> Menu -> Account & Cloud Sync (or paste them into DEFAULT_SUPABASE_URL / DEFAULT_SUPABASE_ANON_KEY in www/index.html so every build connects automatically).
+2. Credit Card & BNPL Accounts (SPayLater, GCredit, BPI/BDO CC, etc.):
+   - Tracks Credit Limit, Current Owed, Available Credit, Utilization Meter, Statement Cutoff/Due Day, non-double-counted Pay Card Bill transfers, and Installment Plans.
+3. Recurring Bills & Scheduled Income:
+   - Manage monthly/bi-weekly/weekly bills & paydays with 1-tap logging and optional 30-day deduction from Projected Amount.
+4. Net Worth & Financial Insights:
+   - Estimated Net Worth, current-month savings rate, 6-month cashflow chart, and top spending categories.
+5. Privacy Mode & 4-Digit PIN App Lock:
+   - Top-bar eye icon (or press P on desktop) masks amounts; enable 4-digit PIN lock under Settings -> Appearance & Preferences.
+6. CSV Statement Importer:
+   - Import CSV statements with duplicate flagging under Settings -> Data & Backup (alongside manual JSON backup).
 
-How to deploy to GitHub (nymfhleet/creditvan):
-1. Extract buddg-update-v2.6.1.zip into your BuddG repo root (choose Replace when asked).
-2. Commit and push to main:
-   git pull --rebase
-   git add .
-   git commit -m "Release BuddG v2.6.1"
-   git push
-3. Wait for GitHub Actions to publish BuddG-v2.6.1-release.apk, then open Menu -> Settings -> App Updates -> Scan on your phone.
+Deploy to GitHub & Vercel:
+1. Extract buddg-update-v2.7.0.zip into your BuddG repo root (affected files only; choose Replace).
+2. Commit & push to main for automatic Android APK release (v2.7.0) and optional Vercel Web/Desktop deploy (`vercel.json` points directly to `www/`).

@@ -163,6 +163,14 @@ if (fs.existsSync(manifestPath)) {
     changed = true;
   }
 
+  if (!manifest.includes('android:scheme="buddg"')) {
+    manifest = manifest.replace(
+      '</activity>',
+      '            <intent-filter>\n                <action android:name="android.intent.action.VIEW" />\n                <category android:name="android.intent.category.DEFAULT" />\n                <category android:name="android.intent.category.BROWSABLE" />\n                <data android:scheme="buddg" android:host="auth-callback" />\n            </intent-filter>\n        </activity>'
+    );
+    changed = true;
+  }
+
   const perms = [
     '<uses-permission android:name="android.permission.INTERNET" />',
     '<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />',

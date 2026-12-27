@@ -1,5 +1,19 @@
 # Changelog
 
+## v2.7.0
+
+### Added
+- Cross-platform Account & Cloud Sync powered by Supabase Auth + offline-first per-record delta merging: sign in with Google/Gmail OAuth (including Android `buddg://auth-callback` deep linking), Email + Password, Email OTP, or Phone SMS OTP, or stay in Local Guest Mode.
+- Full Credit Card & BNPL accounts engine: track credit limits, current owed, available credit, utilization bar, statement cutoff/due dates, non-double-counted Pay Card Bill transfers, and monthly Installment Plans with 1-tap monthly posting.
+- Recurring Bills & Scheduled Income manager with weekly, bi-weekly, and monthly cycles, 1-tap Log Now, and optional 30-day upcoming bills deduction in Projected Amount.
+- Net Worth & Financial Insights dashboard featuring estimated Net Worth breakdown, current-month income/expense/savings-rate summary, 6-month cashflow bar chart, and top spending categories.
+- Privacy Mode eye toggle in the top bar (and keyboard shortcut `P`) to mask all amounts (`₱••••`) plus a salted SHA-256 4-digit PIN App Lock in Settings → Appearance & Preferences.
+- CSV Bank & E-Wallet Statement Importer inside Settings → Data & Backup with automatic column detection and duplicate flagging (while preserving manual JSON Export/Import).
+- Included `supabase-schema.sql` (Row Level Security table setup) and `vercel.json` for instant cross-platform Web/Desktop hosting.
+
+### Fixed
+- Separated Credit Card debt from liquid wallet cash in Projected Amount calculations so spending on credit cards never distorts spendable cash and card bill payments never double-count as expenses.
+
 ## v2.6.1
 
 ### Added
