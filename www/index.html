@@ -1272,8 +1272,6 @@
     display: none;
     flex-direction: column;
     padding-top: env(safe-area-inset-top, 0px);
-    will-change: transform, opacity;
-    backface-visibility: hidden;
   }
   .tx-fullscreen.open { display: flex; }
   .txf-top {
@@ -1286,7 +1284,7 @@
     background: var(--bg-primary);
   }
   .txf-title { font-size: 16px; font-weight: 700; color: var(--text-primary); }
-  .txf-scroll { flex: 1; overflow-y: auto; padding: 14px 16px 24px 16px; }
+  .txf-scroll { flex: 1; overflow-y: auto; overflow-anchor: none; padding: 14px 16px 24px 16px; }
   .txf-hero-amt {
     display: flex;
     align-items: center;
@@ -1297,7 +1295,7 @@
     border: 1px solid var(--border);
     margin-bottom: 12px;
   }
-  .txf-hero-amt:focus-within { border-color: var(--accent); }
+  .txf-hero-amt:focus-within { border-color: var(--border-strong); }
   .txf-sym { font-size: 26px; font-weight: 800; color: var(--text-muted); }
   .txf-amt-input {
     width: 100%;
@@ -1305,6 +1303,10 @@
     font-weight: 800;
     letter-spacing: -0.02em;
     color: var(--text-primary);
+    outline: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: transparent !important;
   }
   .txf-foot {
     flex-shrink: 0;
@@ -2006,6 +2008,7 @@
     to { transform: translate3d(0, 0, 0); opacity: 1; }
   }
   .tx-fullscreen.open { animation: modalRiseUp 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+  .tx-fullscreen.open.no-container-anim { animation: none; }
   .tx-fullscreen.closing { animation: modalDropDown 0.16s cubic-bezier(0.4, 0, 1, 1) forwards; }
   .settings-sub.open { animation: modalRiseUp 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
   .settings-sub.open.no-container-anim { animation: none; }
@@ -3771,9 +3774,9 @@
   .seg-tab { border-radius: 10px; min-height: 32px; }
   .icon-btn { width: 34px; height: 34px; border-radius: 10px; }
   .tx-ico { width: 32px; height: 32px; border-radius: 10px; }
-  button:focus-visible, input:focus-visible, textarea:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+  input:focus, input:focus-visible, textarea:focus, textarea:focus-visible, select:focus, select:focus-visible {
+    outline: none;
+    box-shadow: none;
   }
 
   /* Quick Glance Widgets on Dashboard */
@@ -3913,51 +3916,7 @@
     border-color: var(--border-strong);
     color: var(--accent-text);
   }
-  .sb-account-card {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 14px;
-    background: var(--sidebar-card-bg);
-    border: 1px solid var(--sidebar-card-border);
-    margin-bottom: 10px;
-    text-align: left;
-    transition: background 0.14s ease, border-color 0.14s ease;
-  }
-  .sb-account-card:active { transform: scale(0.985); }
-  .sb-acc-avatar {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: var(--accent-dim);
-    border: 1px solid rgba(48, 209, 88, 0.34);
-    color: var(--accent-text);
-    display: grid;
-    place-items: center;
-    font-size: 13px;
-    font-weight: 800;
-    flex-shrink: 0;
-  }
-  .sb-acc-avatar.guest {
-    background: var(--bg-elevated);
-    border-color: var(--border-strong);
-    color: var(--text-secondary);
-  }
-  .sync-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    display: inline-block;
-    margin-right: 4px;
-    vertical-align: middle;
-  }
-  .sync-dot.ok { background: var(--accent); }
-  .sync-dot.busy { background: var(--cyan); }
-  .sync-dot.warn { background: var(--warn); }
-  .sync-dot.off { background: var(--text-muted); }
+
 
   /* Credit Card Utilization Meter inside Beveled Wallet Box */
   .cc-util-track {
@@ -4080,139 +4039,6 @@
   }
   .csv-row:last-child { border-bottom: none; }
   .csv-row.dup { opacity: 0.55; }
-  .settings-sub.above-welcome {
-    z-index: 125 !important;
-    left: 0 !important;
-    border-left: none !important;
-  }
-  /* Clean Modern App Login & Account Profile UI */
-  .auth-wrap {
-    max-width: 390px;
-    width: 100%;
-    margin: 8px auto 16px auto;
-    display: flex;
-    flex-direction: column;
-  }
-  .auth-brand {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    margin: 10px 0 20px 0;
-  }
-  .auth-brand-mark {
-    width: 54px;
-    height: 54px;
-    border-radius: 16px;
-    object-fit: cover;
-    border: 1px solid var(--border-strong);
-    margin-bottom: 12px;
-  }
-  .auth-title {
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
-    line-height: 1.2;
-  }
-  .auth-sub {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    margin-top: 5px;
-    line-height: 1.4;
-    max-width: 300px;
-  }
-  .auth-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 18px 16px;
-  }
-  .auth-pass-wrap {
-    position: relative;
-    width: 100%;
-  }
-  .auth-pass-wrap .input { padding-right: 40px; }
-  .auth-pass-eye {
-    position: absolute;
-    right: 4px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    display: grid;
-    place-items: center;
-    color: var(--text-muted);
-  }
-  .auth-pass-eye:active { color: var(--text-primary); }
-  .auth-msg {
-    padding: 9px 11px;
-    border-radius: 11px;
-    font-size: 11.5px;
-    font-weight: 600;
-    line-height: 1.4;
-    margin-bottom: 12px;
-  }
-  .auth-msg.err {
-    background: var(--danger-dim);
-    border: 1px solid rgba(255, 69, 58, 0.34);
-    color: var(--danger);
-  }
-  .auth-msg.ok {
-    background: var(--accent-dim);
-    border: 1px solid rgba(48, 209, 88, 0.34);
-    color: var(--accent-text);
-  }
-
-  .auth-footer-link {
-    display: block;
-    width: 100%;
-    text-align: center;
-    margin-top: 14px;
-    padding: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-muted);
-  }
-  .auth-footer-link:active { color: var(--text-primary); }
-  .auth-profile-hero {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 18px 16px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    margin-bottom: 12px;
-  }
-  .auth-profile-avatar {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: var(--accent-dim);
-    border: 1.5px solid rgba(48, 209, 88, 0.42);
-    color: var(--accent-text);
-    display: grid;
-    place-items: center;
-    font-size: 22px;
-    font-weight: 800;
-    margin-bottom: 10px;
-  }
-  .auth-status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    margin-top: 7px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--text-secondary);
-  }
 
   /* ==========================================================================
      BuddG v2.7.3 — Topbar Quick-Add Liquid Glass Popover
@@ -4321,6 +4147,230 @@
     margin: 4px 6px;
   }
 
+  /* ==========================================================================
+     BuddG v2.8.0 — Customizable Themes & Accent Colors
+     Default = Exact Current Obsidian Dark (default-dark) + Emerald (emerald)
+     ========================================================================== */
+  .btn-primary { color: var(--btn-primary-fg, #050505); }
+  .alloc-check.checked { color: var(--btn-primary-fg, #050505); }
+
+  /* Midnight Navy (Dark) */
+  [data-theme-preset="midnight"] {
+    --bg-outer: #04070e;
+    --bg-primary: #070b14;
+    --bg-card: #111827;
+    --bg-elevated: #1c2638;
+    --bg-input: #0d1320;
+    --bg-hover: #243147;
+    --border: rgba(96, 125, 175, 0.28);
+    --border-strong: rgba(125, 155, 208, 0.42);
+    --text-primary: #f1f5f9;
+    --text-secondary: #a8b7ce;
+    --text-muted: #6c7d99;
+    --track: rgba(96, 125, 175, 0.24);
+    --sidebar-bg: #0c1220;
+    --sidebar-card-bg: #151e30;
+    --sidebar-card-hover: #1e2a40;
+    --sidebar-card-border: rgba(125, 155, 208, 0.22);
+    --nav-pill-bg: #070b14;
+    --nav-pill-border: rgba(96, 125, 175, 0.36);
+    --nav-dock-bg: rgba(7, 11, 20, 0.68);
+  }
+  [data-theme-preset="midnight"] .wallet-box { background: #101726; border-color: #22304a; }
+  [data-theme-preset="midnight"] .wallet-box::before { background: #172136; }
+  [data-theme-preset="midnight"] .wallet-box::after { background: #131c2e; }
+
+  /* Graphite Slate (Soft Charcoal Dark) */
+  [data-theme-preset="graphite"] {
+    --bg-outer: #0d0e11;
+    --bg-primary: #131519;
+    --bg-card: #1e2128;
+    --bg-elevated: #282c36;
+    --bg-input: #17191f;
+    --bg-hover: #323744;
+    --border: rgba(148, 156, 176, 0.24);
+    --border-strong: rgba(168, 178, 200, 0.38);
+    --text-primary: #f4f5f7;
+    --text-secondary: #b4bac8;
+    --text-muted: #7c8394;
+    --track: rgba(148, 156, 176, 0.22);
+    --sidebar-bg: #171a20;
+    --sidebar-card-bg: #222630;
+    --sidebar-card-hover: #2c313d;
+    --sidebar-card-border: rgba(168, 178, 200, 0.18);
+    --nav-pill-bg: #131519;
+    --nav-pill-border: rgba(148, 156, 176, 0.28);
+    --nav-dock-bg: rgba(19, 21, 25, 0.72);
+  }
+  [data-theme-preset="graphite"] .wallet-box { background: #1b1e25; border-color: #303542; }
+  [data-theme-preset="graphite"] .wallet-box::before { background: #242832; }
+  [data-theme-preset="graphite"] .wallet-box::after { background: #1f232c; }
+
+  /* Forest Night (Deep Pine Dark) */
+  [data-theme-preset="forest"] {
+    --bg-outer: #040906;
+    --bg-primary: #07100b;
+    --bg-card: #101e16;
+    --bg-elevated: #192d22;
+    --bg-input: #0b1610;
+    --bg-hover: #223b2d;
+    --border: rgba(84, 145, 112, 0.28);
+    --border-strong: rgba(110, 178, 140, 0.42);
+    --text-primary: #eef7f2;
+    --text-secondary: #a2bfb0;
+    --text-muted: #698978;
+    --track: rgba(84, 145, 112, 0.24);
+    --sidebar-bg: #0b1610;
+    --sidebar-card-bg: #13241b;
+    --sidebar-card-hover: #1c3226;
+    --sidebar-card-border: rgba(110, 178, 140, 0.20);
+    --nav-pill-bg: #07100b;
+    --nav-pill-border: rgba(84, 145, 112, 0.34);
+    --nav-dock-bg: rgba(7, 16, 11, 0.68);
+  }
+  [data-theme-preset="forest"] .wallet-box { background: #0f1c15; border-color: #213a2c; }
+  [data-theme-preset="forest"] .wallet-box::before { background: #16291f; }
+  [data-theme-preset="forest"] .wallet-box::after { background: #12221a; }
+
+  /* Warm Paper (Cozy Alabaster Light) */
+  [data-theme-preset="paper"] {
+    --bg-outer: #e5dfd3;
+    --bg-primary: #f5f0e6;
+    --bg-card: #fffdf9;
+    --bg-elevated: #ebe3d5;
+    --bg-input: #f8f4ec;
+    --bg-hover: #e1d7c6;
+    --border: rgba(120, 102, 78, 0.20);
+    --border-strong: rgba(100, 84, 62, 0.34);
+    --text-primary: #1f1a14;
+    --text-secondary: #5c5144;
+    --text-muted: #847766;
+    --track: rgba(120, 102, 78, 0.18);
+    --sidebar-bg: #f1eadf;
+    --sidebar-card-bg: #fffdf9;
+    --sidebar-card-hover: #eae1d2;
+    --sidebar-card-border: rgba(120, 102, 78, 0.18);
+    --nav-pill-bg: #f5f0e6;
+    --nav-pill-border: rgba(100, 84, 62, 0.16);
+    --nav-dock-bg: rgba(245, 240, 230, 0.72);
+  }
+  [data-theme-preset="paper"] .wallet-box { background: #f2ebe0; border-color: #ddd3c2; }
+  [data-theme-preset="paper"] .wallet-box::before { background: #fffdf9; }
+  [data-theme-preset="paper"] .wallet-box::after { background: #f8f3ea; }
+
+  /* Theme & Accent Color Picker Grids */
+  .theme-preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .theme-preset-card {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 10px;
+    border-radius: 13px;
+    background: var(--bg-elevated);
+    border: 1.5px solid var(--border);
+    text-align: left;
+    transition: border-color 0.14s ease, transform 0.1s ease;
+  }
+  .theme-preset-card:active { transform: scale(0.97); }
+  .theme-preset-card.active {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .theme-mini-preview {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgba(128, 128, 128, 0.28);
+    flex-shrink: 0;
+  }
+  .theme-mini-card {
+    height: 11px;
+    border-radius: 4px;
+    width: 100%;
+  }
+  .theme-mini-bar {
+    height: 5px;
+    border-radius: 99px;
+    width: 68%;
+  }
+  .theme-preset-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+  .theme-preset-sub {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .accent-swatch-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .accent-swatch-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    display: grid;
+    place-items: center;
+    position: relative;
+    transition: transform 0.12s ease, border-color 0.14s ease;
+  }
+  .accent-swatch-btn:active { transform: scale(0.9); }
+  .accent-swatch-btn.active {
+    border-color: var(--text-primary);
+    transform: scale(1.08);
+  }
+  .accent-swatch-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #050505;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.28);
+  }
+  .accent-custom-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    border: 1.5px solid var(--border);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    cursor: pointer;
+    position: relative;
+  }
+  .accent-custom-label.active {
+    border-color: var(--accent);
+    color: var(--text-primary);
+    background: var(--accent-dim);
+  }
+  .accent-custom-label input[type="color"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+
 </style>
 </head>
 <body>
@@ -4400,8 +4450,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '2.7.5';
-  const APP_VERSION_CODE = 41;
+  const APP_VERSION = '2.8.0';
+  const APP_VERSION_CODE = 42;
   const BRAND_ICON_URI = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAANhklEQVR42u1cbawc51k953ln9uPuvdefN3Va0qSx3cSJnSYOkAhSWkFCGkQLipoqKbQSIAQqUkGUj1AqEEJQUSEEiagKJUIg0iARVIuIlAJS3dJGLXESEqX5KLVdmzRp7Dh27Ot7d2fmfQ8/Znd29suOk7lhU3Y0utrduzu775nnPc95zvPOMEkSzLbJm80gmAE0A2gG0AygGUAzgGYAzQCabTOAZgDNAJoBNANoBtAMoP9XW7RGxw0KQTIaCQkCARhEnuOBBECQAIEGEuDrG6AgAajX6r3nATQwQMrkMg0HLXMQJsFDsvyBLIPPQIL2ugTIh9Co1wF8bf/T9z2276HDB46vnK5F8dZa5z1zx2+svTCnTqLIDcOi7h8OvwZzrLXC/BYtvRVv3K0tO1lvQkDS7gXU2m6s0JPO0Xn62Wd+/d6/vu/px5B2ENgdAwniMr70B+sP/eTCiZDRIEAQACKfh0VEAd05VSAlD0DxXNi4NVzyLr3t/VzaCh+QJTD3+gAoR2fvN77+3k/90bGXXmRrwdEkdeNCAuCDg/EPNx7+reb+zNOxh1xvNnahFAbiq8s7hDzSVWTt0DrPv+02XfcrXFhCp72mGFUDUFCoxbXH/+fgdX/yOyd9Eke1NM0GZ0tO0iDhM/fn65780OK3vWI3TMhnZCQANNDgU7RP+E3b/U2f4KU3IumsHXlXQ3VG897//N1/cXL5ZBTFg+j0p02AJJllv7a8dX9YZwyhN4VKuLD0d4SSFBAy0NBacqeeje65TV+6Q7X6wJScNoB8CHEc//PjD3/t4NNRayEbRqcMlAJk1Crrf7p6AYkcoWEgNBJH4iBigs/gmlZrxf96O/794+hiNMVC8TP7vtxNKZoU6oQMQCCJsGd58XQWRzY0LOU4vjyJ5AFxbnO89/fxwKdQqyP4qQNIQORcp9N55PBBuSggTKACFbpGgBS+ncb/ndXBkRgai87oi13OERTY3OD+7WM68BXUG5Vj9KojSHK0U53VE0kbMEkTAGJ3nJQgYxDtCGugJkfcyz5HdAa5z/2G2stwrloyqmKKEUEKEGyUYQe5U4bA7v+NHlbNWORRW3DPPcL/vAtRPI7YpqhYZU/+DaWwMhP1GFfj89UrEhoZ6vP20F1aPoYorpCw16Ki4WR0CkbpaT+YYF11U+wDrziYm4iiSo+ipnvxAJ+6H85BlQVRVDE0IpgX3zwbcQA+QXoaioqBqiece8RM+AwQaougdaX2pFJXAiN76v5w9QcqrNEqr+Y1UnROEMTt1fDO38b2t2RJKuYDUpGuWATfyjE8eb89scdcDHMDBRoHs5sCooZ959Fw8ggWlpCllcAUVTeteMZpNTIJfcbzr8SFO/OhatLUAbTrZv/ke6N/+pBLV8EeRhx3bqIYp4/g2Dew7jwgAG6qOEj9wvJshZHyCj5dgTw6K0jaE/dOm+0V2/Eu/86PqXPqLDYQiZDgxKFhjKeGpDU+Bsa+zQgz0J1lNweLkGXYdUvYuA1Z+8wThxBPH0V1CFm18VOcybGjKAoqQudQf5MIHs0FLF0Kn0ysZnsvWroyhY6iBk6axp8+MZTeq3PjOAEhGZSg43+GWGXmqSyCWORajQhoFBlHoGAQiKCXi1HwcA4nnsFzjyJq9j+lUW4nYGFuY3UCtHId1D+RHFNqssh36pYIIUPIznKeXE3O8YE7bPkomutz+3VCWStZhMU3TeEUK/1YDvmIgwlO3ZoeRjbXwSI2ozOQigC0T9jeO91jf4O5xQnFenFiMsXz2LgVQlVaMao4eHL7nT03XiV27v5oQYCEWn35wbvbB1un0jSijeMkguSp79i3vuhOHHCt9REV9ZoAA5Or+6WGdFVbLtHGi5ilVfWFKiNpTYwAlpAqcp1gUfLg3R0920bXNeMg1efamjTETUXreSqQMKIWoRmjEWOQ75mLoLD9RxnXKnTyK+SgMkTsUvJQPamCbYggNhcs2gTFzAsFWqnQAHPUKIRAeJJBSMW0g5VENadWnXMxUSiGkIX6Blx2M6TprcVYrjvLzjLH1BIKQT5Avgdk6H2mh1BfLrBXwokmiEnKToqVGtY3EUUQI5w+7nfegi2XIOlU2HetNM33euhQfmQO6yQOCIBcTapnxfaJByMP+w4rgxhAGJ0hyXR0GasJoCSrL+rtH0Go2Lpfg1KDhWbWwOxjyRIZEnskIRKkBIl5+EwSSuwJQpDywJEVpsun4+s/qjdejrRTbdu+0lJDmFBql7UPxmjIgT4qJtbrLKWt3oEycDPTe9tv+LPO9jpQeVsjqpiB+l129QW0ekInlNUjy6lLIBBK+qV3HI7BiHmUASlsk+nxMP/LftcL9/zl9oXFH9t9bbvTcTZ9HDSsngdGFSD10SFGHOkcDuvVuIWmLLAuMO7XFym4if4JLrzP735BDTP9zP1/99zJ41EUhSn1pKWBjC4CoEjZ+Fayus5QN3BYkkmShv3JPjQZaMAS08+lG969sutwaETI3OaNR8Lqb35hT+ScppWki2H31G5gGbRxJbj6bfXuZ3vcXBj4IgSBAchAARuYwbnfy7bf2rniaBpFIck2zGetmqs17n7kK/sOfbMex1UFUXVpnoMzrf9UKksjqt/zocEiuIgugjmao0Vdh6z3gDQzI82gOWqzZQDuSd5ww+ruT2RbYXQN8xvmUY8VAoWQdu7ct5ekKgJoDYrVgp8Hiqa8rVh6lxHJsjpHA2p5hKiAsk9WyidfVGtk0fxjvrHXNt+bLH293YQxqvuw2ArNmqC8WegRMDd336Ennz95Yqm1mPmMr1pSV1issmdIC2X6oMY1CImQ1a+5rbbUaqYh4nCpUsKVR9Pwj986/OknDh62BTQWEcOtEyLn6zVFlvNdV6ZSLoqPn3rxC4eevnXXNSGTmx6AupOrv5aOJU3H4VLDiPZq6/t+qnnpDnfG5oOA9cCHPd6878sf/vxnVhAUucy6i40QPAo5XrQLMv/FA0/duusaTdMU05gsX0wYYmTpGAGE1ZMIWeh0eDbZ0qR98Jrrljatf/ff3ynlK2dLiqlc8inI3ONHn0WQVVGyWmUzbLi5pT475fuIE0tX8PHZdtpKu33Ttp03XrgjJKtdHaiSjMqtkPykOPdc+/Rq0nFmmhqAMLgodYJr37f+ztmRICnohm2Xw0QCQRObjc6d8slKlrjy4tn/a4BGfmw3nXNAH+UBpYKfeK5f0ojryFcQg2M/nZe8XvJSJb59hSTNvhrkWLu+K37IIoPrXEhOJB96Zj+8xxmqGkhSg1Y3J+jVQ1Rhb15n+N0jziMhhSCv4BXOCpQPodVoHnzhyD88sY9x3Q+vOh+YiQh+U6M1X2v4EIhpSfMjOrFvcWiCbcRWre5orXrz5Yzi0ItH37fn0y9lHYtroSj0xy1dhM+2rt/s4ihNOu5Ve0NV2x3DMaWJcEbxV58/pLl6p5OYG0nYvZXAJFez9KuH99/18JeOdpat3gjdzg/HRFCe+334/vMvLLz8qQGIQ9CEMRHWe0+QGMUf3bsH/+HgA6xnRat8rQZ6Jr+QecQ1F9e994Vb1uuYlLSp4H2wWuP6t+wAYJwqktZQqh9dmqiS9ywFORniuuJuH415+mahmfqSnDWG4H2+sG7ISCslciND0t79pq1Xnf/mJE2nDCD2FFC3OXGmkj8ffgCgIPlhc61vDKnIhMOLhUev65BopjT9hSt+0EVR0ulEVfiKFUcQSZ1hpX2ZLZhbPSW9162qNKLFxzHZyJeYmU86l5x/0fuvuDbLsqpc16qOQleYopOb7OOUpCZEWanfSIx/5yBMBshnf/zDN881Gpn3VXUOXzVApA9hsTm3qdWCAieNZCxkNjhJuiRVXsfH0m6DT/vtHwCxi7LTJ3/uqnf8+I6r2sk0mfYEUu9rtdr3XrSNPrMzW44FGoEwB3J4YW+/IuGYvuNQ4PRIPDaXrp76gYsvv+Om25IstUovHLNK2BnAbVdeqxA0ubehcociiI0azDhaDOhss3PQFYjNpcsvXXXehXtu+aVGXFMQOWUAObMkTW+87Mrrtu3MVpZjF/fS2VA1XjrzzjDfHFq3NxmP8Xg7mpmlKyd/5OJdn//ARza3FtKKUnv1JC0Fmv3VT//ixvUb06Qdu3jkyFLBtyFwcU6R5V1m8Wz5aeTfzszM/MppdTq3/9BP/MsHf3VTaz7JErPqr6yo+KLeB/Y/dfMnP/788WNcWHRmyo3RYoWZBygutjTf7LqCAza9BhbCDkYTwe5lRT5DlsK567/nrb/7jvdcd/GlaZoGydbmEvHqLwvf//yzt3/2bz/7xH/51RUgJ+PQHWoUYd08GnX4rOQWjas4NfQv9fpltrm5eP3FO35299tv2Ho5iHanY2Zrd/k8q72Xqw+hUauBfPjQN+979MGHDh881l6Rkc5UjxHHIvJLcQRMCpUh44RkI463tNZdunnL1eddcPWWC7as3wggSZIAuTW+BQMrv9ltkAD1b03RvXSegF7h4p1C+HS/ILSzFIB7Te5OwTW6G3CQggLJAVXySmeC1O3WM1/hwNfu/iZrdfcXI42V3RCBBPia3vSl4jT/XbzNAJoBNANoBtAMoBlAM4BmAM0Amm0zgGYAzQCaATQDaAbQd9n2v+gqdkuzROGcAAAAAElFTkSuQmCC';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -4486,7 +4536,6 @@
     eye: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
     eyeOff: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`,
     lock: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
-    cloud: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`,
     repeat: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
     chart: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
     paw: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="4" cy="11" r="2"/><path d="M12 11a4 4 0 0 1 4 4c0 2-1.5 4-4 4s-4-2-4-4a4 4 0 0 1 4-4z"/></svg>`,
@@ -4823,6 +4872,9 @@
       dismissedTips: {},
       seenTips: {},
       theme: 'dark',
+      themePreset: 'default-dark',
+      accentPreset: 'emerald',
+      customAccentHex: '#30d158',
       currency: 'PHP',
       cycleType: 'monthly',
       cycleStartDate: firstOfMonth,
@@ -4841,7 +4893,6 @@
       privacyMode: false,
       confirmMoneyChanges: true,
       recurringItems: [],
-      deletedRecords: {},
       defaultTab: 'wallets',
       sidebarHiddenCats: {},
       unallocSubDeduct: { daily: true, weekly: true, cycle: true, monthly: true },
@@ -4890,6 +4941,9 @@
       dismissedTips: {},
       seenTips: {},
       theme: 'dark',
+      themePreset: 'default-dark',
+      accentPreset: 'emerald',
+      customAccentHex: '#30d158',
       currency: 'PHP',
       cycleType: 'monthly',
       cycleStartDate: cycStart,
@@ -4908,7 +4962,6 @@
       privacyMode: false,
       confirmMoneyChanges: true,
       recurringItems: [],
-      deletedRecords: {},
       defaultTab: 'wallets',
       sidebarHiddenCats: {},
       unallocSubDeduct: { daily: true, weekly: true, cycle: true, monthly: true },
@@ -4997,6 +5050,14 @@
       if (merged.changeHistory[hi]?.meta?.snapshot) delete merged.changeHistory[hi].meta.snapshot;
     }
     merged.monthlyBudgets = raw.monthlyBudgets && typeof raw.monthlyBudgets === 'object' ? raw.monthlyBudgets : {};
+    merged.themePreset = THEME_PRESETS.some(p => p.id === raw.themePreset)
+      ? raw.themePreset
+      : (merged.theme === 'light' ? 'default-light' : 'default-dark');
+    merged.theme = (THEME_PRESETS.find(p => p.id === merged.themePreset)?.base) || (merged.theme === 'light' ? 'light' : 'dark');
+    merged.accentPreset = (raw.accentPreset === 'custom' || ACCENT_PRESETS.some(a => a.id === raw.accentPreset))
+      ? raw.accentPreset
+      : 'emerald';
+    merged.customAccentHex = /^#[0-9a-f]{6}$/i.test(raw.customAccentHex || '') ? raw.customAccentHex : '#30d158';
     merged.reduceAnimations = !!raw.reduceAnimations;
     merged.privacyMode = !!raw.privacyMode;
     merged.confirmMoneyChanges = typeof raw.confirmMoneyChanges === 'boolean' ? raw.confirmMoneyChanges : true;
@@ -5013,7 +5074,7 @@
       active: r.active !== false,
       updatedAt: r.updatedAt || 0
     })) : [];
-    merged.deletedRecords = (raw.deletedRecords && typeof raw.deletedRecords === 'object') ? Object.assign({}, raw.deletedRecords) : {};
+
     merged.tutorialCompleted = typeof raw.tutorialCompleted === 'boolean' ? raw.tutorialCompleted : !!merged.setupCompleted;
     merged.featureTipsEnabled = typeof raw.featureTipsEnabled === 'boolean' ? raw.featureTipsEnabled : true;
     merged.dismissedTips = raw.dismissedTips && typeof raw.dismissedTips === 'object' ? raw.dismissedTips : {};
@@ -5258,9 +5319,7 @@
       _pendingSaveKey = null;
       state.schemaVersion = SCHEMA_VERSION;
       state.appVersion = APP_VERSION;
-      if (k === WS_KEY_PERSONAL) stampPersonalRecordChanges(state);
       StorageAdapter.set(k, JSON.stringify(state));
-      if (k === WS_KEY_PERSONAL) scheduleCloudSyncPush();
     }
   }
 
@@ -5385,7 +5444,6 @@
       closeWelcomeGate();
       closeSetupWizard();
     }
-    if (ws === 'personal') snapshotPersonalRecordSigs(state);
     scheduleMidnightCheck();
     animateMetersNext = false;
     shouldScrollDateStrip = true;
@@ -6159,13 +6217,146 @@
   }
 
 
-  /* ================= THEME, NAV & FAST PERSISTENT TAB SWITCHING ================= */
+  /* ================= THEME, ACCENT COLORS & FAST PERSISTENT TAB SWITCHING ================= */
+  const THEME_PRESETS = [
+    { id: 'default-dark', name: 'Obsidian Dark', sub: 'Default', base: 'dark', bg: '#000000', card: '#1c1c1e', meta: '#000000' },
+    { id: 'default-light', name: 'Crisp Light', sub: 'Clean light', base: 'light', bg: '#f2f2f7', card: '#ffffff', meta: '#f2f2f7' },
+    { id: 'midnight', name: 'Midnight Navy', sub: 'Deep blue', base: 'dark', bg: '#070b14', card: '#111827', meta: '#070b14' },
+    { id: 'graphite', name: 'Graphite Slate', sub: 'Soft dark', base: 'dark', bg: '#131519', card: '#1e2128', meta: '#131519' },
+    { id: 'forest', name: 'Forest Night', sub: 'Deep pine', base: 'dark', bg: '#07100b', card: '#101e16', meta: '#07100b' },
+    { id: 'paper', name: 'Warm Paper', sub: 'Soft cream', base: 'light', bg: '#f5f0e6', card: '#fffdf9', meta: '#f5f0e6' }
+  ];
+  const ACCENT_PRESETS = [
+    { id: 'emerald', name: 'Emerald', dark: '#30d158', darkText: '#32d74b', light: '#00a854', lightText: '#008744' },
+    { id: 'blue', name: 'Ocean Blue', dark: '#0a84ff', darkText: '#409cff', light: '#007aff', lightText: '#005ec4' },
+    { id: 'violet', name: 'Violet', dark: '#bf5af2', darkText: '#d484ff', light: '#9333ea', lightText: '#7e22ce' },
+    { id: 'amber', name: 'Amber', dark: '#ff9f0a', darkText: '#ffb340', light: '#d97706', lightText: '#b45309' },
+    { id: 'rose', name: 'Rose', dark: '#ff375f', darkText: '#ff6482', light: '#e11d48', lightText: '#be123c' },
+    { id: 'cyan', name: 'Teal Cyan', dark: '#32d2e0', darkText: '#64e1ec', light: '#0891b2', lightText: '#0e7490' },
+    { id: 'coral', name: 'Coral', dark: '#ff6b4a', darkText: '#ff8a6e', light: '#ea580c', lightText: '#c2410c' },
+    { id: 'mono', name: 'Monochrome', dark: '#f4f4f5', darkText: '#ffffff', light: '#18181b', lightText: '#111113' }
+  ];
+
+  function hexToRgbTriplet(hex) {
+    const clean = String(hex || '').replace('#', '');
+    if (clean.length !== 6) return [48, 209, 88];
+    return [parseInt(clean.slice(0, 2), 16) || 0, parseInt(clean.slice(2, 4), 16) || 0, parseInt(clean.slice(4, 6), 16) || 0];
+  }
+  function getContrastFgForHex(hex) {
+    const [r, g, b] = hexToRgbTriplet(hex);
+    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return lum > 0.62 ? '#050505' : '#ffffff';
+  }
+  function resolveAccentValues(accentId, baseMode, customHex) {
+    const isLight = baseMode === 'light';
+    if (accentId === 'custom' && /^#[0-9a-f]{6}$/i.test(customHex || '')) {
+      const [r, g, b] = hexToRgbTriplet(customHex);
+      return {
+        accent: customHex,
+        accentDim: `rgba(${r}, ${g}, ${b}, ${isLight ? '0.13' : '0.16'})`,
+        accentText: customHex,
+        btnFg: getContrastFgForHex(customHex)
+      };
+    }
+    const preset = ACCENT_PRESETS.find(a => a.id === accentId) || ACCENT_PRESETS[0];
+    const main = isLight ? preset.light : preset.dark;
+    const textCol = isLight ? preset.lightText : preset.darkText;
+    const [r, g, b] = hexToRgbTriplet(main);
+    return {
+      accent: main,
+      accentDim: `rgba(${r}, ${g}, ${b}, ${isLight ? '0.12' : '0.15'})`,
+      accentText: textCol,
+      btnFg: getContrastFgForHex(main)
+    };
+  }
+  function applyThemeVisuals(presetId, accentId, customHex) {
+    const root = document.documentElement;
+    const preset = THEME_PRESETS.find(p => p.id === presetId) || THEME_PRESETS[0];
+    const base = preset.base;
+    root.setAttribute('data-theme', base);
+    if (preset.id === 'default-dark' || preset.id === 'default-light') {
+      root.removeAttribute('data-theme-preset');
+    } else {
+      root.setAttribute('data-theme-preset', preset.id);
+    }
+    const ac = resolveAccentValues(accentId || 'emerald', base, customHex);
+    if ((accentId || 'emerald') === 'emerald') {
+      root.style.removeProperty('--accent');
+      root.style.removeProperty('--accent-dim');
+      root.style.removeProperty('--accent-text');
+      root.style.removeProperty('--btn-primary-fg');
+    } else {
+      root.style.setProperty('--accent', ac.accent);
+      root.style.setProperty('--accent-dim', ac.accentDim);
+      root.style.setProperty('--accent-text', ac.accentText);
+      root.style.setProperty('--btn-primary-fg', ac.btnFg);
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', preset.meta);
+  }
   function applyTheme() {
     if (__mcDryRun) return;
-    document.documentElement.setAttribute('data-theme', state.theme || 'dark');
-    document.documentElement.classList.toggle('no-anim', !!state.reduceAnimations);
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', state.theme === 'light' ? '#f2f2f7' : '#000000');
+    const presetId = state?.themePreset || (state?.theme === 'light' ? 'default-light' : 'default-dark');
+    applyThemeVisuals(presetId, state?.accentPreset || 'emerald', state?.customAccentHex || '#30d158');
+    document.documentElement.classList.toggle('no-anim', !!state?.reduceAnimations);
+  }
+  function renderThemeAndColorPickerHTML(ctx) {
+    const curPreset = ctx === 'setup'
+      ? (setupDraft?.themePreset || (setupDraft?.theme === 'light' ? 'default-light' : 'default-dark'))
+      : ctx === 'welcome'
+        ? (welcomeGateThemePreset || (welcomeGateTheme === 'light' ? 'default-light' : 'default-dark'))
+        : (state?.themePreset || (state?.theme === 'light' ? 'default-light' : 'default-dark'));
+    const curAccent = ctx === 'setup'
+      ? (setupDraft?.accentPreset || 'emerald')
+      : ctx === 'welcome'
+        ? (welcomeGateAccentPreset || 'emerald')
+        : (state?.accentPreset || 'emerald');
+    const curCustomHex = ctx === 'setup'
+      ? (setupDraft?.customAccentHex || '#30d158')
+      : ctx === 'welcome'
+        ? (welcomeGateCustomHex || '#30d158')
+        : (state?.customAccentHex || '#30d158');
+    const activeBase = (THEME_PRESETS.find(p => p.id === curPreset)?.base) || 'dark';
+    const previewAccent = resolveAccentValues(curAccent, activeBase, curCustomHex).accent;
+    const presetFn = ctx === 'setup' ? 'setupSelectThemePreset' : (ctx === 'welcome' ? 'welcomeSelectThemePreset' : 'selectAppThemePreset');
+    const accentFn = ctx === 'setup' ? 'setupSelectAccentPreset' : (ctx === 'welcome' ? 'welcomeSelectAccentPreset' : 'selectAppAccentPreset');
+    const customFn = ctx === 'setup' ? 'setupSelectCustomAccent' : (ctx === 'welcome' ? 'welcomeSelectCustomAccent' : 'selectAppCustomAccent');
+
+    return `
+      <div class="sec-label" style="margin:0 0 7px 0">Theme</div>
+      <div class="theme-preset-grid" style="margin-bottom:12px">
+        ${THEME_PRESETS.map(tp => `
+          <button type="button" class="theme-preset-card ${curPreset === tp.id ? 'active' : ''}" onclick="${presetFn}('${tp.id}')">
+            <span class="theme-mini-preview" style="background:${tp.bg}">
+              <span class="theme-mini-card" style="background:${tp.card}"></span>
+              <span class="theme-mini-bar" style="background:${previewAccent}"></span>
+            </span>
+            <span style="min-width:0;flex:1">
+              <div class="theme-preset-name">${escHtml(tp.name)}</div>
+              <div class="theme-preset-sub">${escHtml(tp.sub)}</div>
+            </span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="sec-label" style="margin:0 0 7px 0">Accent Color</div>
+      <div class="accent-swatch-row">
+        ${ACCENT_PRESETS.map(ap => {
+          const hex = activeBase === 'light' ? ap.light : ap.dark;
+          const fg = getContrastFgForHex(hex);
+          const isAct = curAccent === ap.id;
+          return `
+            <button type="button" class="accent-swatch-btn ${isAct ? 'active' : ''}" onclick="${accentFn}('${ap.id}')" title="${escHtml(ap.name)}" aria-label="${escHtml(ap.name)}">
+              <span class="accent-swatch-dot" style="background:${hex};color:${fg}">${isAct ? ICONS.check : ''}</span>
+            </button>
+          `;
+        }).join('')}
+        <label class="accent-custom-label ${curAccent === 'custom' ? 'active' : ''}" title="Pick any custom color">
+          <span style="width:14px;height:14px;border-radius:50%;background:${escHtml(curCustomHex)};border:1px solid rgba(255,255,255,0.28)"></span>
+          <span>Custom</span>
+          <input type="color" value="${escHtml(curCustomHex)}" oninput="${customFn}(this.value)" onchange="${customFn}(this.value)" aria-label="Custom accent color" />
+        </label>
+      </div>
+    `;
   }
 
   function refreshSettingsSubViewIfOpen() {
@@ -6188,12 +6379,15 @@
     }, 0);
   }
 
-  function applyThemeFast(nextTheme) {
+  function applyThemeFast(nextThemeOrPreset, nextAccent, nextCustomHex) {
     const root = document.documentElement;
     root.classList.add('theme-switching');
-    root.setAttribute('data-theme', nextTheme || 'dark');
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', nextTheme === 'light' ? '#f2f2f7' : '#000000');
+    const presetId = THEME_PRESETS.some(p => p.id === nextThemeOrPreset)
+      ? nextThemeOrPreset
+      : (nextThemeOrPreset === 'light' ? 'default-light' : 'default-dark');
+    const acc = nextAccent || state?.accentPreset || 'emerald';
+    const cus = nextCustomHex || state?.customAccentHex || '#30d158';
+    applyThemeVisuals(presetId, acc, cus);
     void root.offsetHeight;
     requestAnimationFrame(() => root.classList.remove('theme-switching'));
   }
@@ -6228,10 +6422,42 @@
     if (activeSettingsSubView === 'preferences') renderSettingsSubViewContent('preferences');
   };
   window.toggleTheme = () => {
-    state.theme = state.theme === 'dark' ? 'light' : 'dark';
-    applyThemeFast(state.theme);
+    const nextPreset = state.theme === 'dark' ? 'default-light' : 'default-dark';
+    selectAppThemePreset(nextPreset);
+  };
+  window.selectAppThemePreset = (presetId) => {
+    const preset = THEME_PRESETS.find(p => p.id === presetId) || THEME_PRESETS[0];
+    state.themePreset = preset.id;
+    state.theme = preset.base;
+    applyThemeFast(preset.id, state.accentPreset, state.customAccentHex);
     document.querySelectorAll('[data-theme-switch]').forEach(el => el.classList.toggle('on', state.theme === 'dark'));
     persistStateDeferred();
+    if (activeSettingsSubView === 'preferences' || activeSettingsSubView === 'hub') renderSettingsSubViewContent(activeSettingsSubView);
+    if (sidebarOpen || isDesktopSplitView()) renderSidebarContent(true);
+  };
+  window.selectAppAccentPreset = (accentId) => {
+    state.accentPreset = ACCENT_PRESETS.some(a => a.id === accentId) ? accentId : 'emerald';
+    applyThemeFast(state.themePreset, state.accentPreset, state.customAccentHex);
+    persistStateDeferred();
+    if (activeSettingsSubView === 'preferences') renderSettingsSubViewContent('preferences');
+  };
+  window.selectAppCustomAccent = (hex) => {
+    if (!/^#[0-9a-f]{6}$/i.test(hex || '')) return;
+    state.accentPreset = 'custom';
+    state.customAccentHex = hex;
+    applyThemeFast(state.themePreset, 'custom', hex);
+    persistStateDeferred();
+    if (activeSettingsSubView === 'preferences') renderSettingsSubViewContent('preferences');
+  };
+  window.resetThemeToDefault = () => {
+    state.themePreset = 'default-dark';
+    state.theme = 'dark';
+    state.accentPreset = 'emerald';
+    state.customAccentHex = '#30d158';
+    applyThemeFast('default-dark', 'emerald', '#30d158');
+    persistStateDeferred();
+    if (activeSettingsSubView === 'preferences') renderSettingsSubViewContent('preferences');
+    showToast('Restored default Obsidian Dark + Emerald theme');
   };
 
   window.switchWorkspace = (ws) => {
@@ -9558,7 +9784,7 @@
     const el = document.getElementById('goal-fullscreen');
     goalForm = null;
     if (!el || !el.classList.contains('open')) return;
-    el.classList.remove('instant-open', 'sb-rise');
+    el.classList.remove('instant-open', 'sb-rise', 'no-container-anim');
     if (state?.reduceAnimations) { el.classList.remove('open', 'closing'); return; }
     el.classList.add('closing');
     clearTimeout(goalCloseTimer);
@@ -9765,20 +9991,6 @@
         <span class="settings-ver-pill">v${APP_VERSION}</span>
       </div>
 
-      <div class="sec-label" style="margin:12px 2px 7px">Account & Cross-Platform Sync</div>
-      <div class="card">
-        <button type="button" class="settings-menu-row" onclick="openSettingsSubView('account')">
-          <div style="display:flex;align-items:center;gap:10px;min-width:0">
-            <div class="settings-ico">${ICONS.cloud}</div>
-            <div style="min-width:0">
-              <div style="font-size:13.5px;font-weight:700">${cloudSyncState.session ? escHtml(cloudSyncState.session.user?.email || cloudSyncState.session.user?.phone || 'Signed In') : 'Account & Cloud Sync'}</div>
-              <div style="font-size:11px;color:${cloudSyncState.session ? 'var(--accent-text)' : 'var(--text-muted)'}">${escHtml(getCloudSyncStatusSubtitle())}</div>
-            </div>
-          </div>
-          <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
-        </button>
-      </div>
-
       <div class="sec-label" style="margin:12px 2px 7px">Analytics & Automation</div>
       <div class="card">
         <button type="button" class="settings-menu-row" onclick="openSettingsSubView('insights')">
@@ -9844,7 +10056,7 @@
             <div class="settings-ico">${ICONS.palette}</div>
             <div style="min-width:0">
               <div style="font-size:13.5px;font-weight:700">Appearance & Preferences</div>
-              <div style="font-size:11px;color:var(--text-muted)">${state.theme === 'dark' ? 'Dark' : 'Light'} Mode · ${escHtml(state.currency)} · Change Prompts ${state.confirmMoneyChanges !== false ? 'On' : 'Off'}</div>
+              <div style="font-size:11px;color:var(--text-muted)">${escHtml((THEME_PRESETS.find(p => p.id === state.themePreset)?.name) || (state.theme === 'dark' ? 'Obsidian Dark' : 'Crisp Light'))} · ${escHtml(state.currency)} · Change Prompts ${state.confirmMoneyChanges !== false ? 'On' : 'Off'}</div>
             </div>
           </div>
           <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
@@ -10425,7 +10637,7 @@
     activeSettingsSubView = null;
     settingsReturnToHub = false;
     if (!sub || !sub.classList.contains('open')) return;
-    sub.classList.remove('instant-open', 'sb-rise', 'sub-push', 'sub-pop', 'above-welcome');
+    sub.classList.remove('instant-open', 'sb-rise', 'sub-push', 'sub-pop');
     if (state?.reduceAnimations) { sub.classList.remove('open', 'closing'); return; }
     sub.classList.add('closing');
     clearTimeout(settingsSubCloseTimer);
@@ -10616,15 +10828,17 @@
           <div style="width:32px"></div>
         </div>
         <div class="settings-sub-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin:2px 2px 7px">
+            <span class="sec-label" style="margin:0">Theme &amp; Colors</span>
+            ${(state.themePreset !== 'default-dark' || state.accentPreset !== 'emerald') ? `<button type="button" style="font-size:11px;font-weight:700;color:var(--accent-text)" onclick="resetThemeToDefault()">Reset Default</button>` : ''}
+          </div>
+          <div class="card" style="margin-bottom:12px">
+            ${renderThemeAndColorPickerHTML('prefs')}
+          </div>
+
+          <div class="sec-label" style="margin:2px 2px 7px">General Preferences</div>
           <div class="card">
             <div class="list-row" style="padding-top:0">
-              <div>
-                <div style="font-size:13px;font-weight:700">Dark Mode</div>
-                <div style="font-size:11px;color:var(--text-muted)">Charcoal dark theme</div>
-              </div>
-              <button class="switch ${state.theme === 'dark' ? 'on' : ''}" data-theme-switch="1" onclick="toggleTheme()" aria-label="Toggle Dark Mode"></button>
-            </div>
-            <div class="list-row">
               <div>
                 <div style="font-size:13px;font-weight:700">Remove Animations</div>
                 <div style="font-size:11px;color:var(--text-muted)">Disable motion &amp; transitions</div>
@@ -10861,8 +11075,6 @@
           ${blocks || '<div class="empty-box">No recorded changes yet.</div>'}
         </div>
       `;
-    } else if (view === 'account') {
-      renderAccountSettingsSubView(sub);
     } else if (view === 'recurring') {
       renderRecurringSettingsSubView(sub);
     } else if (view === 'insights') {
@@ -11207,8 +11419,6 @@
     const prevView = activeSettingsSubView;
     const alreadyOpen = sub.classList.contains('open') && !sub.classList.contains('closing');
     const fromSidebar = mode === 'from-sidebar';
-    const aboveWelcome = mode === 'above-welcome';
-    sub.classList.toggle('above-welcome', aboveWelcome);
     const backToHub = mode === 'back-to-hub';
     const drillFromHub = !fromSidebar && !backToHub && alreadyOpen && prevView === 'hub' && view !== 'hub';
     const isInstant = mode === true || (alreadyOpen && prevView === view && !fromSidebar);
@@ -13708,7 +13918,7 @@
     const el = document.getElementById('tx-fullscreen');
     txForm = null;
     if (!el || !el.classList.contains('open')) return;
-    el.classList.remove('instant-open', 'sb-rise');
+    el.classList.remove('instant-open', 'sb-rise', 'no-container-anim');
     if (state?.reduceAnimations) { el.classList.remove('open', 'closing'); return; }
     el.classList.add('closing');
     clearTimeout(txfCloseTimer);
@@ -13971,6 +14181,7 @@
       return true;
     });
     const savOpts = (state.savingsItems || []).map(s => ({ value: s.id, label: s.name }));
+    const prevTxfScroll = el.classList.contains('open') ? (el.querySelector('.txf-scroll')?.scrollTop || 0) : 0;
 
     el.innerHTML = `
       <div class="txf-top">
@@ -13990,7 +14201,7 @@
 
         <div class="txf-hero-amt">
           <span class="txf-sym">${curSym()}</span>
-          <input class="txf-amt-input" id="tx-amount" type="number" step="0.01" inputmode="decimal" placeholder="0.00" value="${escHtml(txForm.amountStr)}" oninput="updateTxSplitSummary();updateTxIncomePendingPreview()" />
+          <input class="txf-amt-input" id="tx-amount" type="number" step="0.01" inputmode="decimal" placeholder="0.00" value="${escHtml(txForm.amountStr)}" oninput="if(txForm)txForm.amountStr=this.value;updateTxSplitSummary();updateTxIncomePendingPreview()" />
         </div>
 
         ${(!txForm.isEdit && ['expense','income','transfer'].includes(txForm.type)) ? `
@@ -14269,12 +14480,21 @@
     clearTimeout(txfCloseTimer);
     const wasOpen = el.classList.contains('open');
     el.classList.remove('closing');
-    if (!wasOpen) {
+    if (wasOpen) {
+      el.classList.remove('sb-rise', 'instant-open');
+      el.classList.add('no-container-anim');
+    } else {
+      el.classList.remove('no-container-anim');
       el.classList.toggle('instant-open', !!(txForm && txForm.instantOpen));
       el.classList.toggle('sb-rise', !!(txForm && txForm.fromSidebar));
       if (txForm) { txForm.fromSidebar = false; txForm.instantOpen = false; }
+      el.onanimationend = () => { if (el.classList.contains('open') && !el.classList.contains('closing')) el.classList.add('no-container-anim'); };
     }
     el.classList.add('open');
+    if (wasOpen && prevTxfScroll > 0) {
+      const nextScr = el.querySelector('.txf-scroll');
+      if (nextScr) nextScr.scrollTop = prevTxfScroll;
+    }
     attachCalcButtons(el);
     updateTxSplitSummary();
     updateTxIncomePendingPreview();
@@ -16989,6 +17209,9 @@
       dismissedTips: {},
       seenTips: {},
       theme: themePref || 'dark',
+      themePreset: welcomeGateThemePreset || (themePref === 'light' ? 'default-light' : 'default-dark'),
+      accentPreset: welcomeGateAccentPreset || 'emerald',
+      customAccentHex: welcomeGateCustomHex || '#30d158',
       currency: 'PHP',
       cycleType: 'monthly',
       cycleStartDate: cycStart,
@@ -17011,7 +17234,6 @@
       privacyMode: false,
       confirmMoneyChanges: true,
       recurringItems: [],
-      deletedRecords: {},
       defaultTab: 'wallets',
       sidebarHiddenCats: {},
       unallocSubDeduct: { daily: true, weekly: true, cycle: true, monthly: true },
@@ -17084,14 +17306,44 @@
     document.getElementById('welcome-gate-overlay')?.classList.remove('open');
   }
 
-  window.setWelcomeGateTheme = (t) => {
-    welcomeGateTheme = t === 'light' ? 'light' : 'dark';
+  let welcomeGateThemePreset = 'default-dark';
+  let welcomeGateAccentPreset = 'emerald';
+  let welcomeGateCustomHex = '#30d158';
+  window.welcomeSelectThemePreset = (presetId) => {
+    const preset = THEME_PRESETS.find(p => p.id === presetId) || THEME_PRESETS[0];
+    welcomeGateThemePreset = preset.id;
+    welcomeGateTheme = preset.base;
     if (state && !tutorialActive) {
-      state.theme = welcomeGateTheme;
+      state.themePreset = preset.id;
+      state.theme = preset.base;
       persistStateDeferred();
     }
-    applyThemeFast(welcomeGateTheme);
+    applyThemeFast(preset.id, welcomeGateAccentPreset, welcomeGateCustomHex);
     renderWelcomeGate();
+  };
+  window.welcomeSelectAccentPreset = (accentId) => {
+    welcomeGateAccentPreset = ACCENT_PRESETS.some(a => a.id === accentId) ? accentId : 'emerald';
+    if (state && !tutorialActive) {
+      state.accentPreset = welcomeGateAccentPreset;
+      persistStateDeferred();
+    }
+    applyThemeFast(welcomeGateThemePreset, welcomeGateAccentPreset, welcomeGateCustomHex);
+    renderWelcomeGate();
+  };
+  window.welcomeSelectCustomAccent = (hex) => {
+    if (!/^#[0-9a-f]{6}$/i.test(hex || '')) return;
+    welcomeGateAccentPreset = 'custom';
+    welcomeGateCustomHex = hex;
+    if (state && !tutorialActive) {
+      state.accentPreset = 'custom';
+      state.customAccentHex = hex;
+      persistStateDeferred();
+    }
+    applyThemeFast(welcomeGateThemePreset, 'custom', hex);
+    renderWelcomeGate();
+  };
+  window.setWelcomeGateTheme = (t) => {
+    welcomeSelectThemePreset(t === 'light' ? 'default-light' : 'default-dark');
   };
 
   window.openWelcomeRestorePaste = () => {
@@ -17106,6 +17358,9 @@
   window.beginAccountSetupFromGate = () => {
     if (state) {
       state.theme = welcomeGateTheme;
+      state.themePreset = welcomeGateThemePreset;
+      state.accentPreset = welcomeGateAccentPreset;
+      state.customAccentHex = welcomeGateCustomHex;
       state.tutorialCompleted = true;
       saveState([]);
     }
@@ -17161,23 +17416,9 @@
         </div>
 
         <div class="wg-action-card">
-          <div class="sec-label" style="margin-bottom:8px">Choose Theme</div>
-          <div class="wg-theme-grid">
-            <button type="button" class="wg-theme-card ${isDark ? 'active' : ''}" onclick="setWelcomeGateTheme('dark')">
-              <span class="wg-theme-swatch dark">${ICONS.moon}</span>
-              <div>
-                <div style="font-size:13px;font-weight:700;color:var(--text-primary)">Dark</div>
-                <div style="font-size:10.5px;color:var(--text-muted)">Charcoal</div>
-              </div>
-            </button>
-            <button type="button" class="wg-theme-card ${!isDark ? 'active' : ''}" onclick="setWelcomeGateTheme('light')">
-              <span class="wg-theme-swatch light">${ICONS.sun}</span>
-              <div>
-                <div style="font-size:13px;font-weight:700;color:var(--text-primary)">Light</div>
-                <div style="font-size:10.5px;color:var(--text-muted)">Crisp light</div>
-              </div>
-            </button>
-          </div>
+          <div style="font-size:13.5px;font-weight:800;color:var(--text-primary);margin-bottom:2px">Choose Your Theme &amp; Color</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px">Defaults to Obsidian Dark + Emerald — change anytime in Preferences.</div>
+          ${renderThemeAndColorPickerHTML('welcome')}
         </div>
 
         <div class="wg-action-card primary">
@@ -17195,9 +17436,8 @@
         </div>
 
         <div class="wg-action-card">
-          <div style="font-size:13.5px;font-weight:800;color:var(--text-primary);margin-bottom:3px">Already have an account?</div>
-          <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px">Sign in to restore your synced wallets and budgets, or import a JSON backup.</div>
-          <button type="button" class="btn btn-primary btn-full" style="margin-bottom:8px" onclick="openAccountLoginFromWelcome()">${ICONS.cloud} Sign In to Sync Account</button>
+          <div style="font-size:13.5px;font-weight:800;color:var(--text-primary);margin-bottom:3px">Already have a backup?</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px">Restore your BuddG JSON backup to jump straight back in.</div>
           <div class="btn-row" style="margin-bottom:0">
             <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="document.getElementById('wg-import-json').click()">${ICONS.upload} Import JSON</button>
             <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="openWelcomeRestorePaste()">Paste JSON</button>
@@ -17654,7 +17894,10 @@
     setupNewCatDraft = { name: '', mode: 'daily', icon: 'bag', color: PALETTE[3], budgetStr: '' };
     setupDraft = JSON.parse(JSON.stringify(force ? state : createEmptyState()));
     if (!force) {
-      setupDraft.theme = (state && state.theme) || welcomeGateTheme || 'dark';
+      setupDraft.themePreset = (state && state.themePreset) || welcomeGateThemePreset || 'default-dark';
+      setupDraft.theme = (THEME_PRESETS.find(p => p.id === setupDraft.themePreset)?.base) || (state && state.theme) || welcomeGateTheme || 'dark';
+      setupDraft.accentPreset = (state && state.accentPreset) || welcomeGateAccentPreset || 'emerald';
+      setupDraft.customAccentHex = (state && state.customAccentHex) || welcomeGateCustomHex || '#30d158';
       setupDraft.tutorialCompleted = !!(state && state.tutorialCompleted);
       setupDraft.flexBuffer = 0;
       setupDraft.wallets = [
@@ -17676,7 +17919,7 @@
         if (setupDraft.categories.some(c => c.id === `c_${p.key}`)) setupSelectedPresetKeys.add(p.key);
       }
     }
-    document.documentElement.setAttribute('data-theme', setupDraft.theme || 'dark');
+    applyThemeVisuals(setupDraft.themePreset || 'default-dark', setupDraft.accentPreset || 'emerald', setupDraft.customAccentHex || '#30d158');
     document.getElementById('setup-overlay').classList.add('open');
     renderSetupWizard();
   };
@@ -17762,14 +18005,13 @@
         </div>
 
         <div class="setup-card">
-          <div class="list-row" style="padding:2px 0 12px 0">
-            <div>
-              <div style="font-size:13.5px;font-weight:700">Appearance</div>
-              <div style="font-size:11px;color:var(--text-muted)" data-setup-theme-lbl="1">${setupDraft.theme === 'dark' ? 'Neutral charcoal dark mode' : 'Clean light mode'}</div>
-            </div>
-            <button type="button" class="switch ${setupDraft.theme === 'dark' ? 'on' : ''}" data-setup-theme-switch="1" onclick="setupSetTheme()" aria-label="Toggle Dark Mode"></button>
-          </div>
-          <div class="sec-label" style="margin:6px 0 8px 0">Default Currency</div>
+          <div style="font-size:13.5px;font-weight:800;margin-bottom:2px">Choose Theme &amp; Color</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px">Pick your style — default is Obsidian Dark + Emerald.</div>
+          ${renderThemeAndColorPickerHTML('setup')}
+        </div>
+
+        <div class="setup-card">
+          <div class="sec-label" style="margin:0 0 8px 0">Default Currency</div>
           <div class="setup-curr-grid">
             ${currDefs.map(cr => `
               <button type="button" class="setup-curr-btn ${setupDraft.currency === cr.code ? 'active' : ''}" onclick="setupSetCurrency('${cr.code}')">
@@ -17784,28 +18026,12 @@
         </div>
 
         <div class="setup-card">
-          ${cloudSyncState.session ? `
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-              <div style="display:flex;align-items:center;gap:10px;min-width:0">
-                <div class="sb-acc-avatar" style="width:32px;height:32px;font-size:12px">${escHtml(String(cloudSyncState.session.user?.email || 'U').charAt(0).toUpperCase())}</div>
-                <div style="min-width:0">
-                  <div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(cloudSyncState.session.user?.email || 'Signed In')}</div>
-                  <div style="font-size:10.5px;color:var(--accent-text);font-weight:600"><span class="sync-dot ok"></span>Cloud sync linked</div>
-                </div>
-              </div>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="openAccountLoginFromSetup('signin')">Account</button>
-            </div>
-          ` : `
-            <div style="margin-bottom:9px">
-              <div style="font-size:13px;font-weight:700">Account &amp; Sync</div>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:1px">Sign in with email to restore synced data, or create an account for cross-device sync.</div>
-            </div>
-            <button type="button" class="btn btn-primary btn-sm btn-full" style="margin-bottom:8px" onclick="openAccountLoginFromSetup('signin')">${ICONS.cloud} Sign In / Create Account with Email</button>
-          `}
-          <div style="${cloudSyncState.session ? 'margin-top:10px;padding-top:10px;border-top:1px solid var(--border)' : ''}">
-            <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="document.getElementById('setup-import-json').click()">${ICONS.upload} Import JSON Backup &amp; Skip Setup</button>
-            <input type="file" id="setup-import-json" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importSetupBackupJSON(event)" />
+          <div style="margin-bottom:8px">
+            <div style="font-size:13px;font-weight:700">Already have a backup?</div>
+            <div style="font-size:11px;color:var(--text-muted)">Restore JSON to skip setup.</div>
           </div>
+          <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="document.getElementById('setup-import-json').click()">${ICONS.upload} Import Data &amp; Skip Setup</button>
+          <input type="file" id="setup-import-json" accept=".json,application/json,text/plain,*/*" style="display:none" onchange="importSetupBackupJSON(event)" />
         </div>
       `;
     } else if (setupStep === 1) {
@@ -18036,22 +18262,6 @@
           <div class="list-row"><span style="color:var(--text-muted)">Flex Buffer</span><strong style="color:var(--accent-text)">${fmtSetupMoney(setupDraft.flexBuffer || 0)}</strong></div>
         </div>
 
-        <div class="setup-card" style="margin-bottom:${hasZero ? '10px' : '0'}">
-          ${cloudSyncState.session ? `
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-              <div style="min-width:0">
-                <div style="font-size:12.5px;font-weight:700">Cloud Sync Connected</div>
-                <div style="font-size:11px;color:var(--accent-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(cloudSyncState.session.user?.email || 'Signed In')} · Will sync automatically</div>
-              </div>
-              <span class="mini-tag savings">Ready</span>
-            </div>
-          ` : `
-            <div style="font-size:13px;font-weight:700;margin-bottom:2px">Sync Across Devices (Optional)</div>
-            <div style="font-size:11px;color:var(--text-muted);margin-bottom:9px;line-height:1.4">Sign in or create an account with email to back up this setup to the cloud automatically.</div>
-            <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="openAccountLoginFromSetup('signup')">${ICONS.cloud} Sign In / Create Account with Email</button>
-          `}
-        </div>
-
         ${hasZero ? `<div class="desc-box" style="margin-bottom:0">Blank fields save as <strong>${sym}0</strong>.</div>` : ''}
       `;
     }
@@ -18094,12 +18304,28 @@
     }
     renderSetupWizard();
   };
+  window.setupSelectThemePreset = (presetId) => {
+    const preset = THEME_PRESETS.find(p => p.id === presetId) || THEME_PRESETS[0];
+    setupDraft.themePreset = preset.id;
+    setupDraft.theme = preset.base;
+    applyThemeFast(preset.id, setupDraft.accentPreset || 'emerald', setupDraft.customAccentHex || '#30d158');
+    renderSetupWizard();
+  };
+  window.setupSelectAccentPreset = (accentId) => {
+    setupDraft.accentPreset = ACCENT_PRESETS.some(a => a.id === accentId) ? accentId : 'emerald';
+    applyThemeFast(setupDraft.themePreset || 'default-dark', setupDraft.accentPreset, setupDraft.customAccentHex || '#30d158');
+    renderSetupWizard();
+  };
+  window.setupSelectCustomAccent = (hex) => {
+    if (!/^#[0-9a-f]{6}$/i.test(hex || '')) return;
+    setupDraft.accentPreset = 'custom';
+    setupDraft.customAccentHex = hex;
+    applyThemeFast(setupDraft.themePreset || 'default-dark', 'custom', hex);
+    renderSetupWizard();
+  };
   window.setupSetTheme = () => {
-    setupDraft.theme = setupDraft.theme === 'dark' ? 'light' : 'dark';
-    applyThemeFast(setupDraft.theme);
-    document.querySelectorAll('[data-setup-theme-switch]').forEach(el => el.classList.toggle('on', setupDraft.theme === 'dark'));
-    document.querySelectorAll('[data-setup-theme-ico]').forEach(el => { el.innerHTML = setupDraft.theme === 'dark' ? ICONS.sun : ICONS.moon; });
-    document.querySelectorAll('[data-setup-theme-lbl]').forEach(el => { el.textContent = setupDraft.theme === 'dark' ? 'Neutral charcoal dark mode' : 'Clean light mode'; });
+    const nextPreset = setupDraft.theme === 'dark' ? 'default-light' : 'default-dark';
+    setupSelectThemePreset(nextPreset);
   };
   window.setupSetCurrency = (code) => { setupDraft.currency = code; renderSetupWizard(); };
   window.setupSetCycleType = (ct) => { setupDraft.cycleType = ct; renderSetupWizard(); };
@@ -18221,7 +18447,6 @@
     closeSetupWizard();
     shouldScrollDateStrip = true;
     renderActiveTab();
-    if (cloudSyncState.session && activeWorkspace === 'personal') syncCloudNow(true);
     maybeShowTipForTab(activeTab);
   };
 
@@ -18336,7 +18561,7 @@
   };
 
   function getSidebarSig() {
-    return `${stateRev}|${selectedDate}|${sidebarBudgetFilterOpen ? 1 : 0}|${updateState.latest?.tag || ''}|${updateState.latest?.hasUpdate ? 1 : 0}|${state?.privacyMode ? 1 : 0}|${cloudSyncState?.session?.user?.id || ''}|${cloudSyncState?.status || ''}`;
+    return `${stateRev}|${selectedDate}|${sidebarBudgetFilterOpen ? 1 : 0}|${updateState.latest?.tag || ''}|${updateState.latest?.hasUpdate ? 1 : 0}|${state?.privacyMode ? 1 : 0}|${state?.themePreset || ''}|${state?.accentPreset || ''}`;
   }
 
   window.toggleSidebarBudgetFilter = () => {
@@ -18436,7 +18661,6 @@
 
     drawer.innerHTML = `
       <div class="sidebar-body">
-        ${buildSidebarAccountCardHTML()}
         <div class="sb-top-heading">Quick Access</div>
         <button type="button" class="sb-proj-card" onclick="sidebarJump('wallets')" aria-label="Open Projected Amount dashboard">
           <div class="sb-proj-art" aria-hidden="true"></div>
@@ -18538,7 +18762,6 @@
 
         ${expGroup('settings', ICONS.settings, 'Settings &amp; tools', `
           ${row(ICONS.sliders, 'All Settings', 'settings-sub', 'hub')}
-          ${row(ICONS.cloud, 'Account & Cloud Sync', 'settings-sub', 'account', cloudSyncState.session ? 'Synced' : 'Local', cloudSyncState.session ? 'accent' : '')}
           ${row(ICONS.calendar, 'Payday & Cycle', 'settings-sub', 'cycle', state.cycleType)}
           ${row(ICONS.pie, 'Categories', 'settings-sub', 'categories', String(state.categories.length))}
           ${row(ICONS.bolt, 'Quick Presets', 'settings-sub', 'presets', String(state.presets.length))}
@@ -18612,12 +18835,18 @@
         }, { passive: true });
       }
     });
+    let _resizeRaf = 0;
     window.addEventListener('resize', () => {
-      if (isDesktopSplitView()) {
-        if (sidebarOpen) closeSidebar(true);
-        renderSidebarContent();
-      }
-      refreshCachedShellMetrics();
+      if (document.getElementById('tx-fullscreen')?.classList.contains('open')) return;
+      if (_resizeRaf) return;
+      _resizeRaf = requestAnimationFrame(() => {
+        _resizeRaf = 0;
+        if (isDesktopSplitView()) {
+          if (sidebarOpen) closeSidebar(true);
+          renderSidebarContent();
+        }
+        refreshCachedShellMetrics();
+      });
     }, { passive: true });
     document.addEventListener('keydown', (e) => {
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
@@ -18892,11 +19121,12 @@
     app.addEventListener('touchcancel', finishGesture, { passive: true });
 
     window.addEventListener('resize', () => {
+      if (document.getElementById('tx-fullscreen')?.classList.contains('open')) return;
       refreshCachedShellMetrics();
       if (sidebarOpen) {
         stage.style.transform = `translate3d(${_cachedDrawerW}px, 0, 0)`;
       }
-    });
+    }, { passive: true });
   }
 
   function bindMainScrollGuard() {
@@ -19032,7 +19262,6 @@
       if (activeWorkspace === 'personal') syncCurrentPhtDate(true);
       maybeRunAutoBackup();
       if (_lastBgTimestamp && (Date.now() - _lastBgTimestamp) > 120000) checkAndShowPinLock();
-      if (cloudSyncState.session && activeWorkspace === 'personal') syncCloudNow(true);
     }
   });
   window.addEventListener('pagehide', flushPendingSave);
@@ -19050,9 +19279,6 @@
     setInterval(() => { if (!document.hidden && activeWorkspace === 'personal') syncCurrentPhtDate(true); }, 15000);
     const capApp = window.Capacitor?.Plugins?.App;
     if (capApp?.addListener) {
-      capApp.addListener('appUrlOpen', ({ url }) => {
-        if (url) handleCloudOAuthRedirectUrl(url);
-      });
       capApp.addListener('appStateChange', ({ isActive }) => {
         if (!isActive) {
           _lastBgTimestamp = Date.now();
@@ -19060,7 +19286,6 @@
           if (activeWorkspace === 'personal') syncCurrentPhtDate(true);
           maybeRunAutoBackup();
           if (_lastBgTimestamp && (Date.now() - _lastBgTimestamp) > 120000) checkAndShowPinLock();
-          if (cloudSyncState.session && activeWorkspace === 'personal') syncCloudNow(true);
         }
       });
       capApp.addListener('backButton', ({ canGoBack }) => {
@@ -19095,7 +19320,6 @@
     }
     try { startAutoBackupScheduler(); } catch (e) { console.error('Backup scheduler error:', e); }
     try { scheduleStartupUpdateCheck(); } catch (e) { console.error('Startup update scan error:', e); }
-    try { initCloudAuthAndSync(); } catch (e) { console.error('Cloud sync init error:', e); }
     try { checkAndShowPinLock(); } catch (e) { console.error('PIN lock init error:', e); }
   });
 
@@ -19982,802 +20206,6 @@
   }
 
   /* ==========================================================================
-     CROSS-PLATFORM ACCOUNTS & OFFLINE-FIRST CLOUD SYNC (SUPABASE AUTH + REST)
-     - Supports Email + Password and Local-Only Guest Mode.
-     - Per-record timestamp + tombstone delta sync (buddg_user_records + RLS).
-     ========================================================================== */
-  const CLOUD_URL_KEY = 'budd_supabase_url';
-  const CLOUD_ANON_KEY = 'budd_supabase_anon';
-  const CLOUD_SESSION_KEY = 'budd_supabase_session';
-  const CLOUD_LAST_SYNC_KEY = 'budd_cloud_last_sync';
-  // Pre-configured BuddG Supabase Cloud Backend (Row Level Security enforced per user)
-  const DEFAULT_SUPABASE_URL = 'https://yyrmdduawteygeihntrz.supabase.co';
-  const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_O9M_RAHRTQ9XC5X7PUQePw_GtnlcCOE';
-
-  let cloudSyncState = {
-    session: null,
-    status: 'local', // 'local' | 'synced' | 'syncing' | 'error'
-    lastSyncAt: 0,
-    error: '',
-    authMode: 'signin', // 'signin' | 'signup'
-    busy: false,
-    msg: '',
-    msgType: '', // 'err' | 'ok'
-    emailDraft: '',
-    showPass: false,
-    openedFromWelcome: false,
-    openedFromSetup: false
-  };
-  let _cloudSyncTimer = null;
-  let _cloudSyncRunning = false;
-
-  function getCloudConfig() {
-    const url = (StorageAdapter.get(CLOUD_URL_KEY) || DEFAULT_SUPABASE_URL || '').trim().replace(/\/+$/, '');
-    const anonKey = (StorageAdapter.get(CLOUD_ANON_KEY) || DEFAULT_SUPABASE_ANON_KEY || '').trim();
-    return { url, anonKey, configured: !!(url && anonKey && /^https?:\/\//i.test(url)) };
-  }
-  function saveCloudSession(sess) {
-    cloudSyncState.session = sess || null;
-    if (sess) StorageAdapter.set(CLOUD_SESSION_KEY, JSON.stringify(sess));
-    else StorageAdapter.set(CLOUD_SESSION_KEY, '');
-  }
-  function getCloudSyncStatusSubtitle() {
-    if (!cloudSyncState.session) return 'Sign in to sync across devices';
-    if (cloudSyncState.status === 'syncing') return 'Syncing across devices...';
-    if (cloudSyncState.status === 'error') return 'Sync issue · Tap to view details';
-    if (cloudSyncState.lastSyncAt) {
-      const diffSec = Math.max(0, Math.round((Date.now() - cloudSyncState.lastSyncAt) / 1000));
-      const ago = diffSec < 60 ? 'Just now' : (diffSec < 3600 ? `${Math.floor(diffSec / 60)}m ago` : `${Math.floor(diffSec / 3600)}h ago`);
-      return `Synced · ${ago}`;
-    }
-    return 'Signed in · Ready to sync';
-  }
-  function buildSidebarAccountCardHTML() {
-    const sess = cloudSyncState.session;
-    const u = sess?.user || null;
-    const label = u ? (u.user_metadata?.full_name || u.email || u.phone || 'BuddG Account') : 'Local Guest Mode';
-    const initial = u ? String(label).trim().charAt(0).toUpperCase() : 'G';
-    const dotCls = !sess ? 'off' : (cloudSyncState.status === 'syncing' ? 'busy' : (cloudSyncState.status === 'error' ? 'warn' : 'ok'));
-    return `
-      <button type="button" class="sb-account-card" onclick="sidebarJump('settings-sub','account')">
-        <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
-          <div class="sb-acc-avatar ${sess ? '' : 'guest'}">${escHtml(initial)}</div>
-          <div style="min-width:0;flex:1">
-            <div style="font-size:12.5px;font-weight:700;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(label)}</div>
-            <div style="font-size:10.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span class="sync-dot ${dotCls}"></span>${escHtml(getCloudSyncStatusSubtitle())}</div>
-          </div>
-        </div>
-        <span style="color:var(--text-muted);display:flex;flex-shrink:0">${ICONS.chevRight}</span>
-      </button>
-    `;
-  }
-
-  async function supabaseAuthFetch(path, body = null, method = 'POST', accessToken = '') {
-    const { url, anonKey, configured } = getCloudConfig();
-    if (!configured) throw new Error('Enter your Supabase Project URL and Anon Key first.');
-    const headers = { apikey: anonKey, 'Content-Type': 'application/json' };
-    if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
-    const res = await fetch(`${url}/auth/v1/${path}`, {
-      method,
-      headers,
-      body: body !== null ? JSON.stringify(body) : undefined
-    });
-    const text = await res.text();
-    let json = {};
-    try { json = text ? JSON.parse(text) : {}; } catch (_) {}
-    if (!res.ok) {
-      throw new Error(json.error_description || json.msg || json.message || json.error || `Auth failed (HTTP ${res.status})`);
-    }
-    return json;
-  }
-
-  async function ensureFreshCloudToken() {
-    const sess = cloudSyncState.session;
-    if (!sess || !sess.access_token) return null;
-    const nowSec = Math.floor(Date.now() / 1000);
-    if (sess.expires_at && sess.expires_at > nowSec + 90) return sess.access_token;
-    if (!sess.refresh_token) return sess.access_token;
-    try {
-      const refreshed = await supabaseAuthFetch('token?grant_type=refresh_token', { refresh_token: sess.refresh_token });
-      if (refreshed && refreshed.access_token) {
-        const nextSess = {
-          access_token: refreshed.access_token,
-          refresh_token: refreshed.refresh_token || sess.refresh_token,
-          expires_at: refreshed.expires_at || (Math.floor(Date.now() / 1000) + (refreshed.expires_in || 3600)),
-          user: refreshed.user || sess.user
-        };
-        saveCloudSession(nextSess);
-        return nextSess.access_token;
-      }
-    } catch (e) {
-      console.warn('Token refresh failed:', e);
-    }
-    return sess.access_token;
-  }
-
-  async function handleCloudOAuthRedirectUrl(rawUrl) {
-    try {
-      const str = String(rawUrl || '');
-      if (!str.includes('access_token=') && !str.includes('refresh_token=')) return false;
-      const hashPart = str.includes('#') ? str.split('#')[1] : (str.includes('?') ? str.split('?')[1] : '');
-      const params = new URLSearchParams(hashPart);
-      const access_token = params.get('access_token');
-      const refresh_token = params.get('refresh_token') || '';
-      const expires_in = parseInt(params.get('expires_in') || '3600', 10) || 3600;
-      if (!access_token) return false;
-      const user = await supabaseAuthFetch('user', null, 'GET', access_token);
-      saveCloudSession({
-        access_token,
-        refresh_token,
-        expires_at: Math.floor(Date.now() / 1000) + expires_in,
-        user
-      });
-      if (!window.Capacitor && window.history && window.location.hash && window.location.hash.includes('access_token=')) {
-        window.history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
-      showToast(`Signed in as ${user?.email || user?.phone || 'User'}`);
-      refreshSettingsSubViewIfOpen();
-      if (sidebarOpen || isDesktopSplitView()) renderSidebarContent(true);
-      await syncCloudNow(false);
-      return true;
-    } catch (err) {
-      showToast(err?.message || 'Could not complete sign-in');
-      return false;
-    }
-  }
-
-  function initCloudAuthAndSync() {
-    const rawSess = StorageAdapter.get(CLOUD_SESSION_KEY);
-    const lastSync = parseInt(StorageAdapter.get(CLOUD_LAST_SYNC_KEY) || '0', 10) || 0;
-    cloudSyncState.lastSyncAt = lastSync;
-    if (rawSess) {
-      try {
-        const parsed = JSON.parse(rawSess);
-        if (parsed && parsed.access_token) {
-          cloudSyncState.session = parsed;
-          cloudSyncState.status = 'synced';
-        }
-      } catch (_) {}
-    }
-    if (window.location && (window.location.hash.includes('access_token=') || window.location.search.includes('access_token='))) {
-      handleCloudOAuthRedirectUrl(window.location.href);
-    } else if (cloudSyncState.session && activeWorkspace === 'personal') {
-      setTimeout(() => syncCloudNow(true), 1200);
-    }
-  }
-
-  // Per-record content signature tracker so only real edits get updatedAt = Date.now(), and deletions record tombstones automatically
-  const SYNC_COLLECTION_DEFS = [
-    ['wallet', 'wallets'],
-    ['category', 'categories'],
-    ['tx', 'transactions'],
-    ['saving', 'savingsItems'],
-    ['borrowed', 'borrowedItems'],
-    ['pending', 'pendingItems'],
-    ['preset', 'presets'],
-    ['recurring', 'recurringItems']
-  ];
-  let _lastRecordSigs = new Map();
-  let _lastMetaSig = '';
-
-  function serializeRecordForSig(item) {
-    if (!item || typeof item !== 'object') return '';
-    const copy = Object.assign({}, item);
-    delete copy.updatedAt;
-    return JSON.stringify(copy);
-  }
-  function extractCoreMetaPayload(st) {
-    return {
-      currency: st.currency,
-      theme: st.theme,
-      cycleType: st.cycleType,
-      cycleStartDate: st.cycleStartDate,
-      weekMode: st.weekMode,
-      budgetStartDate: st.budgetStartDate,
-      includePastCycleDays: st.includePastCycleDays,
-      enabledPastDays: st.enabledPastDays || {},
-      waivedPastDays: st.waivedPastDays || {},
-      configuredCycles: st.configuredCycles || {},
-      cycleBudgetOverrides: st.cycleBudgetOverrides || {},
-      monthlyBudgets: st.monthlyBudgets || {},
-      flexBuffer: st.flexBuffer || 0,
-      borrowedAvailable: st.borrowedAvailable || 0,
-      unallocFilters: st.unallocFilters || {},
-      unallocSubDeduct: st.unallocSubDeduct || {},
-      defaultTab: st.defaultTab || 'wallets',
-      setupCompleted: !!st.setupCompleted,
-      tutorialCompleted: !!st.tutorialCompleted
-    };
-  }
-  function snapshotPersonalRecordSigs(st) {
-    const next = new Map();
-    if (st && st.setupCompleted) {
-      for (const [type, prop] of SYNC_COLLECTION_DEFS) {
-        for (const item of (st[prop] || [])) {
-          if (!item || !item.id) continue;
-          next.set(`${type}:${item.id}`, serializeRecordForSig(item));
-        }
-      }
-      _lastMetaSig = JSON.stringify(extractCoreMetaPayload(st));
-    } else {
-      _lastMetaSig = '';
-    }
-    _lastRecordSigs = next;
-  }
-  function stampPersonalRecordChanges(st) {
-    if (!st || !st.setupCompleted) return;
-    const now = Date.now();
-    if (!st.deletedRecords || typeof st.deletedRecords !== 'object') st.deletedRecords = {};
-    const curKeys = new Set();
-    const hadBaseline = _lastRecordSigs.size > 0 || !!_lastMetaSig;
-    for (const [type, prop] of SYNC_COLLECTION_DEFS) {
-      for (const item of (st[prop] || [])) {
-        if (!item || !item.id) continue;
-        const rk = `${type}:${item.id}`;
-        curKeys.add(rk);
-        const sig = serializeRecordForSig(item);
-        const prevSig = _lastRecordSigs.get(rk);
-        if (!item.updatedAt || (hadBaseline && prevSig !== sig)) {
-          item.updatedAt = now;
-        }
-        if (st.deletedRecords[rk] && Number(item.updatedAt) > Number(st.deletedRecords[rk])) {
-          delete st.deletedRecords[rk];
-        }
-        _lastRecordSigs.set(rk, sig);
-      }
-    }
-    if (hadBaseline) {
-      for (const prevKey of Array.from(_lastRecordSigs.keys())) {
-        if (!curKeys.has(prevKey)) {
-          st.deletedRecords[prevKey] = now;
-          _lastRecordSigs.delete(prevKey);
-        }
-      }
-    }
-    const metaSig = JSON.stringify(extractCoreMetaPayload(st));
-    if (!st._metaUpdatedAt || (hadBaseline && _lastMetaSig !== metaSig)) {
-      st._metaUpdatedAt = now;
-    }
-    _lastMetaSig = metaSig;
-  }
-
-  // Convert BuddG state <-> per-record rows for conflict-safe cross-device delta merging
-  function buildCloudRecordsFromState(st) {
-    // CRITICAL: An uninitialized device (!setupCompleted) must NEVER emit blank default rows or setupCompleted:false to compete with cloud data!
-    if (!st || !st.setupCompleted) return [];
-    const fallbackTs = Number(st._metaUpdatedAt) || 1;
-    const rows = [];
-    for (const [type, prop] of SYNC_COLLECTION_DEFS) {
-      for (const item of (st[prop] || [])) {
-        if (!item || !item.id) continue;
-        rows.push({
-          record_key: `${type}:${item.id}`,
-          record_type: type,
-          payload: item,
-          updated_at: Number(item.updatedAt) || fallbackTs,
-          deleted_at: null
-        });
-      }
-    }
-    rows.push({
-      record_key: 'meta:core',
-      record_type: 'meta',
-      payload: extractCoreMetaPayload(st),
-      updated_at: fallbackTs,
-      deleted_at: null
-    });
-    const tombstones = st.deletedRecords || {};
-    for (const [k, ts] of Object.entries(tombstones)) {
-      if (!ts) continue;
-      rows.push({
-        record_key: k,
-        record_type: k.split(':')[0] || 'unknown',
-        payload: {},
-        updated_at: Number(ts),
-        deleted_at: Number(ts)
-      });
-    }
-    return rows;
-  }
-
-  function mergeCloudRowsIntoState(localSt, remoteRows) {
-    const validRemote = Array.isArray(remoteRows) ? remoteRows.filter(rr => rr && rr.record_key) : [];
-    const isFreshLocal = !localSt || !localSt.setupCompleted;
-
-    // If this device is fresh/un-setup and cloud has existing records, adopt cloud purely without mixing in local ₱0 defaults
-    if (isFreshLocal && validRemote.length === 0) {
-      return { changed: false, allRows: [], skipPush: true };
-    }
-
-    const localRows = isFreshLocal ? [] : buildCloudRecordsFromState(localSt);
-    const mergedMap = new Map();
-    for (const r of localRows) mergedMap.set(r.record_key, r);
-    let remoteChangedLocal = isFreshLocal && validRemote.length > 0;
-    for (const rr of validRemote) {
-      const lr = mergedMap.get(rr.record_key);
-      const rTime = Number(rr.updated_at) || 0;
-      const lTime = lr ? (Number(lr.updated_at) || 0) : -1;
-      if (!lr || rTime > lTime) {
-        mergedMap.set(rr.record_key, rr);
-        remoteChangedLocal = true;
-      }
-    }
-
-    const buckets = { wallet: [], category: [], tx: [], saving: [], borrowed: [], pending: [], preset: [], recurring: [] };
-    const nextDeleted = Object.assign({}, isFreshLocal ? {} : (localSt.deletedRecords || {}));
-    let nextMeta = null;
-    let nextMetaTs = isFreshLocal ? 0 : (Number(localSt._metaUpdatedAt) || 0);
-
-    for (const rec of mergedMap.values()) {
-      if (rec.deleted_at) {
-        nextDeleted[rec.record_key] = Math.max(Number(nextDeleted[rec.record_key] || 0), Number(rec.deleted_at));
-        continue;
-      }
-      if (rec.record_key === 'meta:core' && rec.payload && typeof rec.payload === 'object') {
-        nextMeta = Object.assign({}, rec.payload);
-        nextMetaTs = Number(rec.updated_at) || nextMetaTs;
-      } else if (buckets[rec.record_type] && rec.payload && rec.payload.id) {
-        const payload = Object.assign({}, rec.payload, { updatedAt: Number(rec.updated_at) || nextMetaTs || 1 });
-        buckets[rec.record_type].push(payload);
-      }
-    }
-
-    // Auto-heal meta:core if a previous version accidentally wrote setupCompleted:false over a populated cloud account
-    const hasSubstantialData =
-      buckets.tx.length > 0 ||
-      buckets.saving.length > 0 ||
-      buckets.borrowed.length > 0 ||
-      buckets.pending.length > 0 ||
-      buckets.recurring.length > 0 ||
-      buckets.wallet.some(w => (w.balance || 0) !== 0) ||
-      buckets.category.some(c => (c.cycleBudget || 0) > 0);
-    if (hasSubstantialData && (!nextMeta || !nextMeta.setupCompleted)) {
-      nextMeta = Object.assign({}, nextMeta || {}, { setupCompleted: true });
-      nextMetaTs = Math.max(nextMetaTs, Date.now());
-      mergedMap.set('meta:core', {
-        record_key: 'meta:core',
-        record_type: 'meta',
-        payload: nextMeta,
-        updated_at: nextMetaTs,
-        deleted_at: null
-      });
-      remoteChangedLocal = true;
-    }
-
-    if (!remoteChangedLocal) return { changed: false, allRows: Array.from(mergedMap.values()), skipPush: isFreshLocal };
-
-    const mergedRaw = Object.assign({}, localSt, nextMeta || {}, {
-      wallets: buckets.wallet.length > 0 ? buckets.wallet : localSt.wallets,
-      categories: buckets.category.length > 0 ? buckets.category : localSt.categories,
-      transactions: buckets.tx,
-      savingsItems: buckets.saving,
-      borrowedItems: buckets.borrowed,
-      pendingItems: buckets.pending,
-      presets: buckets.preset,
-      recurringItems: buckets.recurring,
-      deletedRecords: nextDeleted,
-      _metaUpdatedAt: nextMetaTs || Date.now()
-    });
-    const migrated = migrateState(mergedRaw);
-    migrated._metaUpdatedAt = nextMetaTs || Date.now();
-    // Ensure fresh device gets today's PHT date on dashboard after pulling cloud
-    if (isFreshLocal) migrated.todayDate = phtTodayISO();
-    return { changed: true, nextState: migrated, allRows: Array.from(mergedMap.values()), skipPush: !migrated.setupCompleted };
-  }
-
-  function scheduleCloudSyncPush() {
-    if (!cloudSyncState.session || activeWorkspace !== 'personal' || tutorialActive || !state?.setupCompleted) return;
-    clearTimeout(_cloudSyncTimer);
-    _cloudSyncTimer = setTimeout(() => syncCloudNow(true), 2200);
-  }
-
-  window.syncCloudNow = async (silent = false) => {
-    const cfg = getCloudConfig();
-    if (!cfg.configured || !cloudSyncState.session || activeWorkspace !== 'personal') {
-      if (!silent) showToast('Sign in to sync your account');
-      return;
-    }
-    if (_cloudSyncRunning) return;
-    _cloudSyncRunning = true;
-    cloudSyncState.status = 'syncing';
-    cloudSyncState.error = '';
-    if (!silent) refreshSettingsSubViewIfOpen();
-    try {
-      const token = await ensureFreshCloudToken();
-      const userId = cloudSyncState.session?.user?.id;
-      if (!token || !userId) throw new Error('Session expired — please sign in again.');
-      const headers = {
-        apikey: cfg.anonKey,
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json'
-      };
-      // Ensure local device timestamps are stabilized before comparing with cloud
-      if (state && state.setupCompleted) stampPersonalRecordChanges(state);
-
-      // 1. Pull remote rows for this user (RLS-scoped)
-      const pullRes = await fetch(`${cfg.url}/rest/v1/buddg_user_records?user_id=eq.${encodeURIComponent(userId)}&select=record_key,record_type,payload,updated_at,deleted_at`, { headers });
-      if (!pullRes.ok) {
-        const errTxt = await pullRes.text();
-        if (pullRes.status === 404 || errTxt.includes('buddg_user_records')) {
-          throw new Error('Table buddg_user_records not found — run supabase-schema.sql in Supabase SQL Editor.');
-        }
-        throw new Error(`Sync pull failed (HTTP ${pullRes.status})`);
-      }
-      const remoteRows = await pullRes.json();
-      const wasOnboardingOpen =
-        document.getElementById('welcome-gate-overlay')?.classList.contains('open') ||
-        document.getElementById('setup-overlay')?.classList.contains('open') ||
-        cloudSyncState.openedFromWelcome ||
-        cloudSyncState.openedFromSetup;
-
-      const { changed, nextState, allRows, skipPush } = mergeCloudRowsIntoState(state, remoteRows);
-      if (changed && nextState) {
-        state = nextState;
-        selectedDate = state.todayDate;
-        gridCycleAnchorDate = state.todayDate;
-        StorageAdapter.set(WS_KEY_PERSONAL, JSON.stringify(state));
-        snapshotPersonalRecordSigs(state);
-        applyTheme();
-        markStateMutated();
-      }
-
-      if (state && state.setupCompleted && wasOnboardingOpen) {
-        closeWelcomeGate();
-        closeSetupWizard();
-        cloudSyncState.openedFromWelcome = false;
-        cloudSyncState.openedFromSetup = false;
-        closeSettingsSubView(true);
-        const homeTab = TAB_ORDER.includes(state.defaultTab) ? state.defaultTab : 'wallets';
-        setTab(homeTab, true);
-        renderActiveTab();
-      } else if (changed) {
-        renderActiveTab();
-      } else if (cloudSyncState.openedFromSetup && document.getElementById('setup-overlay')?.classList.contains('open')) {
-        cloudSyncState.openedFromSetup = false;
-        closeSettingsSubView(true);
-        renderSetupWizard();
-      }
-
-      // 2. Push merged records via PostgREST upsert (ONLY if setup is completed — never overwrite cloud with blank setup defaults!)
-      if (!skipPush && state && state.setupCompleted) {
-        const upsertPayload = allRows.map(r => ({
-          user_id: userId,
-          record_key: r.record_key,
-          record_type: r.record_type,
-          payload: r.payload || {},
-          updated_at: Number(r.updated_at) || Date.now(),
-          deleted_at: r.deleted_at ? Number(r.deleted_at) : null
-        }));
-        if (upsertPayload.length > 0) {
-          const pushRes = await fetch(`${cfg.url}/rest/v1/buddg_user_records?on_conflict=user_id,record_key`, {
-            method: 'POST',
-            headers: Object.assign({}, headers, { Prefer: 'resolution=merge-duplicates,return=minimal' }),
-            body: JSON.stringify(upsertPayload)
-          });
-          if (!pushRes.ok) throw new Error(`Sync push failed (HTTP ${pushRes.status})`);
-        }
-      }
-      cloudSyncState.status = 'synced';
-      cloudSyncState.lastSyncAt = Date.now();
-      cloudSyncState.error = '';
-      StorageAdapter.set(CLOUD_LAST_SYNC_KEY, String(cloudSyncState.lastSyncAt));
-      if (!silent) showToast(changed ? 'Synced & loaded your cloud account' : 'Cloud sync complete');
-    } catch (err) {
-      cloudSyncState.status = 'error';
-      cloudSyncState.error = err?.message || 'Offline — changes saved locally';
-      const viewingAccount = activeSettingsSubView === 'account' && document.getElementById('settings-sub')?.classList.contains('open');
-      if (!silent && !viewingAccount) showToast(cloudSyncState.error);
-    } finally {
-      _cloudSyncRunning = false;
-      refreshSettingsSubViewIfOpen();
-      if (sidebarOpen || isDesktopSplitView()) renderSidebarContent(true);
-    }
-  };
-
-  window.openAccountLoginFromWelcome = () => {
-    cloudSyncState.openedFromWelcome = true;
-    cloudSyncState.openedFromSetup = false;
-    cloudSyncState.authMode = 'signin';
-    cloudSyncState.msg = '';
-    cloudSyncState.msgType = '';
-    openSettingsSubView('account', 'above-welcome');
-  };
-  window.openAccountLoginFromSetup = (mode = 'signin') => {
-    cloudSyncState.openedFromSetup = true;
-    cloudSyncState.openedFromWelcome = false;
-    cloudSyncState.authMode = mode === 'signup' ? 'signup' : 'signin';
-    cloudSyncState.msg = '';
-    cloudSyncState.msgType = '';
-    openSettingsSubView('account', 'above-welcome');
-  };
-  window.setCloudAuthMode = (mode) => {
-    const emailInp = document.getElementById('auth-email');
-    if (emailInp && emailInp.value) cloudSyncState.emailDraft = emailInp.value.trim();
-    cloudSyncState.authMode = mode === 'signup' ? 'signup' : 'signin';
-    cloudSyncState.msg = '';
-    cloudSyncState.msgType = '';
-    cloudSyncState.showPass = false;
-    refreshSettingsSubViewIfOpen();
-  };
-  window.toggleAuthPassVis = () => {
-    cloudSyncState.showPass = !cloudSyncState.showPass;
-    ['auth-pass', 'auth-pass-confirm'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.type = cloudSyncState.showPass ? 'text' : 'password';
-    });
-    const btn = document.getElementById('auth-pass-eye-btn');
-    if (btn) btn.innerHTML = cloudSyncState.showPass ? ICONS.eyeOff : ICONS.eye;
-  };
-  window.onAuthEnterKey = (ev, actionFn) => {
-    if (ev && ev.key === 'Enter') {
-      ev.preventDefault();
-      if (typeof actionFn === 'function') actionFn();
-    }
-  };
-  window.submitCloudAuthForm = async () => {
-    if (cloudSyncState.busy) return;
-    const isSignUp = cloudSyncState.authMode === 'signup';
-    const email = (document.getElementById('auth-email')?.value || '').trim();
-    const password = (document.getElementById('auth-pass')?.value || '');
-    const confirmPass = isSignUp ? (document.getElementById('auth-pass-confirm')?.value || '') : password;
-    cloudSyncState.emailDraft = email;
-
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      cloudSyncState.msg = 'Enter a valid email address.';
-      cloudSyncState.msgType = 'err';
-      refreshSettingsSubViewIfOpen();
-      return;
-    }
-    if (password.length < 6) {
-      cloudSyncState.msg = 'Password must be at least 6 characters.';
-      cloudSyncState.msgType = 'err';
-      refreshSettingsSubViewIfOpen();
-      return;
-    }
-    if (isSignUp && password !== confirmPass) {
-      cloudSyncState.msg = 'Passwords do not match.';
-      cloudSyncState.msgType = 'err';
-      refreshSettingsSubViewIfOpen();
-      return;
-    }
-
-    cloudSyncState.busy = true;
-    cloudSyncState.msg = '';
-    cloudSyncState.msgType = '';
-    refreshSettingsSubViewIfOpen();
-
-    try {
-      const endpoint = isSignUp ? 'signup' : 'token?grant_type=password';
-      const data = await supabaseAuthFetch(endpoint, { email, password });
-      if (data && data.access_token) {
-        saveCloudSession({
-          access_token: data.access_token,
-          refresh_token: data.refresh_token || '',
-          expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600)),
-          user: data.user || { email }
-        });
-        cloudSyncState.busy = false;
-        cloudSyncState.msg = '';
-        cloudSyncState.msgType = '';
-        showToast(isSignUp ? 'Account created & signed in' : 'Welcome back!');
-        refreshSettingsSubViewIfOpen();
-        if (sidebarOpen || isDesktopSplitView()) renderSidebarContent(true);
-        await syncCloudNow(false);
-        return;
-      }
-      cloudSyncState.busy = false;
-      if (isSignUp) {
-        cloudSyncState.authMode = 'signin';
-        cloudSyncState.msg = 'Confirmation email sent — verify your email, then sign in.';
-        cloudSyncState.msgType = 'ok';
-      } else {
-        cloudSyncState.msg = 'Unable to sign in. Please check your credentials.';
-        cloudSyncState.msgType = 'err';
-      }
-      refreshSettingsSubViewIfOpen();
-    } catch (err) {
-      cloudSyncState.busy = false;
-      cloudSyncState.msg = err?.message || 'Sign in failed. Please try again.';
-      cloudSyncState.msgType = 'err';
-      refreshSettingsSubViewIfOpen();
-    }
-  };
-  window.openChangePasswordModal = () => {
-    if (!cloudSyncState.session) return;
-    openSheet(`
-      <div class="sheet-handle"></div>
-      <div class="sheet-head"><div class="sheet-title">Update Password</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-      <div class="field"><label>New Password (6+ characters)</label><input class="input" id="chg-pass-1" type="password" placeholder="Enter new password" /></div>
-      <div class="field"><label>Confirm New Password</label><input class="input" id="chg-pass-2" type="password" placeholder="Re-enter new password" /></div>
-      <button type="button" class="btn btn-primary btn-full" onclick="executeChangePassword()">Save New Password</button>
-    `);
-  };
-  window.executeChangePassword = async () => {
-    const p1 = document.getElementById('chg-pass-1')?.value || '';
-    const p2 = document.getElementById('chg-pass-2')?.value || '';
-    if (p1.length < 6) { showToast('Password must be at least 6 characters'); return; }
-    if (p1 !== p2) { showToast('Passwords do not match'); return; }
-    try {
-      const token = await ensureFreshCloudToken();
-      await supabaseAuthFetch('user', { password: p1 }, 'PUT', token);
-      closeSheet();
-      showToast('Password updated');
-    } catch (err) {
-      showToast(err?.message || 'Could not update password');
-    }
-  };
-  window.signOutCloudAccount = async () => {
-    try {
-      if (cloudSyncState.session?.access_token) {
-        await supabaseAuthFetch('logout', {}, 'POST', cloudSyncState.session.access_token).catch(() => {});
-      }
-    } catch (_) {}
-    saveCloudSession(null);
-    cloudSyncState.status = 'local';
-    cloudSyncState.error = '';
-    cloudSyncState.msg = '';
-    cloudSyncState.msgType = '';
-    showToast('Signed out · Local data kept safely on device');
-    refreshSettingsSubViewIfOpen();
-    if (sidebarOpen || isDesktopSplitView()) renderSidebarContent(true);
-    if (document.getElementById('setup-overlay')?.classList.contains('open')) renderSetupWizard();
-  };
-  window.confirmEraseCloudDataModal = () => {
-    if (!cloudSyncState.session) return;
-    openSheet(`
-      <div class="sheet-handle"></div>
-      <div class="sheet-head"><div class="sheet-title">Erase Cloud Data?</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
-      <div class="desc-box">This permanently deletes your synced BuddG records from the cloud and signs you out. Data currently stored on this device will remain untouched.</div>
-      <div class="btn-row" style="margin-bottom:0">
-        <button type="button" class="btn btn-secondary btn-full" onclick="closeSheet()">Cancel</button>
-        <button type="button" class="btn btn-danger btn-full" onclick="deleteCloudAccountData()">Erase &amp; Sign Out</button>
-      </div>
-    `);
-  };
-  window.deleteCloudAccountData = async () => {
-    const cfg = getCloudConfig();
-    if (!cfg.configured || !cloudSyncState.session) return;
-    try {
-      const token = await ensureFreshCloudToken();
-      const userId = cloudSyncState.session?.user?.id;
-      const res = await fetch(`${cfg.url}/rest/v1/buddg_user_records?user_id=eq.${encodeURIComponent(userId)}`, {
-        method: 'DELETE',
-        headers: { apikey: cfg.anonKey, Authorization: `Bearer ${token}` }
-      });
-      if (!res.ok) throw new Error(`Delete failed (HTTP ${res.status})`);
-      closeSheet();
-      await signOutCloudAccount();
-      showToast('Cloud synced data erased & signed out');
-    } catch (err) {
-      showToast(err?.message || 'Could not erase cloud data');
-    }
-  };
-
-  function renderAccountSettingsSubView(sub) {
-    const sess = cloudSyncState.session;
-    const user = sess?.user || null;
-    const mode = cloudSyncState.authMode === 'signup' ? 'signup' : 'signin';
-    const busy = !!cloudSyncState.busy;
-
-    if (sess) {
-      const displayName = user?.user_metadata?.full_name || user?.email || 'BuddG Account';
-      const emailSub = user?.email && user?.user_metadata?.full_name ? user.email : 'Cloud Sync Active';
-      const initial = String(displayName).trim().charAt(0).toUpperCase();
-      const isErr = cloudSyncState.status === 'error';
-      const dotCls = cloudSyncState.status === 'syncing' ? 'busy' : (isErr ? 'warn' : 'ok');
-      const pillLabel = isErr ? 'Sync paused' : getCloudSyncStatusSubtitle();
-
-      sub.innerHTML = `
-        <div class="txf-top">
-          <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
-          <div class="txf-title">Account</div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="syncCloudNow(false)" ${cloudSyncState.status === 'syncing' ? 'disabled style="opacity:0.65"' : ''}>${ICONS.refresh} Sync</button>
-        </div>
-        <div class="settings-sub-body">
-          <div class="auth-wrap" style="margin-top:4px">
-            <div class="auth-profile-hero">
-              <div class="auth-profile-avatar">${escHtml(initial)}</div>
-              <div style="font-size:16px;font-weight:800;color:var(--text-primary);word-break:break-word">${escHtml(displayName)}</div>
-              <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px">${escHtml(emailSub)}</div>
-              <div class="auth-status-pill"><span class="sync-dot ${dotCls}" style="margin-right:0"></span><span>${escHtml(pillLabel)}</span></div>
-            </div>
-
-            ${isErr && cloudSyncState.error ? `
-              <div class="auth-msg err" style="margin-bottom:12px">
-                <div style="font-weight:800;margin-bottom:2px">Cloud Sync Needs Attention</div>
-                <div style="font-weight:500">${escHtml(cloudSyncState.error)}</div>
-              </div>
-            ` : ''}
-
-            <div class="card" style="margin-bottom:10px">
-              <button type="button" class="settings-menu-row" onclick="syncCloudNow(false)">
-                <div style="display:flex;align-items:center;gap:10px;min-width:0">
-                  <div class="settings-ico">${ICONS.refresh}</div>
-                  <div>
-                    <div style="font-size:13.5px;font-weight:700">Sync Now</div>
-                    <div style="font-size:11px;color:var(--text-muted)">Merge latest wallets, budgets &amp; transactions</div>
-                  </div>
-                </div>
-                <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
-              </button>
-              <button type="button" class="settings-menu-row" onclick="openChangePasswordModal()">
-                <div style="display:flex;align-items:center;gap:10px;min-width:0">
-                  <div class="settings-ico">${ICONS.lock}</div>
-                  <div>
-                    <div style="font-size:13.5px;font-weight:700">Update Password</div>
-                    <div style="font-size:11px;color:var(--text-muted)">Change your account sign-in password</div>
-                  </div>
-                </div>
-                <span style="color:var(--text-muted)">${ICONS.chevRight}</span>
-              </button>
-            </div>
-
-            <button type="button" class="btn btn-secondary btn-full" style="margin-bottom:8px" onclick="signOutCloudAccount()">Sign Out</button>
-            <button type="button" class="auth-footer-link" style="color:var(--danger);margin-top:4px" onclick="confirmEraseCloudDataModal()">Erase Cloud Data &amp; Sign Out</button>
-          </div>
-        </div>
-      `;
-      return;
-    }
-
-    const heading = mode === 'signup' ? 'Create your account' : 'Welcome back';
-    const subtext = mode === 'signup'
-      ? 'Back up and sync your budgets across phone and desktop.'
-      : 'Sign in with your email and password to sync your wallets and budgets.';
-
-    sub.innerHTML = `
-      <div class="txf-top">
-        <button type="button" class="icon-btn" onclick="cloudSyncState.openedFromWelcome=false;cloudSyncState.openedFromSetup=false;closeSettingsSubView()">${ICONS.back}</button>
-        <div class="txf-title">${mode === 'signup' ? 'Create Account' : 'Sign In'}</div>
-        <div style="width:32px"></div>
-      </div>
-      <div class="settings-sub-body">
-        <div class="auth-wrap">
-          <div class="auth-brand">
-            <img class="auth-brand-mark" src="${BRAND_ICON_URI}" alt="BuddG" />
-            <div class="auth-title">${heading}</div>
-            <div class="auth-sub">${subtext}</div>
-          </div>
-
-          <div class="auth-card">
-            <div class="seg-tabs" style="margin-bottom:14px">
-              <button type="button" class="seg-tab ${mode === 'signin' ? 'active' : ''}" onclick="setCloudAuthMode('signin')">Sign In</button>
-              <button type="button" class="seg-tab ${mode === 'signup' ? 'active' : ''}" onclick="setCloudAuthMode('signup')">Create Account</button>
-            </div>
-
-            ${cloudSyncState.msg ? `<div class="auth-msg ${cloudSyncState.msgType === 'ok' ? 'ok' : 'err'}">${escHtml(cloudSyncState.msg)}</div>` : ''}
-
-            <div class="field">
-              <label>Email</label>
-              <input class="input" id="auth-email" type="email" autocomplete="email" value="${escHtml(cloudSyncState.emailDraft)}" placeholder="name@email.com" onkeydown="onAuthEnterKey(event, submitCloudAuthForm)" />
-            </div>
-            <div class="field">
-              <label>Password</label>
-              <div class="auth-pass-wrap">
-                <input class="input" id="auth-pass" type="${cloudSyncState.showPass ? 'text' : 'password'}" autocomplete="${mode === 'signup' ? 'new-password' : 'current-password'}" placeholder="${mode === 'signup' ? 'At least 6 characters' : 'Enter your password'}" onkeydown="onAuthEnterKey(event, submitCloudAuthForm)" />
-                <button type="button" class="auth-pass-eye" id="auth-pass-eye-btn" onclick="toggleAuthPassVis()" aria-label="Toggle password visibility">${cloudSyncState.showPass ? ICONS.eyeOff : ICONS.eye}</button>
-              </div>
-            </div>
-            ${mode === 'signup' ? `
-              <div class="field">
-                <label>Confirm Password</label>
-                <input class="input" id="auth-pass-confirm" type="${cloudSyncState.showPass ? 'text' : 'password'}" autocomplete="new-password" placeholder="Re-enter your password" onkeydown="onAuthEnterKey(event, submitCloudAuthForm)" />
-              </div>
-            ` : ''}
-            <button type="button" class="btn btn-primary btn-full" onclick="submitCloudAuthForm()" ${busy ? 'disabled style="opacity:0.65"' : ''}>
-              ${busy ? (mode === 'signup' ? 'Creating account...' : 'Signing in...') : (mode === 'signup' ? 'Create Account' : 'Sign In')}
-            </button>
-          </div>
-
-          <button type="button" class="auth-footer-link" onclick="cloudSyncState.openedFromWelcome=false;cloudSyncState.openedFromSetup=false;closeSettingsSubView()">
-            Continue offline without an account
-          </button>
-        </div>
-      </div>
-    `;
-  }
-
-  /* ==========================================================================
      RECURRING BILLS & SCHEDULED INCOME
      ========================================================================== */
   function advanceRecurringDate(dateIso, freq) {
@@ -20908,8 +20336,6 @@
     const r = (state.recurringItems || []).find(x => x.id === recId);
     if (!r) return;
     state.recurringItems = (state.recurringItems || []).filter(x => x.id !== recId);
-    if (!state.deletedRecords) state.deletedRecords = {};
-    state.deletedRecords[`recurring:${recId}`] = Date.now();
     saveState(); refreshSettingsSubViewIfOpen(); renderActiveTab();
     showToast(`Deleted "${r.name}"`);
   };

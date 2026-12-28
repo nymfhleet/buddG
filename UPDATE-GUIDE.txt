@@ -1,19 +1,20 @@
-BuddG v2.7.5 — Cross-Device Sign-In & Auto-Dashboard Sync Fix (versionCode 41)
+BuddG v2.8.0 — Transaction Flicker Fix, Custom Themes & Clean Local-First Build (versionCode 42)
 
 Included (affected files only):
 - www/index.html
 - desktop/app/pesopulse.html
-- package.json (2.7.5 / build 41)
+- package.json (2.8.0 / build 42)
 - www/sw.js
+- scripts/patch-gradle.mjs (reverted auth-callback deep link; BuddUpdaterPlugin intact)
 - CHANGELOG.md
 - UPDATE-GUIDE.txt
 
-What's fixed:
-- Fresh devices (like a new desktop browser) no longer stamp empty ₱0 defaults / setupCompleted:false with Date.now() during sign-in—they pull your cloud state cleanly and jump straight to your Dashboard.
-- Added automatic per-record updatedAt stamping and deletion tombstones on every local save so phone <-> desktop merges stay accurate.
-- Auto-heals cloud meta:core if an earlier desktop login already overwrote setupCompleted to false.
+What's changed:
+- Fixed screen flickering when inputting values in the Transactions screen.
+- Removed the green focus rectangle on the digit input area.
+- Removed all email login / cloud sync features and UI elements (you may also optionally delete `supabase-schema.sql` from your repo if you no longer need it).
+- Added 6 customizable Themes (Obsidian Dark [Default], Crisp Light, Midnight Navy, Graphite Slate, Forest Night, Warm Paper) + 8 Accent Colors + Custom Color Picker in Settings -> Appearance & Preferences, Welcome screen, and Setup Step 1.
 
 Deploy:
-1. Extract buddg-update-v2.7.5.zip into your BuddG repo root (choose Replace).
-2. Commit and push to main (updates Android APK v2.7.5 + Vercel web app).
-3. Tap Sync once on your phone (where your data lives), then sign in or refresh on Desktop—you'll go straight to your Dashboard.
+1. Extract buddg-update-v2.8.0.zip into your BuddG repo root (choose Replace).
+2. Commit and push to main (builds Android APK v2.8.0 + redeploys Vercel web app).

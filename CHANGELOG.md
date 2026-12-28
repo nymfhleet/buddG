@@ -1,5 +1,18 @@
 # Changelog
 
+## v2.8.0
+
+### Added
+- Customizable Themes & Accent Colors in Settings → Appearance & Preferences: choose from 6 curated themes (Obsidian Dark default, Crisp Light, Midnight Navy, Graphite Slate, Forest Night, Warm Paper) plus 8 accent color swatches and a custom hex color picker with instant live preview and a Reset Default button.
+- Prompted first-time users to pick their Theme & Accent Color directly on the Welcome screen and Step 1 of Setup (defaulting to Obsidian Dark + Emerald).
+
+### Fixed
+- Fixed screen flickering when typing amounts or values inside the Transactions screen by removing permanent GPU layer hints (`will-change` / `backface-visibility`) from `.tx-fullscreen`, locking entrance animations on re-renders, preserving scroll position, and pausing resize reflows while the transaction editor is active.
+- Removed the green focus-outline rectangle around the transaction digit input area and other text inputs.
+
+### Removed
+- Removed all email login and cloud sync features, UI elements, sidebar/settings account cards, and Android auth deep-link manifest hooks (returning to clean local-first privacy with JSON backup & CSV import).
+
 ## v2.7.5
 
 ### Fixed
