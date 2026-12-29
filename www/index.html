@@ -2420,7 +2420,7 @@
   .settings-ico svg { width: 24px; height: 24px; }
 
 
-  /* Push-Slide Stage + Facebook-Style Sidebar Drawer */
+  /* Cenisco-Style Under-Stage Sidebar Reveal */
   .app-stage {
     position: relative;
     width: 100%;
@@ -2431,13 +2431,20 @@
     overflow: hidden;
     background: var(--bg-primary);
     z-index: 50;
-    transform: translate3d(0, 0, 0);
-    will-change: transform;
-    transition: transform 0.23s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .app-stage.sb-fast-close { transition: transform 0.19s cubic-bezier(0.32, 0, 0.2, 1); }
-  .app-stage.dragging { transition: none; box-shadow: -10px 0 28px rgba(0, 0, 0, 0.45); }
-  .app-shell.sidebar-open .app-stage { box-shadow: -10px 0 28px rgba(0, 0, 0, 0.45); }
+  .app-stage.sb-fast-close { transition: transform 0.19s cubic-bezier(0.32, 0, 0.2, 1), border-radius 0.19s ease; }
+  .app-stage.dragging {
+    transition: none;
+    will-change: transform;
+    border-radius: 18px 0 0 18px;
+    box-shadow: -12px 0 32px rgba(0, 0, 0, 0.52);
+  }
+  .app-shell.sidebar-open .app-stage {
+    will-change: transform;
+    border-radius: 18px 0 0 18px;
+    box-shadow: -12px 0 32px rgba(0, 0, 0, 0.52);
+  }
   .sidebar-backdrop {
     position: absolute;
     inset: 0;
@@ -2445,12 +2452,12 @@
     z-index: 60;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.22s ease;
   }
   .sidebar-backdrop.sb-fast-close { transition: opacity 0.17s ease; }
   .sidebar-backdrop.open { opacity: 1; pointer-events: auto; }
   [data-theme="light"] .app-shell.sidebar-open .app-stage {
-    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.14);
+    box-shadow: -10px 0 26px rgba(15, 23, 42, 0.16);
   }
   .sidebar-drawer {
     position: absolute;
@@ -2461,18 +2468,18 @@
     max-width: 368px;
     background: var(--sidebar-bg);
     border-right: 1px solid var(--sidebar-card-border);
-    z-index: 52;
+    z-index: 10;
     display: flex;
     flex-direction: column;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    transform: translate3d(-100%, 0, 0);
-    transition: transform 0.23s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
+    transform: translate3d(-26px, 0, 0) scale(0.96);
+    opacity: 0.45;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     pointer-events: none;
   }
-  .sidebar-drawer.sb-fast-close { transition: transform 0.19s cubic-bezier(0.32, 0, 0.2, 1); }
-  .sidebar-drawer.open { transform: translate3d(0, 0, 0); pointer-events: auto; }
+  .sidebar-drawer.sb-fast-close { transition: transform 0.19s cubic-bezier(0.32, 0, 0.2, 1), opacity 0.19s ease; }
+  .sidebar-drawer.open { transform: translate3d(0, 0, 0) scale(1); opacity: 1; pointer-events: auto; }
   .sidebar-drawer.dragging { transition: none; pointer-events: auto; }
   .sidebar-body {
     flex: 1;
@@ -3965,9 +3972,11 @@
   }
   .ins-bar {
     width: 11px;
-    min-height: 3px;
+    min-height: 0;
     border-radius: 4px 4px 2px 2px;
+    transition: height 0.25s ease;
   }
+  .ins-bar.empty { height: 0 !important; opacity: 0; }
   .ins-bar.inc { background: var(--accent); }
   .ins-bar.exp { background: var(--danger); }
   .ins-bar-lbl { font-size: 10px; font-weight: 700; color: var(--text-muted); }
@@ -4371,6 +4380,361 @@
     height: 100%;
   }
 
+  /* ==========================================================================
+     BuddG v3.0.0-exp — Chunks 1 & 2 Styles
+     ========================================================================== */
+  @media (max-width: 1023px) {
+    .tx-fullscreen, .settings-sub {
+      position: fixed !important;
+      top: var(--vvt, 0px);
+      left: 0;
+      right: 0;
+      bottom: auto;
+      height: var(--vvh, 100dvh);
+      max-width: 430px;
+      margin: 0 auto;
+    }
+  }
+  @media (max-width: 520px) {
+    .tx-fullscreen, .settings-sub { max-width: 100%; }
+  }
+  .txf-scroll, .settings-sub-body { background: var(--bg-primary); }
+  .note-suggestions { z-index: 65; top: calc(100% + 4px); border-radius: 14px; }
+
+  .seg-tabs { border-radius: 999px !important; padding: 3px; }
+  .seg-tab { border-radius: 999px !important; }
+  .btn, .btn-sm { border-radius: 999px !important; }
+  .preset-chip, .preset-add-chip, .note-recent-chip, .mini-tag, .mode-pill, .wg-feature-pill { border-radius: 999px !important; }
+  .tx-cat-trigger, .cselect-btn, .split-trigger-btn { border-radius: 16px !important; }
+  .icon-btn { border-radius: 999px !important; }
+
+  html:not([data-ui-style="simple"]) .btn-secondary {
+    background: color-mix(in srgb, var(--accent) 12%, var(--bg-elevated));
+    border-color: color-mix(in srgb, var(--accent) 28%, var(--border-strong));
+  }
+  html:not([data-ui-style="simple"]) .seg-tabs {
+    background: color-mix(in srgb, var(--accent) 7%, var(--bg-input));
+    border-color: color-mix(in srgb, var(--accent) 18%, var(--border));
+  }
+  html:not([data-ui-style="simple"]) .seg-tab.active {
+    background: var(--accent);
+    color: var(--btn-primary-fg, #050505);
+  }
+  html:not([data-ui-style="simple"]) .card {
+    border-color: color-mix(in srgb, var(--accent) 14%, var(--border));
+  }
+
+  .cw-chip-wheel {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: conic-gradient(#ff3b30, #ff9f0a, #ffd60a, #30d158, #32d2e0, #0a84ff, #ff375f, #ff3b30);
+    flex-shrink: 0;
+  }
+  .cw-panel {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 16px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .cw-canvas-wrap { display: flex; align-items: center; justify-content: center; }
+  .cw-canvas {
+    width: 168px;
+    height: 168px;
+    border-radius: 50%;
+    touch-action: none;
+    cursor: crosshair;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+  .cw-controls { width: 100%; }
+  .cw-preview-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    display: inline-block;
+  }
+  .cw-val-slider { width: 100%; height: 6px; accent-color: var(--accent); cursor: pointer; }
+
+  .nw-hero-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-hero, 22px);
+    padding: 18px 18px 16px 18px;
+    margin-bottom: 14px;
+    cursor: pointer;
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--accent) 28%, #071915) 0%,
+      color-mix(in srgb, #0a84ff 20%, #091522) 56%,
+      color-mix(in srgb, var(--accent) 14%, #0c1218) 100%);
+    border: 1px solid color-mix(in srgb, var(--accent) 34%, rgba(255, 255, 255, 0.14));
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    transition: transform 0.14s ease, border-color 0.16s ease;
+  }
+  .nw-hero-card:active { transform: scale(0.985); }
+  [data-theme="light"] .nw-hero-card {
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--accent) 22%, #e8faf2) 0%,
+      color-mix(in srgb, #0a84ff 16%, #eaf4ff) 60%,
+      #f8fcff 100%);
+    border-color: color-mix(in srgb, var(--accent) 34%, rgba(15, 23, 42, 0.12));
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+  }
+  html[data-ui-style="simple"] .nw-hero-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    box-shadow: none;
+  }
+  .nw-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .nw-hero-lbl { font-size: 11px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-secondary); }
+  .nw-hero-chev {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: grid;
+    place-items: center;
+    color: var(--text-primary);
+  }
+  [data-theme="light"] .nw-hero-chev { background: rgba(15, 23, 42, 0.06); border-color: rgba(15, 23, 42, 0.10); }
+  .nw-hero-amt {
+    font-size: 33px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    margin: 5px 0 12px 0;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .nw-hero-amt.neg { color: var(--danger); }
+  .nw-flow-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .nw-flow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    font-size: 11.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+  }
+  [data-theme="light"] .nw-flow-pill { background: rgba(255, 255, 255, 0.72); border-color: rgba(15, 23, 42, 0.10); }
+  html[data-ui-style="simple"] .nw-flow-pill { background: var(--bg-elevated); border-color: var(--border); }
+  .nw-flow-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+  .dash-circles-head { display: flex; align-items: center; justify-content: space-between; margin: 2px 2px 8px 2px; }
+  .dash-circles-edit-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    display: grid;
+    place-items: center;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+  .dash-circles-edit-btn:active { transform: scale(0.92); color: var(--text-primary); }
+  .dash-circles-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 2px 2px 6px 2px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .dash-circles-row::-webkit-scrollbar { display: none; }
+  .dash-circle-item { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 64px; flex-shrink: 0; text-align: center; }
+  .dash-circle-btn {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: var(--text-primary);
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .dash-circle-btn:active { transform: scale(0.92); }
+  html:not([data-ui-style="simple"]) .dash-circle-btn.tone-emerald { background: rgba(48, 209, 88, 0.14); border-color: rgba(48, 209, 88, 0.36); color: var(--accent-text); }
+  html:not([data-ui-style="simple"]) .dash-circle-btn.tone-blue { background: rgba(10, 132, 255, 0.14); border-color: rgba(10, 132, 255, 0.36); color: #38bdf8; }
+  html:not([data-ui-style="simple"]) .dash-circle-btn.tone-amber { background: rgba(255, 159, 10, 0.14); border-color: rgba(255, 159, 10, 0.36); color: #ffb340; }
+  html:not([data-ui-style="simple"]) .dash-circle-btn.tone-teal { background: rgba(45, 212, 191, 0.14); border-color: rgba(45, 212, 191, 0.36); color: #2dd4bf; }
+  html:not([data-ui-style="simple"]) .dash-circle-btn.tone-coral { background: rgba(255, 107, 74, 0.14); border-color: rgba(255, 107, 74, 0.36); color: #ff8a6e; }
+  html[data-theme="light"]:not([data-ui-style="simple"]) .dash-circle-btn.tone-blue { color: #007aff; }
+  html[data-theme="light"]:not([data-ui-style="simple"]) .dash-circle-btn.tone-amber { color: #d97706; }
+  html[data-theme="light"]:not([data-ui-style="simple"]) .dash-circle-btn.tone-teal { color: #0d9488; }
+  html[data-theme="light"]:not([data-ui-style="simple"]) .dash-circle-btn.tone-coral { color: #ea580c; }
+  .dash-circle-lbl { font-size: 10.5px; font-weight: 700; color: var(--text-secondary); line-height: 1.15; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dash-circle-sub { font-size: 9.5px; font-weight: 800; font-variant-numeric: tabular-nums; position: relative; z-index: 2; line-height: 1; }
+  .liquid-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  @keyframes buddgLiquidSlide { from { transform: translateX(0); } to { transform: translateX(-56px); } }
+  .liquid-wave-path { animation: buddgLiquidSlide 3.2s linear infinite; }
+  .liquid-wave-path.back { animation: buddgLiquidSlide 4.8s linear infinite reverse; opacity: 0.48; }
+  .no-anim .liquid-wave-path { animation: none !important; }
+
+  .upcoming-bill-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    background: color-mix(in srgb, var(--warn) 12%, var(--bg-card));
+    border: 1px solid color-mix(in srgb, var(--warn) 32%, var(--border));
+  }
+  html[data-ui-style="simple"] .upcoming-bill-banner { background: var(--bg-card); border-color: var(--border); }
+  .upcoming-bill-close { width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center; color: var(--text-muted); font-size: 15px; flex-shrink: 0; }
+  .upcoming-bill-close:active { background: var(--bg-hover); color: var(--text-primary); }
+
+  .dash-tx-all-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 6px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent-text);
+    background: var(--accent-dim);
+    border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  }
+  .dash-tx-all-link:active { transform: scale(0.985); }
+
+  .ins-donut-card { display: flex; align-items: center; gap: 14px; }
+  .ins-donut-ring { position: relative; width: 126px; height: 126px; flex-shrink: 0; }
+  .ins-donut-ring svg { width: 126px; height: 126px; transform: rotate(-90deg); }
+  .ins-donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+  .ins-donut-list { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+  .ins-donut-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; }
+  .ins-donut-name { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; font-weight: 700; color: var(--text-primary); }
+  .ins-donut-name span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ins-donut-vals { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+
+  /* ==========================================================================
+     BuddG v3.0.0-exp — Chunks 3 & 4 Styles (Combined Summary, Bills, Stacked Physical Wallets)
+     ========================================================================== */
+  .int-sum-sep { height: 1px; background: var(--border); margin: 10px 0 8px 0; }
+  .int-sum-block { text-align: left; }
+  .int-sum-hdr { font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; }
+  .flex-separate-card {
+    background: color-mix(in srgb, var(--accent) 9%, var(--bg-card));
+    border-color: color-mix(in srgb, var(--accent) 26%, var(--border));
+  }
+  html[data-ui-style="simple"] .flex-separate-card { background: var(--bg-card); border-color: var(--border); }
+
+  .bills-sep-section { margin-top: 16px; padding-top: 14px; border-top: 1.5px dashed var(--border-strong); }
+  .bill-empty-card {
+    display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px;
+    background: var(--bg-card); border: 1px dashed var(--border-strong); cursor: pointer;
+  }
+  .bills-list-grid { display: flex; flex-direction: column; gap: 8px; }
+  .bill-item-card {
+    width: 100%; text-align: left; padding: 12px 14px; border-radius: 16px;
+    background: color-mix(in srgb, var(--warn) 6%, var(--bg-card));
+    border: 1px solid color-mix(in srgb, var(--warn) 22%, var(--border));
+    transition: transform 0.12s ease;
+  }
+  html[data-ui-style="simple"] .bill-item-card { background: var(--bg-card); border-color: var(--border); }
+  .bill-item-card:active { transform: scale(0.985); }
+  .bill-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .bill-item-name { font-size: 13.5px; font-weight: 800; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bill-item-meta { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+  .bill-item-nums { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+
+  .wtab-wrap { padding: 0 8px 18px 8px; }
+  .wtab-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .wtab-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .wstack-list { display: flex; flex-direction: column; padding-top: 4px; }
+  .wstack-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: 16px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.28), 0 10px 24px rgba(0, 0, 0, 0.34);
+    cursor: pointer;
+    transition: margin 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  }
+  .wstack-card.tex-custom {
+    border-color: var(--border-strong);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.18), 0 6px 18px rgba(0, 0, 0, 0.22);
+  }
+  .wstack-card.in-stack + .wstack-card.in-stack { margin-top: -18px; }
+  .wstack-card.highlighted { z-index: 6; transform: translateY(-2px); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45); }
+  .wstack-card.highlighted + .wstack-card.in-stack { margin-top: 10px; }
+  .wstack-card:active { transform: scale(0.985); }
+  .wstack-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 36%, transparent 62%),
+      repeating-linear-gradient(125deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 2px, transparent 2px, transparent 6px);
+  }
+  .wstack-card.tex-cash .wstack-sheen {
+    background:
+      radial-gradient(circle at 84% 24%, rgba(134, 239, 172, 0.20) 0%, transparent 55%),
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0px, rgba(255, 255, 255, 0.035) 1px, transparent 1px, transparent 7px);
+  }
+  .wstack-card.tex-custom .wstack-sheen { display: none; }
+  .wstack-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .wstack-brand-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+  .wstack-logo {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.20);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .wstack-name { font-size: 15px; font-weight: 800; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wstack-sub { font-size: 11px; font-weight: 600; margin-top: 1px; }
+  .wstack-top-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .wstack-compact-bal { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .wstack-card.highlighted .wstack-compact-bal { display: none; }
+  .wstack-chip {
+    display: none; width: 32px; height: 23px; border-radius: 5px;
+    background: linear-gradient(135deg, #f6e08b 0%, #d4a63a 55%, #b88422 100%);
+    border: 1px solid rgba(255, 255, 255, 0.45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  .wstack-card.highlighted .wstack-chip { display: inline-block; }
+  .wstack-type-pill {
+    display: none; font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14); text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .wstack-card.highlighted .wstack-type-pill { display: inline-flex; }
+  .wstack-details {
+    position: relative; z-index: 2; max-height: 0; opacity: 0; overflow: hidden;
+    transition: max-height 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, margin-top 0.22s ease;
+  }
+  .wstack-card.highlighted .wstack-details { max-height: 120px; opacity: 1; margin-top: 16px; }
+  .wstack-big-bal { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+  .wstack-meta-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 600; }
+  .wtab-extra-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+  .wdetail-actions-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+  .wdetail-actions-row .btn { padding: 0 6px; font-size: 11px; }
+  .wcol-dot {
+    min-width: 28px; height: 28px; padding: 0 6px; border-radius: 999px;
+    border: 2px solid var(--border); font-size: 10px; font-weight: 700; color: var(--text-secondary);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .wcol-dot.active { border-color: var(--text-primary); transform: scale(1.08); }
+
 </style>
 </head>
 <body>
@@ -4450,8 +4814,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '2.8.0';
-  const APP_VERSION_CODE = 42;
+  const APP_VERSION = '3.0.0-exp';
+  const APP_VERSION_CODE = 43;
   const BRAND_ICON_URI = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAANhklEQVR42u1cbawc51k953ln9uPuvdefN3Va0qSx3cSJnSYOkAhSWkFCGkQLipoqKbQSIAQqUkGUj1AqEEJQUSEEiagKJUIg0iARVIuIlAJS3dJGLXESEqX5KLVdmzRp7Dh27Ot7d2fmfQ8/Znd29suOk7lhU3Y0utrduzu775nnPc95zvPOMEkSzLbJm80gmAE0A2gG0AygGUAzgGYAzQCabTOAZgDNAJoBNANoBtAMoP9XW7RGxw0KQTIaCQkCARhEnuOBBECQAIEGEuDrG6AgAajX6r3nATQwQMrkMg0HLXMQJsFDsvyBLIPPQIL2ugTIh9Co1wF8bf/T9z2276HDB46vnK5F8dZa5z1zx2+svTCnTqLIDcOi7h8OvwZzrLXC/BYtvRVv3K0tO1lvQkDS7gXU2m6s0JPO0Xn62Wd+/d6/vu/px5B2ENgdAwniMr70B+sP/eTCiZDRIEAQACKfh0VEAd05VSAlD0DxXNi4NVzyLr3t/VzaCh+QJTD3+gAoR2fvN77+3k/90bGXXmRrwdEkdeNCAuCDg/EPNx7+reb+zNOxh1xvNnahFAbiq8s7hDzSVWTt0DrPv+02XfcrXFhCp72mGFUDUFCoxbXH/+fgdX/yOyd9Eke1NM0GZ0tO0iDhM/fn65780OK3vWI3TMhnZCQANNDgU7RP+E3b/U2f4KU3IumsHXlXQ3VG897//N1/cXL5ZBTFg+j0p02AJJllv7a8dX9YZwyhN4VKuLD0d4SSFBAy0NBacqeeje65TV+6Q7X6wJScNoB8CHEc//PjD3/t4NNRayEbRqcMlAJk1Crrf7p6AYkcoWEgNBJH4iBigs/gmlZrxf96O/794+hiNMVC8TP7vtxNKZoU6oQMQCCJsGd58XQWRzY0LOU4vjyJ5AFxbnO89/fxwKdQqyP4qQNIQORcp9N55PBBuSggTKACFbpGgBS+ncb/ndXBkRgai87oi13OERTY3OD+7WM68BXUG5Vj9KojSHK0U53VE0kbMEkTAGJ3nJQgYxDtCGugJkfcyz5HdAa5z/2G2stwrloyqmKKEUEKEGyUYQe5U4bA7v+NHlbNWORRW3DPPcL/vAtRPI7YpqhYZU/+DaWwMhP1GFfj89UrEhoZ6vP20F1aPoYorpCw16Ki4WR0CkbpaT+YYF11U+wDrziYm4iiSo+ipnvxAJ+6H85BlQVRVDE0IpgX3zwbcQA+QXoaioqBqiece8RM+AwQaougdaX2pFJXAiN76v5w9QcqrNEqr+Y1UnROEMTt1fDO38b2t2RJKuYDUpGuWATfyjE8eb89scdcDHMDBRoHs5sCooZ959Fw8ggWlpCllcAUVTeteMZpNTIJfcbzr8SFO/OhatLUAbTrZv/ke6N/+pBLV8EeRhx3bqIYp4/g2Dew7jwgAG6qOEj9wvJshZHyCj5dgTw6K0jaE/dOm+0V2/Eu/86PqXPqLDYQiZDgxKFhjKeGpDU+Bsa+zQgz0J1lNweLkGXYdUvYuA1Z+8wThxBPH0V1CFm18VOcybGjKAoqQudQf5MIHs0FLF0Kn0ysZnsvWroyhY6iBk6axp8+MZTeq3PjOAEhGZSg43+GWGXmqSyCWORajQhoFBlHoGAQiKCXi1HwcA4nnsFzjyJq9j+lUW4nYGFuY3UCtHId1D+RHFNqssh36pYIIUPIznKeXE3O8YE7bPkomutz+3VCWStZhMU3TeEUK/1YDvmIgwlO3ZoeRjbXwSI2ozOQigC0T9jeO91jf4O5xQnFenFiMsXz2LgVQlVaMao4eHL7nT03XiV27v5oQYCEWn35wbvbB1un0jSijeMkguSp79i3vuhOHHCt9REV9ZoAA5Or+6WGdFVbLtHGi5ilVfWFKiNpTYwAlpAqcp1gUfLg3R0920bXNeMg1efamjTETUXreSqQMKIWoRmjEWOQ75mLoLD9RxnXKnTyK+SgMkTsUvJQPamCbYggNhcs2gTFzAsFWqnQAHPUKIRAeJJBSMW0g5VENadWnXMxUSiGkIX6Blx2M6TprcVYrjvLzjLH1BIKQT5Avgdk6H2mh1BfLrBXwokmiEnKToqVGtY3EUUQI5w+7nfegi2XIOlU2HetNM33euhQfmQO6yQOCIBcTapnxfaJByMP+w4rgxhAGJ0hyXR0GasJoCSrL+rtH0Go2Lpfg1KDhWbWwOxjyRIZEnskIRKkBIl5+EwSSuwJQpDywJEVpsun4+s/qjdejrRTbdu+0lJDmFBql7UPxmjIgT4qJtbrLKWt3oEycDPTe9tv+LPO9jpQeVsjqpiB+l129QW0ekInlNUjy6lLIBBK+qV3HI7BiHmUASlsk+nxMP/LftcL9/zl9oXFH9t9bbvTcTZ9HDSsngdGFSD10SFGHOkcDuvVuIWmLLAuMO7XFym4if4JLrzP735BDTP9zP1/99zJ41EUhSn1pKWBjC4CoEjZ+Fayus5QN3BYkkmShv3JPjQZaMAS08+lG969sutwaETI3OaNR8Lqb35hT+ScppWki2H31G5gGbRxJbj6bfXuZ3vcXBj4IgSBAchAARuYwbnfy7bf2rniaBpFIck2zGetmqs17n7kK/sOfbMex1UFUXVpnoMzrf9UKksjqt/zocEiuIgugjmao0Vdh6z3gDQzI82gOWqzZQDuSd5ww+ruT2RbYXQN8xvmUY8VAoWQdu7ct5ekKgJoDYrVgp8Hiqa8rVh6lxHJsjpHA2p5hKiAsk9WyidfVGtk0fxjvrHXNt+bLH293YQxqvuw2ArNmqC8WegRMDd336Ennz95Yqm1mPmMr1pSV1issmdIC2X6oMY1CImQ1a+5rbbUaqYh4nCpUsKVR9Pwj986/OknDh62BTQWEcOtEyLn6zVFlvNdV6ZSLoqPn3rxC4eevnXXNSGTmx6AupOrv5aOJU3H4VLDiPZq6/t+qnnpDnfG5oOA9cCHPd6878sf/vxnVhAUucy6i40QPAo5XrQLMv/FA0/duusaTdMU05gsX0wYYmTpGAGE1ZMIWeh0eDbZ0qR98Jrrljatf/ff3ynlK2dLiqlc8inI3ONHn0WQVVGyWmUzbLi5pT475fuIE0tX8PHZdtpKu33Ttp03XrgjJKtdHaiSjMqtkPykOPdc+/Rq0nFmmhqAMLgodYJr37f+ztmRICnohm2Xw0QCQRObjc6d8slKlrjy4tn/a4BGfmw3nXNAH+UBpYKfeK5f0ojryFcQg2M/nZe8XvJSJb59hSTNvhrkWLu+K37IIoPrXEhOJB96Zj+8xxmqGkhSg1Y3J+jVQ1Rhb15n+N0jziMhhSCv4BXOCpQPodVoHnzhyD88sY9x3Q+vOh+YiQh+U6M1X2v4EIhpSfMjOrFvcWiCbcRWre5orXrz5Yzi0ItH37fn0y9lHYtroSj0xy1dhM+2rt/s4ihNOu5Ve0NV2x3DMaWJcEbxV58/pLl6p5OYG0nYvZXAJFez9KuH99/18JeOdpat3gjdzg/HRFCe+334/vMvLLz8qQGIQ9CEMRHWe0+QGMUf3bsH/+HgA6xnRat8rQZ6Jr+QecQ1F9e994Vb1uuYlLSp4H2wWuP6t+wAYJwqktZQqh9dmqiS9ywFORniuuJuH415+mahmfqSnDWG4H2+sG7ISCslciND0t79pq1Xnf/mJE2nDCD2FFC3OXGmkj8ffgCgIPlhc61vDKnIhMOLhUev65BopjT9hSt+0EVR0ulEVfiKFUcQSZ1hpX2ZLZhbPSW9162qNKLFxzHZyJeYmU86l5x/0fuvuDbLsqpc16qOQleYopOb7OOUpCZEWanfSIx/5yBMBshnf/zDN881Gpn3VXUOXzVApA9hsTm3qdWCAieNZCxkNjhJuiRVXsfH0m6DT/vtHwCxi7LTJ3/uqnf8+I6r2sk0mfYEUu9rtdr3XrSNPrMzW44FGoEwB3J4YW+/IuGYvuNQ4PRIPDaXrp76gYsvv+Om25IstUovHLNK2BnAbVdeqxA0ubehcociiI0azDhaDOhss3PQFYjNpcsvXXXehXtu+aVGXFMQOWUAObMkTW+87Mrrtu3MVpZjF/fS2VA1XjrzzjDfHFq3NxmP8Xg7mpmlKyd/5OJdn//ARza3FtKKUnv1JC0Fmv3VT//ixvUb06Qdu3jkyFLBtyFwcU6R5V1m8Wz5aeTfzszM/MppdTq3/9BP/MsHf3VTaz7JErPqr6yo+KLeB/Y/dfMnP/788WNcWHRmyo3RYoWZBygutjTf7LqCAza9BhbCDkYTwe5lRT5DlsK567/nrb/7jvdcd/GlaZoGydbmEvHqLwvf//yzt3/2bz/7xH/51RUgJ+PQHWoUYd08GnX4rOQWjas4NfQv9fpltrm5eP3FO35299tv2Ho5iHanY2Zrd/k8q72Xqw+hUauBfPjQN+979MGHDh881l6Rkc5UjxHHIvJLcQRMCpUh44RkI463tNZdunnL1eddcPWWC7as3wggSZIAuTW+BQMrv9ltkAD1b03RvXSegF7h4p1C+HS/ILSzFIB7Te5OwTW6G3CQggLJAVXySmeC1O3WM1/hwNfu/iZrdfcXI42V3RCBBPia3vSl4jT/XbzNAJoBNANoBtAMoBlAM4BmAM0Amm0zgGYAzQCaATQDaAbQd9n2v+gqdkuzROGcAAAAAElFTkSuQmCC';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -4538,6 +4902,7 @@
     lock: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
     repeat: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
     chart: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+    list: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`,
     paw: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="4" cy="11" r="2"/><path d="M12 11a4 4 0 0 1 4 4c0 2-1.5 4-4 4s-4-2-4-4a4 4 0 0 1 4-4z"/></svg>`,
     dots: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>`,
     arrowDown: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>`,
@@ -4875,6 +5240,13 @@
       themePreset: 'default-dark',
       accentPreset: 'emerald',
       customAccentHex: '#30d158',
+      ownerName: '',
+      simpleInterface: false,
+      dashboardShortcuts: ['today_budget', 'budget_grid', 'bills', 'wallets', 'pay_bills'],
+      hideUpcomingBillBanner: false,
+      walletViewGrouped: false,
+      walletCardStyle: 'physical',
+      appInstalledDate: today,
       currency: 'PHP',
       cycleType: 'monthly',
       cycleStartDate: firstOfMonth,
@@ -4944,6 +5316,13 @@
       themePreset: 'default-dark',
       accentPreset: 'emerald',
       customAccentHex: '#30d158',
+      ownerName: '',
+      simpleInterface: false,
+      dashboardShortcuts: ['today_budget', 'budget_grid', 'bills', 'wallets', 'pay_bills'],
+      hideUpcomingBillBanner: false,
+      walletViewGrouped: false,
+      walletCardStyle: 'physical',
+      appInstalledDate: today,
       currency: 'PHP',
       cycleType: 'monthly',
       cycleStartDate: cycStart,
@@ -5058,6 +5437,21 @@
       ? raw.accentPreset
       : 'emerald';
     merged.customAccentHex = /^#[0-9a-f]{6}$/i.test(raw.customAccentHex || '') ? raw.customAccentHex : '#30d158';
+    merged.ownerName = typeof raw.ownerName === 'string' ? raw.ownerName.trim().slice(0, 32) : '';
+    merged.simpleInterface = !!raw.simpleInterface;
+    merged.dashboardShortcuts = Array.isArray(raw.dashboardShortcuts) && raw.dashboardShortcuts.length > 0
+      ? raw.dashboardShortcuts.slice(0, 5)
+      : ['today_budget', 'budget_grid', 'bills', 'wallets', 'pay_bills'];
+    merged.hideUpcomingBillBanner = !!raw.hideUpcomingBillBanner;
+    merged.walletViewGrouped = !!raw.walletViewGrouped;
+    merged.walletCardStyle = raw.walletCardStyle === 'custom' ? 'custom' : 'physical';
+    const earliestTxDate = Array.isArray(raw.transactions) && raw.transactions.length > 0
+      ? raw.transactions.reduce((minD, t) => (t && t.date && t.date < minD ? t.date : minD), merged.todayDate)
+      : merged.todayDate;
+    const rawInstall = (typeof raw.appInstalledDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.appInstalledDate))
+      ? raw.appInstalledDate
+      : (raw.budgetStartDate && raw.budgetStartDate < earliestTxDate ? raw.budgetStartDate : earliestTxDate);
+    merged.appInstalledDate = rawInstall < earliestTxDate ? rawInstall : earliestTxDate;
     merged.reduceAnimations = !!raw.reduceAnimations;
     merged.privacyMode = !!raw.privacyMode;
     merged.confirmMoneyChanges = typeof raw.confirmMoneyChanges === 'boolean' ? raw.confirmMoneyChanges : true;
@@ -5072,6 +5466,9 @@
       categoryId: r.categoryId || (Array.isArray(raw.categories) && raw.categories[0]?.id) || base.categories[0]?.id || '',
       note: r.note || '',
       active: r.active !== false,
+      paidAmount: Number.isFinite(r.paidAmount) ? Math.max(0, r.paidAmount) : 0,
+      paidCycleKey: r.paidCycleKey || '',
+      payments: Array.isArray(r.payments) ? r.payments : [],
       updatedAt: r.updatedAt || 0
     })) : [];
 
@@ -5103,6 +5500,10 @@
         name: w.name || `Wallet ${i + 1}`,
         type: wType,
         balance: Number.isFinite(w.balance) ? w.balance : 0,
+        cardBrand: w.cardBrand || 'auto',
+        cardColor: w.cardColor || '',
+        cardLast4: w.cardLast4 || '',
+        cardIcon: w.cardIcon || '',
         updatedAt: w.updatedAt || 0
       };
       if (wType === 'credit') {
@@ -5192,7 +5593,7 @@
   let scheduleCache = new Map();
   let dirtyTabs = new Set(['budget', 'grid', 'pending', 'wallets']);
   let activeTab = 'wallets';
-  let budgetViewMode = 'daily'; // daily | weekly | cycle | monthly
+  let budgetViewMode = 'monthly'; // daily | weekly | cycle | monthly
   let selectedDate = null;
   let gridCatFilter = 'all';
   let gridViewMode = 'daily';
@@ -6229,11 +6630,11 @@
   const ACCENT_PRESETS = [
     { id: 'emerald', name: 'Emerald', dark: '#30d158', darkText: '#32d74b', light: '#00a854', lightText: '#008744' },
     { id: 'blue', name: 'Ocean Blue', dark: '#0a84ff', darkText: '#409cff', light: '#007aff', lightText: '#005ec4' },
-    { id: 'violet', name: 'Violet', dark: '#bf5af2', darkText: '#d484ff', light: '#9333ea', lightText: '#7e22ce' },
-    { id: 'amber', name: 'Amber', dark: '#ff9f0a', darkText: '#ffb340', light: '#d97706', lightText: '#b45309' },
-    { id: 'rose', name: 'Rose', dark: '#ff375f', darkText: '#ff6482', light: '#e11d48', lightText: '#be123c' },
-    { id: 'cyan', name: 'Teal Cyan', dark: '#32d2e0', darkText: '#64e1ec', light: '#0891b2', lightText: '#0e7490' },
-    { id: 'coral', name: 'Coral', dark: '#ff6b4a', darkText: '#ff8a6e', light: '#ea580c', lightText: '#c2410c' },
+    { id: 'sky', name: 'Sky Blue', dark: '#38bdf8', darkText: '#7dd3fc', light: '#0284c7', lightText: '#0369a1' },
+    { id: 'cyan', name: 'Teal Cyan', dark: '#2dd4bf', darkText: '#5eead4', light: '#0d9488', lightText: '#0f766e' },
+    { id: 'amber', name: 'Amber Gold', dark: '#ff9f0a', darkText: '#ffb340', light: '#d97706', lightText: '#b45309' },
+    { id: 'coral', name: 'Sunset Coral', dark: '#ff6b4a', darkText: '#ff8a6e', light: '#ea580c', lightText: '#c2410c' },
+    { id: 'rose', name: 'Crimson Rose', dark: '#ff375f', darkText: '#ff6482', light: '#e11d48', lightText: '#be123c' },
     { id: 'mono', name: 'Monochrome', dark: '#f4f4f5', darkText: '#ffffff', light: '#18181b', lightText: '#111113' }
   ];
 
@@ -6298,8 +6699,198 @@
     if (__mcDryRun) return;
     const presetId = state?.themePreset || (state?.theme === 'light' ? 'default-light' : 'default-dark');
     applyThemeVisuals(presetId, state?.accentPreset || 'emerald', state?.customAccentHex || '#30d158');
+    document.documentElement.setAttribute('data-ui-style', state?.simpleInterface ? 'simple' : 'colorful');
     document.documentElement.classList.toggle('no-anim', !!state?.reduceAnimations);
   }
+  function getTimeOfDayGreeting() {
+    const phtNow = new Date(Date.now() + 8 * 3600000);
+    const hr = phtNow.getUTCHours();
+    const base = hr < 12 ? 'Good morning' : (hr < 18 ? 'Good afternoon' : 'Good evening');
+    const nm = (state?.ownerName || '').trim();
+    return nm ? `${base}, ${nm}` : base;
+  }
+  window.toggleSimpleInterface = () => {
+    state.simpleInterface = !state.simpleInterface;
+    document.documentElement.setAttribute('data-ui-style', state.simpleInterface ? 'simple' : 'colorful');
+    document.querySelectorAll('[data-simple-ui-switch]').forEach(el => el.classList.toggle('on', !!state.simpleInterface));
+    persistStateDeferred();
+    dirtyTabs = new Set(TAB_ORDER);
+    renderActiveTab();
+    if (activeSettingsSubView === 'preferences') renderSettingsSubViewContent('preferences');
+    showToast(state.simpleInterface ? 'Simple Interface enabled' : 'Colorful Interface enabled');
+  };
+  window.updateOwnerName = (val) => {
+    if (!state) return;
+    state.ownerName = String(val || '').trim().slice(0, 32);
+    persistStateDeferred();
+    dirtyTabs.add('wallets');
+    if (activeTab === 'wallets') renderActiveTab();
+  };
+  let _colorWheelOpenCtx = null;
+  function rgbToHex(r, g, b) {
+    return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+  }
+  function hsvToRgb(h, s, v) {
+    const c = v * s;
+    const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+    const m = v - c;
+    let r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; }
+    else if (h < 120) { r = x; g = c; }
+    else if (h < 180) { g = c; b = x; }
+    else if (h < 240) { g = x; b = c; }
+    else if (h < 300) { r = x; b = c; }
+    else { r = c; b = x; }
+    return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+  }
+  function hexToHsv(hex) {
+    const [r0, g0, b0] = hexToRgbTriplet(hex);
+    const r = r0 / 255, g = g0 / 255, b = b0 / 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+    let h = 0;
+    if (d !== 0) {
+      if (max === r) h = 60 * (((g - b) / d) % 6);
+      else if (max === g) h = 60 * (((b - r) / d) + 2);
+      else h = 60 * (((r - g) / d) + 4);
+      if (h < 0) h += 360;
+    }
+    const s = max === 0 ? 0 : d / max;
+    return { h, s, v: max };
+  }
+  window.toggleColorWheelPanel = (ctx) => {
+    _colorWheelOpenCtx = (_colorWheelOpenCtx === ctx) ? null : ctx;
+    if (ctx === 'prefs' && activeSettingsSubView === 'preferences') renderSettingsSubViewContent('preferences');
+    else if (ctx === 'welcome') renderWelcomeGate();
+    else if (ctx === 'setup') renderSetupWizard();
+  };
+  function drawColorWheelCanvas(canvas, valBrightness, curHex) {
+    if (!canvas) return;
+    const size = canvas.width;
+    const cx = size / 2, cy = size / 2, radius = size / 2 - 4;
+    const ctx2d = canvas.getContext('2d');
+    if (!ctx2d) return;
+    const img = ctx2d.createImageData(size, size);
+    const data = img.data;
+    const v = Math.max(0.18, Math.min(1, valBrightness));
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const dx = x - cx, dy = y - cy;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist <= radius) {
+          let ang = Math.atan2(dy, dx) * (180 / Math.PI);
+          if (ang < 0) ang += 360;
+          const sat = Math.min(1, dist / radius);
+          const [r, g, b] = hsvToRgb(ang, sat, v);
+          const idx = (y * size + x) * 4;
+          data[idx] = r; data[idx + 1] = g; data[idx + 2] = b; data[idx + 3] = 255;
+        }
+      }
+    }
+    ctx2d.putImageData(img, 0, 0);
+    const hsv = hexToHsv(curHex || '#30d158');
+    const rad = hsv.h * (Math.PI / 180);
+    const px = cx + Math.cos(rad) * hsv.s * radius;
+    const py = cy + Math.sin(rad) * hsv.s * radius;
+    ctx2d.beginPath();
+    ctx2d.arc(px, py, 8, 0, Math.PI * 2);
+    ctx2d.lineWidth = 3;
+    ctx2d.strokeStyle = '#ffffff';
+    ctx2d.stroke();
+    ctx2d.beginPath();
+    ctx2d.arc(px, py, 6, 0, Math.PI * 2);
+    ctx2d.lineWidth = 1.5;
+    ctx2d.strokeStyle = 'rgba(0,0,0,0.55)';
+    ctx2d.stroke();
+  }
+  function bindColorWheelsIn(root) {
+    if (!root) return;
+    root.querySelectorAll('.cw-canvas[data-cw-ctx]').forEach(canvas => {
+      if (canvas.dataset.cwBound) return;
+      canvas.dataset.cwBound = '1';
+      const ctx = canvas.dataset.cwCtx;
+      const box = canvas.closest('.cw-panel');
+      const slider = box?.querySelector('.cw-val-slider');
+      const hexLbl = box?.querySelector('.cw-hex-lbl');
+      const swatch = box?.querySelector('.cw-preview-dot');
+      let curHex = canvas.dataset.cwHex || '#30d158';
+      let curHsv = hexToHsv(curHex);
+      if (curHsv.v < 0.25) curHsv.v = 0.85;
+      if (slider) slider.value = String(Math.round(curHsv.v * 100));
+      drawColorWheelCanvas(canvas, curHsv.v, curHex);
+
+      const applyLiveHex = (hex, persistNow = false) => {
+        curHex = hex;
+        canvas.dataset.cwHex = hex;
+        if (hexLbl) hexLbl.textContent = hex.toUpperCase();
+        if (swatch) swatch.style.background = hex;
+        drawColorWheelCanvas(canvas, curHsv.v, hex);
+        const presetId = ctx === 'setup'
+          ? (setupDraft?.themePreset || 'default-dark')
+          : ctx === 'welcome'
+            ? (welcomeGateThemePreset || 'default-dark')
+            : (state?.themePreset || 'default-dark');
+        applyThemeVisuals(presetId, 'custom', hex);
+        if (ctx === 'setup' && setupDraft) {
+          setupDraft.accentPreset = 'custom';
+          setupDraft.customAccentHex = hex;
+        } else if (ctx === 'welcome') {
+          welcomeGateAccentPreset = 'custom';
+          welcomeGateCustomHex = hex;
+          if (state && !tutorialActive) { state.accentPreset = 'custom'; state.customAccentHex = hex; }
+        } else if (state) {
+          state.accentPreset = 'custom';
+          state.customAccentHex = hex;
+        }
+        if (persistNow) persistStateDeferred();
+      };
+
+      const pickAtClient = (clientX, clientY, persistNow = false) => {
+        const rect = canvas.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const r = rect.width / 2 - 4;
+        const dx = clientX - cx, dy = clientY - cy;
+        let ang = Math.atan2(dy, dx) * (180 / Math.PI);
+        if (ang < 0) ang += 360;
+        const sat = Math.min(1, Math.sqrt(dx * dx + dy * dy) / Math.max(1, r));
+        curHsv.h = ang;
+        curHsv.s = sat;
+        const [rr, gg, bb] = hsvToRgb(curHsv.h, curHsv.s, curHsv.v);
+        applyLiveHex(rgbToHex(rr, gg, bb), persistNow);
+      };
+
+      let dragging = false;
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dragging = true;
+        canvas.setPointerCapture?.(e.pointerId);
+        pickAtClient(e.clientX, e.clientY, false);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        e.preventDefault();
+        pickAtClient(e.clientX, e.clientY, false);
+      });
+      const finish = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        pickAtClient(e.clientX, e.clientY, true);
+      };
+      canvas.addEventListener('pointerup', finish);
+      canvas.addEventListener('pointercancel', () => { dragging = false; persistStateDeferred(); });
+
+      if (slider) {
+        slider.addEventListener('input', () => {
+          curHsv.v = Math.max(0.2, Math.min(1, parseInt(slider.value, 10) / 100));
+          const [rr, gg, bb] = hsvToRgb(curHsv.h, curHsv.s, curHsv.v);
+          applyLiveHex(rgbToHex(rr, gg, bb), false);
+        });
+        slider.addEventListener('change', () => { persistStateDeferred(); });
+      }
+    });
+  }
+
   function renderThemeAndColorPickerHTML(ctx) {
     const curPreset = ctx === 'setup'
       ? (setupDraft?.themePreset || (setupDraft?.theme === 'light' ? 'default-light' : 'default-dark'))
@@ -6320,7 +6911,7 @@
     const previewAccent = resolveAccentValues(curAccent, activeBase, curCustomHex).accent;
     const presetFn = ctx === 'setup' ? 'setupSelectThemePreset' : (ctx === 'welcome' ? 'welcomeSelectThemePreset' : 'selectAppThemePreset');
     const accentFn = ctx === 'setup' ? 'setupSelectAccentPreset' : (ctx === 'welcome' ? 'welcomeSelectAccentPreset' : 'selectAppAccentPreset');
-    const customFn = ctx === 'setup' ? 'setupSelectCustomAccent' : (ctx === 'welcome' ? 'welcomeSelectCustomAccent' : 'selectAppCustomAccent');
+    const wheelOpen = _colorWheelOpenCtx === ctx;
 
     return `
       <div class="sec-label" style="margin:0 0 7px 0">Theme</div>
@@ -6350,12 +6941,28 @@
             </button>
           `;
         }).join('')}
-        <label class="accent-custom-label ${curAccent === 'custom' ? 'active' : ''}" title="Pick any custom color">
-          <span style="width:14px;height:14px;border-radius:50%;background:${escHtml(curCustomHex)};border:1px solid rgba(255,255,255,0.28)"></span>
-          <span>Custom</span>
-          <input type="color" value="${escHtml(curCustomHex)}" oninput="${customFn}(this.value)" onchange="${customFn}(this.value)" aria-label="Custom accent color" />
-        </label>
+        <button type="button" class="accent-custom-label ${curAccent === 'custom' || wheelOpen ? 'active' : ''}" onclick="toggleColorWheelPanel('${ctx}')">
+          <span class="cw-chip-wheel"></span>
+          <span>Color Wheel</span>
+        </button>
       </div>
+      ${wheelOpen ? `
+        <div class="cw-panel">
+          <div class="cw-canvas-wrap">
+            <canvas class="cw-canvas" width="168" height="168" data-cw-ctx="${ctx}" data-cw-hex="${escHtml(curCustomHex)}"></canvas>
+          </div>
+          <div class="cw-controls">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+              <span style="font-size:11px;font-weight:700;color:var(--text-secondary)">Brightness</span>
+              <span style="display:inline-flex;align-items:center;gap:6px">
+                <span class="cw-preview-dot" style="background:${escHtml(curCustomHex)}"></span>
+                <span class="cw-hex-lbl" style="font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--text-primary)">${escHtml(curCustomHex.toUpperCase())}</span>
+              </span>
+            </div>
+            <input type="range" class="cw-val-slider" min="25" max="100" value="90" aria-label="Color brightness" />
+          </div>
+        </div>
+      ` : ''}
     `;
   }
 
@@ -6466,7 +7073,7 @@
   };
 
   const TAB_ORDER = ['wallets', 'budget', 'grid', 'pending'];
-  const TAB_GRAPH_NAMES = { wallets: 'Wallet Allocation', budget: 'Budget Interface', grid: 'Budget Grid', pending: 'Goals, Borrowed & Incoming' };
+  const TAB_GRAPH_NAMES = { wallets: 'Dashboard', budget: 'Budgets', grid: 'Wallets', pending: 'Goals, Borrowed & Incoming' };
   let navTipTimer = null;
 
   function showNavTooltip(label) {
@@ -6481,8 +7088,10 @@
   }
 
   function getNavIcon(id, isActive) {
+    if (id === 'wallets') return ICONS.home;
+    if (id === 'grid') return isActive && ICONS_ACTIVE.wallets ? ICONS_ACTIVE.wallets : ICONS.wallet;
     if (isActive && ICONS_ACTIVE[id]) return ICONS_ACTIVE[id];
-    const map = { budget: ICONS.pie, grid: ICONS.grid, pending: ICONS.navGoals, wallets: ICONS.wallet };
+    const map = { budget: ICONS.pie, grid: ICONS.wallet, pending: ICONS.navGoals, wallets: ICONS.home };
     return map[id] || ICONS.dots;
   }
 
@@ -6526,12 +7135,12 @@
         </button>
       `;
       nav.innerHTML =
-        renderTabBtn({ id: 'wallets', label: 'Wallet Allocation' }) +
-        renderTabBtn({ id: 'budget', label: 'Budget Interface' }) +
+        renderTabBtn({ id: 'wallets', label: 'Dashboard' }) +
+        renderTabBtn({ id: 'budget', label: 'Budgets' }) +
         `<div class="nav-plus-slot">
           <button type="button" class="nav-plus-btn" id="nav-plus-btn" onclick="openTxModal({ mode: 'global' })" aria-label="Add Transaction">${ICONS.plus}</button>
         </div>` +
-        renderTabBtn({ id: 'grid', label: 'Budget Grid' }) +
+        renderTabBtn({ id: 'grid', label: 'Wallets' }) +
         renderTabBtn({ id: 'pending', label: 'Goals, Borrowed & Incoming', hasBadgeSlot: true });
 
       nav.querySelectorAll('.nav-btn[data-nav-tab]').forEach(btn => {
@@ -6663,6 +7272,8 @@
       if (sec) sec.innerHTML = buildWalletTxSectionHTML();
     } else if (listKey === 'budget') {
       renderTabInto('budget', document.getElementById('pane-budget'));
+    } else if (listKey === 'all_tx') {
+      refreshSettingsSubViewIfOpen();
     } else if (listKey.startsWith('wallet_sheet:')) {
       openWalletDetailSheet(listKey.slice('wallet_sheet:'.length), walletSheetFilterDate);
     }
@@ -6685,19 +7296,20 @@
         groups.push(g);
       }
       g.items.push(tx);
-      if (tx.type === 'expense') g.spent += tx.amount;
+      if (tx.type === 'expense' || tx.type === 'bill_payment') g.spent += tx.amount;
       if (tx.type === 'income') g.earned += tx.amount;
     }
 
     const htmlParts = groups.map(g => {
-      const hdrRight = g.date === state.todayDate
-        ? `Today${g.spent > 0 ? ' · −' + fmt(g.spent, true) : ''}`
-        : `${g.spent > 0 ? '−' + fmt(g.spent, true) : ''}${g.earned > 0 ? (g.spent > 0 ? ' · ' : '') + '+' + fmt(g.earned, true) : ''}`;
+      const net = g.earned - g.spent;
+      const netColor = net > 0 ? 'var(--accent-text)' : (net < 0 ? 'var(--danger)' : 'var(--text-muted)');
+      const netText = net > 0 ? `+${fmt(net, true)}` : (net < 0 ? `−${fmt(Math.abs(net), true)}` : fmt(0));
+      const dayLbl = g.date === state.todayDate ? `Today · ${fmtDateShort(g.date)}` : fmtDateFull(g.date);
       return `
         <div class="tx-date-group">
           <div class="tx-date-hdr">
-            <span>${fmtDateFull(g.date)}</span>
-            <span>${escHtml(hdrRight || `${g.items.length} tx`)}</span>
+            <span>${dayLbl}</span>
+            <span style="color:${netColor};font-weight:800;font-variant-numeric:tabular-nums">${escHtml(netText)}</span>
           </div>
           <div class="tx-list">${g.items.map(tx => renderTxRow(tx, false)).join('')}</div>
         </div>
@@ -6715,7 +7327,7 @@
     const wallet = tx.walletId === 'borrowed' ? { name: 'Borrowed Wallet' } : (tx.walletId ? idx.walById.get(tx.walletId) : null);
     const toWallet = tx.toWalletId ? idx.walById.get(tx.toWalletId) : null;
 
-    const defaultTitles = { income: 'Income', savings: 'Savings Allocation', borrowed: 'Borrowed Inflow', repay: 'Loan Repayment', lent: 'Lent Money', lent_repay: 'Loan Repaid', transfer: 'Transfer', adjustment: 'Wallet Balance Adjustment', bank: 'Banked to Flex Buffer', waive: 'Waived Daily Budget', flex_adj: 'Flex Buffer Adjustment', flex_use: 'Flex Buffer Replenish', siphon: 'Budget Transfer' };
+    const defaultTitles = { income: 'Income', bill_payment: 'Bill Payment', savings: 'Savings Allocation', borrowed: 'Borrowed Inflow', repay: 'Loan Repayment', lent: 'Lent Money', lent_repay: 'Loan Repaid', transfer: 'Transfer', adjustment: 'Wallet Balance Adjustment', bank: 'Banked to Flex Buffer', waive: 'Waived Daily Budget', flex_adj: 'Flex Buffer Adjustment', flex_use: 'Flex Buffer Replenish', siphon: 'Budget Transfer' };
     const fromCat = tx.fromCategoryId ? idx.catById.get(tx.fromCategoryId) : null;
     const titleText = tx.note || (tx.type === 'siphon' ? `${fromCat ? fromCat.name : 'Budget'} → ${cat ? cat.name : 'Budget'}` : (cat ? cat.name : (defaultTitles[tx.type] || 'Transaction')));
     const datePart = showDate ? ` · ${fmtDateShort(tx.date)}` : '';
@@ -6723,12 +7335,13 @@
     let sub = '';
     const savLink = tx.type === 'savings' ? resolveSavingsLink(tx) : null;
     const isSavWithdraw = !!(savLink && savLink.action === 'withdraw');
-    let iconHtml = tx.type === 'siphon' ? ICONS.swap : (cat ? (ICONS[cat.icon] || ICONS.dots) : (tx.type === 'income' || tx.type === 'lent_repay' ? ICONS.arrowDown : tx.type === 'savings' ? (savLink?.bucket?.icon && ICONS[savLink.bucket.icon] ? ICONS[savLink.bucket.icon] : ICONS.piggy) : tx.type === 'borrowed' ? ICONS.loan : tx.type === 'lent' ? ICONS.users : tx.type === 'repay' ? ICONS.arrowUp : tx.type === 'adjustment' ? (tx.walletId === 'borrowed' ? ICONS.loan : getWalletTypeIcon(wallet?.type)) : (tx.type === 'bank' ? ICONS.bank : (tx.type === 'flex_adj' || tx.type === 'flex_use') ? ICONS.shield : tx.type === 'waive' ? ICONS.calendar : ICONS.swap)));
-    let iconColor = tx.type === 'siphon' ? 'var(--cyan)' : (cat ? cat.color : (tx.type === 'income' || tx.type === 'bank' || tx.type === 'lent_repay' || (tx.type === 'flex_adj' && tx.direction !== 'sub') ? 'var(--accent-text)' : tx.type === 'savings' ? (savLink?.bucket?.color || 'var(--cyan)') : (tx.type === 'borrowed' || tx.type === 'lent' || tx.type === 'flex_use') ? 'var(--warn)' : (tx.type === 'repay' || (tx.type === 'flex_adj' && tx.direction === 'sub')) ? 'var(--danger)' : tx.type === 'adjustment' ? 'var(--text-primary)' : 'var(--text-secondary)'));
-    let amtPrefix = (tx.type === 'expense' || tx.type === 'repay' || tx.type === 'lent' || tx.type === 'flex_use' || (tx.type === 'savings' && isSavWithdraw) || ((tx.type === 'adjustment' || tx.type === 'flex_adj') && tx.direction === 'sub')) ? '-' : ((tx.type === 'income' || tx.type === 'borrowed' || tx.type === 'lent_repay' || tx.type === 'bank' || (tx.type === 'savings' && !isSavWithdraw) || ((tx.type === 'adjustment' || tx.type === 'flex_adj') && tx.direction !== 'sub')) ? '+' : '');
-    let amtCls = tx.type === 'adjustment' ? (tx.direction === 'sub' ? 'adjustment-sub' : 'adjustment-add') : (tx.type === 'flex_adj' ? (tx.direction === 'sub' ? 'flex_adj-sub' : 'flex_adj-add') : tx.type);
+    let iconHtml = tx.type === 'bill_payment' ? ICONS.repeat : tx.type === 'siphon' ? ICONS.swap : (cat ? (ICONS[cat.icon] || ICONS.dots) : (tx.type === 'income' || tx.type === 'lent_repay' ? ICONS.arrowDown : tx.type === 'savings' ? (savLink?.bucket?.icon && ICONS[savLink.bucket.icon] ? ICONS[savLink.bucket.icon] : ICONS.piggy) : tx.type === 'borrowed' ? ICONS.loan : tx.type === 'lent' ? ICONS.users : tx.type === 'repay' ? ICONS.arrowUp : tx.type === 'adjustment' ? (tx.walletId === 'borrowed' ? ICONS.loan : getWalletTypeIcon(wallet?.type)) : (tx.type === 'bank' ? ICONS.bank : (tx.type === 'flex_adj' || tx.type === 'flex_use') ? ICONS.shield : tx.type === 'waive' ? ICONS.calendar : ICONS.swap)));
+    let iconColor = tx.type === 'bill_payment' ? 'var(--warn)' : tx.type === 'siphon' ? 'var(--cyan)' : (cat ? cat.color : (tx.type === 'income' || tx.type === 'bank' || tx.type === 'lent_repay' || (tx.type === 'flex_adj' && tx.direction !== 'sub') ? 'var(--accent-text)' : tx.type === 'savings' ? (savLink?.bucket?.color || 'var(--cyan)') : (tx.type === 'borrowed' || tx.type === 'lent' || tx.type === 'flex_use') ? 'var(--warn)' : (tx.type === 'repay' || (tx.type === 'flex_adj' && tx.direction === 'sub')) ? 'var(--danger)' : tx.type === 'adjustment' ? 'var(--text-primary)' : 'var(--text-secondary)'));
+    let amtPrefix = (tx.type === 'expense' || tx.type === 'bill_payment' || tx.type === 'repay' || tx.type === 'lent' || tx.type === 'flex_use' || (tx.type === 'savings' && isSavWithdraw) || ((tx.type === 'adjustment' || tx.type === 'flex_adj') && tx.direction === 'sub')) ? '-' : ((tx.type === 'income' || tx.type === 'borrowed' || tx.type === 'lent_repay' || tx.type === 'bank' || (tx.type === 'savings' && !isSavWithdraw) || ((tx.type === 'adjustment' || tx.type === 'flex_adj') && tx.direction !== 'sub')) ? '+' : '');
+    let amtCls = tx.type === 'bill_payment' ? 'expense' : tx.type === 'adjustment' ? (tx.direction === 'sub' ? 'adjustment-sub' : 'adjustment-add') : (tx.type === 'flex_adj' ? (tx.direction === 'sub' ? 'flex_adj-sub' : 'flex_adj-add') : tx.type);
 
     if (tx.type === 'expense') sub = `${cat ? cat.name : 'Expense'} · ${tx.directBorrowed ? 'Direct Borrowed' : (wallet ? wallet.name : '')}${datePart}`;
+    else if (tx.type === 'bill_payment') sub = `${tx.isPartial ? 'Partial Bill Payment' : 'Bill Payment'} · ${wallet ? wallet.name : ''}${datePart}`;
     else if (tx.type === 'income') sub = `${tx.pendingId ? (tx.isPartial ? 'Partial Receivable' : 'Receivable') : 'Income'} · ${wallet ? wallet.name : ''}${tx.fee > 0 ? ` · Fee ${fmt(tx.fee)}` : ''}${datePart}`;
     else if (tx.type === 'savings') sub = `${savLink?.bucket?.isGoal ? 'Goal' : 'Savings'}${savLink?.bucket ? ' · ' + savLink.bucket.name : ''}${wallet ? ' · ' + wallet.name : ''}${datePart}`;
     else if (tx.type === 'borrowed') sub = `Borrowed · ${wallet ? wallet.name : 'Borrowed Wallet'}${datePart}`;
@@ -6853,6 +7466,7 @@
     const allCats = getSortedCategories(isCatBudgeted);
     const dailyCats = getSortedCategories(isCatInDaily);
     const filterCats = (base) => catFilter === 'all' ? base : base.filter(c => c.id === catFilter);
+    const appStartIso = state.appInstalledDate || getUserStartAnchorISO() || state.todayDate;
 
     let title = 'Summary Graph';
     let sub = '';
@@ -6866,7 +7480,10 @@
       sub = `${win.label} · ${win.dates.length} days`;
       bars = win.dates.map(d => {
         const st = getGridDateStats(d, cats);
-        return { label: String(parseISO(d).getDate()), date: d, lim: st.lim, sp: st.sp, rem: st.rem, over: st.over, active: st.active, isToday: d === state.todayDate, isBanked: st.isBanked };
+        const isPre = d < appStartIso && st.sp === 0;
+        const lim = isPre ? 0 : st.lim;
+        const rem = isPre ? 0 : st.rem;
+        return { label: String(parseISO(d).getDate()), date: d, lim, sp: st.sp, rem, over: st.over, active: !isPre && st.active, isToday: d === state.todayDate, isBanked: st.isBanked, isPre };
       });
     } else if (mode === 'weekly') {
       const weekWin = getWeekWindowForDate(anchorDate);
@@ -6875,7 +7492,10 @@
       sub = `${weekWin.label} · ${state.weekMode === 'payday' ? 'Payday Week' : 'Mon – Sun'}`;
       bars = weekWin.dates.map(d => {
         const st = getGridDateStats(d, cats);
-        return { label: fmtWeekdayTiny(d), date: d, lim: st.lim, sp: st.sp, rem: st.rem, over: st.over, active: st.active, isToday: d === state.todayDate, isBanked: st.isBanked };
+        const isPre = d < appStartIso && st.sp === 0;
+        const lim = isPre ? 0 : st.lim;
+        const rem = isPre ? 0 : st.rem;
+        return { label: fmtWeekdayTiny(d), date: d, lim, sp: st.sp, rem, over: st.over, active: !isPre && st.active, isToday: d === state.todayDate, isBanked: st.isBanked, isPre };
       });
     } else if (mode === 'cycle') {
       const win = getCycleWindowForDate(anchorDate, state.cycleType, state.cycleStartDate);
@@ -6885,7 +7505,10 @@
       if (win.dates.length <= 16) {
         bars = win.dates.map(d => {
           const st = getGridDateStats(d, cats);
-          return { label: String(parseISO(d).getDate()), date: d, lim: st.lim, sp: st.sp, rem: st.rem, over: st.over, active: st.active, isToday: d === state.todayDate, isBanked: st.isBanked };
+          const isPre = d < appStartIso && st.sp === 0;
+          const lim = isPre ? 0 : st.lim;
+          const rem = isPre ? 0 : st.rem;
+          return { label: String(parseISO(d).getDate()), date: d, lim, sp: st.sp, rem, over: st.over, active: !isPre && st.active, isToday: d === state.todayDate, isBanked: st.isBanked, isPre };
         });
       } else {
         for (let i = 0; i < win.dates.length; i += 7) {
@@ -6893,15 +7516,18 @@
           let lim = 0, sp = 0, banked = 0, active = false;
           for (const d of chunk) {
             const st = getGridDateStats(d, cats);
+            if (d < appStartIso && st.sp === 0) continue;
             lim += st.lim; sp += st.sp; banked += st.banked;
             if (st.active) active = true;
           }
-          const rem = Math.max(0, lim - sp), over = Math.max(0, sp - lim);
+          const isPre = chunk[chunk.length - 1] < appStartIso && sp === 0;
+          const rem = isPre ? 0 : Math.max(0, lim - sp), over = Math.max(0, sp - lim);
           bars.push({
             label: `W${Math.floor(i / 7) + 1}`,
-            date: chunk[0], lim, sp, rem, over, active,
+            date: chunk[0], lim: isPre ? 0 : lim, sp, rem, over, active: !isPre && active,
             isToday: state.todayDate >= chunk[0] && state.todayDate <= chunk[chunk.length - 1],
-            isBanked: banked > 0 && rem === 0 && over === 0
+            isBanked: banked > 0 && rem === 0 && over === 0,
+            isPre
           });
         }
       }
@@ -6912,59 +7538,72 @@
       sub = `${monthWin.label} · Weekly breakdown`;
       for (let i = 0; i < monthWin.dates.length; i += 7) {
         const chunk = monthWin.dates.slice(i, i + 7);
+        const activeChunkDays = chunk.filter(d => d >= appStartIso);
         let lim = 0, sp = 0, banked = 0, active = false;
         for (const c of cats) {
           if (isCatInDaily(c)) {
             for (const d of chunk) {
               const st = getGridDateStats(d, [c]);
+              if (d < appStartIso && st.sp === 0) continue;
               lim += st.lim; sp += st.sp; banked += st.banked;
               if (st.active) active = true;
             }
           } else {
-            active = true;
-            const mm = computeCategoryMonthMetrics(c, monthWin);
-            lim += Math.round(mm.monthLimit * (chunk.length / monthWin.dates.length));
+            let chunkSp = 0;
             for (const tx of state.transactions) {
-              if (tx.type === 'expense' && tx.categoryId === c.id && tx.date >= chunk[0] && tx.date <= chunk[chunk.length - 1]) sp += tx.amount;
+              if (tx.type === 'expense' && tx.categoryId === c.id && tx.date >= chunk[0] && tx.date <= chunk[chunk.length - 1]) chunkSp += tx.amount;
+            }
+            sp += chunkSp;
+            if (activeChunkDays.length > 0 || chunkSp > 0) {
+              active = true;
+              const mm = computeCategoryMonthMetrics(c, monthWin);
+              const effDays = activeChunkDays.length > 0 ? activeChunkDays.length : chunk.length;
+              lim += Math.round(mm.monthLimit * (effDays / monthWin.dates.length));
             }
           }
         }
-        const rem = Math.max(0, lim - sp), over = Math.max(0, sp - lim);
+        const isPre = activeChunkDays.length === 0 && sp === 0;
+        const rem = isPre ? 0 : Math.max(0, lim - sp), over = Math.max(0, sp - lim);
         bars.push({
           label: `W${Math.floor(i / 7) + 1}`,
-          date: chunk[0], lim, sp, rem, over, active,
+          date: chunk[0], lim: isPre ? 0 : lim, sp, rem, over, active: !isPre && active,
           isToday: state.todayDate >= chunk[0] && state.todayDate <= chunk[chunk.length - 1],
-          isBanked: banked > 0 && rem === 0 && over === 0
+          isBanked: banked > 0 && rem === 0 && over === 0,
+          isPre
         });
       }
     }
 
     totalSpent = bars.reduce((s, b) => s + b.sp, 0);
     totalLimit = bars.reduce((s, b) => s + b.lim, 0);
-    const maxVal = Math.max(1, ...bars.map(b => Math.max(b.lim, b.sp)));
+    const maxVal = Math.max(0, ...bars.map(b => Math.max(b.lim, b.sp)));
     const scrollable = bars.length > 8;
 
     const MAX_BAR_PX = 128;
     const barsHtml = bars.map(b => {
-      const hasBar = b.lim > 0 || b.sp > 0;
+      const hasActivity = !b.isPre && maxVal > 0 && (b.sp > 0 || (b.active && b.lim > 0));
       let stackPx = 0;
       let inner = '';
-      if (b.over > 0) {
-        stackPx = Math.max(10, Math.round((b.sp / maxVal) * MAX_BAR_PX));
+      if (hasActivity && b.over > 0) {
+        stackPx = Math.max(6, Math.round((b.sp / maxVal) * MAX_BAR_PX));
         inner = `<div class="wgc-fill-over" style="height:${stackPx}px"></div>`;
-      } else if (hasBar) {
-        const spentPx = b.sp > 0 ? Math.max(3, Math.round((b.sp / maxVal) * MAX_BAR_PX)) : 0;
-        const remPx = b.rem > 0 ? Math.max(3, Math.round((b.rem / maxVal) * MAX_BAR_PX)) : 0;
+      } else if (hasActivity && b.sp > 0) {
+        const spentPx = Math.max(4, Math.round((b.sp / maxVal) * MAX_BAR_PX));
+        const remPx = b.rem > 0 ? Math.max(2, Math.round((b.rem / maxVal) * MAX_BAR_PX)) : 0;
         stackPx = Math.min(MAX_BAR_PX, spentPx + remPx);
-        inner = `${remPx > 0 ? `<div class="wgc-fill-rem" style="height:${remPx}px"></div>` : ''}${spentPx > 0 ? `<div class="wgc-fill-spent" style="height:${spentPx}px"></div>` : ''}`;
+        inner = `${remPx > 0 ? `<div class="wgc-fill-rem" style="height:${remPx}px"></div>` : ''}<div class="wgc-fill-spent" style="height:${spentPx}px"></div>`;
+      } else if (hasActivity && b.lim > 0 && b.date >= state.todayDate) {
+        const remPx = Math.max(3, Math.round((b.rem / maxVal) * MAX_BAR_PX));
+        stackPx = Math.min(MAX_BAR_PX, remPx);
+        inner = `<div class="wgc-fill-rem" style="height:${stackPx}px;opacity:0.45"></div>`;
       }
-      const amtLbl = b.sp > 0 ? fmt(b.sp, true) : (hasBar && b.active ? fmt(0) : '');
+      const amtLbl = b.sp > 0 ? fmt(b.sp, true) : '';
       const amtCls = b.over > 0 ? 'over' : (b.sp === 0 ? 'zero' : '');
       return `
-        <button type="button" class="wgc-col ${b.isToday ? 'today' : ''} ${!b.active ? 'inactive' : ''}" onclick="${onBarClickPrefix}('${b.date}')">
+        <button type="button" class="wgc-col ${b.isToday ? 'today' : ''} ${(!b.active || b.isPre) ? 'inactive' : ''}" onclick="${onBarClickPrefix}('${b.date}')">
           <div class="wgc-plot">
             ${amtLbl ? `<span class="wgc-amt ${amtCls}">${amtLbl}</span>` : ''}
-            <div class="wgc-bar-stack" style="height:${stackPx}px">${inner}</div>
+            <div class="wgc-bar-stack" style="height:${stackPx}px${stackPx === 0 ? ';background:transparent;min-height:0' : ''}">${inner}</div>
           </div>
           <span class="wgc-lbl">${escHtml(b.label)}</span>
         </button>
@@ -7135,7 +7774,12 @@
     const R = 52, C = 2 * Math.PI * R;
     const denom = Math.max(totalLimit, 1);
     let cursor = 0;
-    const donutSegmentsHtml = slices.map(sl => {
+    const _appStartCheck = state.appInstalledDate || getUserStartAnchorISO() || state.todayDate;
+    const _isPreAppView = (budgetViewMode === 'daily' && selectedDate < _appStartCheck && totalSpent === 0)
+      || (budgetViewMode === 'weekly' && weekWin && weekWin.end < _appStartCheck && totalSpent === 0)
+      || (budgetViewMode === 'monthly' && monthWin && monthWin.end < _appStartCheck && totalSpent === 0)
+      || (budgetViewMode === 'cycle' && win && win.end < _appStartCheck && totalSpent === 0);
+    const donutSegmentsHtml = (_isPreAppView || totalLimit <= 0) ? '' : slices.map(sl => {
       const rawLen = (sl.value / denom) * C;
       const drawLen = rawLen;
       const dash = `${drawLen.toFixed(2)} ${(C - drawLen).toFixed(2)}`;
@@ -7393,6 +8037,11 @@
               </div>
             </div>
             <div class="int-spent">Spent <strong>${fmt(totalSpent)}</strong></div>
+            <div class="int-sum-sep"></div>
+            <div class="int-sum-block" onclick="event.stopPropagation()">
+              <div class="int-sum-hdr">${sumTitle}</div>
+              ${summaryHtml}
+            </div>
           </div>
 
           ${budgetViewMode === 'daily' ? (() => {
@@ -7413,20 +8062,17 @@
             `;
           })() : ''}
 
-          <div class="side-card" onclick="openFlexBufferModal()" style="cursor:pointer">
+          <div class="side-card flex-separate-card" onclick="openFlexBufferModal()" style="cursor:pointer">
             <div class="side-card-head">
-              <span class="side-card-title"><span style="color:var(--text-primary)">${ICONS.shield}</span>Flex Buffer</span>
+              <span class="side-card-title"><span style="color:var(--accent-text)">${ICONS.shield}</span>Flex Buffer</span>
             </div>
             <div class="flex-val">${fmt(state.flexBuffer)}</div>
             <div class="side-card-sub">Safety cushion</div>
           </div>
-
-          <div class="side-card">
-            <div class="side-card-head"><span class="side-card-title">${sumTitle}</span></div>
-            ${summaryHtml}
-          </div>
         </div>
       </div>
+
+      ${buildBudgetBillsSectionHTML()}
 
       ${donutGraphHtml}
 
@@ -7926,7 +8572,7 @@
     gridSelectMode = false;
     gridSelectedDates.clear();
     renderGridSelectBar();
-    if (rerender && activeTab === 'grid') renderTabInto('grid', document.getElementById('pane-grid'));
+    if (rerender && activeTab === 'grid') refreshBudgetGridSurface();
   };
 
   let multiDayMode = 'cycle';
@@ -8034,7 +8680,285 @@
     maybePromptReManagePastDay();
   };
 
+  /* ==========================================================================
+     TAB 3: STACKED PHYSICAL WALLETS ENGINE (Physical Card Textures + Brand Logos)
+     ========================================================================== */
+  const WALLET_BRAND_CATALOG = {
+    gcash:     { name: 'GCash',     bg: 'linear-gradient(135deg, #007dfe 0%, #0054d1 58%, #003b99 100%)', accent: '#60b6ff', fg: '#ffffff', text: 'G', sub: 'E-Wallet' },
+    maya:      { name: 'Maya',      bg: 'linear-gradient(135deg, #102a1e 0%, #0b1913 55%, #07120d 100%)', accent: '#2ee59d', fg: '#ffffff', text: 'M', sub: 'Maya Wallet' },
+    bdo:       { name: 'BDO',       bg: 'linear-gradient(135deg, #003da5 0%, #002870 62%, #001d52 100%)', accent: '#f5b700', fg: '#ffffff', text: 'BDO', sub: 'BDO Unibank' },
+    bpi:       { name: 'BPI',       bg: 'linear-gradient(135deg, #a61c33 0%, #7d1224 62%, #590b19 100%)', accent: '#f5c26b', fg: '#ffffff', text: 'BPI', sub: 'Bank of the PI' },
+    unionbank: { name: 'UnionBank', bg: 'linear-gradient(135deg, #ea580c 0%, #c2410c 60%, #8c2d08 100%)', accent: '#fdba74', fg: '#ffffff', text: 'UB', sub: 'UnionBank' },
+    seabank:   { name: 'SeaBank',   bg: 'linear-gradient(135deg, #f97316 0%, #dc4c12 62%, #9a3412 100%)', accent: '#fed7aa', fg: '#ffffff', text: 'SEA', sub: 'SeaBank PH' },
+    gotyme:    { name: 'GoTyme',    bg: 'linear-gradient(135deg, #0d9488 0%, #0f766e 58%, #115e59 100%)', accent: '#5eead4', fg: '#ffffff', text: 'GT', sub: 'GoTyme Bank' },
+    landbank:  { name: 'Landbank',  bg: 'linear-gradient(135deg, #15803d 0%, #166534 62%, #14532d 100%)', accent: '#86efac', fg: '#ffffff', text: 'LBP', sub: 'Landbank' },
+    metrobank: { name: 'Metrobank', bg: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 64%, #172554 100%)', accent: '#93c5fd', fg: '#ffffff', text: 'MB', sub: 'Metrobank' },
+    paypal:    { name: 'PayPal',    bg: 'linear-gradient(135deg, #003087 0%, #00205b 62%, #00143b 100%)', accent: '#38bdf8', fg: '#ffffff', text: 'PP', sub: 'PayPal' },
+    spaylater: { name: 'SPayLater', bg: 'linear-gradient(135deg, #ee4d2d 0%, #c93418 62%, #99220d 100%)', accent: '#fed7aa', fg: '#ffffff', text: 'SP', sub: 'BNPL Credit' },
+    cash:      { name: 'Cash',      bg: 'linear-gradient(135deg, #166534 0%, #14532d 62%, #0c3b20 100%)', accent: '#86efac', fg: '#ffffff', text: 'CASH', sub: 'Physical Cash' },
+    bank:      { name: 'Bank',      bg: 'linear-gradient(135deg, #0f3d6e 0%, #0b294a 62%, #081c33 100%)', accent: '#7dd3fc', fg: '#ffffff', text: 'BNK', sub: 'Bank Account' },
+    ewallet:   { name: 'E-Wallet',  bg: 'linear-gradient(135deg, #0f766e 0%, #115e59 62%, #0d4440 100%)', accent: '#5eead4', fg: '#ffffff', text: 'EW', sub: 'Digital Wallet' },
+    credit:    { name: 'Credit',    bg: 'linear-gradient(135deg, #27272a 0%, #18181b 60%, #09090b 100%)', accent: '#fbbf24', fg: '#ffffff', text: 'CC', sub: 'Credit Card' }
+  };
+
+  function detectWalletBrandKey(w) {
+    if (w && w.cardBrand && w.cardBrand !== 'auto' && WALLET_BRAND_CATALOG[w.cardBrand]) return w.cardBrand;
+    const nm = String(w?.name || '').toLowerCase();
+    if (nm.includes('gcash') || nm.includes('gcredit') || nm.includes('ggives')) return 'gcash';
+    if (nm.includes('maya') || nm.includes('paymaya')) return 'maya';
+    if (nm.includes('bdo')) return 'bdo';
+    if (nm.includes('bpi')) return 'bpi';
+    if (nm.includes('unionbank') || nm.includes('ubp')) return 'unionbank';
+    if (nm.includes('seabank')) return 'seabank';
+    if (nm.includes('gotyme')) return 'gotyme';
+    if (nm.includes('landbank') || nm.includes('lbp')) return 'landbank';
+    if (nm.includes('metrobank')) return 'metrobank';
+    if (nm.includes('paypal')) return 'paypal';
+    if (nm.includes('spay') || nm.includes('shopee')) return 'spaylater';
+    if (w?.type === 'cash' || nm.includes('cash') || nm.includes('wallet')) return 'cash';
+    if (w?.type === 'credit') return 'credit';
+    if (w?.type === 'bank') return 'bank';
+    return 'ewallet';
+  }
+
+  function renderWalletBrandLogoSVG(brandKey) {
+    if (brandKey === 'gcash') {
+      return `<svg width="26" height="26" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" fill="rgba(255,255,255,0.16)"/><path d="M19.2 14h-5.2v2.4h2.7c-.4 1.6-1.8 2.6-3.6 2.6-2.2 0-4-1.8-4-4s1.8-4 4-4c1.1 0 2 .4 2.7 1.1l1.8-1.8C16.5 9.2 15 8.5 13.1 8.5 9.5 8.5 6.6 11.4 6.6 15s2.9 6.5 6.5 6.5c3.8 0 6.3-2.7 6.3-6.4 0-.4 0-.8-.2-1.1z" fill="#fff"/></svg>`;
+    }
+    if (brandKey === 'maya') {
+      return `<svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="2" y="2" width="24" height="24" rx="7" fill="#2ee59d"/><path d="M7.5 19V9h2.7l3.8 5.6L17.8 9h2.7v10h-2.5v-5.7L14.6 18h-1.2L10 13.3V19H7.5z" fill="#06140e"/></svg>`;
+    }
+    if (brandKey === 'bdo') {
+      return `<svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="2" y="4" width="24" height="20" rx="5" fill="rgba(255,255,255,0.16)"/><rect x="2" y="19" width="24" height="4" rx="2" fill="#f5b700"/><text x="14" y="15.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="900" font-family="system-ui,sans-serif">BDO</text></svg>`;
+    }
+    if (brandKey === 'bpi') {
+      return `<svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M4 11l10-6 10 6v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V11z" fill="rgba(245,194,107,0.22)" stroke="#f5c26b" stroke-width="1.5"/><text x="14" y="18.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="900" font-family="system-ui,sans-serif">BPI</text></svg>`;
+    }
+    if (brandKey === 'unionbank') {
+      return `<svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="3" y="3" width="22" height="22" rx="6" fill="rgba(255,255,255,0.18)"/><path d="M8 9v6.2a4 4 0 0 0 8 0V9h-2.5v6a1.5 1.5 0 0 1-3 0V9H8z" fill="#fff"/><circle cx="19.5" cy="17.5" r="2.2" fill="#fdba74"/></svg>`;
+    }
+    if (brandKey === 'seabank') {
+      return `<svg width="26" height="26" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" fill="rgba(255,255,255,0.18)"/><path d="M6.5 15.5c2-2 4.2-2 6.2 0s4.2 2 6.2 0 2.5-1.4 2.8-1.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M7.5 19.2c1.8-1.6 3.8-1.6 5.6 0s3.8 1.6 5.6 0" stroke="#fed7aa" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+    }
+    if (brandKey === 'gotyme') {
+      return `<svg width="26" height="26" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11.5" fill="rgba(255,255,255,0.18)"/><text x="14" y="17.5" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="900" font-family="system-ui,sans-serif">GT</text></svg>`;
+    }
+    if (brandKey === 'cash') {
+      return `<svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="3" y="7" width="22" height="14" rx="3.5" fill="rgba(255,255,255,0.18)" stroke="#86efac" stroke-width="1.5"/><circle cx="14" cy="14" r="3.4" fill="#86efac"/></svg>`;
+    }
+    const br = WALLET_BRAND_CATALOG[brandKey] || WALLET_BRAND_CATALOG.ewallet;
+    return `<svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="3" y="3" width="22" height="22" rx="7" fill="rgba(255,255,255,0.16)"/><text x="14" y="17.5" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="900" font-family="system-ui,sans-serif">${escHtml(br.text)}</text></svg>`;
+  }
+
+  let highlightedWalletId = null;
+
+  window.toggleWalletViewGrouped = () => {
+    state.walletViewGrouped = !state.walletViewGrouped;
+    persistStateDeferred();
+    dirtyTabs.add('grid');
+    renderActiveTab();
+  };
+  window.toggleWalletCardStyle = () => {
+    state.walletCardStyle = state.walletCardStyle === 'custom' ? 'physical' : 'custom';
+    persistStateDeferred();
+    dirtyTabs.add('grid');
+    renderActiveTab();
+    showToast(state.walletCardStyle === 'physical' ? 'Physical card style active' : 'Custom card style active');
+  };
+  window.onWalletStackCardClick = (walletId) => {
+    if (!walletId) return;
+    if (highlightedWalletId === walletId) {
+      openWalletDetailSheet(walletId);
+      return;
+    }
+    highlightedWalletId = walletId;
+    const pane = document.getElementById('pane-grid');
+    if (pane) {
+      pane.querySelectorAll('.wstack-card[data-wstack-id]').forEach(el => {
+        el.classList.toggle('highlighted', el.dataset.wstackId === walletId);
+      });
+    }
+  };
+
+  function bindWalletStackScrollHighlight(pane) {
+    if (!pane || pane.dataset.wstackScrollBound) return;
+    pane.dataset.wstackScrollBound = '1';
+    let rafId = 0;
+    pane.addEventListener('scroll', () => {
+      if (state?.walletViewGrouped || rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const cards = Array.from(pane.querySelectorAll('.wstack-card[data-wstack-id]'));
+        if (cards.length < 2) return;
+        const paneRect = pane.getBoundingClientRect();
+        const focusY = paneRect.top + 135;
+        let bestId = cards[0].dataset.wstackId;
+        let bestDist = Infinity;
+        for (const c of cards) {
+          const r = c.getBoundingClientRect();
+          const dist = Math.abs(r.top - focusY);
+          if (dist < bestDist) { bestDist = dist; bestId = c.dataset.wstackId; }
+        }
+        if (pane.scrollTop <= 12) bestId = cards[0].dataset.wstackId;
+        if (bestId && bestId !== highlightedWalletId) {
+          highlightedWalletId = bestId;
+          cards.forEach(el => el.classList.toggle('highlighted', el.dataset.wstackId === bestId));
+        }
+      });
+    }, { passive: true });
+  }
+
+  function renderWalletPhysicalCardHTML(w, isHighlighted, isStacked) {
+    const brandKey = detectWalletBrandKey(w);
+    const brand = WALLET_BRAND_CATALOG[brandKey] || WALLET_BRAND_CATALOG.ewallet;
+    const isPhysical = (state.walletCardStyle || 'physical') === 'physical';
+    const isCash = brandKey === 'cash' || w.type === 'cash';
+    const isCC = w.type === 'credit';
+    const cc = isCC ? getCreditCardMetrics(w) : null;
+    const wSav = !isCC ? getSavingsForWallet(w.id) : 0;
+    const wBor = !isCC ? getBorrowedUnspentForWallet(w.id) : 0;
+    const ownAmt = w.balance - wSav - wBor;
+
+    const customBg = w.cardColor
+      ? `linear-gradient(135deg, ${w.cardColor} 0%, color-mix(in srgb, ${w.cardColor} 58%, #09090b) 100%)`
+      : brand.bg;
+    const cardBg = isPhysical ? (w.cardBrand && w.cardBrand !== 'auto' ? brand.bg : (w.cardColor ? customBg : brand.bg)) : (w.cardColor ? customBg : 'var(--bg-card)');
+    const isLightCustom = !isPhysical && !w.cardColor;
+    const fgCol = isLightCustom ? 'var(--text-primary)' : '#ffffff';
+    const mutedCol = isLightCustom ? 'var(--text-muted)' : 'rgba(255,255,255,0.72)';
+    const last4 = w.cardLast4 ? `•• ${escHtml(w.cardLast4)}` : (isCash ? 'Physical Cash' : brand.sub);
+    const mainValStr = isCC ? (cc.owed > 0 ? `-${fmt(cc.owed)}` : fmt(0)) : fmt(w.balance);
+
+    return `
+      <div class="wstack-card ${isPhysical ? (isCash ? 'tex-cash' : 'tex-card') : 'tex-custom'} ${isHighlighted ? 'highlighted' : ''} ${isStacked ? 'in-stack' : 'flat-card'}"
+           data-wstack-id="${w.id}"
+           style="background:${cardBg};color:${fgCol}"
+           onclick="onWalletStackCardClick('${w.id}')">
+        <div class="wstack-sheen" aria-hidden="true"></div>
+        <div class="wstack-top">
+          <div class="wstack-brand-left">
+            <div class="wstack-logo">${isPhysical ? renderWalletBrandLogoSVG(brandKey) : getWalletTypeIcon(w.type)}</div>
+            <div style="min-width:0">
+              <div class="wstack-name">${escHtml(w.name)}</div>
+              <div class="wstack-sub" style="color:${mutedCol}">${last4}</div>
+            </div>
+          </div>
+          <div class="wstack-top-right">
+            <span class="wstack-compact-bal">${mainValStr}</span>
+            ${isPhysical && !isCash ? `<span class="wstack-chip" aria-hidden="true"></span>` : `<span class="wstack-type-pill" style="color:${mutedCol}">${isCC ? 'Credit' : (isCash ? 'Cash' : (w.type === 'bank' ? 'Bank' : 'E-Wallet'))}</span>`}
+          </div>
+        </div>
+
+        <div class="wstack-details">
+          <div class="wstack-big-bal">${mainValStr}</div>
+          ${isCC ? `
+            <div class="wstack-meta-line" style="color:${mutedCol}">
+              <span>${cc.limit > 0 ? `Avail ${fmt(cc.available, true)} · ${cc.utilPct}% used` : `Cutoff ${cc.statementDay} · Due ${cc.dueDay}`}</span>
+              <span>Tap again to manage</span>
+            </div>
+            ${cc.limit > 0 ? `<div class="cc-util-track" style="background:rgba(255,255,255,0.22);margin-top:6px"><div class="cc-util-fill" style="width:${cc.utilPct}%;background:${cc.utilPct >= 80 ? '#ff6b6b' : '#ffffff'}"></div></div>` : ''}
+          ` : `
+            <div class="wstack-meta-line" style="color:${mutedCol}">
+              <span>${(wSav > 0 || wBor > 0) ? `Own ${fmt(ownAmt, true)}${wSav > 0 ? ` · Sav ${fmt(wSav, true)}` : ''}${wBor > 0 ? ` · Bor ${fmt(wBor, true)}` : ''}` : `Tap again for transactions & actions`}</span>
+              <span>${ICONS.chevRight}</span>
+            </div>
+          `}
+        </div>
+      </div>
+    `;
+  }
+
   function renderGridTab(container) {
+    const wallets = state.wallets || [];
+    if (!highlightedWalletId || !wallets.some(w => w.id === highlightedWalletId)) {
+      highlightedWalletId = wallets[0]?.id || null;
+    }
+    const totalLiquid = wallets.filter(w => w.type !== 'credit').reduce((s, w) => s + w.balance, 0);
+    const totalCreditOwed = getTotalCreditOwed();
+    const totalSavings = getTotalSavings();
+    const totalBorrowedOwed = getTotalBorrowedOwed();
+    const isGrouped = !!state.walletViewGrouped;
+    const isPhysical = (state.walletCardStyle || 'physical') === 'physical';
+
+    let cardsBodyHtml = '';
+    if (wallets.length === 0) {
+      cardsBodyHtml = `<div class="empty-box">No wallets yet. Tap + to add one.</div>`;
+    } else if (!isGrouped) {
+      cardsBodyHtml = `
+        <div class="wstack-list">
+          ${wallets.map(w => renderWalletPhysicalCardHTML(w, w.id === highlightedWalletId, true)).join('')}
+        </div>
+      `;
+    } else {
+      const grpDefs = [
+        { key: 'cash', label: 'Cash' },
+        { key: 'ewallet', label: 'E-Wallets' },
+        { key: 'bank', label: 'Banks' },
+        { key: 'credit', label: 'Credit Cards & BNPL' }
+      ];
+      cardsBodyHtml = grpDefs.map(g => {
+        const list = wallets.filter(w => w.type === g.key);
+        if (list.length === 0) return '';
+        const gTot = g.key === 'credit'
+          ? list.reduce((s, w) => s + Math.max(0, -(w.balance || 0)), 0)
+          : list.reduce((s, w) => s + w.balance, 0);
+        return `
+          <div style="margin-bottom:14px">
+            <div class="budget-sec-header" style="margin:6px 4px 8px 4px">
+              <span class="sec-label" style="margin:0">${g.label} (${list.length})</span>
+              <span style="font-size:12px;font-weight:800;color:${g.key === 'credit' && gTot > 0 ? 'var(--danger)' : 'var(--text-primary)'}">${g.key === 'credit' && gTot > 0 ? `Owed ${fmt(gTot)}` : fmt(gTot)}</span>
+            </div>
+            <div class="wstack-list">
+              ${list.map(w => renderWalletPhysicalCardHTML(w, w.id === highlightedWalletId, true)).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    container.innerHTML = `
+      <div class="wtab-wrap">
+        <div class="wtab-head">
+          <div>
+            <div class="dashboard-title" style="margin:0 0 2px 0;font-size:26px">Wallets</div>
+            <div style="font-size:12px;color:var(--text-muted);font-weight:600">
+              ${wallets.length} ${wallets.length === 1 ? 'account' : 'accounts'} · Total <strong style="color:var(--text-primary)">${fmt(totalLiquid)}</strong>${totalCreditOwed > 0 ? ` · Owed <strong style="color:var(--danger)">${fmt(totalCreditOwed, true)}</strong>` : ''}
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" style="padding:0 12px" onclick="openWalletEditorModal()">${ICONS.plusSm} Add</button>
+        </div>
+
+        <div class="wtab-controls">
+          <button type="button" class="btn ${!isGrouped ? 'btn-primary' : 'btn-secondary'} btn-sm" style="padding:0 12px;font-size:11px" onclick="toggleWalletViewGrouped()">${isGrouped ? 'Grouped' : 'Single Stack'}</button>
+          <button type="button" class="btn btn-secondary btn-sm" style="padding:0 12px;font-size:11px" onclick="toggleWalletCardStyle()">${isPhysical ? 'Card Look' : 'Custom Look'}</button>
+          <button type="button" class="btn btn-secondary btn-sm" style="padding:0 12px;font-size:11px" onclick="openWalletReconcileModal()">${ICONS.shield} Audit</button>
+        </div>
+
+        ${cardsBodyHtml}
+
+        <div class="wtab-extra-grid">
+          <button type="button" class="card" style="margin:0;text-align:left;cursor:pointer" onclick="setPendingSubTab('goals');setTab('pending')">
+            <div style="font-size:10.5px;font-weight:700;color:var(--cyan);text-transform:uppercase">Savings</div>
+            <div style="font-size:17px;font-weight:800;margin-top:3px;color:var(--text-primary)">${fmt(totalSavings)}</div>
+            <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px">${(state.savingsItems || []).length} buckets</div>
+          </button>
+          <button type="button" class="card" style="margin:0;text-align:left;cursor:pointer" onclick="setPendingSubTab('borrowed');setTab('pending')">
+            <div style="font-size:10.5px;font-weight:700;color:var(--warn);text-transform:uppercase">Borrowed</div>
+            <div style="font-size:17px;font-weight:800;margin-top:3px;color:${totalBorrowedOwed > 0 ? 'var(--danger)' : 'var(--text-primary)'}">${fmt(totalBorrowedOwed)}</div>
+            <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px">Total owed</div>
+          </button>
+        </div>
+      </div>
+    `;
+    bindWalletStackScrollHighlight(container);
+  }
+
+  function refreshBudgetGridSurface() {
+    const subBody = document.getElementById('budget-grid-sub-body');
+    if (subBody && activeSettingsSubView === 'budget_grid') renderBudgetGridContent(subBody);
+    else if (activeTab === 'grid') refreshBudgetGridSurface();
+  }
+  function renderBudgetGridContent(container) {
     const curCycWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
     const startAnchor = getUserStartAnchorISO();
     const win = getCycleWindowForDate(gridCycleAnchorDate, state.cycleType, state.cycleStartDate);
@@ -8283,7 +9207,7 @@
           try { navigator.vibrate?.(22); } catch (_) {}
           gridSelectMode = true;
           gridSelectedDates = new Set([d]);
-          renderTabInto('grid', document.getElementById('pane-grid'));
+          refreshBudgetGridSurface();
         }, 420);
       });
       container.addEventListener('pointermove', (e) => {
@@ -8334,7 +9258,7 @@
 
   window.selectGridScopeAnchor = (startIso, mode) => {
     gridCycleAnchorDate = startIso;
-    renderTabInto('grid', document.getElementById('pane-grid'));
+    refreshBudgetGridSurface();
     const curCycWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
     const targetCycWin = getCycleWindowForDate(startIso, state.cycleType, state.cycleStartDate);
     if (startIso > curCycWin.end && !isFutureCycleConfigured(targetCycWin)) {
@@ -8501,11 +9425,11 @@
     `);
   }
 
-  window.setGridFilter = (id) => { gridCatFilter = id; renderTabInto('grid', document.getElementById('pane-grid')); };
+  window.setGridFilter = (id) => { gridCatFilter = id; refreshBudgetGridSurface(); };
   window.setGridViewMode = (m) => {
     if (gridSelectMode && m !== 'daily') exitGridSelectMode(false);
     gridViewMode = m;
-    renderTabInto('grid', document.getElementById('pane-grid'));
+    refreshBudgetGridSurface();
   };
   window.stepGridCycle = (dir) => {
     const startAnchor = getUserStartAnchorISO();
@@ -8527,7 +9451,7 @@
       const win = getCycleWindowForDate(gridCycleAnchorDate, state.cycleType, state.cycleStartDate);
       gridCycleAnchorDate = shiftCycleWindow(win, state.cycleType, state.cycleStartDate, dir).start;
     }
-    renderTabInto('grid', document.getElementById('pane-grid'));
+    refreshBudgetGridSurface();
   };
 
   window.openGridDaySummary = (dateIso) => {
@@ -8574,7 +9498,7 @@
     `);
   };
 
-  window.jumpToCategoryGrid = (catId) => { gridCatFilter = catId; closeSheet(); renderTabInto('grid', document.getElementById('pane-grid')); };
+  window.jumpToCategoryGrid = (catId) => { gridCatFilter = catId; closeSheet(); refreshBudgetGridSurface(); };
   window.jumpToBudgetDate = (dateIso) => {
     selectedDate = dateIso; budgetViewMode = 'daily'; shouldScrollDateStrip = true;
     closeSheet(); dirtyTabs.add('budget'); setTab('budget');
@@ -8998,11 +9922,38 @@
   function getTotalCreditOwed() {
     return (state.wallets || []).filter(w => w.type === 'credit').reduce((s, w) => s + Math.max(0, -(w.balance || 0)), 0);
   }
+  function getBillCycleKey(r) {
+    return String(r?.nextDueDate || state?.todayDate || '').slice(0, 7);
+  }
+  function getBillPaidAmount(r) {
+    if (!r) return 0;
+    return (r.paidCycleKey && r.paidCycleKey === getBillCycleKey(r)) ? Math.max(0, Number(r.paidAmount) || 0) : 0;
+  }
+  function getBillRemainingAmount(r) {
+    if (!r) return 0;
+    return Math.max(0, (Number(r.amount) || 0) - getBillPaidAmount(r));
+  }
   function getUpcomingRecurringBills30d() {
     const horizon = addDays(state.todayDate, 30);
     return (state.recurringItems || [])
       .filter(r => r.active !== false && r.type === 'expense' && r.nextDueDate && r.nextDueDate <= horizon)
-      .reduce((s, r) => s + (r.amount || 0), 0);
+      .reduce((s, r) => s + getBillRemainingAmount(r), 0);
+  }
+  function computeNetWorthSummary() {
+    const liquid = (state.wallets || []).filter(w => w.type !== 'credit').reduce((s, w) => s + (w.balance || 0), 0);
+    const creditDebt = getTotalCreditOwed();
+    const borrowedDebt = getTotalBorrowedOwed();
+    const pendingReceivables = (state.pendingItems || []).filter(p => !p.settled).reduce((s, p) => s + (p.remaining || 0), 0);
+    const totalSavings = getTotalSavings();
+    const netWorth = liquid + pendingReceivables - creditDebt - borrowedDebt;
+    const curYm = String(state.todayDate || '').slice(0, 7);
+    let monthInc = 0, monthExp = 0;
+    for (const tx of (state.transactions || [])) {
+      if (String(tx.date || '').slice(0, 7) !== curYm) continue;
+      if (tx.type === 'income') monthInc += (tx.amount || 0);
+      else if (tx.type === 'expense' || tx.type === 'bill_payment') monthExp += (tx.amount || 0);
+    }
+    return { netWorth, liquid, creditDebt, borrowedDebt, pendingReceivables, totalSavings, monthInc, monthExp };
   }
 
   function computeProjectedOverview() {
@@ -9048,19 +9999,19 @@
 
   function buildProjectedHeroInnerHTML() {
     const {
-      totalLiquid, totalCreditOwed, totalUpcomingBills, subF, budgetBd, budgetedRem, totalBorrowedOwed,
-      totalLoanLent, totalReceivables, totalPendingAll, totalSavings, f, isNoneSelected,
-      unallocated, activeTags
+      totalCreditOwed, totalUpcomingBills, subF, budgetBd, budgetedRem, totalBorrowedOwed,
+      totalLoanLent, totalReceivables, totalSavings, f, isNoneSelected,
+      unallocated
     } = computeProjectedOverview();
 
-    const graphParts = [{ label: 'Projected', val: Math.max(0, unallocated), color: 'var(--accent)' }];
-    if (f.deductBudget && budgetedRem > 0) graphParts.push({ label: 'Budgeted', val: budgetedRem, color: 'var(--orange)' });
+    const graphParts = [{ label: 'Left to Spend', val: Math.max(0, unallocated), color: 'var(--accent)' }];
+    if (f.deductBudget && budgetedRem > 0) graphParts.push({ label: 'Budgets', val: budgetedRem, color: 'var(--orange)' });
+    if (f.deductRecurring && totalUpcomingBills > 0) graphParts.push({ label: 'Unpaid Bills', val: totalUpcomingBills, color: '#eab308' });
     if (f.deductSavings && totalSavings > 0) graphParts.push({ label: 'Savings', val: totalSavings, color: 'var(--cyan)' });
     if (f.deductBorrowed && totalBorrowedOwed > 0) graphParts.push({ label: 'Borrowed', val: totalBorrowedOwed, color: 'var(--danger)' });
     if (f.deductCredit && totalCreditOwed > 0) graphParts.push({ label: 'Credit Owed', val: totalCreditOwed, color: '#f43f5e' });
-    if (f.deductRecurring && totalUpcomingBills > 0) graphParts.push({ label: 'Upcoming Bills', val: totalUpcomingBills, color: '#eab308' });
     if (f.includeLent && totalLoanLent > 0) graphParts.push({ label: 'Lent Out', val: totalLoanLent, color: 'var(--warn)' });
-    if (f.includePending && totalReceivables > 0) graphParts.push({ label: 'Receivables', val: totalReceivables, color: 'var(--purple)' });
+    if (f.includePending && totalReceivables > 0) graphParts.push({ label: 'Receivables', val: totalReceivables, color: '#38bdf8' });
 
     const graphTotal = Math.max(1, graphParts.reduce((s, p) => s + p.val, 0));
     const graphBarHtml = graphParts.filter(p => p.val > 0).map(p => `<div class="alloc-bar-seg" style="width:${((p.val / graphTotal) * 100).toFixed(1)}%;background:${p.color}"></div>`).join('');
@@ -9070,14 +10021,13 @@
     }).join('');
 
     return `
-      <div class="hero-card-bg-art" aria-hidden="true"></div>
-      <div class="hero-top-row">
+      <div class="hero-top-row" style="margin-bottom:8px">
         <div>
-          <div class="hero-lbl">Projected Amount</div>
-          <div class="hero-amount ${unallocated < 0 ? 'neg' : ''}">${fmt(unallocated)}</div>
+          <div class="hero-lbl">Left to Spend</div>
+          <div class="hero-amount ${unallocated < 0 ? 'neg' : ''}" style="font-size:28px;margin-top:2px">${fmt(unallocated)}</div>
         </div>
         <div class="hero-filter-anchor">
-          <button class="v-drop-btn ${unallocMenuOpen ? 'open' : ''}" onclick="event.stopPropagation();toggleUnallocMenu()">
+          <button class="v-drop-btn ${unallocMenuOpen ? 'open' : ''}" style="border-radius:999px" onclick="event.stopPropagation();toggleUnallocMenu()">
             <span>Filter</span>${ICONS.chevDown}
           </button>
           ${unallocMenuOpen ? `
@@ -9092,7 +10042,7 @@
               <div class="alloc-opt-row" onclick="toggleUnallocOption('deductBudget')">
                 <div class="alloc-opt-left">
                   <div class="alloc-check ${f.deductBudget ? 'checked' : ''}">${f.deductBudget ? ICONS.check : ''}</div>
-                  <span>Deduct Remaining Budget</span>
+                  <span>Deduct Remaining Budgets</span>
                 </div>
                 <span style="color:var(--orange);font-weight:700">-${fmt(budgetedRem, true)}</span>
               </div>
@@ -9110,10 +10060,17 @@
                   <span style="color:var(--text-muted);font-weight:600">-${fmt(item.val, true)}</span>
                 </div>
               `).join('') : ''}
+              <div class="alloc-opt-row" onclick="toggleUnallocOption('deductRecurring')">
+                <div class="alloc-opt-left">
+                  <div class="alloc-check ${f.deductRecurring ? 'checked' : ''}">${f.deductRecurring ? ICONS.check : ''}</div>
+                  <span>Deduct Unpaid Bills</span>
+                </div>
+                <span style="color:var(--warn);font-weight:700">-${fmt(totalUpcomingBills, true)}</span>
+              </div>
               <div class="alloc-opt-row" onclick="toggleUnallocOption('deductBorrowed')">
                 <div class="alloc-opt-left">
                   <div class="alloc-check ${f.deductBorrowed ? 'checked' : ''}">${f.deductBorrowed ? ICONS.check : ''}</div>
-                  <span>Deducted by Borrowed</span>
+                  <span>Deduct Borrowed</span>
                 </div>
                 <span style="color:var(--danger);font-weight:700">-${fmt(totalBorrowedOwed, true)}</span>
               </div>
@@ -9121,18 +10078,9 @@
                 <div class="alloc-opt-row" onclick="toggleUnallocOption('deductCredit')">
                   <div class="alloc-opt-left">
                     <div class="alloc-check ${f.deductCredit ? 'checked' : ''}">${f.deductCredit ? ICONS.check : ''}</div>
-                    <span>Deduct Credit Card Owed</span>
+                    <span>Deduct Credit Owed</span>
                   </div>
                   <span style="color:var(--danger);font-weight:700">-${fmt(totalCreditOwed, true)}</span>
-                </div>
-              ` : ''}
-              ${totalUpcomingBills > 0 ? `
-                <div class="alloc-opt-row" onclick="toggleUnallocOption('deductRecurring')">
-                  <div class="alloc-opt-left">
-                    <div class="alloc-check ${f.deductRecurring ? 'checked' : ''}">${f.deductRecurring ? ICONS.check : ''}</div>
-                    <span>Deduct Upcoming Bills (30d)</span>
-                  </div>
-                  <span style="color:var(--warn);font-weight:700">-${fmt(totalUpcomingBills, true)}</span>
                 </div>
               ` : ''}
               <div class="alloc-opt-row" onclick="toggleUnallocOption('deductSavings')">
@@ -9145,14 +10093,14 @@
               <div class="alloc-opt-row" onclick="toggleUnallocOption('includeLent')">
                 <div class="alloc-opt-left">
                   <div class="alloc-check ${f.includeLent ? 'checked' : ''}">${f.includeLent ? ICONS.check : ''}</div>
-                  <span>Include Lent Out (Expected Back)</span>
+                  <span>Include Lent Out</span>
                 </div>
                 <span style="color:var(--warn);font-weight:700">+${fmt(totalLoanLent, true)}</span>
               </div>
               <div class="alloc-opt-row" onclick="toggleUnallocOption('includePending')">
                 <div class="alloc-opt-left">
                   <div class="alloc-check ${f.includePending ? 'checked' : ''}">${f.includePending ? ICONS.check : ''}</div>
-                  <span>Include Future Receivables</span>
+                  <span>Include Receivables</span>
                 </div>
                 <span style="color:var(--accent-text);font-weight:700">+${fmt(totalReceivables, true)}</span>
               </div>
@@ -9160,8 +10108,7 @@
           ` : ''}
         </div>
       </div>
-      <div class="hero-formula-sub">Wallets (${fmt(totalLiquid, true)})${activeTags.length ? ' ' + activeTags.join(' ') : ' (raw balance)'}</div>
-      <div class="alloc-graph-wrap">
+      <div class="alloc-graph-wrap" style="margin-top:4px">
         <div class="alloc-bar">${graphBarHtml}</div>
         <div class="alloc-legend">${graphLegendHtml}</div>
       </div>
@@ -9248,18 +10195,137 @@
     }).join('');
   }
 
+  const DASHBOARD_SHORTCUT_CATALOG = [
+    { id: 'today_budget', label: "Today's", fullLabel: "Today's Budget", tone: 'emerald', icon: 'pie', isLiquid: true },
+    { id: 'budget_grid', label: 'Grid', fullLabel: 'Budget Grid', tone: 'blue', icon: 'grid' },
+    { id: 'bills', label: 'Bills', fullLabel: 'Recurring Bills', tone: 'amber', icon: 'repeat' },
+    { id: 'wallets', label: 'Wallets', fullLabel: 'Manage Wallets', tone: 'teal', icon: 'wallet' },
+    { id: 'pay_bills', label: 'Pay Bills', fullLabel: 'Pay Bills', tone: 'coral', icon: 'bolt' },
+    { id: 'insights', label: 'Insights', fullLabel: 'Net Worth & Insights', tone: 'blue', icon: 'chart' },
+    { id: 'goals', label: 'Goals', fullLabel: 'Savings & Goals', tone: 'teal', icon: 'target' },
+    { id: 'borrowed', label: 'Borrowed', fullLabel: 'Borrowed Money', tone: 'coral', icon: 'loan' },
+    { id: 'incoming', label: 'Incoming', fullLabel: 'Lent & Incoming', tone: 'amber', icon: 'users' },
+    { id: 'flex', label: 'Flex', fullLabel: 'Flex Buffer', tone: 'emerald', icon: 'shield' },
+    { id: 'all_tx', label: 'History', fullLabel: 'All Transactions', tone: 'blue', icon: 'list' },
+    { id: 'reconcile', label: 'Audit', fullLabel: 'Wallet Audit', tone: 'teal', icon: 'shield' }
+  ];
+
+  window.runDashboardShortcut = (id) => {
+    if (id === 'today_budget') { selectedDate = state.todayDate; budgetViewMode = 'daily'; setTab('budget'); }
+    else if (id === 'budget_grid') openSettingsSubView('budget_grid');
+    else if (id === 'bills') openSettingsSubView('recurring');
+    else if (id === 'wallets') setTab('grid');
+    else if (id === 'pay_bills') openPayBillsHubModal();
+    else if (id === 'insights') openSettingsSubView('insights');
+    else if (id === 'goals') { setPendingSubTab('goals'); setTab('pending'); }
+    else if (id === 'borrowed') { setPendingSubTab('borrowed'); setTab('pending'); }
+    else if (id === 'incoming') { setPendingSubTab('pending'); setTab('pending'); }
+    else if (id === 'flex') openFlexBufferModal();
+    else if (id === 'all_tx') openSettingsSubView('all_tx');
+    else if (id === 'reconcile') openWalletReconcileModal();
+  };
+
+  window.openMoreInterfacesModal = () => {
+    const pinned = new Set(state.dashboardShortcuts || []);
+    const others = DASHBOARD_SHORTCUT_CATALOG.filter(item => !pinned.has(item.id));
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div class="sheet-title">More Interfaces</div>
+        <button type="button" class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px">
+        ${(others.length ? others : DASHBOARD_SHORTCUT_CATALOG).map(it => `
+          <button type="button" class="card" style="margin:0;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center" onclick="closeSheet();runDashboardShortcut('${it.id}')">
+            <span class="dash-circle-btn tone-${it.tone}" style="width:42px;height:42px">${ICONS[it.icon] || ICONS.dots}</span>
+            <span style="font-size:11px;font-weight:700;color:var(--text-primary)">${escHtml(it.fullLabel)}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="btn-row" style="margin-bottom:0">
+        <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="closeSheet();openSettingsSubView('hub')">Settings</button>
+        <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="closeSheet();openEditDashboardShortcutsModal()">Customize</button>
+      </div>
+    `);
+  };
+
+  window.openEditDashboardShortcutsModal = () => {
+    const current = Array.isArray(state.dashboardShortcuts) ? state.dashboardShortcuts.slice() : ['today_budget', 'budget_grid', 'bills', 'wallets', 'pay_bills'];
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">Customize Shortcuts</div>
+          <div class="sheet-sub">Pick up to 5 circles for your Dashboard</div>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
+      <div style="max-height:52dvh;overflow-y:auto;margin-bottom:12px">
+        ${DASHBOARD_SHORTCUT_CATALOG.map(it => {
+          const active = current.includes(it.id);
+          return `
+            <label class="list-row" style="cursor:pointer">
+              <span style="display:flex;align-items:center;gap:10px">
+                <span class="dash-circle-btn tone-${it.tone}" style="width:34px;height:34px">${ICONS[it.icon] || ICONS.dots}</span>
+                <span style="font-size:13px;font-weight:700">${escHtml(it.fullLabel)}</span>
+              </span>
+              <input type="checkbox" class="dash-sc-chk" value="${it.id}" ${active ? 'checked' : ''} />
+            </label>
+          `;
+        }).join('')}
+      </div>
+      <div class="btn-row" style="margin-bottom:0">
+        <button type="button" class="btn btn-secondary btn-full" onclick="resetDashboardShortcuts()">Reset Default</button>
+        <button type="button" class="btn btn-primary btn-full" onclick="saveDashboardShortcuts()">Save</button>
+      </div>
+    `);
+  };
+  window.saveDashboardShortcuts = () => {
+    const checked = Array.from(document.querySelectorAll('.dash-sc-chk:checked')).map(el => el.value);
+    if (checked.length === 0) { showToast('Select at least 1 shortcut'); return; }
+    state.dashboardShortcuts = checked.slice(0, 5);
+    persistStateDeferred();
+    closeSheet();
+    dirtyTabs.add('wallets');
+    renderActiveTab();
+    showToast('Dashboard shortcuts updated');
+  };
+  window.resetDashboardShortcuts = () => {
+    state.dashboardShortcuts = ['today_budget', 'budget_grid', 'bills', 'wallets', 'pay_bills'];
+    persistStateDeferred();
+    closeSheet();
+    dirtyTabs.add('wallets');
+    renderActiveTab();
+  };
+  window.dismissUpcomingBillBanner = () => {
+    state.hideUpcomingBillBanner = true;
+    persistStateDeferred();
+    dirtyTabs.add('wallets');
+    renderActiveTab();
+  };
+  window.restoreUpcomingBillBanner = () => {
+    state.hideUpcomingBillBanner = false;
+    persistStateDeferred();
+    dirtyTabs.add('wallets');
+    if (activeTab === 'wallets') renderActiveTab();
+  };
+
   function buildWalletTxSectionHTML() {
-    const filteredTxs = state.transactions.filter(tx => !walletTxFilterDate || tx.date === walletTxFilterDate);
-    const txHistoryHtml = renderDateGroupedTxList(filteredTxs, walletTxFilterDate ? `No transactions on ${fmtDateFull(walletTxFilterDate)}.` : 'No transactions logged yet.', 'wallets');
+    const minDate = addDays(state.todayDate, -2);
+    const recent3Days = (state.transactions || []).filter(tx => tx.date >= minDate && tx.date <= state.todayDate);
+    const txHistoryHtml = renderDateGroupedTxList(recent3Days, 'No transactions in the past 3 days.');
     return `
       <div class="budget-sec-header">
-        <span class="sec-label">All Transactions (${filteredTxs.length})</span>
-      </div>
-      <div class="date-filter-bar">
-        <input class="input" type="date" style="padding:7px 10px;font-size:12px" value="${walletTxFilterDate}" onchange="setWalletTxFilterDate(this.value)" />
-        ${walletTxFilterDate ? `<button class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="setWalletTxFilterDate('')">All Dates</button>` : `<button class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="setWalletTxFilterDate('${state.todayDate}')">Today</button>`}
+        <button type="button" class="sec-label" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;padding:2px 0" onclick="openSettingsSubView('all_tx')">
+          <span>Transactions</span>
+          <span style="color:var(--text-muted);display:inline-flex">${ICONS.chevRight}</span>
+        </button>
+        <span style="font-size:10.5px;color:var(--text-muted);font-weight:600">Past 3 days</span>
       </div>
       ${txHistoryHtml}
+      <button type="button" class="dash-tx-all-link" onclick="openSettingsSubView('all_tx')">
+        <span>All transactions</span>${ICONS.chevRight}
+      </button>
     `;
   }
 
@@ -9275,117 +10341,120 @@
   }
 
   function renderWalletsTab(container) {
-    const totalBorrowedOwed = getTotalBorrowedOwed();
-    const totalSavings = getTotalSavings();
-    const totalBorrowedUnspent = getTotalBorrowedUnspent();
+    const nw = computeNetWorthSummary();
 
-    const specialBoxesHtml = `
-      <div class="wallet-boxes-grid" style="margin-top:2px">
-        <div class="wallet-box savings-box" onclick="setPendingSubTab('goals');setTab('pending')">
-          <div class="wb-head"><span class="wb-type" style="color:var(--cyan)">Savings</span><span style="color:var(--cyan)">${ICONS.piggy}</span></div>
-          <div><div class="wb-name">Savings Wallet</div><div class="wb-bal" style="color:var(--cyan)">${fmt(totalSavings)}</div></div>
-          <div class="wb-sub">${(() => {
-            const gCnt = state.savingsItems.filter(s => s.isGoal).length;
-            const nCnt = state.savingsItems.length - gCnt;
-            if (gCnt > 0 && nCnt > 0) return `${gCnt} ${gCnt === 1 ? 'goal' : 'goals'} · ${nCnt} general`;
-            if (gCnt > 0) return `${gCnt} ${gCnt === 1 ? 'goal' : 'goals'} · Tap to view`;
-            return `${nCnt} ${nCnt === 1 ? 'savings' : 'savings'} · Tap to manage`;
-          })()}</div>
-        </div>
-        ${(totalBorrowedUnspent > 0 || totalBorrowedOwed > 0) ? `
-          <div class="wallet-box borrowed-box" onclick="setPendingSubTab('borrowed');setTab('pending')">
-            <div class="wb-head"><span class="wb-type" style="color:var(--warn)">Borrowed</span><span style="color:var(--warn)">${ICONS.loan}</span></div>
-            <div><div class="wb-name">Borrowed Wallet</div><div class="wb-bal" style="color:var(--warn)">${fmt(totalBorrowedUnspent)}</div></div>
-            <div class="wb-sub">Owed: ${fmt(totalBorrowedOwed, true)} · Tap to manage</div>
+    const todayWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
+    const dailyCats = getSortedCategories(isCatInDaily);
+    let dayLim = 0, daySpent = 0;
+    for (const c of dailyCats) {
+      const info = computeCategoryCycleSchedule(c, todayWin).days[state.todayDate];
+      if (info && info.active) { dayLim += info.effectiveLimit; daySpent += info.spent; }
+    }
+    const dayRem = dayLim - daySpent;
+    const dayPct = dayLim > 0 ? Math.max(0, Math.min(100, Math.round((Math.max(0, dayRem) / dayLim) * 100))) : 0;
+    const liqY = dayLim > 0 ? Math.round(56 - (dayPct / 100) * 48) : 56;
+    const liqColor = dayRem < 0 ? 'var(--danger)' : 'var(--accent)';
+
+    const activeShortcutIds = Array.isArray(state.dashboardShortcuts) && state.dashboardShortcuts.length > 0
+      ? state.dashboardShortcuts.slice(0, 5)
+      : ['today_budget', 'budget_grid', 'bills', 'wallets', 'pay_bills'];
+
+    const circlesHtml = activeShortcutIds.map(sid => {
+      const def = DASHBOARD_SHORTCUT_CATALOG.find(x => x.id === sid);
+      if (!def) return '';
+      if (def.isLiquid) {
+        return `
+          <div class="dash-circle-item">
+            <button type="button" class="dash-circle-btn tone-emerald" onclick="runDashboardShortcut('today_budget')" aria-label="Today's Budget">
+              <svg class="liquid-svg" viewBox="0 0 56 56" preserveAspectRatio="none" aria-hidden="true">
+                <defs><clipPath id="buddg-liq-clip"><circle cx="28" cy="28" r="27"/></clipPath></defs>
+                <g clip-path="url(#buddg-liq-clip)">
+                  ${dayPct > 0 ? `
+                    <g class="liquid-wave-path back">
+                      <path d="M0 ${liqY} Q 14 ${liqY - 5}, 28 ${liqY} T 56 ${liqY} T 84 ${liqY} T 112 ${liqY} V 58 H 0 Z" fill="${liqColor}" opacity="0.45" />
+                    </g>
+                    <g class="liquid-wave-path">
+                      <path d="M0 ${liqY + 1} Q 14 ${liqY + 6}, 28 ${liqY + 1} T 56 ${liqY + 1} T 84 ${liqY + 1} T 112 ${liqY + 1} V 58 H 0 Z" fill="${liqColor}" opacity="0.62" />
+                    </g>
+                  ` : ''}
+                </g>
+              </svg>
+              <span class="dash-circle-sub" style="color:var(--text-primary);text-shadow:0 1px 4px rgba(0,0,0,0.45)">${dayLim > 0 ? fmt(dayRem, true) : fmt(0)}</span>
+            </button>
+            <span class="dash-circle-lbl">${escHtml(def.label)}</span>
           </div>
-        ` : ''}
-      </div>
-    `;
-
-    const widgetsHtml = (() => {
-      const todayWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
-      const dailyCats = getSortedCategories(isCatInDaily);
-      let dayLim = 0, daySpent = 0;
-      for (const c of dailyCats) {
-        const info = computeCategoryCycleSchedule(c, todayWin).days[state.todayDate];
-        if (info && info.active) { dayLim += info.effectiveLimit; daySpent += info.spent; }
+        `;
       }
-      const dayRem = dayLim - daySpent;
-      const dayPct = dayLim > 0 ? Math.max(0, Math.min(100, Math.round((Math.max(0, dayRem) / dayLim) * 100))) : 0;
-
-      const activePends = state.pendingItems.filter(p => !p.settled);
-      const pendTotal = activePends.reduce((s, p) => s + (p.remaining || 0), 0);
-      const pendOverdue = activePends.filter(p => p.dueDate && p.dueDate < state.todayDate).length;
-
-      const savGoals = (state.savingsItems || []).filter(s => s.isGoal && s.target > 0);
-      const gSaved = savGoals.reduce((s, g) => s + (g.amount || 0), 0);
-      const gTarget = savGoals.reduce((s, g) => s + (g.target || 0), 0);
-      const savPct = gTarget > 0 ? Math.min(100, Math.round((gSaved / gTarget) * 100)) : (totalSavings > 0 ? 100 : 0);
-
       return `
-        <div class="hig-widgets-strip" aria-label="Quick Glance Widgets">
-          <button type="button" class="hig-widget" onclick="selectedDate=state.todayDate;budgetViewMode='daily';setTab('budget')">
-            <div class="hig-widget-top">
-              <span class="hig-widget-lbl">Today Left</span>
-              <span class="hig-widget-ico" style="color:${dayRem < 0 ? 'var(--danger)' : 'var(--accent-text)'}">${ICONS.pie}</span>
-            </div>
-            <div>
-              <div class="hig-widget-val" style="color:${dayRem < 0 ? 'var(--danger)' : 'var(--text-primary)'}">${fmt(dayRem, true)}</div>
-              <div class="hig-widget-sub">${dayLim > 0 ? `of ${fmt(dayLim, true)}` : 'No daily cap'}</div>
-            </div>
-            <div class="hig-widget-bar"><div class="hig-widget-fill" style="width:${dayPct}%;background:${dayRem < 0 ? 'var(--danger)' : 'var(--accent)'}"></div></div>
+        <div class="dash-circle-item">
+          <button type="button" class="dash-circle-btn tone-${def.tone}" onclick="runDashboardShortcut('${def.id}')" aria-label="${escHtml(def.fullLabel)}">
+            ${ICONS[def.icon] || ICONS.dots}
           </button>
-
-          <button type="button" class="hig-widget" onclick="setPendingSubTab('pending');setTab('pending')">
-            <div class="hig-widget-top">
-              <span class="hig-widget-lbl">Pending</span>
-              <span class="hig-widget-ico" style="color:${pendOverdue > 0 ? 'var(--danger)' : 'var(--warn)'}">${ICONS.users}</span>
-            </div>
-            <div>
-              <div class="hig-widget-val" style="color:${pendTotal > 0 ? 'var(--accent-text)' : 'var(--text-primary)'}">${fmt(pendTotal, true)}</div>
-              <div class="hig-widget-sub">${pendOverdue > 0 ? `${pendOverdue} overdue` : `${activePends.length} active`}</div>
-            </div>
-            <div class="hig-widget-bar"><div class="hig-widget-fill" style="width:${pendTotal > 0 ? 100 : 0}%;background:${pendOverdue > 0 ? 'var(--danger)' : 'var(--warn)'}"></div></div>
-          </button>
-
-          <button type="button" class="hig-widget" onclick="setPendingSubTab('goals');setTab('pending')">
-            <div class="hig-widget-top">
-              <span class="hig-widget-lbl">Savings</span>
-              <span class="hig-widget-ico" style="color:var(--cyan)">${ICONS.piggy}</span>
-            </div>
-            <div>
-              <div class="hig-widget-val" style="color:var(--cyan)">${fmt(totalSavings, true)}</div>
-              <div class="hig-widget-sub">${gTarget > 0 ? `${savPct}% of goals` : `${(state.savingsItems || []).length} buckets`}</div>
-            </div>
-            <div class="hig-widget-bar"><div class="hig-widget-fill" style="width:${savPct}%;background:var(--cyan)"></div></div>
-          </button>
+          <span class="dash-circle-lbl">${escHtml(def.label)}</span>
         </div>
       `;
-    })();
+    }).join('');
+
+    const nextUpcomingBill = !state.hideUpcomingBillBanner
+      ? (state.recurringItems || [])
+          .filter(r => r.active !== false && r.type === 'expense' && getBillRemainingAmount(r) > 0 && r.nextDueDate && r.nextDueDate <= addDays(state.todayDate, 14))
+          .sort((a, b) => (a.nextDueDate || '').localeCompare(b.nextDueDate || ''))[0] || null
+      : null;
+
+    const upcomingBannerHtml = nextUpcomingBill ? (() => {
+      const remBill = getBillRemainingAmount(nextUpcomingBill);
+      const isOverdue = nextUpcomingBill.nextDueDate < state.todayDate;
+      const daysUntil = diffDays(state.todayDate, nextUpcomingBill.nextDueDate);
+      const dueStr = isOverdue ? 'Overdue' : (daysUntil === 0 ? 'Due today' : (daysUntil === 1 ? 'Due tomorrow' : `Due in ${daysUntil}d`));
+      return `
+        <div class="upcoming-bill-banner">
+          <div style="min-width:0;flex:1;cursor:pointer" onclick="openPayBillSheet('${nextUpcomingBill.id}')">
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:${isOverdue ? 'var(--danger)' : 'var(--warn)'}">${dueStr} · Upcoming Bill</div>
+            <div style="font-size:13px;font-weight:700;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px">${escHtml(nextUpcomingBill.name)} · <strong>${fmt(remBill)}</strong></div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" style="padding:0 12px" onclick="openPayBillSheet('${nextUpcomingBill.id}')">Pay</button>
+          <button type="button" class="upcoming-bill-close" onclick="dismissUpcomingBillBanner()" aria-label="Hide upcoming bill">×</button>
+        </div>
+      `;
+    })() : '';
 
     container.innerHTML = `
-      <div class="dashboard-title">Dashboard</div>
+      <div class="dashboard-title">${escHtml(getTimeOfDayGreeting())}</div>
+
+      <div class="nw-hero-card" onclick="openSettingsSubView('insights')" role="button" tabindex="0">
+        <div class="nw-hero-top">
+          <span class="nw-hero-lbl">Net Worth</span>
+          <span class="nw-hero-chev">${ICONS.chevRight}</span>
+        </div>
+        <div class="nw-hero-amt ${nw.netWorth < 0 ? 'neg' : ''}">${fmt(nw.netWorth)}</div>
+        <div class="nw-flow-row">
+          <span class="nw-flow-pill"><span class="nw-flow-dot" style="background:var(--accent)"></span>Income ${fmt(nw.monthInc, true)}</span>
+          <span class="nw-flow-pill"><span class="nw-flow-dot" style="background:var(--danger)"></span>Expense ${fmt(nw.monthExp, true)}</span>
+        </div>
+      </div>
+
+      <div class="dash-circles-head">
+        <span class="sec-label" style="margin:0">Shortcuts</span>
+        <button type="button" class="dash-circles-edit-btn" onclick="openEditDashboardShortcutsModal()" title="Customize shortcuts" aria-label="Customize shortcuts">${ICONS.edit}</button>
+      </div>
+      <div class="dash-circles-row">
+        ${circlesHtml}
+        <div class="dash-circle-item">
+          <button type="button" class="dash-circle-btn" onclick="openMoreInterfacesModal()" aria-label="More interfaces">${ICONS.dots}</button>
+          <span class="dash-circle-lbl">More</span>
+        </div>
+      </div>
+
+      ${upcomingBannerHtml}
+
       <div class="hero-wallet-card ${unallocMenuOpen ? 'filter-open' : ''}" id="wallet-hero-card">
         ${buildProjectedHeroInnerHTML()}
       </div>
-      ${widgetsHtml}
 
-      <div class="budget-sec-header">
-        <span class="sec-label">Wallets</span>
-        <div style="display:flex;align-items:center;gap:6px">
-          <button class="btn btn-secondary btn-sm" style="height:26px;padding:0 9px;font-size:10.5px;border-radius:8px" onclick="openWalletReconcileModal()" title="Audit & Reconcile Wallets">${ICONS.shield} Reconcile</button>
-          <button class="btn-tiny-add" onclick="openWalletEditorModal()" title="Add Wallet">${ICONS.plusSm}</button>
-        </div>
-      </div>
-
-      <div id="wallet-groups-wrap">${buildWalletGroupsHTML()}</div>
-      ${specialBoxesHtml}
-
-      <div class="tx-section" id="wallet-tx-sec" style="margin-top:16px">
+      <div class="tx-section" id="wallet-tx-sec" style="margin-top:14px">
         ${buildWalletTxSectionHTML()}
       </div>
     `;
-    bindWalletCardGestures(container);
     unallocJustOpened = false;
     lastOpenedWalletGroup = null;
   }
@@ -9546,6 +10615,12 @@
         </div>
       </div>
 
+      <div class="wdetail-actions-row">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeSheet();openTxModal({ mode: 'global', walletId: '${w.id}' })">Expense</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeSheet();openTxModal({ mode: 'income', walletId: '${w.id}' })">Income</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="closeSheet();openTxModal({ mode: 'transfer', walletId: '${w.id}' })">Transfer</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openPayBillsHubModal('${w.id}')">Pay Bills</button>
+      </div>
       ${ccCardHtml}
 
       ${(!isCC && (wSav > 0 || wBor > 0)) ? `
@@ -10836,6 +11911,30 @@
             ${renderThemeAndColorPickerHTML('prefs')}
           </div>
 
+          <div class="sec-label" style="margin:2px 2px 7px">Personalization &amp; Interface</div>
+          <div class="card" style="margin-bottom:12px">
+            <div class="field" style="margin:0 0 10px 0">
+              <label>Your Name</label>
+              <input class="input" id="set-owner-name" type="text" maxlength="32" value="${escHtml(state.ownerName || '')}" placeholder="e.g. Van" oninput="updateOwnerName(this.value)" />
+            </div>
+            <div class="list-row" style="padding-bottom:${state.hideUpcomingBillBanner ? '10px' : '0'};${state.hideUpcomingBillBanner ? '' : 'border-bottom:none'}">
+              <div>
+                <div style="font-size:13px;font-weight:700">Simple Interface</div>
+                <div style="font-size:11px;color:var(--text-muted)">Keep classic neutral card colors</div>
+              </div>
+              <button class="switch ${state.simpleInterface ? 'on' : ''}" data-simple-ui-switch="1" onclick="toggleSimpleInterface()" aria-label="Toggle Simple Interface"></button>
+            </div>
+            ${state.hideUpcomingBillBanner ? `
+              <div class="list-row" style="padding-bottom:0;border-bottom:none">
+                <div>
+                  <div style="font-size:13px;font-weight:700">Upcoming Bill Banner</div>
+                  <div style="font-size:11px;color:var(--text-muted)">Currently hidden on Dashboard</div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="restoreUpcomingBillBanner();renderSettingsSubViewContent('preferences')">Show</button>
+              </div>
+            ` : ''}
+          </div>
+
           <div class="sec-label" style="margin:2px 2px 7px">General Preferences</div>
           <div class="card">
             <div class="list-row" style="padding-top:0">
@@ -11079,8 +12178,13 @@
       renderRecurringSettingsSubView(sub);
     } else if (view === 'insights') {
       renderInsightsSettingsSubView(sub);
+    } else if (view === 'all_tx') {
+      renderAllTransactionsSubView(sub);
+    } else if (view === 'budget_grid') {
+      renderBudgetGridSubView(sub);
     }
     attachCalcButtons(sub);
+    bindColorWheelsIn(sub);
   }
 
   function bindCategorySectionDrag(root, isSetup = false) {
@@ -12164,7 +13268,7 @@
     showToast(cat.lockedDays[dateIso] ? `Locked ${fmtDateShort(dateIso)}` : `Unlocked ${fmtDateShort(dateIso)}`);
     openCategoryDaySheet(catId);
     if (activeTab === 'budget') renderTabInto('budget', document.getElementById('pane-budget'));
-    if (activeTab === 'grid') renderTabInto('grid', document.getElementById('pane-grid'));
+    if (activeTab === 'grid') refreshBudgetGridSurface();
   };
 
   window.bankSingleCategoryDay = (catId) => {
@@ -13423,6 +14527,22 @@
       // ALWAYS refund the exact source wallet that was actually deducted!
       if (tx.walletId === 'borrowed') state.borrowedAvailable += tx.amount;
       else { const w = state.wallets.find(x => x.id === tx.walletId); if (w) w.balance += tx.amount; }
+    } else if (tx.type === 'bill_payment') {
+      const w = state.wallets.find(x => x.id === tx.walletId);
+      if (w) w.balance += tx.amount;
+      if (tx.billId) {
+        const b = (state.recurringItems || []).find(r => r.id === tx.billId);
+        if (b) {
+          if (tx.prevNextDueDate && b.nextDueDate !== tx.prevNextDueDate) {
+            b.nextDueDate = tx.prevNextDueDate;
+            b.paidCycleKey = tx.billCycleKey || getBillCycleKey(b);
+            b.paidAmount = Math.max(0, (b.amount || 0) - tx.amount);
+          } else {
+            b.paidAmount = Math.max(0, (b.paidAmount || 0) - tx.amount);
+          }
+          if (Array.isArray(b.payments)) b.payments = b.payments.filter(p => p.txId !== tx.id);
+        }
+      }
     } else if (tx.type === 'income') {
       const w = state.wallets.find(x => x.id === tx.walletId);
       if (w) w.balance -= tx.amount;
@@ -14330,11 +15450,11 @@
           return `
             <div class="field note-field-wrap">
               <label>Note</label>
-              <div class="note-input-wrap">
+              <div class="note-input-wrap" style="position:relative">
                 <input class="input ${allNoteMems.length > 0 ? 'has-note-chev' : ''}" id="tx-note" type="text" autocomplete="off" value="${escHtml(txForm.note)}" placeholder="Optional note..." oninput="onNoteInput(this.value)" onfocus="onNoteFocus()" onclick="onNoteFocus()" />
                 ${allNoteMems.length > 0 ? `<button type="button" class="note-inline-chev ${txForm.noteDropdownOpen ? 'open' : ''}" id="tx-note-drop-btn" onmousedown="event.preventDefault()" onclick="toggleNoteDropdown()" aria-label="Toggle previous notes">${ICONS.chevDown}</button>` : ''}
+                <div class="note-suggestions" id="note-suggestions" style="display:none"></div>
               </div>
-              <div class="note-suggestions" id="note-suggestions" style="display:none"></div>
               ${(!txForm.isEdit && recentFive.length > 0) ? `
                 <div class="note-recent-wrap">
                   <div class="note-recent-row">
@@ -14474,7 +15594,6 @@
         <button type="button" class="btn btn-primary btn-full" id="tx-submit-btn" onclick="submitTxForm()">
           ${txForm.isEdit ? 'Save Changes' : (txForm.type === 'income' && txForm.incomeIsBorrowed ? 'Save Borrowed Inflow' : (txForm.type === 'income' && txForm.incomeIsPending ? 'Record Pending Payment' : `Save ${txForm.type === 'expense' ? 'Expense' : txForm.type === 'income' ? 'Income' : 'Transfer'}`))}
         </button>
-        ${(!txForm.isEdit && ['expense','income','transfer'].includes(txForm.type)) ? `<button type="button" class="btn btn-secondary" style="white-space:nowrap" onclick="saveCurrentAsPreset()">+ Preset</button>` : ''}
       </div>
     `;
     clearTimeout(txfCloseTimer);
@@ -16065,8 +17184,42 @@
         </div>
         <div style="font-size:10.5px;color:var(--text-muted);margin:-4px 0 10px 0;line-height:1.35">Credit card spending increases owed debt without touching liquid cash. Pay your card via transfer to avoid double-counting expenses.</div>
       </div>
+      <div class="field-grid">
+        <div class="field"><label>Card Brand</label>${renderInlineSelect('w-brand', [
+          { value: 'auto', label: 'Auto-Detect' },
+          { value: 'gcash', label: 'GCash' },
+          { value: 'maya', label: 'Maya' },
+          { value: 'bdo', label: 'BDO' },
+          { value: 'bpi', label: 'BPI' },
+          { value: 'unionbank', label: 'UnionBank' },
+          { value: 'seabank', label: 'SeaBank' },
+          { value: 'gotyme', label: 'GoTyme' },
+          { value: 'landbank', label: 'Landbank' },
+          { value: 'metrobank', label: 'Metrobank' },
+          { value: 'paypal', label: 'PayPal' },
+          { value: 'spaylater', label: 'SPayLater' },
+          { value: 'cash', label: 'Cash' },
+          { value: 'bank', label: 'Generic Bank' },
+          { value: 'credit', label: 'Generic Credit' }
+        ], w?.cardBrand || 'auto')}</div>
+        <div class="field"><label>Last 4 Digits (Optional)</label><input class="input" id="w-last4" type="text" maxlength="4" inputmode="numeric" value="${w && w.cardLast4 ? escHtml(w.cardLast4) : ''}" placeholder="1234" /></div>
+      </div>
+      <div class="field">
+        <label>Custom Card Color (Optional)</label>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
+          ${['', '#007dfe', '#15803d', '#0f766e', '#a61c33', '#ea580c', '#d97706', '#1e3a8a', '#27272a'].map(hex => `
+            <button type="button" class="wcol-dot ${((w?.cardColor || '') === hex) ? 'active' : ''}" data-wcol="${hex}" style="background:${hex || 'var(--bg-elevated)'}" onclick="pickWalletEditorColor('${hex}')" title="${hex || 'Default Brand'}">${hex ? '' : 'Auto'}</button>
+          `).join('')}
+          <input type="hidden" id="w-color" value="${escHtml(w?.cardColor || '')}" />
+        </div>
+      </div>
       <div class="btn-row"><button class="btn btn-primary btn-full" onclick="saveWallet('${walletId || ''}')">Save Wallet</button>${w && state.wallets.length > 1 ? `<button class="btn btn-danger" onclick="deleteWallet('${w.id}')">${ICONS.trash}</button>` : ''}</div>
     `);
+  };
+  window.pickWalletEditorColor = (hex) => {
+    const inp = document.getElementById('w-color');
+    if (inp) inp.value = hex || '';
+    document.querySelectorAll('.wcol-dot').forEach(el => el.classList.toggle('active', (el.dataset.wcol || '') === (hex || '')));
   };
   window.saveWallet = (walletId) => {
     const name = (document.getElementById('w-name')?.value || '').trim();
@@ -16077,13 +17230,16 @@
     const creditLimit = type === 'credit' ? toCents(document.getElementById('w-climit')?.value) : 0;
     const statementDay = type === 'credit' ? Math.max(1, Math.min(31, parseInt(document.getElementById('w-cstmt')?.value || '15', 10) || 15)) : 15;
     const dueDay = type === 'credit' ? Math.max(1, Math.min(31, parseInt(document.getElementById('w-cdue')?.value || '5', 10) || 5)) : 5;
+    const cardBrand = document.getElementById('w-brand')?.value || 'auto';
+    const cardLast4 = (document.getElementById('w-last4')?.value || '').replace(/[^0-9]/g, '').slice(0, 4);
+    const cardColor = (document.getElementById('w-color')?.value || '').trim();
     if (!name) { showToast('Enter wallet name'); return; }
     if (walletId) {
       const w = state.wallets.find(x => x.id === walletId);
       if (w) {
         const delta = balance - w.balance;
         if (delta !== 0) pushUndo(`Adjusted ${name} balance (${delta > 0 ? '+' : '-'}${fmt(Math.abs(delta))})`, 'Wallets');
-        w.name = name; w.type = type; w.balance = balance; w.updatedAt = Date.now();
+        w.name = name; w.type = type; w.balance = balance; w.cardBrand = cardBrand; w.cardLast4 = cardLast4; w.cardColor = cardColor; w.updatedAt = Date.now();
         if (type === 'credit') {
           w.creditLimit = creditLimit;
           w.statementDay = statementDay;
@@ -16106,7 +17262,7 @@
     } else {
       const newId = uid('w');
       pushUndo(`Added wallet ${name}`, 'Wallets');
-      const newW = { id: newId, name, type, balance, updatedAt: Date.now() };
+      const newW = { id: newId, name, type, balance, cardBrand, cardLast4, cardColor, updatedAt: Date.now() };
       if (type === 'credit') {
         newW.creditLimit = creditLimit;
         newW.statementDay = statementDay;
@@ -17212,6 +18368,13 @@
       themePreset: welcomeGateThemePreset || (themePref === 'light' ? 'default-light' : 'default-dark'),
       accentPreset: welcomeGateAccentPreset || 'emerald',
       customAccentHex: welcomeGateCustomHex || '#30d158',
+      ownerName: (state && state.ownerName) || '',
+      simpleInterface: !!(state && state.simpleInterface),
+      dashboardShortcuts: ['today_budget', 'budget_grid', 'bills', 'wallets', 'pay_bills'],
+      hideUpcomingBillBanner: false,
+      walletViewGrouped: false,
+      walletCardStyle: 'physical',
+      appInstalledDate: today,
       currency: 'PHP',
       cycleType: 'monthly',
       cycleStartDate: cycStart,
@@ -17450,6 +18613,7 @@
         </button>
       </div>
     `;
+    bindColorWheelsIn(ov);
   }
 
   function closeAllTutorialSurfaces() {
@@ -17589,7 +18753,7 @@
         gridCatFilter = 'all';
         gridCycleAnchorDate = state.todayDate;
         setTab('grid', true);
-        renderTabInto('grid', document.getElementById('pane-grid'));
+        refreshBudgetGridSurface();
         const p = document.getElementById('pane-grid');
         if (p) p.scrollTop = 0;
       }
@@ -18005,6 +19169,13 @@
         </div>
 
         <div class="setup-card">
+          <div class="field" style="margin:0">
+            <label>Your Name</label>
+            <input class="input" id="setup-owner-name" type="text" maxlength="32" value="${escHtml(setupDraft.ownerName || '')}" placeholder="What should BuddG call you?" oninput="setupDraft.ownerName=this.value.trim().slice(0,32)" />
+          </div>
+        </div>
+
+        <div class="setup-card">
           <div style="font-size:13.5px;font-weight:800;margin-bottom:2px">Choose Theme &amp; Color</div>
           <div style="font-size:11px;color:var(--text-muted);margin-bottom:10px">Pick your style — default is Obsidian Dark + Emerald.</div>
           ${renderThemeAndColorPickerHTML('setup')}
@@ -18282,6 +19453,7 @@
     `;
     if (setupStep === 3) bindCategorySectionDrag(ov.querySelector('#setup-cats-drag-root'), true);
     attachCalcButtons(ov);
+    bindColorWheelsIn(ov);
     const newSetupBody = ov.querySelector('.setup-body');
     if (newSetupBody && keepScroll > 0) newSetupBody.scrollTop = keepScroll;
   }
@@ -18496,12 +19668,14 @@
       nextSheetFromSidebar = true;
       openUnmanagedModal();
     } else if (action === 'grid-mode') {
-      if (gridViewMode !== arg) {
-        gridViewMode = arg;
-        dirtyTabs.add('grid');
-      }
+      gridViewMode = arg || 'daily';
+      openSettingsSubView('budget_grid', 'from-sidebar');
+    } else if (action === 'wallets-tab') {
       setTab('grid', true);
       animatePaneRiseIn('grid');
+    } else if (action === 'pay-bills') {
+      nextSheetFromSidebar = true;
+      openPayBillsHubModal();
     } else if (action === 'pending-sub') {
       if (pendingSubTab !== arg) {
         pendingSubTab = arg;
@@ -18523,7 +19697,7 @@
       setTab('wallets', true);
       animatePaneRiseIn('wallets');
     } else if (action === 'wallet-detail') {
-      setTab('wallets', true);
+      setTab('grid', true);
       nextSheetFromSidebar = true;
       openWalletDetailSheet(arg);
     } else if (action === 'savings') {
@@ -18535,7 +19709,7 @@
       setTab('pending', true);
       openGoalModal({ isGoal: arg !== 'general', fromSidebar: true });
     } else if (action === 'add-wallet') {
-      setTab('wallets', true);
+      setTab('grid', true);
       nextSheetFromSidebar = true;
       openWalletEditorModal();
     } else if (action === 'budget-cat') {
@@ -18623,6 +19797,8 @@
     `;
 
     const proj = computeProjectedOverview();
+    const nw = computeNetWorthSummary();
+    const unpaidBillsCnt = (state.recurringItems || []).filter(r => r.active !== false && r.type === 'expense' && getBillRemainingAmount(r) > 0).length;
     const curWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
     const hiddenMap = state.sidebarHiddenCats || {};
     const allDailyCats = getSortedCategories(isCatInDaily);
@@ -18662,18 +19838,18 @@
     drawer.innerHTML = `
       <div class="sidebar-body">
         <div class="sb-top-heading">Quick Access</div>
-        <button type="button" class="sb-proj-card" onclick="sidebarJump('wallets')" aria-label="Open Projected Amount dashboard">
+        <button type="button" class="sb-proj-card" onclick="sidebarJump('settings-sub','insights')" aria-label="Open Net Worth and Insights">
           <div class="sb-proj-art" aria-hidden="true"></div>
           <div class="sb-proj-top">
-            <span class="sb-proj-lbl">Projected Amount</span>
+            <span class="sb-proj-lbl">Net Worth</span>
             <span class="sb-proj-chev">${ICONS.chevRight}</span>
           </div>
-          <div class="sb-proj-amt ${proj.unallocated < 0 ? 'neg' : ''}">${fmt(proj.unallocated)}</div>
-          <div class="sb-proj-sub">Wallets (${fmt(proj.totalLiquid, true)})${proj.activeTags.length ? ' ' + proj.activeTags.join(' ') : ' (raw balance)'}</div>
+          <div class="sb-proj-amt ${nw.netWorth < 0 ? 'neg' : ''}">${fmt(nw.netWorth)}</div>
+          <div class="sb-proj-sub">Left to Spend: <strong style="color:${proj.unallocated < 0 ? 'var(--danger)' : 'var(--accent-text)'}">${fmt(proj.unallocated, true)}</strong></div>
         </button>
 
-        <div class="sb-sec-label">Your shortcuts</div>
-        <div class="sb-shortcuts-strip">
+        <div class="sb-sec-label">Quick Actions</div>
+        <div class="sb-shortcuts-strip" style="grid-template-columns:repeat(4,minmax(0,1fr))">
           <button type="button" class="sb-shortcut-tile" onclick="sidebarJump('tx-modal','expense')">
             <div class="sb-shortcut-box" style="color:var(--danger)">${ICONS.arrowUp}</div>
             <span class="sb-shortcut-lbl">Expense</span>
@@ -18686,11 +19862,18 @@
             <div class="sb-shortcut-box">${ICONS.swap}</div>
             <span class="sb-shortcut-lbl">Transfer</span>
           </button>
+          <button type="button" class="sb-shortcut-tile" onclick="sidebarJump('pay-bills')">
+            <div class="sb-shortcut-box" style="color:var(--warn)">${ICONS.bolt}</div>
+            <span class="sb-shortcut-lbl">Pay Bills</span>
+          </button>
         </div>
 
         <div class="sb-flat-list">
-          ${row(ICONS.chart, 'Net Worth & Insights', 'settings-sub', 'insights')}
-          ${row(ICONS.repeat, 'Recurring Bills', 'settings-sub', 'recurring', (state.recurringItems || []).filter(r => r.active !== false).length > 0 ? String((state.recurringItems || []).filter(r => r.active !== false).length) : '')}
+          ${row(ICONS.chart, 'Net Worth & Insights', 'settings-sub', 'insights', fmt(nw.netWorth, true))}
+          ${row(ICONS.wallet, 'Wallets', 'wallets-tab', '', String(state.wallets.length))}
+          ${row(ICONS.grid, 'Budget Grid', 'grid-mode', 'daily')}
+          ${row(ICONS.repeat, 'Recurring Bills', 'settings-sub', 'recurring', unpaidBillsCnt > 0 ? `${unpaidBillsCnt} due` : '', unpaidBillsCnt > 0 ? 'warn' : '')}
+          ${row(ICONS.list, 'All Transactions', 'settings-sub', 'all_tx', String((state.transactions || []).length))}
           ${row(ICONS.shield, 'Flex Buffer', 'flex', '', fmt(state.flexBuffer, true), state.flexBuffer > 0 ? 'accent' : '')}
           ${row(ICONS.piggy, 'Savings', 'savings', '', fmt(getTotalSavings(), true))}
           ${unmCount > 0 ? row(ICONS.alert, 'Unmanaged Past Days', 'unmanaged', '', String(unmCount), 'warn') : ''}
@@ -18792,6 +19975,7 @@
     bd.classList.remove('sb-fast-close');
     bd.style.transition = '';
     drawer.style.transform = '';
+    drawer.style.opacity = '';
     drawer.classList.add('open');
     app.classList.add('sidebar-open');
     stage.style.transform = `translate3d(${w}px, 0, 0)`;
@@ -18805,7 +19989,7 @@
   const TOPBAR_TAB_TITLES = {
     wallets: 'Dashboard',
     budget: 'Budgets',
-    grid: 'Budget Grid',
+    grid: 'Wallets',
     pending: 'Goals & Pending'
   };
   let _lastTopbarTab = '';
@@ -18913,7 +20097,7 @@
       if (bd) { bd.style.transition = ''; bd.classList.remove('sb-fast-close'); }
     }
     if (app) app.classList.remove('sidebar-open');
-    if (drawer) { drawer.style.transform = ''; drawer.classList.remove('open'); }
+    if (drawer) { drawer.style.transform = ''; drawer.style.opacity = ''; drawer.classList.remove('open'); }
     if (stage) { stage.style.transform = ''; }
     if (bd) { bd.style.opacity = ''; bd.classList.remove('open'); }
     if (useInstant) {
@@ -18957,15 +20141,19 @@
       if (gesture === 'sidebar-open') {
         const clamped = Math.max(0, Math.min(drawerW, dx));
         lastDx = clamped;
-        drawer.style.transform = `translate3d(${clamped - drawerW}px, 0, 0)`;
+        const p = clamped / Math.max(1, drawerW);
+        drawer.style.transform = `translate3d(${(-26 * (1 - p)).toFixed(1)}px, 0, 0) scale(${(0.96 + 0.04 * p).toFixed(4)})`;
+        drawer.style.opacity = String((0.45 + 0.55 * p).toFixed(3));
         stage.style.transform = `translate3d(${clamped}px, 0, 0)`;
-        bd.style.opacity = String(clamped / drawerW);
+        bd.style.opacity = String(p);
       } else if (gesture === 'sidebar-close') {
         const clamped = Math.max(-drawerW, Math.min(0, dx));
         lastDx = clamped;
-        drawer.style.transform = `translate3d(${clamped}px, 0, 0)`;
+        const p = Math.max(0, Math.min(1, 1 + clamped / Math.max(1, drawerW)));
+        drawer.style.transform = `translate3d(${(-26 * (1 - p)).toFixed(1)}px, 0, 0) scale(${(0.96 + 0.04 * p).toFixed(4)})`;
+        drawer.style.opacity = String((0.45 + 0.55 * p).toFixed(3));
         stage.style.transform = `translate3d(${drawerW + clamped}px, 0, 0)`;
-        bd.style.opacity = String(1 + clamped / drawerW);
+        bd.style.opacity = String(p);
       } else if (gesture === 'tab') {
         let effDx = dx;
         if ((baseIdx === 0 && dx > 0) || (baseIdx === TAB_ORDER.length - 1 && dx < 0)) {
@@ -19274,6 +20462,16 @@
     bindUpdaterStatusListener();
     bindNumericCalculators();
     bindHigTopbarAndShortcuts();
+    if (window.visualViewport) {
+      const syncVisualViewport = () => {
+        const vv = window.visualViewport;
+        document.documentElement.style.setProperty('--vvh', `${Math.round(vv.height)}px`);
+        document.documentElement.style.setProperty('--vvt', `${Math.round(vv.offsetTop || 0)}px`);
+      };
+      syncVisualViewport();
+      window.visualViewport.addEventListener('resize', syncVisualViewport);
+      window.visualViewport.addEventListener('scroll', syncVisualViewport);
+    }
     window.addEventListener('focus', () => { if (activeWorkspace === 'personal') syncCurrentPhtDate(true); });
     window.addEventListener('pageshow', () => { if (activeWorkspace === 'personal') syncCurrentPhtDate(true); });
     setInterval(() => { if (!document.hidden && activeWorkspace === 'personal') syncCurrentPhtDate(true); }, 15000);
@@ -20172,6 +21370,7 @@
       ['executeDeleteLiability', 'Delete Liability?', true],
       ['restoreDeletedLiability', 'Restore Liability?'],
       ['executeRepay', 'Confirm Loan Repayment'],
+      ['executeBillPayment', 'Confirm Bill Payment'],
       ['adjustFlexBuffer', 'Confirm Flex Buffer Change'],
       ['bankDayUnused', 'Confirm Bank to Flex Buffer'],
       ['waiveDayUnused', 'Confirm Waive Unused Budget'],
@@ -20219,6 +21418,239 @@
     d.setDate(Math.min(day, lastDay));
     return toISO(d);
   }
+  function buildBudgetBillsSectionHTML() {
+    const bills = (state.recurringItems || [])
+      .filter(r => r.active !== false && r.type === 'expense')
+      .slice()
+      .sort((a, b) => (a.nextDueDate || '').localeCompare(b.nextDueDate || ''));
+    const totalUnpaid = bills.reduce((s, r) => s + getBillRemainingAmount(r), 0);
+    return `
+      <div class="bills-sep-section">
+        <div class="budget-sec-header" style="margin-top:0">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="sec-label" style="margin:0">Bills</span>
+            ${totalUnpaid > 0 ? `<span class="mini-tag borrowed">${fmt(totalUnpaid, true)} unpaid</span>` : (bills.length > 0 ? `<span class="mini-tag savings">All paid</span>` : '')}
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            ${bills.length > 0 ? `<button type="button" class="btn btn-secondary btn-sm" style="height:26px;padding:0 10px;font-size:10.5px" onclick="openPayBillsHubModal()">Pay Bills</button>` : ''}
+            <button type="button" class="btn-tiny-add" onclick="openRecurringEditorModal()" title="Add Bill">${ICONS.plusSm}</button>
+          </div>
+        </div>
+        ${bills.length === 0 ? `
+          <div class="bill-empty-card" onclick="openRecurringEditorModal()">
+            <span style="color:var(--warn);display:flex">${ICONS.repeat}</span>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:12.5px;font-weight:700;color:var(--text-primary)">Add your fixed bills</div>
+              <div style="font-size:11px;color:var(--text-muted)">Rent, Wi-Fi, utilities, or subscriptions</div>
+            </div>
+            <span style="color:var(--text-muted)">${ICONS.plusSm}</span>
+          </div>
+        ` : `
+          <div class="bills-list-grid">
+            ${bills.map(b => {
+              const paid = getBillPaidAmount(b);
+              const rem = getBillRemainingAmount(b);
+              const pct = b.amount > 0 ? Math.min(100, Math.round((paid / b.amount) * 100)) : 0;
+              const isOverdue = rem > 0 && b.nextDueDate && b.nextDueDate < state.todayDate;
+              const isPartial = paid > 0 && rem > 0;
+              const badgeTxt = rem <= 0 ? 'Paid' : (isOverdue ? 'Overdue' : (isPartial ? 'Partial' : 'Due ' + fmtDateShort(b.nextDueDate)));
+              const badgeCls = rem <= 0 ? 'savings' : (isOverdue ? 'claw' : (isPartial ? 'siphon' : 'borrowed'));
+              return `
+                <button type="button" class="bill-item-card" onclick="openPayBillSheet('${b.id}')">
+                  <div class="bill-item-top">
+                    <div style="min-width:0;flex:1">
+                      <div class="bill-item-name">${escHtml(b.name)}</div>
+                      <div class="bill-item-meta">${b.frequency.charAt(0).toUpperCase() + b.frequency.slice(1)} · ${fmtDateShort(b.nextDueDate)}</div>
+                    </div>
+                    <span class="mini-tag ${badgeCls}">${escHtml(badgeTxt)}</span>
+                  </div>
+                  <div class="bill-item-nums">
+                    <span style="font-size:14px;font-weight:800;color:${rem > 0 ? 'var(--text-primary)' : 'var(--accent-text)'}">${rem > 0 ? fmt(rem) : 'Settled'}</span>
+                    <span style="font-size:11px;color:var(--text-muted)">${paid > 0 ? `${fmt(paid, true)} of ${fmt(b.amount, true)}` : fmt(b.amount, true)}</span>
+                  </div>
+                  <div class="bar-track" style="margin-top:6px"><div class="bar-fill" style="width:${pct}%;background:${rem <= 0 ? 'var(--accent)' : (isOverdue ? 'var(--danger)' : 'var(--warn)')}"></div></div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  window.openPayBillsHubModal = (preselectWalletId = '') => {
+    const bills = (state.recurringItems || [])
+      .filter(r => r.active !== false && r.type === 'expense')
+      .slice()
+      .sort((a, b) => (a.nextDueDate || '').localeCompare(b.nextDueDate || ''));
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">Pay Bills</div>
+          <div class="sheet-sub">${bills.length} scheduled ${bills.length === 1 ? 'bill' : 'bills'}</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="icon-btn" onclick="openRecurringEditorModal()" title="Add Bill">${ICONS.plusSm}</button>
+          <button type="button" class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+        </div>
+      </div>
+      ${bills.length === 0 ? `<div class="empty-box" style="margin-bottom:10px">No bills added yet.<br/>Tap <strong>+</strong> to add your first recurring bill.</div>` : `
+        <div style="display:flex;flex-direction:column;gap:8px;max-height:58dvh;overflow-y:auto;margin-bottom:8px">
+          ${bills.map(b => {
+            const paid = getBillPaidAmount(b);
+            const rem = getBillRemainingAmount(b);
+            const isOverdue = rem > 0 && b.nextDueDate && b.nextDueDate < state.todayDate;
+            return `
+              <button type="button" class="bill-item-card" onclick="openPayBillSheet('${b.id}','${escHtml(preselectWalletId)}')">
+                <div class="bill-item-top">
+                  <div style="min-width:0;flex:1">
+                    <div class="bill-item-name">${escHtml(b.name)}</div>
+                    <div class="bill-item-meta">Due ${fmtDateShort(b.nextDueDate)}${paid > 0 ? ` · Paid ${fmt(paid, true)}` : ''}</div>
+                  </div>
+                  <div style="text-align:right">
+                    <div style="font-size:14px;font-weight:800;color:${isOverdue ? 'var(--danger)' : 'var(--text-primary)'}">${fmt(rem)}</div>
+                    <div style="font-size:10px;color:var(--accent-text);font-weight:700">${rem > 0 ? 'Tap to pay' : 'Paid'}</div>
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `}
+      <button type="button" class="btn btn-secondary btn-full btn-sm" onclick="closeSheet();openSettingsSubView('recurring')">Manage All Recurring</button>
+    `);
+  };
+
+  window.setPayBillQuickAmt = (cents) => {
+    const inp = document.getElementById('pay-bill-amt');
+    if (inp) inp.value = centsToInput(cents);
+  };
+
+  window.openPayBillSheet = (billId, preselectWalletId = '') => {
+    const b = (state.recurringItems || []).find(r => r.id === billId);
+    if (!b) return;
+    const paid = getBillPaidAmount(b);
+    const rem = getBillRemainingAmount(b);
+    const defWalId = (preselectWalletId && state.wallets.some(w => w.id === preselectWalletId))
+      ? preselectWalletId
+      : (state.wallets.some(w => w.id === b.walletId) ? b.walletId : (state.wallets[0]?.id || ''));
+    const walOpts = state.wallets.map(w => ({ value: w.id, label: `${w.name} (${fmt(w.balance, true)})` }));
+    const cycleKey = getBillCycleKey(b);
+    const cyclePays = (Array.isArray(b.payments) ? b.payments : []).filter(p => p.cycleKey === cycleKey);
+    const q25 = Math.max(100, Math.round(rem * 0.25));
+    const q50 = Math.max(100, Math.round(rem * 0.5));
+
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">${escHtml(b.name)}</div>
+          <div class="sheet-sub">Due ${fmtDateShort(b.nextDueDate)} · ${fmt(rem)} remaining of ${fmt(b.amount)}</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="icon-btn" onclick="openRecurringEditorModal('${b.id}')" title="Edit Bill">${ICONS.edit}</button>
+          <button type="button" class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+        </div>
+      </div>
+
+      ${rem > 0 ? `
+        <div class="field">
+          <label>Payment Amount (${curSym()}) — Full or Partial</label>
+          <input class="input" id="pay-bill-amt" type="number" step="0.01" value="${centsToInput(rem)}" placeholder="0.00" />
+        </div>
+        <div style="display:flex;gap:6px;margin:-4px 0 11px 0;flex-wrap:wrap">
+          <button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="setPayBillQuickAmt(${q25})">25%</button>
+          <button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="setPayBillQuickAmt(${q50})">50%</button>
+          <button type="button" class="btn btn-secondary btn-sm" style="flex:1" onclick="setPayBillQuickAmt(${rem})">Full (${fmt(rem, true)})</button>
+        </div>
+        <div class="field-grid">
+          <div class="field"><label>Pay From Wallet</label>${renderInlineSelect('pay-bill-wal', walOpts, defWalId)}</div>
+          <div class="field"><label>Date</label><input class="input" id="pay-bill-date" type="date" value="${state.todayDate}" /></div>
+        </div>
+        <div class="field"><label>Note (Optional)</label><input class="input" id="pay-bill-note" value="${escHtml(b.name)}" placeholder="Bill payment note" /></div>
+        <button type="button" class="btn btn-primary btn-full" onclick="executeBillPayment('${b.id}')">Record Bill Payment</button>
+      ` : `
+        <div class="card" style="text-align:center;margin-bottom:10px">
+          <div style="font-size:13.5px;font-weight:800;color:var(--accent-text)">Paid for this cycle</div>
+          <div style="font-size:11.5px;color:var(--text-muted);margin-top:3px">Next due date: ${fmtDateShort(b.nextDueDate)}</div>
+        </div>
+      `}
+
+      ${cyclePays.length > 0 ? `
+        <div class="sec-label" style="margin:12px 2px 6px">Payments This Cycle (${cyclePays.length})</div>
+        <div class="card" style="margin-bottom:6px">
+          ${cyclePays.map(p => `
+            <div class="list-row">
+              <div>
+                <div style="font-size:12.5px;font-weight:700">${fmt(p.amount)}</div>
+                <div style="font-size:10.5px;color:var(--text-muted)">${fmtDateShort(p.date)}</div>
+              </div>
+              <span class="mini-tag savings">Paid</span>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    `);
+  };
+
+  window.executeBillPayment = (billId) => {
+    const b = (state.recurringItems || []).find(r => r.id === billId);
+    if (!b) return;
+    const amt = toCents(document.getElementById('pay-bill-amt')?.value);
+    const walletId = document.getElementById('pay-bill-wal')?.value || b.walletId || state.wallets[0]?.id;
+    const date = document.getElementById('pay-bill-date')?.value || state.todayDate;
+    const note = (document.getElementById('pay-bill-note')?.value || b.name).trim();
+    const w = state.wallets.find(x => x.id === walletId);
+    if (!w) { showToast('Select a wallet'); return; }
+    if (amt <= 0) { showToast('Enter a valid payment amount'); return; }
+
+    const remBefore = getBillRemainingAmount(b);
+    const cycleKey = getBillCycleKey(b);
+    const prevPaid = getBillPaidAmount(b);
+    const nextPaid = prevPaid + amt;
+    const isFull = nextPaid >= b.amount;
+    const prevNextDueDate = b.nextDueDate;
+
+    pushUndo(`${isFull ? 'Paid' : 'Partially paid'} ${b.name} (${fmt(amt)})`, 'Bills');
+    w.balance -= amt;
+    w.updatedAt = Date.now();
+
+    const txId = uid('tx');
+    state.transactions.push({
+      id: txId,
+      type: 'bill_payment',
+      amount: amt,
+      categoryId: b.categoryId || null,
+      walletId: w.id,
+      billId: b.id,
+      billCycleKey: cycleKey,
+      prevNextDueDate,
+      isPartial: !isFull,
+      date,
+      note: !isFull ? `${note} (Partial)` : note,
+      updatedAt: Date.now()
+    });
+
+    if (!Array.isArray(b.payments)) b.payments = [];
+    b.payments.push({ txId, amount: amt, date, walletId: w.id, cycleKey });
+    if (isFull) {
+      b.nextDueDate = advanceRecurringDate(b.nextDueDate || state.todayDate, b.frequency);
+      b.paidAmount = 0;
+      b.paidCycleKey = getBillCycleKey(b);
+    } else {
+      b.paidAmount = nextPaid;
+      b.paidCycleKey = cycleKey;
+    }
+    b.updatedAt = Date.now();
+
+    saveState(['wallets', 'budget', 'grid', 'pending']);
+    closeSheet();
+    refreshSettingsSubViewIfOpen();
+    renderActiveTab();
+    showToast(isFull ? `Paid ${b.name} · Next due ${fmtDateShort(b.nextDueDate)}` : `Paid ${fmt(amt)} · ${fmt(Math.max(0, remBefore - amt))} left`);
+  };
+
   function renderRecurringSettingsSubView(sub) {
     const items = (state.recurringItems || []).slice().sort((a, b) => (a.nextDueDate || '').localeCompare(b.nextDueDate || ''));
     const activeExp = items.filter(r => r.active !== false && r.type === 'expense').reduce((s, r) => s + r.amount, 0);
@@ -20261,7 +21693,7 @@
                 <div style="font-size:15px;font-weight:800;color:${r.type === 'income' ? 'var(--accent-text)' : 'var(--danger)'}">${r.type === 'income' ? '+' : '-'}${fmt(r.amount)}</div>
               </div>
               <div style="display:flex;gap:6px">
-                <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="logRecurringNow('${r.id}')">${r.type === 'income' ? 'Log Income Now' : 'Pay / Log Now'}</button>
+                <button type="button" class="btn btn-primary btn-sm" style="flex:1" onclick="${r.type === 'income' ? `logRecurringNow('${r.id}')` : `openPayBillSheet('${r.id}')`}">${r.type === 'income' ? 'Log Income Now' : 'Pay Bill'}</button>
                 <button type="button" class="btn btn-secondary btn-sm" onclick="openRecurringEditorModal('${r.id}')" title="Edit">${ICONS.edit}</button>
                 <button type="button" class="btn btn-danger btn-sm" onclick="deleteRecurringItem('${r.id}')" title="Delete">${ICONS.trash}</button>
               </div>
@@ -20343,21 +21775,83 @@
   /* ==========================================================================
      NET WORTH & FINANCIAL INSIGHTS
      ========================================================================== */
-  function renderInsightsSettingsSubView(sub) {
-    const liquid = state.wallets.filter(w => w.type !== 'credit').reduce((s, w) => s + w.balance, 0);
-    const creditDebt = getTotalCreditOwed();
-    const borrowedDebt = getTotalBorrowedOwed();
-    const pendingReceivables = state.pendingItems.filter(p => !p.settled).reduce((s, p) => s + (p.remaining || 0), 0);
-    const totalSavings = getTotalSavings();
-    const netWorth = liquid + pendingReceivables - creditDebt - borrowedDebt;
+  let allTxSearchQuery = '';
+  let allTxTypeFilter = 'all';
+  window.setAllTxSearch = (v) => { allTxSearchQuery = String(v || ''); refreshSettingsSubViewIfOpen(); };
+  window.setAllTxTypeFilter = (t) => { allTxTypeFilter = t || 'all'; refreshSettingsSubViewIfOpen(); };
+  window.setAllTxDateFilter = (d) => { walletTxFilterDate = d || ''; refreshSettingsSubViewIfOpen(); };
 
-    // 6-Month Cashflow (pure CSS bars)
+  function renderAllTransactionsSubView(sub) {
+    const q = allTxSearchQuery.trim().toLowerCase();
+    const filtered = (state.transactions || []).filter(tx => {
+      if (walletTxFilterDate && tx.date !== walletTxFilterDate) return false;
+      if (allTxTypeFilter === 'expense' && tx.type !== 'expense') return false;
+      if (allTxTypeFilter === 'income' && tx.type !== 'income') return false;
+      if (allTxTypeFilter === 'transfer' && tx.type !== 'transfer') return false;
+      if (allTxTypeFilter === 'bill_payment' && tx.type !== 'bill_payment') return false;
+      if (q) {
+        const idx = getStateIndex();
+        const catName = tx.categoryId ? (idx.catById.get(tx.categoryId)?.name || '') : '';
+        const walName = tx.walletId ? (idx.walById.get(tx.walletId)?.name || '') : '';
+        const hay = `${tx.note || ''} ${catName} ${walName} ${tx.date || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const typePills = [
+      { id: 'all', lbl: 'All' },
+      { id: 'expense', lbl: 'Expense' },
+      { id: 'income', lbl: 'Income' },
+      { id: 'transfer', lbl: 'Transfer' },
+      { id: 'bill_payment', lbl: 'Bills' }
+    ];
+    sub.innerHTML = `
+      <div class="txf-top">
+        <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
+        <div class="txf-title">All Transactions</div>
+        <button type="button" class="icon-btn" onclick="openTxModal({ mode: 'global' })" aria-label="Add Transaction">${ICONS.plusSm}</button>
+      </div>
+      <div class="settings-sub-body">
+        <div class="date-filter-bar" style="margin-bottom:8px">
+          <input class="input" type="date" style="padding:7px 10px;font-size:12px" value="${escHtml(walletTxFilterDate)}" onchange="setAllTxDateFilter(this.value)" />
+          ${walletTxFilterDate ? `<button type="button" class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="setAllTxDateFilter('')">All Dates</button>` : `<button type="button" class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="setAllTxDateFilter('${state.todayDate}')">Today</button>`}
+        </div>
+        <div class="field" style="margin-bottom:8px">
+          <input class="input" type="search" placeholder="Search note, category, or wallet..." value="${escHtml(allTxSearchQuery)}" oninput="setAllTxSearch(this.value)" />
+        </div>
+        <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;scrollbar-width:none">
+          ${typePills.map(tp => `
+            <button type="button" class="btn ${allTxTypeFilter === tp.id ? 'btn-primary' : 'btn-secondary'} btn-sm" style="white-space:nowrap;padding:0 12px" onclick="setAllTxTypeFilter('${tp.id}')">${tp.lbl}</button>
+          `).join('')}
+        </div>
+        ${renderDateGroupedTxList(filtered, walletTxFilterDate ? `No transactions on ${fmtDateFull(walletTxFilterDate)}.` : 'No matching transactions.', 'all_tx')}
+      </div>
+    `;
+  }
+
+  function renderBudgetGridSubView(sub) {
+    sub.innerHTML = `
+      <div class="txf-top">
+        <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
+        <div class="txf-title">Budget Grid</div>
+        <div style="width:32px"></div>
+      </div>
+      <div class="settings-sub-body" id="budget-grid-sub-body"></div>
+    `;
+    const body = sub.querySelector('#budget-grid-sub-body');
+    if (body) renderBudgetGridContent(body);
+  }
+
+  function renderInsightsSettingsSubView(sub) {
+    const nw = computeNetWorthSummary();
+    const installYm = String(state.appInstalledDate || state.todayDate || '').slice(0, 7);
+
     const todayD = parseISO(state.todayDate);
     const months = [];
     for (let offset = 5; offset >= 0; offset--) {
       const md = new Date(todayD.getFullYear(), todayD.getMonth() - offset, 1);
       const ym = `${md.getFullYear()}-${pad2(md.getMonth() + 1)}`;
-      months.push({ ym, lbl: _MONTH_NAMES[md.getMonth()], inc: 0, exp: 0 });
+      months.push({ ym, lbl: _MONTH_NAMES[md.getMonth()], inc: 0, exp: 0, preApp: ym < installYm });
     }
     const monthMap = new Map(months.map(m => [m.ym, m]));
     const curYm = months[months.length - 1].ym;
@@ -20366,24 +21860,46 @@
       const ym = String(tx.date || '').slice(0, 7);
       const bucket = monthMap.get(ym);
       if (bucket) {
-        if (tx.type === 'income') bucket.inc += (tx.amount || 0);
-        else if (tx.type === 'expense') bucket.exp += (tx.amount || 0);
+        if (tx.type === 'income') { bucket.inc += (tx.amount || 0); bucket.preApp = false; }
+        else if (tx.type === 'expense' || tx.type === 'bill_payment') { bucket.exp += (tx.amount || 0); bucket.preApp = false; }
       }
-      if (ym === curYm && tx.type === 'expense') {
-        const cid = tx.categoryId || 'uncat';
+      if (ym === curYm && (tx.type === 'expense' || tx.type === 'bill_payment')) {
+        const cid = tx.type === 'bill_payment' ? '__bills__' : (tx.categoryId || 'uncat');
         catTotals.set(cid, (catTotals.get(cid) || 0) + (tx.amount || 0));
       }
     }
-    const maxBar = Math.max(100, ...months.map(m => Math.max(m.inc, m.exp)));
+    const rawMax = Math.max(0, ...months.map(m => Math.max(m.inc, m.exp)));
+    const maxBar = rawMax > 0 ? rawMax : 1;
     const curMo = months[months.length - 1];
     const curNet = curMo.inc - curMo.exp;
     const saveRate = curMo.inc > 0 ? Math.round((curNet / curMo.inc) * 100) : 0;
 
+    const fallbackPalette = ['#30d158', '#0a84ff', '#ff9f0a', '#2dd4bf', '#ff6b4a', '#38bdf8', '#ff375f'];
     const topCats = Array.from(catTotals.entries())
-      .map(([cid, amt]) => ({ cat: state.categories.find(c => c.id === cid) || { name: 'Other', color: '#71717a', icon: 'dots' }, amt }))
+      .map(([cid, amt], idx) => {
+        if (cid === '__bills__') return { cat: { name: 'Bills', color: '#ff9f0a' }, amt };
+        const found = state.categories.find(c => c.id === cid);
+        const col = (found && found.color && !/^#(a855f7|bf5af2|9333ea|8b5cf6|7c3aed)/i.test(found.color))
+          ? found.color
+          : fallbackPalette[idx % fallbackPalette.length];
+        return { cat: found ? Object.assign({}, found, { color: col }) : { name: 'Other', color: '#71717a' }, amt };
+      })
       .sort((a, b) => b.amt - a.amt)
-      .slice(0, 6);
-    const totCurExp = Math.max(1, curMo.exp);
+      .slice(0, 7);
+
+    const totCurExp = topCats.reduce((s, x) => s + x.amt, 0);
+    const R = 48, C = 2 * Math.PI * R;
+    let cursor = 0;
+    const donutSegs = totCurExp > 0
+      ? topCats.map(item => {
+          const frac = item.amt / totCurExp;
+          const segLen = frac * C;
+          const dash = `${Math.max(1.5, segLen - 1.5).toFixed(2)} ${(C - Math.max(1.5, segLen - 1.5)).toFixed(2)}`;
+          const off = (-cursor).toFixed(2);
+          cursor += segLen;
+          return `<circle cx="63" cy="63" r="${R}" fill="none" stroke="${item.cat.color}" stroke-width="14" stroke-dasharray="${dash}" stroke-dashoffset="${off}" stroke-linecap="butt" />`;
+        }).join('')
+      : '';
 
     sub.innerHTML = `
       <div class="txf-top">
@@ -20392,15 +21908,14 @@
         <div style="width:32px"></div>
       </div>
       <div class="settings-sub-body">
-        <div class="hero-wallet-card" style="margin-bottom:12px">
-          <div class="hero-card-bg-art" aria-hidden="true"></div>
-          <div class="hero-lbl">Estimated Net Worth</div>
-          <div class="hero-amount ${netWorth < 0 ? 'neg' : ''}" style="margin:4px 0 8px 0">${fmt(netWorth)}</div>
+        <div class="nw-hero-card" style="cursor:default;margin-bottom:12px">
+          <div class="nw-hero-lbl">Estimated Net Worth</div>
+          <div class="nw-hero-amt ${nw.netWorth < 0 ? 'neg' : ''}" style="margin:4px 0 10px 0">${fmt(nw.netWorth)}</div>
           <div class="alloc-legend">
-            <div class="alloc-leg-item"><div class="alloc-leg-left"><span class="sum-dot" style="background:var(--accent)"></span><span class="sum-name">Liquid Wallets</span></div><span class="alloc-leg-val">${fmt(liquid, true)}</span></div>
-            <div class="alloc-leg-item"><div class="alloc-leg-left"><span class="sum-dot" style="background:var(--cyan)"></span><span class="sum-name">Savings Earmark</span></div><span class="alloc-leg-val">${fmt(totalSavings, true)}</span></div>
-            <div class="alloc-leg-item"><div class="alloc-leg-left"><span class="sum-dot" style="background:var(--purple)"></span><span class="sum-name">Lent &amp; Incoming</span></div><span class="alloc-leg-val">+${fmt(pendingReceivables, true)}</span></div>
-            <div class="alloc-leg-item"><div class="alloc-leg-left"><span class="sum-dot" style="background:var(--danger)"></span><span class="sum-name">Credit + Borrowed</span></div><span class="alloc-leg-val">-${fmt(creditDebt + borrowedDebt, true)}</span></div>
+            <div class="alloc-leg-item"><div class="alloc-leg-left"><span class="sum-dot" style="background:var(--accent)"></span><span class="sum-name">Liquid Wallets</span></div><span class="alloc-leg-val">${fmt(nw.liquid, true)}</span></div>
+            <div class="alloc-leg-item"><div class="alloc-leg-left"><span class="sum-dot" style="background:var(--cyan)"></span><span class="sum-name">Savings Earmark</span></div><span class="alloc-leg-val">${fmt(nw.totalSavings, true)}</span></div>
+            <div class="alloc-leg-item"><div class="alloc-leg-left"><span class="sum-dot" style="background:#38bdf8"></span><span class="sum-name">Lent &amp; Incoming</span></div><span class="alloc-leg-val">+${fmt(nw.pendingReceivables, true)}</span></div>
+            <div class="alloc-leg-item"><div class="alloc-leg-left"><span class="sum-dot" style="background:var(--danger)"></span><span class="sum-name">Credit + Borrowed</span></div><span class="alloc-leg-val">-${fmt(nw.creditDebt + nw.borrowedDebt, true)}</span></div>
           </div>
         </div>
 
@@ -20426,13 +21941,13 @@
         <div class="card" style="margin-bottom:12px">
           <div class="ins-bars-grid">
             ${months.map(m => {
-              const incH = Math.max(3, Math.round((m.inc / maxBar) * 82));
-              const expH = Math.max(3, Math.round((m.exp / maxBar) * 82));
+              const incH = (!m.preApp && m.inc > 0) ? Math.max(4, Math.round((m.inc / maxBar) * 82)) : 0;
+              const expH = (!m.preApp && m.exp > 0) ? Math.max(4, Math.round((m.exp / maxBar) * 82)) : 0;
               return `
-                <div class="ins-bar-col">
+                <div class="ins-bar-col" style="${m.preApp ? 'opacity:0.42' : ''}">
                   <div class="ins-bar-pair">
-                    <div class="ins-bar inc" style="height:${incH}px" title="Income ${fmt(m.inc)}"></div>
-                    <div class="ins-bar exp" style="height:${expH}px" title="Expense ${fmt(m.exp)}"></div>
+                    <div class="ins-bar inc ${incH === 0 ? 'empty' : ''}" style="height:${incH}px" title="Income ${fmt(m.inc)}"></div>
+                    <div class="ins-bar exp ${expH === 0 ? 'empty' : ''}" style="height:${expH}px" title="Expense ${fmt(m.exp)}"></div>
                   </div>
                   <div class="ins-bar-lbl">${m.lbl}</div>
                 </div>
@@ -20445,20 +21960,36 @@
           </div>
         </div>
 
-        <div class="sec-label" style="margin:4px 2px 7px">Top Spending Categories (${curMo.lbl})</div>
+        <div class="sec-label" style="margin:4px 2px 7px">Spending Breakdown (${curMo.lbl})</div>
         <div class="card">
-          ${topCats.length === 0 ? `<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:8px 0">No expenses logged this month yet.</div>` : topCats.map(item => {
-            const pct = Math.round((item.amt / totCurExp) * 100);
-            return `
-              <div style="margin-bottom:10px">
-                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
-                  <span style="font-weight:700;display:flex;align-items:center;gap:6px"><span class="sum-dot" style="background:${item.cat.color}"></span>${escHtml(item.cat.name)}</span>
-                  <span style="font-weight:700">${fmt(item.amt, true)} <span style="color:var(--text-muted);font-weight:600">(${pct}%)</span></span>
+          ${topCats.length === 0 ? `<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:14px 0">No expenses logged this month yet.</div>` : `
+            <div class="ins-donut-card">
+              <div class="ins-donut-ring">
+                <svg viewBox="0 0 126 126" aria-hidden="true">
+                  <circle cx="63" cy="63" r="${R}" fill="none" stroke="var(--track)" stroke-width="14" />
+                  ${donutSegs}
+                </svg>
+                <div class="ins-donut-center">
+                  <span style="font-size:9.5px;font-weight:700;color:var(--text-muted);text-transform:uppercase">Spent</span>
+                  <span style="font-size:13.5px;font-weight:800;color:var(--text-primary);font-variant-numeric:tabular-nums">${fmt(totCurExp, true)}</span>
                 </div>
-                <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${item.cat.color}"></div></div>
               </div>
-            `;
-          }).join('')}
+              <div class="ins-donut-list">
+                ${topCats.map(item => {
+                  const pct = Math.round((item.amt / Math.max(1, totCurExp)) * 100);
+                  return `
+                    <div class="ins-donut-row">
+                      <span class="ins-donut-name"><span class="sum-dot" style="background:${item.cat.color};flex-shrink:0"></span><span>${escHtml(item.cat.name)}</span></span>
+                      <span class="ins-donut-vals">
+                        <strong style="color:var(--text-primary)">${fmt(item.amt, true)}</strong>
+                        <span style="color:var(--text-muted);font-weight:700">${pct}%</span>
+                      </span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `}
         </div>
       </div>
     `;
@@ -20660,7 +22191,7 @@
         if (parsed.length === 0) { showToast('No valid transaction amounts detected in CSV'); return; }
         csvImportDraft = {
           fileName: file.name,
-          walletId: state.wallets[0]?.id || '',
+          walletId: (opts && opts.walletId && state.wallets.some(w => w.id === opts.walletId)) ? opts.walletId : (state.wallets[0]?.id || ''),
           categoryId: state.categories[0]?.id || '',
           rows: parsed
         };

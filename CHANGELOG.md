@@ -1,5 +1,22 @@
 # Changelog
 
+## v3.0.0-exp
+
+### Added
+- Experimental v3.0 UI overhaul with pill-shaped controls, friendly colorful cards (zero purple) plus a Simple Interface toggle in Preferences, and an interactive in-app Canvas HSV Color Wheel.
+- Personalized time-of-day Dashboard greeting (`Good morning / afternoon / evening, [Name]`) editable in Setup Step 1 and Settings → Appearance & Preferences.
+- Colored Net Worth hero card with inline Income/Expense pills tapping into Net Worth & Insights, featuring a multi-segment Circle Donut Meter with side percentage and peso breakdown.
+- Circular Dashboard shortcuts featuring an animated liquid-wave Today's Budget circle, Budget Grid, Bills, Wallets, Pay Bills, a `...` More launcher, an Edit button to customize shortcuts, and a dismissible Upcoming Recurring Bill banner.
+- Simplified Left to Spend card on Dashboard and a past-3-days Transactions feed with single green/red daily net totals and an All Transactions screen (with date picker, search, and type filters).
+- Monthly-default Budgets tab combining Summary + Circle Meter into one card, placing Flex Buffer on its own card below, and separating a dedicated Bills section with a Pay Bills sheet supporting full/partial payments, edit, and undo-safe ledger reconciliation.
+- Revamped Wallets tab (replacing the Budget Grid bottom tab; Budget Grid moved to Dashboard shortcuts & Quick Access) with a single-file overlapping physical card stack, realistic card & cash textures, PH bank/e-wallet SVG brand logos (GCash, Maya, BDO, BPI, UnionBank, SeaBank, GoTyme, Landbank, Metrobank, PayPal, SPayLater), scroll & tap highlight expansion, Physical vs. Custom style toggle, and Grouped view toggle.
+- Cenisco-style under-stage Quick Access sidebar reveal animation with updated Net Worth, Left to Spend, Pay Bills, Wallets, and Budget Grid shortcuts.
+
+### Fixed
+- Fixed Android keyboard black-screen bug on the Transactions screen using `window.visualViewport`-tracked fixed overlays and removing permanent idle transforms on `.app-stage`.
+- Positioned the Notes dropdown directly over the recent-notes strip with zero gap and removed the `+ Preset` button beside Save.
+- Fixed empty bar graphs and budget meters so zero-value days and dates prior to `appInstalledDate` render genuinely empty instead of tall bars.
+
 ## v2.8.0
 
 ### Added
