@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.0.8-exp
+
+### Fixed
+- **Connected Pull-Out Card Extension (Goals, Savings, Incoming & Borrowed):** Rebuilt `.swcard-wrap` using a unified horizontal flex track (`.swcard-track`) holding the card face and action extension side-by-side so hidden buttons stay 100% clipped with zero colored edge bleed when closed and pull smoothly out flush with the card edge (zero gap) when swiped left.
+- **Sticky Wallets Header & Collapsing Top Gap:** Made `.wtab-head` (`Wallets` + total + `Audit`) sticky at the top of the Wallets pane (adjusting smoothly with the auto-hiding topbar) so the title stays visible when highlighting lower cards, and replaced the static top margin with a dynamic top spacer that opens only when centering upper cards and smoothly collapses back to `6px` on scroll or when highlighting lower cards.
+- **Left to Spend Digits Alignment & Inverted Gray Gradient:** Changed `.lts-circle-layout` to `align-items: flex-start` (with `.lts-ring-col` self-centered) so the Left to Spend amount sits immediately below the title like Net Worth, and inverted the theme gray gradient on both **Left to Spend** and Budgets' **Integrated Meter** (darker slate gray with crisp white text on light themes; lighter elevated charcoal-silver gray on dark themes).
+
 ## v3.0.7-exp
 
 ### Added

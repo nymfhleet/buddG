@@ -5715,7 +5715,7 @@
 
   /* 4. Wallets Tab: Top Space for Centering Top Wallets + Real Rubber Sliding + Zero Flicker on Lower Cards */
   .wstack-list {
-    margin-top: clamp(78px, 14vh, 130px) !important;
+    margin-top: 6px;
   }
   .wtab-wrap > div:not(.wtab-head):not(.wstack-list):not(.wtab-other-sec) .wstack-list {
     margin-top: 8px !important;
@@ -5875,6 +5875,143 @@
   .gp-ghost-ico.danger { color: var(--danger); }
   .dash-sc-row.active { background: var(--accent-dim); border-radius: 12px; padding-left: 8px; padding-right: 8px; }
 
+  /* ==========================================================================
+     BuddG v3.0.8-exp — Connected Pull-Out Card Extension, Sticky Wallets Header,
+     Dynamic Top Gap & Inverted Gray Gradient Left-to-Spend / Budget Meter
+     ========================================================================== */
+  /* 1. Connected Pull-Out Extension on Goals / Savings / Incoming / Borrowed */
+  .swcard-wrap {
+    position: relative;
+    margin-bottom: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--bg-card);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.20);
+  }
+  [data-theme="light"] .swcard-wrap {
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  }
+  html[data-ui-style="simple"] .swcard-wrap {
+    border: 1px solid var(--border);
+    box-shadow: none;
+  }
+  .swcard-track {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    touch-action: pan-y;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .swcard-track.swiping { transition: none !important; will-change: transform; }
+  .swcard-track.snapping { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+  .swcard-face {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: var(--bg-card) !important;
+  }
+  .swcard-actions {
+    position: static !important;
+    flex: 0 0 126px !important;
+    width: 126px !important;
+    min-width: 126px !important;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  /* 2. Wallets Sticky Header (Always Visible!) + Zero Static Top Gap */
+  .wtab-head {
+    position: sticky;
+    top: 44px;
+    z-index: 18;
+    background: var(--bg-primary);
+    margin: 0 -12px 6px -12px !important;
+    padding: 6px 12px 10px 12px;
+    transition: top 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .app-shell.topbar-is-hidden .wtab-head {
+    top: 0px;
+  }
+  .wstack-list {
+    margin-top: 6px;
+    transition: margin-top 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* Inline style.marginTop overrides the stylesheet cleanly for top-card centering */
+  .wtab-wrap > .wstack-list {
+    margin-top: 6px;
+  }
+
+  /* 3. Inverted Gray Gradient on Left to Spend & Budgets Meter Card
+        - Dark themes -> Lighter elevated silver-charcoal gray gradient
+        - Light themes -> Darker sleek graphite-slate gray gradient (with crisp white text!) */
+  html:not([data-ui-style="simple"]) .hero-wallet-card,
+  html:not([data-ui-style="simple"]) .integrated-card {
+    background: linear-gradient(155deg, #434854 0%, #2f333d 55%, #22252d 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card {
+    background: linear-gradient(155deg, #323640 0%, #21242c 56%, #16181e 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+    color: #ffffff !important;
+    --hero-card-text: #ffffff;
+    --hero-card-sub: #d4d4d8;
+    --hero-card-muted: #9ca3af;
+    --hero-card-track: rgba(255, 255, 255, 0.14);
+    --hero-card-border: rgba(255, 255, 255, 0.14);
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-top-title,
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-metric-val,
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-ring-pct,
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-main-amt:not(.neg),
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-date,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .donut-val:not(.over),
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-spent strong,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .sum-val { color: #ffffff !important; }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-metric-name,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-spent,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .side-card-sub,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .sum-name { color: #d4d4d8 !important; }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-ring-sub,
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-ring-col > div:last-child,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .donut-lbl,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-sum-hdr { color: #a1a1aa !important; }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-ring-box svg circle:first-child,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .donut-svg circle:first-child { stroke: rgba(255, 255, 255, 0.14) !important; }
+  html:not([data-ui-style="simple"])[data-theme="light"] .lts-filter-ico-btn,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-swap-btn {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    color: #f4f4f5 !important;
+  }
+
+  /* 4. Pin Left to Spend Amount Right Below Title (Exact Net-Worth Spacing!) while Keeping Circle Center-Right */
+  .lts-circle-layout {
+    align-items: flex-start !important;
+  }
+  .lts-left-col {
+    padding-top: 0 !important;
+  }
+  .lts-top-bar {
+    margin-bottom: 2px !important;
+  }
+  .lts-main-amt {
+    margin: 2px 0 11px 0 !important;
+    line-height: 1.08 !important;
+  }
+  .lts-ring-col {
+    align-self: center !important;
+  }
+
 </style>
 </head>
 <body>
@@ -5954,8 +6091,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '3.0.7-exp';
-  const APP_VERSION_CODE = 50;
+  const APP_VERSION = '3.0.8-exp';
+  const APP_VERSION_CODE = 51;
   const BRAND_ICON_URI = 'data:image/png;base64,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';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -10039,6 +10176,35 @@
     const pane = document.getElementById('pane-grid');
     if (!pane || !slotEl) return;
     clearTimeout(_wCenterTimer);
+    const listEl = slotEl.closest('.wstack-list');
+    const isMainUngroupedList = !!(listEl && listEl.parentElement?.classList.contains('wtab-wrap'));
+    const slots = listEl ? Array.from(listEl.querySelectorAll(':scope > .wstack-slot')) : [];
+    const slotIdx = Math.max(0, slots.indexOf(slotEl));
+    const isLast = slotEl === listEl?.lastElementChild;
+    const targetVisH = isLast ? 200 : 150;
+    const headH = pane.querySelector('.wtab-head')?.offsetHeight || 56;
+    // Usable center strictly BELOW sticky "Wallets" header and ABOVE floating bottom dock (74px)
+    const headerBottomY = (_topbarHidden ? 0 : 44) + headH;
+    const usableMidY = headerBottomY + Math.max(80, (pane.clientHeight - 74 - headerBottomY)) / 2;
+
+    // Decide whether this card is in the upper stack (needs dynamic top spacer) or lower stack (collapse gap back to 6px!)
+    const baseTopWithoutExtra = headerBottomY + 6 + (slotIdx * 60);
+    const neededTopSpace = Math.round((usableMidY - targetVisH / 2) - baseTopWithoutExtra);
+
+    if (isMainUngroupedList) {
+      if (neededTopSpace > 14 && slotIdx <= 1) {
+        // Upper card tapped: smoothly give just enough top space to center it while keeping "Wallets" at top!
+        listEl.style.marginTop = `${Math.min(108, 6 + neededTopSpace)}px`;
+        window.__wCenterScrolling = true;
+        try { pane.scrollTo({ top: 0, behavior: state?.reduceAnimations ? 'auto' : 'smooth' }); } catch (_) { pane.scrollTop = 0; }
+        _wCenterTimer = setTimeout(() => { window.__wCenterScrolling = false; }, 340);
+        return;
+      } else {
+        // Lower card tapped: immediately collapse top gap back to 6px so cards hug the "Wallets" header!
+        listEl.style.marginTop = '6px';
+      }
+    }
+
     const computeAndScroll = (predictShift) => {
       const paneRect = pane.getBoundingClientRect();
       const slotRect = slotEl.getBoundingClientRect();
@@ -10048,14 +10214,11 @@
         const prevIsLast = prevSlotEl === prevSlotEl.parentElement?.lastElementChild;
         if (!prevIsLast && prevRect.top < slotRect.top) shiftAbove = 150 - 60;
       }
-      const isLast = slotEl === slotEl.parentElement?.lastElementChild;
-      const targetVisH = isLast ? 200 : 150;
-      // Usable middle between 46px overlay topbar and 74px floating bottom dock
-      const usableMidY = (pane.clientHeight - 74 + 46) / 2;
       const futureTopInPane = (slotRect.top - paneRect.top) + pane.scrollTop - shiftAbove;
       const desiredTop = futureTopInPane - (usableMidY - targetVisH / 2);
       const maxScroll = Math.max(0, pane.scrollHeight - pane.clientHeight + (predictShift && !isLast ? 90 : 0));
       const clamped = Math.max(0, Math.min(maxScroll, desiredTop));
+      window.__wCenterScrolling = true;
       try {
         pane.scrollTo({ top: clamped, behavior: state?.reduceAnimations ? 'auto' : 'smooth' });
       } catch (_) {
@@ -10065,6 +10228,7 @@
     requestAnimationFrame(() => computeAndScroll(true));
     _wCenterTimer = setTimeout(() => {
       if (activeTab === 'grid' && slotEl.classList.contains('highlighted')) computeAndScroll(false);
+      setTimeout(() => { window.__wCenterScrolling = false; }, 160);
     }, 280);
   }
 
@@ -10977,8 +11141,8 @@
   function closeOpenSwipeActionCard(exceptEl = null) {
     if (_openSwipeRowCard && _openSwipeRowCard !== exceptEl) {
       _openSwipeRowCard.classList.remove('sw-open');
-      const f = _openSwipeRowCard.querySelector('.swcard-face');
-      if (f) { f.classList.add('snapping'); f.style.transform = ''; setTimeout(() => f.classList.remove('snapping'), 280); }
+      const tr = _openSwipeRowCard.querySelector('.swcard-track');
+      if (tr) { tr.classList.add('snapping'); tr.style.transform = ''; setTimeout(() => tr.classList.remove('snapping'), 280); }
       _openSwipeRowCard = null;
     }
   }
@@ -10987,26 +11151,27 @@
     root.querySelectorAll('.swcard-wrap').forEach(wrap => {
       if (wrap.dataset.swBound) return;
       wrap.dataset.swBound = '1';
+      const track = wrap.querySelector('.swcard-track');
       const face = wrap.querySelector('.swcard-face');
-      if (!face) return;
-      const trayW = Number(wrap.dataset.trayW) || 124;
+      if (!track || !face) return;
+      const trayW = Number(wrap.dataset.trayW) || 126;
       let sx = 0, sy = 0, baseOffset = 0, curX = 0, active = false, horiz = false, mode = '';
 
       const setOpenState = (open) => {
         if (open) {
           closeOpenSwipeActionCard(wrap);
           wrap.classList.add('sw-open');
-          face.classList.remove('swiping');
-          face.classList.add('snapping');
-          face.style.transform = `translate3d(${-trayW}px, 0, 0)`;
-          setTimeout(() => face.classList.remove('snapping'), 300);
+          track.classList.remove('swiping');
+          track.classList.add('snapping');
+          track.style.transform = `translate3d(${-trayW}px, 0, 0)`;
+          setTimeout(() => track.classList.remove('snapping'), 300);
           _openSwipeRowCard = wrap;
         } else {
           wrap.classList.remove('sw-open');
-          face.classList.remove('swiping');
-          face.classList.add('snapping');
-          face.style.transform = 'translate3d(0, 0, 0)';
-          setTimeout(() => { face.classList.remove('snapping'); face.style.transform = ''; }, 300);
+          track.classList.remove('swiping');
+          track.classList.add('snapping');
+          track.style.transform = 'translate3d(0, 0, 0)';
+          setTimeout(() => { track.classList.remove('snapping'); track.style.transform = ''; }, 300);
           if (_openSwipeRowCard === wrap) _openSwipeRowCard = null;
         }
       };
@@ -11016,7 +11181,7 @@
         baseOffset = wrap.classList.contains('sw-open') ? -trayW : 0;
         curX = baseOffset;
         active = true; horiz = false; mode = m;
-        face.classList.remove('snapping');
+        track.classList.remove('snapping');
       };
       const move = (x, y, ev) => {
         if (!active) return;
@@ -11027,15 +11192,15 @@
           if (baseOffset === 0 && dx > 0) { active = false; return; }
           horiz = true;
           closeOpenSwipeActionCard(wrap);
-          face.classList.add('swiping');
+          track.classList.add('swiping');
         }
         if (ev && ev.cancelable) ev.preventDefault();
         if (ev) ev.stopPropagation();
         let next = baseOffset + dx;
-        if (next > 0) next = next * 0.2;
-        if (next < -trayW) next = -trayW + (next + trayW) * 0.25;
+        if (next > 0) next = next * 0.18;
+        if (next < -trayW) next = -trayW + (next + trayW) * 0.22;
         curX = next;
-        face.style.transform = `translate3d(${next.toFixed(1)}px, 0, 0)`;
+        track.style.transform = `translate3d(${next.toFixed(1)}px, 0, 0)`;
       };
       const end = (isCancel) => {
         if (!active) return;
@@ -11132,12 +11297,9 @@
             }
 
             return `
-              <div class="swcard-wrap" data-tray-w="126">
-                <div class="swcard-actions">
-                  <button type="button" class="swact-btn neutral" onclick="closeOpenSwipeActionCard();openSavingsAdjustModal('${g.id}', 'withdraw')">${ICONS.arrowUp}<span>Take</span></button>
-                  <button type="button" class="swact-btn edit" onclick="closeOpenSwipeActionCard();openGoalModal({ id: '${g.id}' })">${ICONS.edit}<span>Edit</span></button>
-                </div>
-                <div class="swcard-face goal-card ${isDone ? 'completed' : ''}">
+              <div class="swcard-wrap ${isDone ? 'completed' : ''}" data-tray-w="126">
+                <div class="swcard-track">
+                  <div class="swcard-face goal-card ${isDone ? 'completed' : ''}">
                   <div class="goal-card-top" style="margin-bottom:8px">
                     <div class="goal-card-id">
                       <div class="goal-ico-box" style="color:${barColor}">${ICONS[g.icon] || ICONS.target}</div>
@@ -11159,6 +11321,11 @@
                     <button type="button" class="gp-action-chip" onclick="openSavingsAdjustModal('${g.id}', 'add')">${ICONS.plusSm} Add</button>
                   </div>
                 </div>
+                  <div class="swcard-actions">
+                    <button type="button" class="swact-btn neutral" onclick="closeOpenSwipeActionCard();openSavingsAdjustModal('${g.id}', 'withdraw')">${ICONS.arrowUp}<span>Take</span></button>
+                    <button type="button" class="swact-btn edit" onclick="closeOpenSwipeActionCard();openGoalModal({ id: '${g.id}' })">${ICONS.edit}<span>Edit</span></button>
+                  </div>
+                </div>
               </div>
             `;
           }).join('');
@@ -11169,11 +11336,8 @@
             const w = state.wallets.find(x => x.id === s.walletId);
             return `
               <div class="swcard-wrap" data-tray-w="126">
-                <div class="swcard-actions">
-                  <button type="button" class="swact-btn neutral" onclick="closeOpenSwipeActionCard();openSavingsAdjustModal('${s.id}', 'withdraw')">${ICONS.arrowUp}<span>Take</span></button>
-                  <button type="button" class="swact-btn edit" onclick="closeOpenSwipeActionCard();openGoalModal({ id: '${s.id}' })">${ICONS.edit}<span>Edit</span></button>
-                </div>
-                <div class="swcard-face goal-card" style="padding:12px 13px">
+                <div class="swcard-track">
+                  <div class="swcard-face goal-card" style="padding:12px 13px">
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
                     <div class="goal-card-id">
                       <div class="goal-ico-box" style="color:${s.color || 'var(--cyan)'}">${ICONS[s.icon] || ICONS.piggy}</div>
@@ -11186,6 +11350,11 @@
                       <div style="font-size:15.5px;font-weight:800;color:var(--cyan);font-variant-numeric:tabular-nums">${fmt(s.amount)}</div>
                       <button type="button" class="gp-action-chip icon-only" onclick="openSavingsAdjustModal('${s.id}', 'add')" aria-label="Deposit to ${escHtml(s.name)}">${ICONS.plusSm}</button>
                     </div>
+                  </div>
+                </div>
+                  <div class="swcard-actions">
+                    <button type="button" class="swact-btn neutral" onclick="closeOpenSwipeActionCard();openSavingsAdjustModal('${s.id}', 'withdraw')">${ICONS.arrowUp}<span>Take</span></button>
+                    <button type="button" class="swact-btn edit" onclick="closeOpenSwipeActionCard();openGoalModal({ id: '${s.id}' })">${ICONS.edit}<span>Edit</span></button>
                   </div>
                 </div>
               </div>
@@ -11304,12 +11473,9 @@
           ].filter(Boolean).join(' · ');
 
           return `
-            <div class="swcard-wrap" data-tray-w="126">
-              <div class="swcard-actions">
-                <button type="button" class="swact-btn edit" onclick="closeOpenSwipeActionCard();openEditPendingModal('${p.id}')">${ICONS.edit}<span>Edit</span></button>
-                <button type="button" class="swact-btn del" onclick="closeOpenSwipeActionCard();openDeletePendingModal('${p.id}')">${ICONS.trash}<span>Delete</span></button>
-              </div>
-              <div class="swcard-face pend-card ${overdue ? 'overdue' : (isPartial ? 'partial' : '')}">
+            <div class="swcard-wrap ${overdue ? 'overdue' : (isPartial ? 'partial' : '')}" data-tray-w="126">
+              <div class="swcard-track">
+                <div class="swcard-face pend-card ${overdue ? 'overdue' : (isPartial ? 'partial' : '')}">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px">
                   <div style="min-width:0;flex:1">
                     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
@@ -11345,6 +11511,11 @@
                 <div class="gp-card-foot">
                   <span style="font-size:11px;color:var(--text-muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(metaLine)}</span>
                   <button type="button" class="gp-action-chip" onclick="openSettlePendingModal('${p.id}')">${isPartial ? 'Collect' : 'Receive'}</button>
+                </div>
+              </div>
+                <div class="swcard-actions">
+                  <button type="button" class="swact-btn edit" onclick="closeOpenSwipeActionCard();openEditPendingModal('${p.id}')">${ICONS.edit}<span>Edit</span></button>
+                  <button type="button" class="swact-btn del" onclick="closeOpenSwipeActionCard();openDeletePendingModal('${p.id}')">${ICONS.trash}<span>Delete</span></button>
                 </div>
               </div>
             </div>
@@ -11403,12 +11574,9 @@
             b.dueDate ? `Due ${fmtDateShort(b.dueDate)}` : ''
           ].filter(Boolean).join(' · ');
           return `
-            <div class="swcard-wrap" data-tray-w="126">
-              <div class="swcard-actions">
-                <button type="button" class="swact-btn edit" onclick="closeOpenSwipeActionCard();openEditLiabilityModal('${b.id}')">${ICONS.edit}<span>Edit</span></button>
-                <button type="button" class="swact-btn del" onclick="closeOpenSwipeActionCard();openDeleteLiabilityModal('${b.id}')">${ICONS.trash}<span>Delete</span></button>
-              </div>
-              <div class="swcard-face pend-card ${overdue ? 'overdue' : ''}">
+            <div class="swcard-wrap ${overdue ? 'overdue' : ''}" data-tray-w="126">
+              <div class="swcard-track">
+                <div class="swcard-face pend-card ${overdue ? 'overdue' : ''}">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px">
                   <div style="min-width:0;flex:1">
                     <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
@@ -11428,6 +11596,11 @@
                     ${hostWal && (b.unspent || 0) > 0 ? `<button type="button" class="gp-unspent-chip" onclick="openEditBorrowedUnspentModal('${b.id}')">Unspent ${fmt(b.unspent, true)}</button>` : ''}
                   </div>
                   <button type="button" class="gp-action-chip warn" onclick="openRepayModal('${b.id}')">Repay</button>
+                </div>
+              </div>
+                <div class="swcard-actions">
+                  <button type="button" class="swact-btn edit" onclick="closeOpenSwipeActionCard();openEditLiabilityModal('${b.id}')">${ICONS.edit}<span>Edit</span></button>
+                  <button type="button" class="swact-btn del" onclick="closeOpenSwipeActionCard();openDeleteLiabilityModal('${b.id}')">${ICONS.trash}<span>Delete</span></button>
                 </div>
               </div>
             </div>
@@ -21725,9 +21898,11 @@
   const _paneLastScrollTop = {};
   function setTopbarHidden(hide) {
     const bar = document.getElementById('app-topbar');
+    const app = document.getElementById('app');
     if (!bar || _topbarHidden === !!hide) return;
     _topbarHidden = !!hide;
     bar.classList.toggle('topbar-hidden', _topbarHidden);
+    if (app) app.classList.toggle('topbar-is-hidden', _topbarHidden);
     if (_topbarHidden && quickAddMenuOpen) closeQuickAddMenu();
   }
   function updateTopbarInlineTitle() {
@@ -21761,6 +21936,10 @@
           const prev = _paneLastScrollTop[t] || 0;
           const delta = st - prev;
           _paneLastScrollTop[t] = st;
+          if (t === 'grid' && st > 18 && !window.__wCenterScrolling) {
+            const wl = pane.querySelector('.wtab-wrap > .wstack-list');
+            if (wl && wl.style.marginTop && wl.style.marginTop !== '6px') wl.style.marginTop = '6px';
+          }
           if (st <= 8) setTopbarHidden(false);
           else if (delta > 2 && st > 16) setTopbarHidden(true);
           else if (delta < -2) setTopbarHidden(false);
