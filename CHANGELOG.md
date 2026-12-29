@@ -1,5 +1,21 @@
 # Changelog
 
+## v3.0.1-exp
+
+### Added
+- Split Dashboard greeting into 2 clean rows (`Good evening,` + bold owner name) and removed the harsh border on the Net Worth hero card.
+- Replaced the scrollable colored shortcut circles with a clean 4-icon theme-matched grid (3 shortcuts + `More`, with `Edit` moved inside `More` and `Pay Bills` removed from shortcuts).
+- Added a 2-card row below shortcuts: an animated liquid-wave Today's Budget card (opens Daily Budget) beside a Mini Weekly Graph summary card (opens Weekly Budget).
+- Redesigned Left to Spend as a Circle Donut Meter card (Ring on the right; Title, Filter, and breakdown metrics on the left).
+- Added scroll-aware auto-hiding topbar (`Menu`, Privacy, Quick Add hide on scroll down and reappear on scroll up, strictly for scrollable screens).
+- Upgraded the Wallets tab to true fixed-size physical cards (`190px`) that overlap cleanly and slide open to reveal the full card without clipping, added a visual Card Design picker with authentic PH bank/e-wallet logos inside the Wallet editor, moved Audit to the top-right header, added a sticky bottom-right `+` Add Wallet FAB exclusively on the Wallets tab, and moved Physical Card Look and Group Wallets by Type toggles into Settings → Appearance & Preferences.
+
+### Fixed
+- Fixed typing your username in Preferences dismissing the keyboard on every letter (`updateOwnerName` now updates greeting text nodes in-place instead of rebuilding Settings).
+- Fixed Android keyboard black-screen flicker when tapping textboxes by removing `visualViewport` height-thrashing and `100dvh` double-resizing, and pausing `backdrop-filter` / background SVG animations while typing (`body.kbd-open`).
+- Optimized tab switching and Quick Access sidebar opening by pre-warming the sidebar first during idle, removing `border-radius` / `scale` re-rasterization transitions during drags, disabling bottom-nav blur while swiping, and deferring stale sidebar refreshes until after the slide animation completes.
+- Fixed a recursion guard in `refreshBudgetGridSurface()`.
+
 ## v3.0.0-exp
 
 ### Added
