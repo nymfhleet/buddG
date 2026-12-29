@@ -5074,6 +5074,234 @@
   }
   .wallets-sticky-fab svg { width: 15px; height: 15px; }
 
+  /* ==========================================================================
+     BuddG v3.0.3-exp — Hybrid 3/4 Peek Wallet Stack, Reverted Left-to-Spend,
+     Bigger Dashboard Numbers & Weekly Graph Daily Spent Values
+     ========================================================================== */
+  /* Bigger Main Dashboard Headline Numbers (Net Worth, Left to Spend, Today) */
+  .nw-hero-amt {
+    font-size: 38px !important;
+    line-height: 1.08 !important;
+  }
+  .lts-main-amt {
+    font-size: 31px !important;
+    line-height: 1.1 !important;
+    margin: 2px 0 10px 0 !important;
+  }
+  .today-val {
+    letter-spacing: -0.035em !important;
+    line-height: 1.08 !important;
+    white-space: nowrap;
+  }
+
+  /* Left to Spend: Reverted v3.0.1 look/spacing + center-right ring + top-right Filter above ring */
+  .lts-circle-layout {
+    display: flex;
+    align-items: center !important;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lts-metrics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px !important;
+  }
+  .lts-metric-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    font-size: 11px !important;
+  }
+  .lts-metric-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px !important;
+    min-width: 0;
+    flex: 1 1 auto !important;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+  .lts-metric-val {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+  }
+  .lts-ring-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .lts-filter-top-right {
+    align-self: flex-end;
+    margin-bottom: 7px;
+  }
+  .lts-ring-box {
+    width: 108px !important;
+    height: 108px !important;
+  }
+  .lts-ring-box svg {
+    width: 108px !important;
+    height: 108px !important;
+  }
+  .lts-ring-pct {
+    font-size: 19px !important;
+    font-weight: 800;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Duo Cards Height (142px) + Mini Weekly Graph Daily Spent Values */
+  .today-fluid-card, .mini-week-card {
+    height: 142px !important;
+    padding: 11px 11px 10px 11px !important;
+  }
+  .mwg-bars {
+    height: 74px !important;
+    gap: 2px !important;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 3px;
+  }
+  .mwg-track {
+    height: 58px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end !important;
+    gap: 2px;
+  }
+  .mwg-val {
+    font-size: 8.5px;
+    font-weight: 800;
+    color: var(--text-secondary);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .mwg-val.over { color: var(--danger); }
+  .mwg-bar {
+    width: 100% !important;
+    max-width: 13px !important;
+    border-radius: 0 !important;
+    flex-shrink: 0;
+  }
+
+  /* Wallets Hybrid Stack: Full 200px Physical Cards, Overflow Visible (Last Card Unclipped),
+     Resting Non-Last ~1/4 (60px), Tapped/Peeked Non-Last ~3/4 (150px) pushing elements below! */
+  .wstack-list {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 0 6px 0 !important;
+    overflow: visible !important;
+    border-radius: 0 !important;
+  }
+  .wstack-slot {
+    position: relative;
+    height: 60px;
+    overflow: visible;
+    transition: height 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .wstack-slot.highlighted {
+    height: 150px !important;
+  }
+  .wstack-slot:last-child,
+  .wstack-slot:last-child.highlighted {
+    height: 200px !important;
+  }
+  .wstack-slot .wstack-card {
+    height: 200px !important;
+    min-height: 200px !important;
+    margin-top: 0 !important;
+    padding: 13px 16px 14px 16px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.34), 0 12px 26px rgba(0, 0, 0, 0.36) !important;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+  }
+  .wstack-slot.highlighted .wstack-card {
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.40), 0 14px 32px rgba(0, 0, 0, 0.48) !important;
+  }
+  .wstack-slot .wstack-compact-bal {
+    display: inline-block !important;
+    font-size: 14.5px !important;
+  }
+  .wstack-slot.highlighted .wstack-compact-bal,
+  .wstack-slot:last-child .wstack-compact-bal {
+    display: none !important;
+  }
+  .wstack-slot .wstack-chip {
+    display: none !important;
+    width: 30px;
+    height: 21px;
+  }
+  .wstack-slot.highlighted .wstack-chip,
+  .wstack-slot:last-child .wstack-chip {
+    display: inline-block !important;
+  }
+  .wstack-slot .wstack-type-pill {
+    display: none !important;
+  }
+  .wstack-slot.highlighted .wstack-type-pill,
+  .wstack-slot:last-child .wstack-type-pill {
+    display: inline-flex !important;
+  }
+  .wstack-full-face {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+  }
+  .wstack-slot.highlighted .wstack-full-face,
+  .wstack-slot:last-child .wstack-full-face {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .wstack-full-face .wstack-big-bal {
+    font-size: 27px !important;
+    font-weight: 800;
+    line-height: 1.08;
+    margin: 0 !important;
+    letter-spacing: -0.03em;
+  }
+  .wstack-hl-band {
+    border-top: none !important;
+    padding-top: 0 !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  .wstack-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .wstack-edit-btn:active { transform: scale(0.94); }
+  .wstack-edit-btn svg { width: 11px; height: 11px; }
+  .hero-wallet-card.filter-open { overflow: visible !important; z-index: 40 !important; }
+  .hero-wallet-card .lts-filter-top-right { z-index: 25; }
+  .hero-wallet-card .lts-filter-top-right .anchor-popover { z-index: 50; }
+
 </style>
 </head>
 <body>
@@ -5153,8 +5381,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '3.0.2-exp';
-  const APP_VERSION_CODE = 45;
+  const APP_VERSION = '3.0.3-exp';
+  const APP_VERSION_CODE = 46;
   const BRAND_ICON_URI = 'data:image/png;base64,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';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -6327,6 +6555,17 @@
       return `${cents < 0 ? '-' : ''}${curSym()}••••`;
     }
     return fmtRaw(cents, compact);
+  }
+  function fmtBarCompact(cents) {
+    if (state && state.privacyMode && !__mcDryRun) return '••';
+    const abs = Math.abs(Math.round(cents || 0));
+    if (abs <= 0) return '';
+    const pesos = abs / 100;
+    if (pesos >= 1000000) return (pesos / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+    if (pesos >= 10000) return Math.round(pesos / 1000) + 'k';
+    if (pesos >= 1000) return (pesos / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+    const w = Math.round(pesos);
+    return w >= 1000 ? '1k' : String(w);
   }
   window.togglePrivacyMode = () => {
     if (!state) return;
@@ -9156,7 +9395,7 @@
   window.onWalletStackCardClick = (walletId) => {
     if (!walletId) return;
     if (highlightedWalletId === walletId) {
-      openWalletEditorModal(walletId);
+      openWalletDetailSheet(walletId);
       return;
     }
     highlightedWalletId = walletId;
@@ -9175,6 +9414,9 @@
     const isCash = brandKey === 'cash' || w.type === 'cash';
     const isCC = w.type === 'credit';
     const cc = isCC ? getCreditCardMetrics(w) : null;
+    const wSav = !isCC ? getSavingsForWallet(w.id) : 0;
+    const wBor = !isCC ? getBorrowedUnspentForWallet(w.id) : 0;
+    const ownAmt = w.balance - wSav - wBor;
     const flow = getWalletMonthFlow(w.id);
 
     const customBg = w.cardColor
@@ -9203,15 +9445,31 @@
             </div>
             <div class="wstack-top-right">
               <span class="wstack-compact-bal">${mainValStr}</span>
+              ${isPhysical && !isCash ? `<span class="wstack-chip" aria-hidden="true"></span>` : `<span class="wstack-type-pill" style="color:${mutedCol}">${isCC ? 'Credit' : (isCash ? 'Cash' : (w.type === 'bank' ? 'Bank' : 'E-Wallet'))}</span>`}
             </div>
           </div>
 
-          <div class="wstack-hl-band">
-            <div class="wstack-hl-flows">
-              <span class="wstack-flow-pill" style="color:${isLightCustom ? 'var(--accent-text)' : '#a7f3d0'}">${ICONS.trendUp} ${fmt(flow.inc, true)}</span>
-              <span class="wstack-flow-pill" style="color:${isLightCustom ? 'var(--danger)' : '#fecaca'}">${ICONS.trendDown} ${fmt(flow.exp, true)}</span>
+          <div class="wstack-full-face">
+            <div class="wstack-big-bal">${mainValStr}</div>
+            <div class="wstack-hl-band">
+              <div class="wstack-hl-flows">
+                <span class="wstack-flow-pill" style="color:${isLightCustom ? 'var(--accent-text)' : '#a7f3d0'};${isLightCustom ? 'background:var(--bg-elevated);' : ''}">${ICONS.trendUp} ${fmt(flow.inc, true)}</span>
+                <span class="wstack-flow-pill" style="color:${isLightCustom ? 'var(--danger)' : '#fecaca'};${isLightCustom ? 'background:var(--bg-elevated);' : ''}">${ICONS.trendDown} ${fmt(flow.exp, true)}</span>
+              </div>
+              <button type="button" class="wstack-edit-btn" style="color:${fgCol};${isLightCustom ? 'background:var(--bg-elevated);border-color:var(--border-strong);' : ''}" onclick="event.stopPropagation();openWalletEditorModal('${w.id}')" aria-label="Edit ${escHtml(w.name)}">${ICONS.edit} Edit</button>
             </div>
-            <span class="wstack-edit-hint" style="color:${mutedCol}">${ICONS.edit} Edit</span>
+            ${isCC ? `
+              <div class="wstack-meta-line" style="color:${mutedCol}">
+                <span>${cc.limit > 0 ? `Avail ${fmt(cc.available, true)} · ${cc.utilPct}% used` : `Cutoff ${cc.statementDay} · Due ${cc.dueDay}`}</span>
+                <span>Tap again for transactions ${ICONS.chevRight}</span>
+              </div>
+              ${cc.limit > 0 ? `<div class="cc-util-track" style="background:rgba(255,255,255,0.22);margin-top:5px"><div class="cc-util-fill" style="width:${cc.utilPct}%;background:${cc.utilPct >= 80 ? '#ff6b6b' : '#ffffff'}"></div></div>` : ''}
+            ` : `
+              <div class="wstack-meta-line" style="color:${mutedCol}">
+                <span>${(wSav > 0 || wBor > 0) ? `Own ${fmt(ownAmt, true)}${wSav > 0 ? ` · Sav ${fmt(wSav, true)}` : ''}${wBor > 0 ? ` · Bor ${fmt(wBor, true)}` : ''}` : `Tap again for transactions & actions`}</span>
+                <span>${ICONS.chevRight}</span>
+              </div>
+            `}
           </div>
         </div>
       </div>
@@ -10347,22 +10605,18 @@
       unallocated
     } = computeProjectedOverview();
 
-    const graphParts = [{ label: 'Left', val: Math.max(0, unallocated), color: 'var(--accent)', isLeft: true }];
-    if (f.deductBudget) {
-      if (subF.daily && budgetBd.daily > 0) graphParts.push({ label: 'Daily (+Flex)', val: budgetBd.daily, color: '#f97316' });
-      if (subF.weekly && budgetBd.weekly > 0) graphParts.push({ label: 'Weekly', val: budgetBd.weekly, color: '#eab308' });
-      if (subF.cycle && budgetBd.cycle > 0) graphParts.push({ label: 'Cycle', val: budgetBd.cycle, color: '#0ea5e9' });
-      if (subF.monthly && budgetBd.monthly > 0) graphParts.push({ label: 'Monthly', val: budgetBd.monthly, color: '#2563eb' });
-    }
-    if (f.deductRecurring && totalUpcomingBills > 0) graphParts.push({ label: 'Bills', val: totalUpcomingBills, color: '#f59e0b' });
+    const graphParts = [{ label: 'Left to Spend', val: Math.max(0, unallocated), color: 'var(--accent)' }];
+    if (f.deductBudget && budgetedRem > 0) graphParts.push({ label: 'Budgets', val: budgetedRem, color: 'var(--orange)' });
+    if (f.deductRecurring && totalUpcomingBills > 0) graphParts.push({ label: 'Unpaid Bills', val: totalUpcomingBills, color: '#eab308' });
     if (f.deductSavings && totalSavings > 0) graphParts.push({ label: 'Savings', val: totalSavings, color: 'var(--cyan)' });
     if (f.deductBorrowed && totalBorrowedOwed > 0) graphParts.push({ label: 'Borrowed', val: totalBorrowedOwed, color: 'var(--danger)' });
-    if (f.deductCredit && totalCreditOwed > 0) graphParts.push({ label: 'Credit', val: totalCreditOwed, color: '#f43f5e' });
-    if (f.includeLent && totalLoanLent > 0) graphParts.push({ label: 'Lent', val: totalLoanLent, color: '#fb923c' });
-    if (f.includePending && totalReceivables > 0) graphParts.push({ label: 'Receivable', val: totalReceivables, color: '#38bdf8' });
+    if (f.deductCredit && totalCreditOwed > 0) graphParts.push({ label: 'Credit Owed', val: totalCreditOwed, color: '#f43f5e' });
+    if (f.includeLent && totalLoanLent > 0) graphParts.push({ label: 'Lent Out', val: totalLoanLent, color: 'var(--warn)' });
+    if (f.includePending && totalReceivables > 0) graphParts.push({ label: 'Receivables', val: totalReceivables, color: '#38bdf8' });
 
     const graphTotal = graphParts.reduce((s, p) => s + p.val, 0);
-    const R = 49, C = 2 * Math.PI * R;
+    const ltsPct = graphTotal > 0 ? Math.round((Math.max(0, unallocated) / graphTotal) * 100) : 0;
+    const R = 44, C = 2 * Math.PI * R;
     let cursor = 0;
     const donutSegs = graphTotal > 0
       ? graphParts.filter(p => p.val > 0).map(p => {
@@ -10371,20 +10625,16 @@
           const dash = `${drawLen.toFixed(2)} ${(C - drawLen).toFixed(2)}`;
           const off = (-cursor).toFixed(2);
           cursor += segLen;
-          return `<circle cx="60" cy="60" r="${R}" fill="none" stroke="${p.color}" stroke-width="11" stroke-dasharray="${dash}" stroke-dashoffset="${off}" stroke-linecap="butt" />`;
+          return `<circle cx="56" cy="56" r="${R}" fill="none" stroke="${p.color}" stroke-width="11" stroke-dasharray="${dash}" stroke-dashoffset="${off}" stroke-linecap="butt" />`;
         }).join('')
       : '';
-
-    const amtDisplay = fmt(unallocated);
-    const amtLen = amtDisplay.replace(/\s+/g, '').length;
-    const amtFontPx = amtLen >= 11 ? 11.5 : (amtLen >= 9 ? 13 : (amtLen >= 7 ? 15 : 17.5));
 
     const legendRowsHtml = graphParts.map(p => {
       const pct = graphTotal > 0 ? Math.round((p.val / graphTotal) * 100) : 0;
       return `
         <div class="lts-metric-row">
           <span class="lts-metric-name"><span class="sum-dot" style="background:${p.color}"></span><span>${p.label}</span></span>
-          <span class="lts-metric-val">${fmt(p.val, true)} <span class="lts-metric-pct">${pct}%</span></span>
+          <span class="lts-metric-val">${fmt(p.val, true)} <span style="color:var(--text-muted);font-weight:600">${pct}%</span></span>
         </div>
       `;
     }).join('');
@@ -10392,102 +10642,102 @@
     return `
       <div class="lts-circle-layout">
         <div class="lts-left-col">
-          <div class="lts-head-row">
-            <div class="hero-filter-anchor">
-              <button type="button" class="lts-filter-ico-btn ${unallocMenuOpen ? 'open' : ''}" onclick="event.stopPropagation();toggleUnallocMenu()" aria-label="Filter Left to Spend" title="Filter">
-                ${ICONS.filter}
-              </button>
-              ${unallocMenuOpen ? `
-                <div class="anchor-popover wide ${unallocJustOpened ? 'just-opened' : ''}" style="left:0;right:auto;transform-origin:top left" onclick="event.stopPropagation()">
-                  <div class="alloc-opt-row" onclick="toggleUnallocOption('none')">
-                    <div class="alloc-opt-left">
-                      <div class="alloc-check ${isNoneSelected ? 'checked' : ''}">${isNoneSelected ? ICONS.check : ''}</div>
-                      <span>Include None (Raw Wallets)</span>
-                    </div>
-                  </div>
-                  <div class="alloc-sep"></div>
-                  <div class="alloc-opt-row" onclick="toggleUnallocOption('deductBudget')">
-                    <div class="alloc-opt-left">
-                      <div class="alloc-check ${f.deductBudget ? 'checked' : ''}">${f.deductBudget ? ICONS.check : ''}</div>
-                      <span>Deduct Remaining Budgets</span>
-                    </div>
-                    <span style="color:var(--orange);font-weight:700">-${fmt(budgetedRem, true)}</span>
-                  </div>
-                  ${f.deductBudget ? [
-                    { k: 'daily', label: 'Daily (+ Flex)', val: budgetBd.daily, col: '#f97316' },
-                    { k: 'weekly', label: 'Weekly', val: budgetBd.weekly, col: '#eab308' },
-                    { k: 'cycle', label: 'Cycle', val: budgetBd.cycle, col: '#0ea5e9' },
-                    { k: 'monthly', label: 'Monthly', val: budgetBd.monthly, col: '#2563eb' }
-                  ].map(item => `
-                    <div class="alloc-opt-row" style="padding:5px 8px 5px 24px;font-size:11px" onclick="toggleUnallocSub('${item.k}')">
-                      <div class="alloc-opt-left">
-                        <div class="alloc-check ${subF[item.k] ? 'checked' : ''}" style="width:13px;height:13px">${subF[item.k] ? ICONS.check : ''}</div>
-                        <span class="sum-dot" style="background:${item.col};width:7px;height:7px"></span>
-                        <span style="color:var(--text-secondary)">${item.label}</span>
-                      </div>
-                      <span style="color:var(--text-muted);font-weight:600">-${fmt(item.val, true)}</span>
-                    </div>
-                  `).join('') : ''}
-                  <div class="alloc-opt-row" onclick="toggleUnallocOption('deductRecurring')">
-                    <div class="alloc-opt-left">
-                      <div class="alloc-check ${f.deductRecurring ? 'checked' : ''}">${f.deductRecurring ? ICONS.check : ''}</div>
-                      <span>Deduct Unpaid Bills</span>
-                    </div>
-                    <span style="color:var(--warn);font-weight:700">-${fmt(totalUpcomingBills, true)}</span>
-                  </div>
-                  <div class="alloc-opt-row" onclick="toggleUnallocOption('deductBorrowed')">
-                    <div class="alloc-opt-left">
-                      <div class="alloc-check ${f.deductBorrowed ? 'checked' : ''}">${f.deductBorrowed ? ICONS.check : ''}</div>
-                      <span>Deduct Borrowed</span>
-                    </div>
-                    <span style="color:var(--danger);font-weight:700">-${fmt(totalBorrowedOwed, true)}</span>
-                  </div>
-                  ${totalCreditOwed > 0 ? `
-                    <div class="alloc-opt-row" onclick="toggleUnallocOption('deductCredit')">
-                      <div class="alloc-opt-left">
-                        <div class="alloc-check ${f.deductCredit ? 'checked' : ''}">${f.deductCredit ? ICONS.check : ''}</div>
-                        <span>Deduct Credit Owed</span>
-                      </div>
-                      <span style="color:var(--danger);font-weight:700">-${fmt(totalCreditOwed, true)}</span>
-                    </div>
-                  ` : ''}
-                  <div class="alloc-opt-row" onclick="toggleUnallocOption('deductSavings')">
-                    <div class="alloc-opt-left">
-                      <div class="alloc-check ${f.deductSavings ? 'checked' : ''}">${f.deductSavings ? ICONS.check : ''}</div>
-                      <span>Deduct Savings</span>
-                    </div>
-                    <span style="color:var(--cyan);font-weight:700">-${fmt(totalSavings, true)}</span>
-                  </div>
-                  <div class="alloc-opt-row" onclick="toggleUnallocOption('includeLent')">
-                    <div class="alloc-opt-left">
-                      <div class="alloc-check ${f.includeLent ? 'checked' : ''}">${f.includeLent ? ICONS.check : ''}</div>
-                      <span>Include Lent Out</span>
-                    </div>
-                    <span style="color:var(--warn);font-weight:700">+${fmt(totalLoanLent, true)}</span>
-                  </div>
-                  <div class="alloc-opt-row" onclick="toggleUnallocOption('includePending')">
-                    <div class="alloc-opt-left">
-                      <div class="alloc-check ${f.includePending ? 'checked' : ''}">${f.includePending ? ICONS.check : ''}</div>
-                      <span>Include Receivables</span>
-                    </div>
-                    <span style="color:var(--accent-text);font-weight:700">+${fmt(totalReceivables, true)}</span>
-                  </div>
-                </div>
-              ` : ''}
-            </div>
+          <div style="margin-bottom:3px">
             <span class="hero-lbl" style="margin:0">Left to Spend</span>
           </div>
+          <div class="hero-amount lts-main-amt ${unallocated < 0 ? 'neg' : ''}">${fmt(unallocated)}</div>
           <div class="lts-metrics-list">${legendRowsHtml}</div>
         </div>
         <div class="lts-ring-col">
+          <div class="hero-filter-anchor lts-filter-top-right">
+            <button type="button" class="v-drop-btn ${unallocMenuOpen ? 'open' : ''}" style="border-radius:999px;padding:3px 9px;font-size:10.5px" onclick="event.stopPropagation();toggleUnallocMenu()">
+              <span>Filter</span>${ICONS.chevDown}
+            </button>
+            ${unallocMenuOpen ? `
+              <div class="anchor-popover wide ${unallocJustOpened ? 'just-opened' : ''}" style="right:0;left:auto;transform-origin:top right" onclick="event.stopPropagation()">
+                <div class="alloc-opt-row" onclick="toggleUnallocOption('none')">
+                  <div class="alloc-opt-left">
+                    <div class="alloc-check ${isNoneSelected ? 'checked' : ''}">${isNoneSelected ? ICONS.check : ''}</div>
+                    <span>Include None (Raw Wallets)</span>
+                  </div>
+                </div>
+                <div class="alloc-sep"></div>
+                <div class="alloc-opt-row" onclick="toggleUnallocOption('deductBudget')">
+                  <div class="alloc-opt-left">
+                    <div class="alloc-check ${f.deductBudget ? 'checked' : ''}">${f.deductBudget ? ICONS.check : ''}</div>
+                    <span>Deduct Remaining Budgets</span>
+                  </div>
+                  <span style="color:var(--orange);font-weight:700">-${fmt(budgetedRem, true)}</span>
+                </div>
+                ${f.deductBudget ? [
+                  { k: 'daily', label: 'Daily (+ Flex)', val: budgetBd.daily },
+                  { k: 'weekly', label: 'Weekly', val: budgetBd.weekly },
+                  { k: 'cycle', label: 'Cycle', val: budgetBd.cycle },
+                  { k: 'monthly', label: 'Monthly', val: budgetBd.monthly }
+                ].map(item => `
+                  <div class="alloc-opt-row" style="padding:5px 8px 5px 24px;font-size:11px" onclick="toggleUnallocSub('${item.k}')">
+                    <div class="alloc-opt-left">
+                      <div class="alloc-check ${subF[item.k] ? 'checked' : ''}" style="width:13px;height:13px">${subF[item.k] ? ICONS.check : ''}</div>
+                      <span style="color:var(--text-secondary)">${item.label}</span>
+                    </div>
+                    <span style="color:var(--text-muted);font-weight:600">-${fmt(item.val, true)}</span>
+                  </div>
+                `).join('') : ''}
+                <div class="alloc-opt-row" onclick="toggleUnallocOption('deductRecurring')">
+                  <div class="alloc-opt-left">
+                    <div class="alloc-check ${f.deductRecurring ? 'checked' : ''}">${f.deductRecurring ? ICONS.check : ''}</div>
+                    <span>Deduct Unpaid Bills</span>
+                  </div>
+                  <span style="color:var(--warn);font-weight:700">-${fmt(totalUpcomingBills, true)}</span>
+                </div>
+                <div class="alloc-opt-row" onclick="toggleUnallocOption('deductBorrowed')">
+                  <div class="alloc-opt-left">
+                    <div class="alloc-check ${f.deductBorrowed ? 'checked' : ''}">${f.deductBorrowed ? ICONS.check : ''}</div>
+                    <span>Deduct Borrowed</span>
+                  </div>
+                  <span style="color:var(--danger);font-weight:700">-${fmt(totalBorrowedOwed, true)}</span>
+                </div>
+                ${totalCreditOwed > 0 ? `
+                  <div class="alloc-opt-row" onclick="toggleUnallocOption('deductCredit')">
+                    <div class="alloc-opt-left">
+                      <div class="alloc-check ${f.deductCredit ? 'checked' : ''}">${f.deductCredit ? ICONS.check : ''}</div>
+                      <span>Deduct Credit Owed</span>
+                    </div>
+                    <span style="color:var(--danger);font-weight:700">-${fmt(totalCreditOwed, true)}</span>
+                  </div>
+                ` : ''}
+                <div class="alloc-opt-row" onclick="toggleUnallocOption('deductSavings')">
+                  <div class="alloc-opt-left">
+                    <div class="alloc-check ${f.deductSavings ? 'checked' : ''}">${f.deductSavings ? ICONS.check : ''}</div>
+                    <span>Deduct Savings</span>
+                  </div>
+                  <span style="color:var(--cyan);font-weight:700">-${fmt(totalSavings, true)}</span>
+                </div>
+                <div class="alloc-opt-row" onclick="toggleUnallocOption('includeLent')">
+                  <div class="alloc-opt-left">
+                    <div class="alloc-check ${f.includeLent ? 'checked' : ''}">${f.includeLent ? ICONS.check : ''}</div>
+                    <span>Include Lent Out</span>
+                  </div>
+                  <span style="color:var(--warn);font-weight:700">+${fmt(totalLoanLent, true)}</span>
+                </div>
+                <div class="alloc-opt-row" onclick="toggleUnallocOption('includePending')">
+                  <div class="alloc-opt-left">
+                    <div class="alloc-check ${f.includePending ? 'checked' : ''}">${f.includePending ? ICONS.check : ''}</div>
+                    <span>Include Receivables</span>
+                  </div>
+                  <span style="color:var(--accent-text);font-weight:700">+${fmt(totalReceivables, true)}</span>
+                </div>
+              </div>
+            ` : ''}
+          </div>
           <div class="lts-ring-box">
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--track)" stroke-width="11" />
+            <svg viewBox="0 0 112 112" aria-hidden="true">
+              <circle cx="56" cy="56" r="${R}" fill="none" stroke="var(--track)" stroke-width="11" />
               ${donutSegs}
             </svg>
             <div class="lts-ring-center">
-              <span class="lts-ring-amt ${unallocated < 0 ? 'neg' : ''}" style="font-size:${amtFontPx}px">${amtDisplay}</span>
-              <span class="lts-ring-sub">left</span>
+              <span class="lts-ring-pct" style="color:${unallocated < 0 ? 'var(--danger)' : 'var(--text-primary)'}">${ltsPct}%</span>
+              <span class="lts-ring-sub">free</span>
             </div>
           </div>
           <div style="font-size:10px;color:var(--text-muted);font-weight:600;margin-top:5px;text-align:center">of ${fmt(totalLiquid, true)}</div>
@@ -10755,7 +11005,10 @@
     }
     const dayRem = dayLim - daySpent;
     const dayPct = dayLim > 0 ? Math.max(0, Math.min(100, Math.round((Math.max(0, dayRem) / dayLim) * 100))) : 0;
-    const fluidY = dayLim > 0 ? Math.round(128 - (dayPct / 100) * 100) : 134;
+    const fluidY = dayLim > 0 ? Math.round(138 - (dayPct / 100) * 108) : 144;
+    const _dayValStr = fmt(dayRem, true);
+    const _dayValLen = _dayValStr.replace(/\s+/g, '').length;
+    const _dayFontPx = _dayValLen >= 8 ? 19 : (_dayValLen >= 7 ? 22 : (_dayValLen >= 6 ? 24 : 26));
     // White liquid fills over theme-colored Today card
 
     // Mini Weekly Graph Summary Card metrics (honors appInstalledDate & empty bars!)
@@ -10775,13 +11028,17 @@
       let h = 0;
       let cls = 'empty';
       if (!b.isPre && wkMax > 0) {
-        if (b.over) { h = Math.max(5, Math.round((b.sp / wkMax) * 48)); cls = 'over'; }
-        else if (b.sp > 0) { h = Math.max(4, Math.round((b.sp / wkMax) * 48)); cls = 'spent'; }
-        else if (b.lim > 0 && b.date >= state.todayDate) { h = Math.max(3, Math.round((b.lim / wkMax) * 48)); cls = 'rem'; }
+        if (b.over) { h = Math.max(5, Math.round((b.sp / wkMax) * 42)); cls = 'over'; }
+        else if (b.sp > 0) { h = Math.max(4, Math.round((b.sp / wkMax) * 42)); cls = 'spent'; }
+        else if (b.lim > 0 && b.date >= state.todayDate) { h = Math.max(3, Math.round((b.lim / wkMax) * 42)); cls = 'rem'; }
       }
+      const spTxt = (!b.isPre && b.sp > 0) ? fmtBarCompact(b.sp) : '';
       return `
         <div class="mwg-col ${b.isToday ? 'today' : ''}">
-          <div class="mwg-track"><div class="mwg-bar ${cls}" style="height:${h}px"></div></div>
+          <div class="mwg-track">
+            ${spTxt ? `<span class="mwg-val ${b.over ? 'over' : ''}">${escHtml(spTxt)}</span>` : ''}
+            <div class="mwg-bar ${cls}" style="height:${h}px"></div>
+          </div>
           <span class="mwg-lbl">${b.lbl}</span>
         </div>
       `;
@@ -10838,13 +11095,13 @@
 
       <div class="dash-duo-row">
         <button type="button" class="today-fluid-card ${dayRem < 0 ? 'over' : ''}" onclick="jumpToBudgetScope('', 'daily')">
-          <svg class="today-fluid-svg" viewBox="0 0 180 132" preserveAspectRatio="none" aria-hidden="true">
+          <svg class="today-fluid-svg" viewBox="0 0 180 142" preserveAspectRatio="none" aria-hidden="true">
             ${dayPct > 0 ? `
               <g class="liquid-wave-path back">
-                <path d="M0 ${fluidY} Q 45 ${fluidY - 6}, 90 ${fluidY} T 180 ${fluidY} T 270 ${fluidY} T 360 ${fluidY} V 136 H 0 Z" fill="#ffffff" opacity="0.22" />
+                <path d="M0 ${fluidY} Q 45 ${fluidY - 6}, 90 ${fluidY} T 180 ${fluidY} T 270 ${fluidY} T 360 ${fluidY} V 146 H 0 Z" fill="#ffffff" opacity="0.22" />
               </g>
               <g class="liquid-wave-path">
-                <path d="M0 ${fluidY + 2} Q 45 ${fluidY + 8}, 90 ${fluidY + 2} T 180 ${fluidY + 2} T 270 ${fluidY + 2} T 360 ${fluidY + 2} V 136 H 0 Z" fill="#ffffff" opacity="0.34" />
+                <path d="M0 ${fluidY + 2} Q 45 ${fluidY + 8}, 90 ${fluidY + 2} T 180 ${fluidY + 2} T 270 ${fluidY + 2} T 360 ${fluidY + 2} V 146 H 0 Z" fill="#ffffff" opacity="0.34" />
               </g>
             ` : ''}
           </svg>
@@ -10854,7 +11111,7 @@
               <span class="duo-card-pct today-pct">${dayLim > 0 ? `${dayPct}%` : '—'}</span>
             </div>
             <div>
-              <div class="duo-card-val today-val">${fmt(dayRem, true)}</div>
+              <div class="duo-card-val today-val" style="font-size:${_dayFontPx}px">${_dayValStr}</div>
               <div class="duo-card-sub today-sub">${dayLim > 0 ? `of ${fmt(dayLim, true)}` : 'No daily cap'}</div>
             </div>
           </div>

@@ -1,5 +1,17 @@
 # Changelog
 
+## v3.0.3-exp
+
+### Added
+- Hybrid **Wallets** card stack: all cards remain full physical size (`200px`) with the bottom card completely unclipped; non-last resting cards show ~1/4 (`60px`) and tapped/peeked cards expand to **3/4 (`150px`)** while cards and sections below smoothly shift down to adjust.
+- Added an inline **Edit** pill button inside each peeked/full card face (with `stopPropagation`) alongside monthly Income/Expense pills, big balance, and credit/own-cash details fitting cleanly inside the 3/4 peek window.
+- Added daily spent captions directly above each squared bar inside the Dashboard **This Week** graph card (compact without currency symbol, privacy-mode aware).
+- Slightly enlarged the main headline numbers on the Dashboard: **Net Worth** (`38px`), **Left to Spend** (`31px`), and **Today's Budget** (`26px`, auto-scaling for long values).
+
+### Fixed
+- Restored tapping an already-peeked/highlighted wallet card to open **Wallet History & Actions** (transactions, Expense/Income/Transfer/Pay Bills, Credit Card Pay/Installments) instead of jumping straight to Edit Wallet.
+- Reverted the **Left to Spend** card contents, aggregated **Budgets** row, left-side balance amount, and right-side `% free` circle center back to the v3.0.1 layout while keeping center-right vertical alignment and moving the **Filter** button to the top right directly above the circle.
+
 ## v3.0.2-exp
 
 ### Added
