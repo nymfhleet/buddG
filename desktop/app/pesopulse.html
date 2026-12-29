@@ -4845,6 +4845,235 @@
   .wbrand-mini { width: 100%; height: 36px; border-radius: 8px; display: grid; place-items: center; font-size: 11px; font-weight: 800; overflow: hidden; }
   .wbrand-lbl { font-size: 9.5px; font-weight: 700; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
+  /* ==========================================================================
+     BuddG v3.0.2-exp — Precision UI Polish
+     ========================================================================== */
+  /* GPU-Only Overlay Topbar (Zero Layout Reflow, Silky Smooth Low-Threshold Hide) */
+  .app-topbar {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 46px;
+    padding: 8px 12px 6px 12px !important;
+    background: var(--bg-primary);
+    z-index: 30;
+    margin-bottom: 0 !important;
+    transition: transform 0.24s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    will-change: transform, opacity;
+  }
+  .app-topbar.topbar-hidden {
+    transform: translate3d(0, -102%, 0) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    margin-bottom: 0 !important;
+  }
+  .tab-pane {
+    padding-top: 52px !important;
+  }
+  @media (min-width: 1024px) {
+    .tab-pane { padding: 56px 32px 124px 32px !important; }
+  }
+
+  /* Equal-Size 2-Row Greeting & Owner Name */
+  .dash-greet-salute,
+  .dash-greet-name {
+    font-size: 25px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1.18 !important;
+    margin: 0 !important;
+  }
+  .dash-greet-salute { color: var(--text-secondary) !important; }
+  .dash-greet-name { color: var(--text-primary) !important; }
+
+  /* Net Worth Trend Icons */
+  .nw-flow-ico { display: inline-flex; align-items: center; justify-content: center; }
+  .nw-flow-ico.inc { color: var(--accent-text); }
+  .nw-flow-ico.exp { color: var(--danger); }
+
+  /* Asymmetric Duo Row: Smaller Today's Budget (Themed + White Liquid) & Larger Detailed Weekly Card */
+  .dash-duo-row {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr) !important;
+    gap: 10px;
+  }
+  .today-fluid-card, .mini-week-card {
+    height: 132px !important;
+  }
+  .today-fluid-card {
+    background: linear-gradient(155deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 70%, #09130f) 100%) !important;
+    border: none !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+  }
+  .today-fluid-card.over {
+    background: linear-gradient(155deg, var(--danger) 0%, color-mix(in srgb, var(--danger) 68%, #180608) 100%) !important;
+  }
+  .today-lbl, .today-pct, .today-val, .today-sub {
+    color: #ffffff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.26);
+  }
+  .today-lbl { opacity: 0.92; }
+  .today-pct { opacity: 0.95; }
+  .today-sub { opacity: 0.88; }
+  /* Contrast safety for dark-mode monochrome accent (#f4f4f5) so white liquid remains clearly visible */
+  html.accent-mono-dark .today-fluid-card { background: linear-gradient(155deg, #3f3f46 0%, #18181b 100%) !important; }
+
+  /* Squared Detailed Mini Weekly Graph */
+  .mwg-bars {
+    height: 62px !important;
+    gap: 3px !important;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 3px;
+  }
+  .mwg-track { height: 48px !important; }
+  .mwg-bar {
+    width: 100% !important;
+    max-width: 12px !important;
+    border-radius: 0 !important;
+  }
+  .mwg-stats-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 2px;
+  }
+  .mwg-stat { display: flex; flex-direction: column; min-width: 0; }
+  .mwg-stat-lbl { font-size: 9px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.1; }
+  .mwg-stat-val { font-size: 11.5px; font-weight: 800; color: var(--text-primary); font-variant-numeric: tabular-nums; line-height: 1.25; }
+
+  /* Left to Spend Card: Top-Left Small Filter Icon, Tight Breakdown + Pct, Center-Right Ring w/ Amount */
+  .lts-circle-layout {
+    display: flex;
+    align-items: center !important;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .lts-head-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 9px;
+  }
+  .lts-filter-ico-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--hero-card-btn-bg, var(--bg-elevated));
+    border: 1px solid var(--hero-card-border, var(--border-strong));
+    color: var(--hero-card-sub, var(--text-secondary));
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .lts-filter-ico-btn svg { width: 13px; height: 13px; }
+  .lts-filter-ico-btn.open { border-color: var(--accent); color: var(--accent-text); }
+  .lts-metrics-list { gap: 4px !important; }
+  .lts-metric-row {
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    font-size: 11px;
+  }
+  .lts-metric-name { flex: 0 1 auto !important; gap: 5px !important; }
+  .lts-metric-val { display: inline-flex; align-items: baseline; gap: 4px; }
+  .lts-metric-pct { color: var(--text-muted); font-weight: 600; font-size: 10px; }
+  .lts-ring-box { width: 118px !important; height: 118px !important; }
+  .lts-ring-box svg { width: 118px !important; height: 118px !important; }
+  .lts-ring-amt {
+    font-weight: 800;
+    color: var(--hero-card-text, var(--text-primary));
+    font-variant-numeric: tabular-nums;
+    line-height: 1.08;
+    max-width: 82px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .lts-ring-amt.neg { color: var(--danger); }
+
+  /* Wallets Stack: 1/4 Exposed Unhighlighted (~58px), 1/2 Exposed Highlighted (~108px), Cards Stacked Below! */
+  .wstack-list {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 0 0 0 !important;
+    overflow: hidden !important;
+    border-radius: 22px;
+  }
+  .wstack-slot {
+    position: relative;
+    height: 58px;
+    overflow: visible;
+    transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .wstack-slot.highlighted {
+    height: 108px;
+  }
+  .wstack-slot .wstack-card {
+    height: 200px !important;
+    min-height: 200px !important;
+    margin-top: 0 !important;
+    justify-content: flex-start !important;
+    gap: 10px;
+    padding: 12px 16px 14px 16px !important;
+    transform: none !important;
+    box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.32), 0 6px 16px rgba(0, 0, 0, 0.28) !important;
+  }
+  .wstack-slot .wstack-card:active { opacity: 0.94; }
+  .wstack-logo { width: 34px !important; height: 34px !important; border-radius: 10px !important; }
+  .wstack-logo svg { width: 24px; height: 24px; }
+  .wstack-name { font-size: 14px !important; }
+  .wstack-sub { font-size: 10.5px !important; }
+  .wstack-compact-bal { display: inline-block !important; font-size: 14.5px !important; }
+  .wstack-hl-band {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+  }
+  .wstack-slot.highlighted .wstack-hl-band { opacity: 1; }
+  .wstack-hl-flows { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: nowrap; }
+  .wstack-flow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.24);
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .wstack-edit-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .wstack-edit-hint svg { width: 12px; height: 12px; }
+
+  /* Sticky [+ Add wallet] Pill Button */
+  .wallets-sticky-fab {
+    width: auto !important;
+    height: 44px !important;
+    padding: 0 16px !important;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    border-radius: 999px !important;
+  }
+  .wallets-sticky-fab svg { width: 15px; height: 15px; }
+
 </style>
 </head>
 <body>
@@ -4857,26 +5086,25 @@
       <button onclick="switchWorkspace('personal')">Back to My App</button>
     </div>
 
-    <div class="app-topbar" id="app-topbar">
-      <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" onclick="openSidebar()" aria-label="Open menu">
-        <span id="sidebar-menu-ico" style="display:flex"></span>
-        <span>Menu</span>
-      </button>
-      <div class="topbar-inline-title" id="topbar-inline-title" aria-live="polite"></div>
-      <div class="topbar-right-actions">
-        <button type="button" class="topbar-add-btn" id="topbar-privacy-btn" onclick="togglePrivacyMode()" aria-label="Toggle Privacy Mode" title="Mask / Show Amounts (P)">
-          <span id="topbar-eye-ico" style="display:flex"></span>
+    <main class="main-scroll" id="main-content">
+      <div class="app-topbar" id="app-topbar">
+        <button type="button" class="sidebar-menu-btn" id="sidebar-menu-btn" onclick="openSidebar()" aria-label="Open menu">
+          <span id="sidebar-menu-ico" style="display:flex"></span>
+          <span>Menu</span>
         </button>
-        <div class="topbar-add-anchor" id="topbar-add-anchor">
-          <button type="button" class="topbar-add-btn" id="topbar-quick-add" onclick="event.stopPropagation();toggleQuickAddMenu()" aria-label="Quick Add Menu" aria-haspopup="true" aria-expanded="false" title="Quick Add">
-            <span id="topbar-plus-ico" style="display:flex"></span>
+        <div class="topbar-inline-title" id="topbar-inline-title" aria-live="polite"></div>
+        <div class="topbar-right-actions">
+          <button type="button" class="topbar-add-btn" id="topbar-privacy-btn" onclick="togglePrivacyMode()" aria-label="Toggle Privacy Mode" title="Mask / Show Amounts (P)">
+            <span id="topbar-eye-ico" style="display:flex"></span>
           </button>
-          <div id="topbar-quick-add-slot" style="display:contents"></div>
+          <div class="topbar-add-anchor" id="topbar-add-anchor">
+            <button type="button" class="topbar-add-btn" id="topbar-quick-add" onclick="event.stopPropagation();toggleQuickAddMenu()" aria-label="Quick Add Menu" aria-haspopup="true" aria-expanded="false" title="Quick Add">
+              <span id="topbar-plus-ico" style="display:flex"></span>
+            </button>
+            <div id="topbar-quick-add-slot" style="display:contents"></div>
+          </div>
         </div>
       </div>
-    </div>
-
-    <main class="main-scroll" id="main-content">
       <div class="tab-track" id="tab-track">
         <div class="tab-pane active" id="pane-wallets"></div>
         <div class="tab-pane" id="pane-budget"></div>
@@ -4888,7 +5116,7 @@
 
     <div class="grid-select-bar" id="grid-select-bar"></div>
 
-    <button type="button" class="wallets-sticky-fab" id="wallets-sticky-fab" onclick="openWalletEditorModal()" aria-label="Add Wallet" title="Add Wallet"><span id="wallets-fab-ico" style="display:flex"></span></button>
+    <button type="button" class="wallets-sticky-fab" id="wallets-sticky-fab" onclick="openWalletEditorModal()" aria-label="Add wallet"><span id="wallets-fab-ico" style="display:flex"></span><span>Add wallet</span></button>
     <nav class="bottom-nav" id="bottom-nav"></nav>
 
     <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeSidebar()"></div>
@@ -4925,8 +5153,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '3.0.1-exp';
-  const APP_VERSION_CODE = 44;
+  const APP_VERSION = '3.0.2-exp';
+  const APP_VERSION_CODE = 45;
   const BRAND_ICON_URI = 'data:image/png;base64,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';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -5018,6 +5246,8 @@
     dots: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>`,
     arrowDown: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>`,
     arrowUp: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>`,
+    trendUp: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>`,
+    trendDown: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>`,
     users: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
     trash: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`,
     download: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
@@ -6806,6 +7036,8 @@
       root.style.setProperty('--accent-text', ac.accentText);
       root.style.setProperty('--btn-primary-fg', ac.btnFg);
     }
+    const isMonoDark = base === 'dark' && (accentId || 'emerald') === 'mono';
+    root.classList.toggle('accent-mono-dark', isMonoDark);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', preset.meta);
   }
@@ -7245,7 +7477,7 @@
   function updateFabVisibility() {
     const fab = document.getElementById('wallets-sticky-fab');
     const ico = document.getElementById('wallets-fab-ico');
-    if (ico && !ico.innerHTML) ico.innerHTML = ICONS.plus;
+    if (ico && !ico.innerHTML) ico.innerHTML = ICONS.plusSm;
     if (fab) fab.classList.toggle('show', activeTab === 'grid');
   }
 
@@ -8894,6 +9126,18 @@
 
   let highlightedWalletId = null;
 
+  function getWalletMonthFlow(walletId) {
+    const curYm = String(state?.todayDate || '').slice(0, 7);
+    let inc = 0, exp = 0;
+    for (const tx of (state?.transactions || [])) {
+      if (tx.walletId !== walletId) continue;
+      if (String(tx.date || '').slice(0, 7) !== curYm) continue;
+      if (tx.type === 'income') inc += (tx.amount || 0);
+      else if (tx.type === 'expense' || tx.type === 'bill_payment') exp += (tx.amount || 0);
+    }
+    return { inc, exp };
+  }
+
   window.toggleWalletViewGrouped = () => {
     state.walletViewGrouped = !state.walletViewGrouped;
     persistStateDeferred();
@@ -8912,57 +9156,26 @@
   window.onWalletStackCardClick = (walletId) => {
     if (!walletId) return;
     if (highlightedWalletId === walletId) {
-      openWalletDetailSheet(walletId);
+      openWalletEditorModal(walletId);
       return;
     }
     highlightedWalletId = walletId;
     const pane = document.getElementById('pane-grid');
     if (pane) {
-      pane.querySelectorAll('.wstack-card[data-wstack-id]').forEach(el => {
+      pane.querySelectorAll('.wstack-slot[data-wstack-id]').forEach(el => {
         el.classList.toggle('highlighted', el.dataset.wstackId === walletId);
       });
     }
   };
 
-  function bindWalletStackScrollHighlight(pane) {
-    if (!pane || pane.dataset.wstackScrollBound) return;
-    pane.dataset.wstackScrollBound = '1';
-    let rafId = 0;
-    pane.addEventListener('scroll', () => {
-      if (state?.walletViewGrouped || rafId) return;
-      rafId = requestAnimationFrame(() => {
-        rafId = 0;
-        const cards = Array.from(pane.querySelectorAll('.wstack-card[data-wstack-id]'));
-        if (cards.length < 2) return;
-        const paneRect = pane.getBoundingClientRect();
-        const focusY = paneRect.top + 118;
-        let bestId = cards[0].dataset.wstackId;
-        let bestDist = Infinity;
-        for (const c of cards) {
-          const r = c.getBoundingClientRect();
-          const dist = Math.abs(r.top - focusY);
-          if (dist < bestDist) { bestDist = dist; bestId = c.dataset.wstackId; }
-        }
-        if (pane.scrollTop <= 10) bestId = cards[0].dataset.wstackId;
-        else if (pane.scrollTop + pane.clientHeight >= pane.scrollHeight - 24) bestId = cards[cards.length - 1].dataset.wstackId;
-        if (bestId && bestId !== highlightedWalletId) {
-          highlightedWalletId = bestId;
-          cards.forEach(el => el.classList.toggle('highlighted', el.dataset.wstackId === bestId));
-        }
-      });
-    }, { passive: true });
-  }
-
-  function renderWalletPhysicalCardHTML(w, isHighlighted, isStacked) {
+  function renderWalletPhysicalCardHTML(w, isHighlighted, zIdx = 1) {
     const brandKey = detectWalletBrandKey(w);
     const brand = WALLET_BRAND_CATALOG[brandKey] || WALLET_BRAND_CATALOG.bank;
     const isPhysical = (state.walletCardStyle || 'physical') === 'physical';
     const isCash = brandKey === 'cash' || w.type === 'cash';
     const isCC = w.type === 'credit';
     const cc = isCC ? getCreditCardMetrics(w) : null;
-    const wSav = !isCC ? getSavingsForWallet(w.id) : 0;
-    const wBor = !isCC ? getBorrowedUnspentForWallet(w.id) : 0;
-    const ownAmt = w.balance - wSav - wBor;
+    const flow = getWalletMonthFlow(w.id);
 
     const customBg = w.cardColor
       ? `linear-gradient(135deg, ${w.cardColor} 0%, color-mix(in srgb, ${w.cardColor} 58%, #09090b) 100%)`
@@ -8970,44 +9183,36 @@
     const cardBg = isPhysical ? (w.cardColor ? customBg : brand.bg) : (w.cardColor ? customBg : 'var(--bg-card)');
     const isLightCustom = !isPhysical && !w.cardColor;
     const fgCol = isLightCustom ? 'var(--text-primary)' : '#ffffff';
-    const mutedCol = isLightCustom ? 'var(--text-muted)' : 'rgba(255,255,255,0.74)';
+    const mutedCol = isLightCustom ? 'var(--text-muted)' : 'rgba(255,255,255,0.78)';
     const last4 = w.cardLast4 ? `•••• ${escHtml(w.cardLast4)}` : (isCash ? 'Physical Cash' : brand.sub);
     const mainValStr = isCC ? (cc.owed > 0 ? `-${fmt(cc.owed)}` : fmt(0)) : fmt(w.balance);
 
     return `
-      <div class="wstack-card ${isPhysical ? (isCash ? 'tex-cash' : 'tex-card') : 'tex-custom'} ${isHighlighted ? 'highlighted' : ''} ${isStacked ? 'in-stack' : 'flat-card'}"
-           data-wstack-id="${w.id}"
-           style="background:${cardBg};color:${fgCol}"
-           onclick="onWalletStackCardClick('${w.id}')">
-        <div class="wstack-sheen" aria-hidden="true"></div>
-        <div class="wstack-top">
-          <div class="wstack-brand-left">
-            <div class="wstack-logo">${isPhysical ? renderWalletBrandLogoSVG(brandKey) : getWalletTypeIcon(w.type)}</div>
-            <div style="min-width:0">
-              <div class="wstack-name">${escHtml(w.name)}</div>
-              <div class="wstack-sub" style="color:${mutedCol}">${last4}</div>
+      <div class="wstack-slot ${isHighlighted ? 'highlighted' : ''}" data-wstack-id="${w.id}" style="z-index:${zIdx}">
+        <div class="wstack-card ${isPhysical ? (isCash ? 'tex-cash' : 'tex-card') : 'tex-custom'}"
+             style="background:${cardBg};color:${fgCol}"
+             onclick="onWalletStackCardClick('${w.id}')">
+          <div class="wstack-sheen" aria-hidden="true"></div>
+          <div class="wstack-top">
+            <div class="wstack-brand-left">
+              <div class="wstack-logo">${isPhysical ? renderWalletBrandLogoSVG(brandKey) : getWalletTypeIcon(w.type)}</div>
+              <div style="min-width:0">
+                <div class="wstack-name">${escHtml(w.name)}</div>
+                <div class="wstack-sub" style="color:${mutedCol}">${last4}</div>
+              </div>
+            </div>
+            <div class="wstack-top-right">
+              <span class="wstack-compact-bal">${mainValStr}</span>
             </div>
           </div>
-          <div class="wstack-top-right">
-            <span class="wstack-compact-bal">${mainValStr}</span>
-            ${isPhysical && !isCash ? `<span class="wstack-chip" aria-hidden="true"></span>` : `<span class="wstack-type-pill" style="color:${mutedCol}">${isCC ? 'Credit' : (isCash ? 'Cash' : (w.type === 'bank' ? 'Bank' : 'E-Wallet'))}</span>`}
-          </div>
-        </div>
 
-        <div class="wstack-body">
-          <div class="wstack-big-bal">${mainValStr}</div>
-          ${isCC ? `
-            <div class="wstack-meta-line" style="color:${mutedCol}">
-              <span>${cc.limit > 0 ? `Avail ${fmt(cc.available, true)} · ${cc.utilPct}% used` : `Cutoff ${cc.statementDay} · Due ${cc.dueDay}`}</span>
-              <span>Tap for details ${ICONS.chevRight}</span>
+          <div class="wstack-hl-band">
+            <div class="wstack-hl-flows">
+              <span class="wstack-flow-pill" style="color:${isLightCustom ? 'var(--accent-text)' : '#a7f3d0'}">${ICONS.trendUp} ${fmt(flow.inc, true)}</span>
+              <span class="wstack-flow-pill" style="color:${isLightCustom ? 'var(--danger)' : '#fecaca'}">${ICONS.trendDown} ${fmt(flow.exp, true)}</span>
             </div>
-            ${cc.limit > 0 ? `<div class="cc-util-track" style="background:rgba(255,255,255,0.22);margin-top:7px"><div class="cc-util-fill" style="width:${cc.utilPct}%;background:${cc.utilPct >= 80 ? '#ff6b6b' : '#ffffff'}"></div></div>` : ''}
-          ` : `
-            <div class="wstack-meta-line" style="color:${mutedCol}">
-              <span>${(wSav > 0 || wBor > 0) ? `Own ${fmt(ownAmt, true)}${wSav > 0 ? ` · Sav ${fmt(wSav, true)}` : ''}${wBor > 0 ? ` · Bor ${fmt(wBor, true)}` : ''}` : `Tap again for transactions & actions`}</span>
-              <span>${ICONS.chevRight}</span>
-            </div>
-          `}
+            <span class="wstack-edit-hint" style="color:${mutedCol}">${ICONS.edit} Edit</span>
+          </div>
         </div>
       </div>
     `;
@@ -9015,8 +9220,8 @@
 
   function renderGridTab(container) {
     const wallets = state.wallets || [];
-    if (!highlightedWalletId || !wallets.some(w => w.id === highlightedWalletId)) {
-      highlightedWalletId = wallets[0]?.id || null;
+    if (highlightedWalletId && !wallets.some(w => w.id === highlightedWalletId)) {
+      highlightedWalletId = null;
     }
     const totalLiquid = wallets.filter(w => w.type !== 'credit').reduce((s, w) => s + w.balance, 0);
     const totalCreditOwed = getTotalCreditOwed();
@@ -9026,11 +9231,11 @@
 
     let cardsBodyHtml = '';
     if (wallets.length === 0) {
-      cardsBodyHtml = `<div class="empty-box">No wallets yet. Tap + to add one.</div>`;
+      cardsBodyHtml = `<div class="empty-box">No wallets yet. Tap + Add wallet to create one.</div>`;
     } else if (!isGrouped) {
       cardsBodyHtml = `
         <div class="wstack-list">
-          ${wallets.map(w => renderWalletPhysicalCardHTML(w, w.id === highlightedWalletId, true)).join('')}
+          ${wallets.map((w, idx) => renderWalletPhysicalCardHTML(w, w.id === highlightedWalletId, idx + 1)).join('')}
         </div>
       `;
     } else {
@@ -9053,7 +9258,7 @@
               <span style="font-size:12px;font-weight:800;color:${g.key === 'credit' && gTot > 0 ? 'var(--danger)' : 'var(--text-primary)'}">${g.key === 'credit' && gTot > 0 ? `Owed ${fmt(gTot)}` : fmt(gTot)}</span>
             </div>
             <div class="wstack-list">
-              ${list.map(w => renderWalletPhysicalCardHTML(w, w.id === highlightedWalletId, true)).join('')}
+              ${list.map((w, idx) => renderWalletPhysicalCardHTML(w, w.id === highlightedWalletId, idx + 1)).join('')}
             </div>
           </div>
         `;
@@ -9088,7 +9293,6 @@
         </div>
       </div>
     `;
-    bindWalletStackScrollHighlight(container);
   }
 
   function refreshBudgetGridSurface() {
@@ -9522,10 +9726,11 @@
   };
 
   window.jumpToBudgetScope = (startIso, mode) => {
-    selectedDate = startIso;
-    budgetViewMode = mode;
+    selectedDate = startIso || state.todayDate;
+    budgetViewMode = mode || 'daily';
     shouldScrollDateStrip = true;
-    closeSheet();
+    animateMetersNext = true;
+    if (document.getElementById('sheet-overlay')?.classList.contains('open')) closeSheet();
     dirtyTabs.add('budget');
     setTab('budget');
   };
@@ -10142,18 +10347,22 @@
       unallocated
     } = computeProjectedOverview();
 
-    const graphParts = [{ label: 'Left to Spend', val: Math.max(0, unallocated), color: 'var(--accent)' }];
-    if (f.deductBudget && budgetedRem > 0) graphParts.push({ label: 'Budgets', val: budgetedRem, color: 'var(--orange)' });
-    if (f.deductRecurring && totalUpcomingBills > 0) graphParts.push({ label: 'Unpaid Bills', val: totalUpcomingBills, color: '#eab308' });
+    const graphParts = [{ label: 'Left', val: Math.max(0, unallocated), color: 'var(--accent)', isLeft: true }];
+    if (f.deductBudget) {
+      if (subF.daily && budgetBd.daily > 0) graphParts.push({ label: 'Daily (+Flex)', val: budgetBd.daily, color: '#f97316' });
+      if (subF.weekly && budgetBd.weekly > 0) graphParts.push({ label: 'Weekly', val: budgetBd.weekly, color: '#eab308' });
+      if (subF.cycle && budgetBd.cycle > 0) graphParts.push({ label: 'Cycle', val: budgetBd.cycle, color: '#0ea5e9' });
+      if (subF.monthly && budgetBd.monthly > 0) graphParts.push({ label: 'Monthly', val: budgetBd.monthly, color: '#2563eb' });
+    }
+    if (f.deductRecurring && totalUpcomingBills > 0) graphParts.push({ label: 'Bills', val: totalUpcomingBills, color: '#f59e0b' });
     if (f.deductSavings && totalSavings > 0) graphParts.push({ label: 'Savings', val: totalSavings, color: 'var(--cyan)' });
     if (f.deductBorrowed && totalBorrowedOwed > 0) graphParts.push({ label: 'Borrowed', val: totalBorrowedOwed, color: 'var(--danger)' });
-    if (f.deductCredit && totalCreditOwed > 0) graphParts.push({ label: 'Credit Owed', val: totalCreditOwed, color: '#f43f5e' });
-    if (f.includeLent && totalLoanLent > 0) graphParts.push({ label: 'Lent Out', val: totalLoanLent, color: 'var(--warn)' });
-    if (f.includePending && totalReceivables > 0) graphParts.push({ label: 'Receivables', val: totalReceivables, color: '#38bdf8' });
+    if (f.deductCredit && totalCreditOwed > 0) graphParts.push({ label: 'Credit', val: totalCreditOwed, color: '#f43f5e' });
+    if (f.includeLent && totalLoanLent > 0) graphParts.push({ label: 'Lent', val: totalLoanLent, color: '#fb923c' });
+    if (f.includePending && totalReceivables > 0) graphParts.push({ label: 'Receivable', val: totalReceivables, color: '#38bdf8' });
 
     const graphTotal = graphParts.reduce((s, p) => s + p.val, 0);
-    const ltsPct = graphTotal > 0 ? Math.round((Math.max(0, unallocated) / graphTotal) * 100) : 0;
-    const R = 44, C = 2 * Math.PI * R;
+    const R = 49, C = 2 * Math.PI * R;
     let cursor = 0;
     const donutSegs = graphTotal > 0
       ? graphParts.filter(p => p.val > 0).map(p => {
@@ -10162,16 +10371,20 @@
           const dash = `${drawLen.toFixed(2)} ${(C - drawLen).toFixed(2)}`;
           const off = (-cursor).toFixed(2);
           cursor += segLen;
-          return `<circle cx="56" cy="56" r="${R}" fill="none" stroke="${p.color}" stroke-width="11" stroke-dasharray="${dash}" stroke-dashoffset="${off}" stroke-linecap="butt" />`;
+          return `<circle cx="60" cy="60" r="${R}" fill="none" stroke="${p.color}" stroke-width="11" stroke-dasharray="${dash}" stroke-dashoffset="${off}" stroke-linecap="butt" />`;
         }).join('')
       : '';
+
+    const amtDisplay = fmt(unallocated);
+    const amtLen = amtDisplay.replace(/\s+/g, '').length;
+    const amtFontPx = amtLen >= 11 ? 11.5 : (amtLen >= 9 ? 13 : (amtLen >= 7 ? 15 : 17.5));
 
     const legendRowsHtml = graphParts.map(p => {
       const pct = graphTotal > 0 ? Math.round((p.val / graphTotal) * 100) : 0;
       return `
         <div class="lts-metric-row">
           <span class="lts-metric-name"><span class="sum-dot" style="background:${p.color}"></span><span>${p.label}</span></span>
-          <span class="lts-metric-val">${fmt(p.val, true)} <span style="color:var(--text-muted);font-weight:600">${pct}%</span></span>
+          <span class="lts-metric-val">${fmt(p.val, true)} <span class="lts-metric-pct">${pct}%</span></span>
         </div>
       `;
     }).join('');
@@ -10179,11 +10392,10 @@
     return `
       <div class="lts-circle-layout">
         <div class="lts-left-col">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px">
-            <span class="hero-lbl" style="margin:0">Left to Spend</span>
+          <div class="lts-head-row">
             <div class="hero-filter-anchor">
-              <button class="v-drop-btn ${unallocMenuOpen ? 'open' : ''}" style="border-radius:999px;padding:3px 9px;font-size:10.5px" onclick="event.stopPropagation();toggleUnallocMenu()">
-                <span>Filter</span>${ICONS.chevDown}
+              <button type="button" class="lts-filter-ico-btn ${unallocMenuOpen ? 'open' : ''}" onclick="event.stopPropagation();toggleUnallocMenu()" aria-label="Filter Left to Spend" title="Filter">
+                ${ICONS.filter}
               </button>
               ${unallocMenuOpen ? `
                 <div class="anchor-popover wide ${unallocJustOpened ? 'just-opened' : ''}" style="left:0;right:auto;transform-origin:top left" onclick="event.stopPropagation()">
@@ -10202,14 +10414,15 @@
                     <span style="color:var(--orange);font-weight:700">-${fmt(budgetedRem, true)}</span>
                   </div>
                   ${f.deductBudget ? [
-                    { k: 'daily', label: 'Daily (+ Flex)', val: budgetBd.daily },
-                    { k: 'weekly', label: 'Weekly', val: budgetBd.weekly },
-                    { k: 'cycle', label: 'Cycle', val: budgetBd.cycle },
-                    { k: 'monthly', label: 'Monthly', val: budgetBd.monthly }
+                    { k: 'daily', label: 'Daily (+ Flex)', val: budgetBd.daily, col: '#f97316' },
+                    { k: 'weekly', label: 'Weekly', val: budgetBd.weekly, col: '#eab308' },
+                    { k: 'cycle', label: 'Cycle', val: budgetBd.cycle, col: '#0ea5e9' },
+                    { k: 'monthly', label: 'Monthly', val: budgetBd.monthly, col: '#2563eb' }
                   ].map(item => `
                     <div class="alloc-opt-row" style="padding:5px 8px 5px 24px;font-size:11px" onclick="toggleUnallocSub('${item.k}')">
                       <div class="alloc-opt-left">
                         <div class="alloc-check ${subF[item.k] ? 'checked' : ''}" style="width:13px;height:13px">${subF[item.k] ? ICONS.check : ''}</div>
+                        <span class="sum-dot" style="background:${item.col};width:7px;height:7px"></span>
                         <span style="color:var(--text-secondary)">${item.label}</span>
                       </div>
                       <span style="color:var(--text-muted);font-weight:600">-${fmt(item.val, true)}</span>
@@ -10262,22 +10475,22 @@
                 </div>
               ` : ''}
             </div>
+            <span class="hero-lbl" style="margin:0">Left to Spend</span>
           </div>
-          <div class="hero-amount ${unallocated < 0 ? 'neg' : ''}" style="font-size:26px;margin:2px 0 10px 0">${fmt(unallocated)}</div>
           <div class="lts-metrics-list">${legendRowsHtml}</div>
         </div>
         <div class="lts-ring-col">
           <div class="lts-ring-box">
-            <svg viewBox="0 0 112 112" aria-hidden="true">
-              <circle cx="56" cy="56" r="${R}" fill="none" stroke="var(--track)" stroke-width="11" />
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--track)" stroke-width="11" />
               ${donutSegs}
             </svg>
             <div class="lts-ring-center">
-              <span class="lts-ring-pct" style="color:${unallocated < 0 ? 'var(--danger)' : 'var(--text-primary)'}">${ltsPct}%</span>
-              <span class="lts-ring-sub">free</span>
+              <span class="lts-ring-amt ${unallocated < 0 ? 'neg' : ''}" style="font-size:${amtFontPx}px">${amtDisplay}</span>
+              <span class="lts-ring-sub">left</span>
             </div>
           </div>
-          <div style="font-size:10px;color:var(--text-muted);font-weight:600;margin-top:6px;text-align:center">of ${fmt(totalLiquid, true)}</div>
+          <div style="font-size:10px;color:var(--text-muted);font-weight:600;margin-top:5px;text-align:center">of ${fmt(totalLiquid, true)}</div>
         </div>
       </div>
     `;
@@ -10542,8 +10755,8 @@
     }
     const dayRem = dayLim - daySpent;
     const dayPct = dayLim > 0 ? Math.max(0, Math.min(100, Math.round((Math.max(0, dayRem) / dayLim) * 100))) : 0;
-    const fluidY = dayLim > 0 ? Math.round(120 - (dayPct / 100) * 96) : 124;
-    const fluidCol = dayRem < 0 ? 'var(--danger)' : 'var(--accent)';
+    const fluidY = dayLim > 0 ? Math.round(128 - (dayPct / 100) * 100) : 134;
+    // White liquid fills over theme-colored Today card
 
     // Mini Weekly Graph Summary Card metrics (honors appInstalledDate & empty bars!)
     const weekWin = getWeekWindowForDate(state.todayDate);
@@ -10562,9 +10775,9 @@
       let h = 0;
       let cls = 'empty';
       if (!b.isPre && wkMax > 0) {
-        if (b.over) { h = Math.max(5, Math.round((b.sp / wkMax) * 44)); cls = 'over'; }
-        else if (b.sp > 0) { h = Math.max(4, Math.round((b.sp / wkMax) * 44)); cls = 'spent'; }
-        else if (b.lim > 0 && b.date >= state.todayDate) { h = Math.max(3, Math.round((b.lim / wkMax) * 44)); cls = 'rem'; }
+        if (b.over) { h = Math.max(5, Math.round((b.sp / wkMax) * 48)); cls = 'over'; }
+        else if (b.sp > 0) { h = Math.max(4, Math.round((b.sp / wkMax) * 48)); cls = 'spent'; }
+        else if (b.lim > 0 && b.date >= state.todayDate) { h = Math.max(3, Math.round((b.lim / wkMax) * 48)); cls = 'rem'; }
       }
       return `
         <div class="mwg-col ${b.isToday ? 'today' : ''}">
@@ -10610,8 +10823,8 @@
         </div>
         <div class="nw-hero-amt ${nw.netWorth < 0 ? 'neg' : ''}">${fmt(nw.netWorth)}</div>
         <div class="nw-flow-row">
-          <span class="nw-flow-pill"><span class="nw-flow-dot" style="background:var(--accent)"></span>Income ${fmt(nw.monthInc, true)}</span>
-          <span class="nw-flow-pill"><span class="nw-flow-dot" style="background:var(--danger)"></span>Expense ${fmt(nw.monthExp, true)}</span>
+          <span class="nw-flow-pill"><span class="nw-flow-ico inc">${ICONS.trendUp}</span><span>${fmt(nw.monthInc, true)}</span></span>
+          <span class="nw-flow-pill"><span class="nw-flow-ico exp">${ICONS.trendDown}</span><span>${fmt(nw.monthExp, true)}</span></span>
         </div>
       </div>
 
@@ -10624,36 +10837,45 @@
       </div>
 
       <div class="dash-duo-row">
-        <button type="button" class="today-fluid-card" onclick="selectedDate=state.todayDate;budgetViewMode='daily';setTab('budget')">
-          <svg class="today-fluid-svg" viewBox="0 0 180 124" preserveAspectRatio="none" aria-hidden="true">
+        <button type="button" class="today-fluid-card ${dayRem < 0 ? 'over' : ''}" onclick="jumpToBudgetScope('', 'daily')">
+          <svg class="today-fluid-svg" viewBox="0 0 180 132" preserveAspectRatio="none" aria-hidden="true">
             ${dayPct > 0 ? `
               <g class="liquid-wave-path back">
-                <path d="M0 ${fluidY} Q 45 ${fluidY - 7}, 90 ${fluidY} T 180 ${fluidY} T 270 ${fluidY} T 360 ${fluidY} V 128 H 0 Z" fill="${fluidCol}" opacity="0.22" />
+                <path d="M0 ${fluidY} Q 45 ${fluidY - 6}, 90 ${fluidY} T 180 ${fluidY} T 270 ${fluidY} T 360 ${fluidY} V 136 H 0 Z" fill="#ffffff" opacity="0.22" />
               </g>
               <g class="liquid-wave-path">
-                <path d="M0 ${fluidY + 2} Q 45 ${fluidY + 9}, 90 ${fluidY + 2} T 180 ${fluidY + 2} T 270 ${fluidY + 2} T 360 ${fluidY + 2} V 128 H 0 Z" fill="${fluidCol}" opacity="0.32" />
+                <path d="M0 ${fluidY + 2} Q 45 ${fluidY + 8}, 90 ${fluidY + 2} T 180 ${fluidY + 2} T 270 ${fluidY + 2} T 360 ${fluidY + 2} V 136 H 0 Z" fill="#ffffff" opacity="0.34" />
               </g>
             ` : ''}
           </svg>
           <div class="today-fluid-content">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:4px">
-              <span class="duo-card-lbl">Today's Budget</span>
-              <span class="duo-card-pct" style="color:${dayRem < 0 ? 'var(--danger)' : 'var(--accent-text)'}">${dayLim > 0 ? `${dayPct}%` : '—'}</span>
+              <span class="duo-card-lbl today-lbl">Today</span>
+              <span class="duo-card-pct today-pct">${dayLim > 0 ? `${dayPct}%` : '—'}</span>
             </div>
             <div>
-              <div class="duo-card-val" style="color:${dayRem < 0 ? 'var(--danger)' : 'var(--text-primary)'}">${fmt(dayRem, true)}</div>
-              <div class="duo-card-sub">${dayLim > 0 ? `of ${fmt(dayLim, true)} · Spent ${fmt(daySpent, true)}` : 'No daily cap'}</div>
+              <div class="duo-card-val today-val">${fmt(dayRem, true)}</div>
+              <div class="duo-card-sub today-sub">${dayLim > 0 ? `of ${fmt(dayLim, true)}` : 'No daily cap'}</div>
             </div>
           </div>
         </button>
 
-        <button type="button" class="mini-week-card" onclick="selectedDate=state.todayDate;budgetViewMode='weekly';setTab('budget')">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:4px">
+        <button type="button" class="mini-week-card" onclick="jumpToBudgetScope('', 'weekly')">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
             <span class="duo-card-lbl">This Week</span>
-            <span style="font-size:10px;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums">${fmt(wkSpent, true)}</span>
+            <span style="font-size:9.5px;font-weight:700;color:var(--text-muted)">${escHtml(weekWin.label)}</span>
           </div>
           <div class="mwg-bars">${wkBarsHtml}</div>
-          <div class="duo-card-sub">${wkLim > 0 ? `Limit ${fmt(wkLim, true)}` : 'Weekly summary'}</div>
+          <div class="mwg-stats-row">
+            <div class="mwg-stat">
+              <span class="mwg-stat-lbl">Spent</span>
+              <span class="mwg-stat-val" style="color:${wkLim > 0 && wkSpent > wkLim ? 'var(--danger)' : 'var(--orange)'}">${fmt(wkSpent, true)}</span>
+            </div>
+            <div class="mwg-stat" style="text-align:right">
+              <span class="mwg-stat-lbl">Limit</span>
+              <span class="mwg-stat-val">${wkLim > 0 ? fmt(wkLim, true) : '—'}</span>
+            </div>
+          </div>
         </button>
       </div>
 
@@ -13379,7 +13601,7 @@
       </div>
       <div class="btn-row">
         <button class="btn btn-primary btn-full" onclick="openTxModal({ mode: 'category-spend', categoryId: '${cat.id}' })">${ICONS.plusSm} Spend</button>
-        <button class="btn btn-secondary btn-full" onclick="openSiphonModal('${cat.id}', { defaultDirection: 'pull', defaultScope: (state.flexBuffer > 0 ? 'bank' : 'total') })">${ICONS.swap} Transfer</button>
+        <button class="btn btn-secondary btn-full" onclick="openSiphonModal('${cat.id}', { defaultDirection: 'pull', defaultScope: '${state.flexBuffer > 0 ? 'bank' : 'total'}' })">${ICONS.swap} Transfer</button>
         <button class="btn btn-secondary btn-sm" onclick="openCategoryEditorModal('${cat.id}')">${ICONS.edit}</button>
       </div>
       <div class="sec-label" style="margin-bottom:6px">Expenses This Week (${weekTxs.length})</div>
@@ -13412,7 +13634,7 @@
       ` : ''}
       <div class="btn-row">
         <button class="btn btn-primary btn-full btn-sm" onclick="openTxModal({ mode: 'category-spend', categoryId: '${cat.id}' })">${ICONS.plusSm} Spend</button>
-        <button class="btn btn-secondary btn-full btn-sm" onclick="openSiphonModal('${cat.id}', { defaultDirection: 'pull', defaultScope: (state.flexBuffer > 0 ? 'bank' : 'total') })">${ICONS.swap} Transfer</button>
+        <button class="btn btn-secondary btn-full btn-sm" onclick="openSiphonModal('${cat.id}', { defaultDirection: 'pull', defaultScope: '${state.flexBuffer > 0 ? 'bank' : 'total'}' })">${ICONS.swap} Transfer</button>
         <button class="btn btn-secondary btn-sm" onclick="openCategoryEditorModal('${cat.id}')">${ICONS.edit}</button>
       </div>
       <div class="sec-label" style="margin:10px 0 6px">${escHtml(cat.name)} Expenses This Month (${monTxs.length})</div>
@@ -17396,7 +17618,13 @@
     const initBalVal = w ? centsToInput(isCC ? Math.max(0, -(w.balance || 0)) : w.balance) : '0';
     openSheet(`
       <div class="sheet-handle"></div>
-      <div class="sheet-head"><div class="sheet-title">${w ? 'Edit / Reconcile Wallet' : 'Add Wallet'}</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
+      <div class="sheet-head">
+        <div class="sheet-title">${w ? 'Edit Wallet' : 'Add Wallet'}</div>
+        <div style="display:flex;gap:6px">
+          ${w ? `<button type="button" class="btn btn-secondary btn-sm" style="height:30px;padding:0 10px;font-size:11px" onclick="openWalletDetailSheet('${w.id}')">History</button>` : ''}
+          <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+        </div>
+      </div>
       <div class="field"><label>Account Name</label><input class="input" id="w-name" value="${w ? escHtml(w.name) : ''}" placeholder="e.g. Cash, GCash, BPI CC, SPayLater" /></div>
       <div class="field-grid">
         <div class="field"><label>Type</label>${renderInlineSelect('w-type', typeOpts, w ? w.type : 'cash', (v) => onWalletTypeEditorChange(v))}</div>
@@ -20256,15 +20484,15 @@
         pane.addEventListener('scroll', () => {
           if (activeTab !== t) return;
           updateTopbarInlineTitle();
-          const isScrollable = pane.scrollHeight > pane.clientHeight + 28;
+          const isScrollable = pane.scrollHeight > pane.clientHeight + 12;
           if (!isScrollable) { setTopbarHidden(false); return; }
           const st = Math.max(0, pane.scrollTop);
           const prev = _paneLastScrollTop[t] || 0;
           const delta = st - prev;
           _paneLastScrollTop[t] = st;
-          if (st <= 14) setTopbarHidden(false);
-          else if (delta > 8 && st > 44) setTopbarHidden(true);
-          else if (delta < -6) setTopbarHidden(false);
+          if (st <= 8) setTopbarHidden(false);
+          else if (delta > 2 && st > 16) setTopbarHidden(true);
+          else if (delta < -2) setTopbarHidden(false);
         }, { passive: true });
       }
     });

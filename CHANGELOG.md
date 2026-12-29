@@ -1,5 +1,19 @@
 # Changelog
 
+## v3.0.2-exp
+
+### Added
+- Equalized the Dashboard greeting and owner name font sizes (`25px`) across 2 crisp rows.
+- Replaced Net Worth Income/Expense dots with rising (`trendUp`) and falling (`trendDown`) icons.
+- Resized Dashboard duo cards so **Today** is smaller (`0.78fr`) and **This Week** is wider (`1.22fr`); themed **Today** using the user's accent color with animated **white** liquid (plus dark-mode monochrome contrast safety).
+- Upgraded **This Week** card with sharp squared bars (`border-radius: 0`), date range label, and explicit **Spent** / **Limit** stats.
+- Redesigned **Left to Spend** card: compact top-left **Filter** icon, per-mode budget breakdown (**Daily (+Flex)**, **Weekly**, **Cycle**, **Monthly**) synced to both list and donut ring, tighter label-to-percentage spacing, and exact **Left to Spend** amount centered inside the right-side circle ring (percentage removed from ring center).
+- Revamped **Wallets** stack interaction: removed scroll-based auto-highlight (tap-only), sized resting cards to show ~1/4 (`58px`) and highlighted cards to show ~1/2 (`108px`) with lower cards stacked on top, added monthly Income (`trendUp`) & Expense (`trendDown`) pills inside the highlighted half, made tapping the highlighted card open **Edit Wallet** directly (with a **History** shortcut inside Edit), and upgraded the sticky FAB to a **`+ Add wallet`** pill.
+
+### Fixed
+- Fixed tapping **Today** and **This Week** cards doing nothing (replaced out-of-scope inline variable assignments with `jumpToBudgetScope('', 'daily'|'weekly')`, plus fixed two `state.flexBuffer` inline scope bugs in Category sheets).
+- Converted `.app-topbar` to a pure GPU-composited overlay inside `.main-scroll` with zero `margin-bottom` reflow and lowered scroll-hide thresholds (`delta > 2 && st > 16` to hide, `delta < -2` / `st <= 8` to show) for noticeably smoother hiding/revealing.
+
 ## v3.0.1-exp
 
 ### Added
