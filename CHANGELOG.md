@@ -1,5 +1,18 @@
 # Changelog
 
+## v3.0.7-exp
+
+### Added
+- **Theme-Adaptive Gray Gradient Cards:** Updated both Dashboard's **Left to Spend** card and Budgets' **Integrated Meter** card to share a smooth theme-adaptive gray gradient (charcoal gray on dark themes, crisp silver-white on light themes), with **Left to Spend** digits positioned tighter under the title.
+- **Goals, Borrowed & Incoming Swipe-Left Action Trays:** Removed repetitive bottom pill button bars across Goals, General Savings, Incoming/Lent, and Borrowed cards. Swiping any card left now reveals a hidden extension tray (**Take / Edit** on savings, **Edit / Delete** on Incoming & Borrowed), paired with clean, compact inline **Add / Receive / Repay** chips and streamlined metadata.
+- **Wallets Top Space & Tactile Rubber Swipe Cues:** Added top breathing space above the ungrouped wallet stack so top wallets also center comfortably when tapped, plus a minimal circular progress cue that fills solid and triggers haptics once the swipe threshold is reached (executing Edit / History only upon release with rubbery spring snap-back).
+
+### Fixed
+- **Unlocked Wallet Card Sliding & Fixed Lower-Card Flicker:** Removed an inherited `transform: none !important;` rule that prevented wallet cards from visually sliding during horizontal swipes, removed `isolation: isolate` that caused lower stacked cards to flicker during expand transitions, and kept swipe tracks unmounted (`display: none`) until actively swiping.
+- **Fixed See-Through Filter Popover:** Raised `.hero-wallet-card > .lts-top-bar` z-index above the `.hero-wallet-card > *` rule and forced a solid opaque surface on `.anchor-popover`.
+- **Fixed Dashboard Shortcuts Editor:** Removed the hardcoded 3-shortcut `.slice(0, 3)` cap across migration, editor, save, and Dashboard rendering, switched to reliable full-row toggle buttons, enforced a **minimum of 3** shortcuts, and allowed adding more shortcuts cleanly in a wrapping 4-column grid.
+- **Eliminated Expense / Transactions Keyboard Flicker:** Isolated `#app-stage` (`visibility: hidden`) while `#tx-fullscreen` is open and suppressed `body.kbd-open` style toggles inside the transaction editor so Android WebView no longer repaints underlying tabs, SVG waves, or bottom-nav blur when the soft keyboard opens.
+
 ## v3.0.6-exp
 
 ### Added

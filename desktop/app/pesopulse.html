@@ -4677,7 +4677,6 @@
   .wstack-card.in-stack + .wstack-card.in-stack { margin-top: -18px; }
   .wstack-card.highlighted { z-index: 6; transform: translateY(-2px); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45); }
   .wstack-card.highlighted + .wstack-card.in-stack { margin-top: 10px; }
-  .wstack-card:active { transform: scale(0.985); }
   .wstack-sheen {
     position: absolute;
     inset: 0;
@@ -4809,7 +4808,7 @@
   .wstack-card {
     height: 190px; min-height: 190px;
     display: flex; flex-direction: column; justify-content: space-between;
-    border-radius: 22px; padding: 18px 18px 16px 18px; isolation: isolate;
+    border-radius: 22px; padding: 18px 18px 16px 18px;
     box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.34), 0 12px 26px rgba(0, 0, 0, 0.36);
     transition: margin-top 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
   }
@@ -5014,7 +5013,6 @@
     justify-content: flex-start !important;
     gap: 10px;
     padding: 12px 16px 14px 16px !important;
-    transform: none !important;
     box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.32), 0 6px 16px rgba(0, 0, 0, 0.28) !important;
   }
   .wstack-slot .wstack-card:active { opacity: 0.94; }
@@ -5646,6 +5644,237 @@
   }
   html[data-ui-style="simple"] .lts-top-title { color: var(--text-primary) !important; }
 
+  /* ==========================================================================
+     BuddG v3.0.7-exp — Gray Gradient Cards, Solid Filter Popover, Rubber Wallet Swipes,
+     Top-Wallet Centering, Swipe-Left Goals/Pending Trays & Zero-Flicker Expense Keyboard
+     ========================================================================== */
+  /* 1. Expense / Transaction Screen Zero-Flicker Isolation */
+  .app-shell.tx-modal-open .app-stage {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  .app-shell.tx-modal-open .bottom-nav,
+  .app-shell.tx-modal-open .wallets-sticky-fab {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .app-shell.tx-modal-open .liquid-wave-path {
+    animation-play-state: paused !important;
+  }
+  .tx-fullscreen {
+    background: var(--bg-primary) !important;
+    contain: layout paint style;
+  }
+  .txf-scroll {
+    background: var(--bg-primary) !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 2. Left to Spend & Budget Meter: Theme-Adaptive Gray Gradient (Darker in Dark, Lighter in Light) */
+  html:not([data-ui-style="simple"]) .hero-wallet-card,
+  html:not([data-ui-style="simple"]) .integrated-card {
+    background: linear-gradient(155deg, #27292f 0%, #17181c 56%, #111215 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card {
+    background: linear-gradient(155deg, #ffffff 0%, #eef0f5 58%, #e2e5ec 100%) !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+  }
+  /* Move Left to Spend digits slightly closer up under the title */
+  .lts-top-bar { margin-bottom: 1px !important; }
+  .lts-main-amt { margin: -3px 0 9px 0 !important; line-height: 1.06 !important; }
+
+  /* 3. Fix See-Through Filter Popover (Beat L985 `.hero-wallet-card > *` specificity & force 100% opaque surface!) */
+  .hero-wallet-card > .lts-top-bar {
+    position: relative !important;
+    z-index: 50 !important;
+  }
+  .hero-wallet-card > .lts-circle-layout {
+    position: relative !important;
+    z-index: 1 !important;
+  }
+  .hero-wallet-card .anchor-popover,
+  .integrated-card .anchor-popover {
+    background: #1f2127 !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68) !important;
+    opacity: 1 !important;
+    z-index: 80 !important;
+    color: #f4f4f5 !important;
+  }
+  [data-theme="light"] .hero-wallet-card .anchor-popover,
+  [data-theme="light"] .integrated-card .anchor-popover {
+    background: #ffffff !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.18) !important;
+    color: #09090b !important;
+  }
+
+  /* 4. Wallets Tab: Top Space for Centering Top Wallets + Real Rubber Sliding + Zero Flicker on Lower Cards */
+  .wstack-list {
+    margin-top: clamp(78px, 14vh, 130px) !important;
+  }
+  .wtab-wrap > div:not(.wtab-head):not(.wstack-list):not(.wtab-other-sec) .wstack-list {
+    margin-top: 8px !important;
+  }
+  .wstack-slot {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .wstack-slot .wstack-card {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    contain: layout paint;
+    transition: none;
+  }
+  .wstack-slot .wstack-card.snapping {
+    transition: transform 0.34s cubic-bezier(0.22, 1.42, 0.36, 1) !important;
+  }
+  .wstack-slot .wstack-swipe-track {
+    display: none !important;
+  }
+  .wstack-slot.is-swiping .wstack-swipe-track {
+    display: flex !important;
+    opacity: 1 !important;
+  }
+  .wstack-swipe-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.1s ease, transform 0.12s ease;
+  }
+  .wswipe-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid currentColor;
+    background: transparent;
+    transition: background 0.14s ease, color 0.14s ease, transform 0.14s ease;
+  }
+  .wswipe-dot svg { width: 14px; height: 14px; }
+  .wswipe-txt { font-size: 11px; font-weight: 800; letter-spacing: -0.01em; }
+  .wstack-swipe-hint.left.ready .wswipe-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--btn-primary-fg, #050505);
+    transform: scale(1.1);
+  }
+  .wstack-swipe-hint.right.ready .wswipe-dot {
+    background: var(--warn);
+    border-color: var(--warn);
+    color: #09090b;
+    transform: scale(1.1);
+  }
+
+  /* 5. Goals, Borrowed & Incoming: Swipe-Left Hidden Action Tray & Minimal Non-Repetitive Chips */
+  .gp-swipe-hint {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-muted);
+    opacity: 0.78;
+  }
+  .swcard-wrap {
+    position: relative;
+    margin-bottom: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .swcard-actions {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 126px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    z-index: 1;
+  }
+  .swact-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #ffffff;
+    border: none;
+    height: 100%;
+  }
+  .swact-btn:active { filter: brightness(0.9); }
+  .swact-btn.neutral { background: #3f3f46; color: #ffffff; }
+  .swact-btn.edit { background: #0284c7; color: #ffffff; }
+  .swact-btn.del { background: #dc2626; color: #ffffff; }
+  .swcard-face {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 0 !important;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    backface-visibility: hidden;
+  }
+  .swcard-face.swiping { transition: none !important; will-change: transform; }
+  .swcard-face.snapping { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important; }
+  .gp-card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 4px;
+  }
+  .gp-action-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 30px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: var(--accent-dim);
+    color: var(--accent-text);
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform 0.12s ease, background 0.14s ease;
+  }
+  .gp-action-chip:active { transform: scale(0.94); }
+  .gp-action-chip.icon-only { width: 32px; padding: 0; }
+  .gp-action-chip.warn {
+    background: var(--warn-dim);
+    color: var(--warn);
+    border-color: color-mix(in srgb, var(--warn) 34%, transparent);
+  }
+  .gp-unspent-chip {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--warn-dim);
+    color: var(--warn);
+    white-space: nowrap;
+  }
+  .gp-ghost-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    color: var(--text-muted);
+    background: transparent;
+  }
+  .gp-ghost-ico:active { background: var(--bg-hover); color: var(--text-primary); }
+  .gp-ghost-ico.danger { color: var(--danger); }
+  .dash-sc-row.active { background: var(--accent-dim); border-radius: 12px; padding-left: 8px; padding-right: 8px; }
+
 </style>
 </head>
 <body>
@@ -5725,8 +5954,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '3.0.6-exp';
-  const APP_VERSION_CODE = 49;
+  const APP_VERSION = '3.0.7-exp';
+  const APP_VERSION_CODE = 50;
   const BRAND_ICON_URI = 'data:image/png;base64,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';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -6353,9 +6582,9 @@
     merged.ownerName = typeof raw.ownerName === 'string' ? raw.ownerName.trim().slice(0, 32) : '';
     merged.simpleInterface = !!raw.simpleInterface;
     const _cleanSc = Array.isArray(raw.dashboardShortcuts)
-      ? raw.dashboardShortcuts.filter(id => id !== 'pay_bills' && id !== 'today_budget').slice(0, 3)
+      ? Array.from(new Set(raw.dashboardShortcuts.filter(id => id !== 'pay_bills' && id !== 'today_budget')))
       : [];
-    merged.dashboardShortcuts = _cleanSc.length > 0 ? _cleanSc : ['budget_grid', 'bills', 'wallets'];
+    merged.dashboardShortcuts = _cleanSc.length >= 3 ? _cleanSc : ['budget_grid', 'bills', 'wallets'];
     merged.hideUpcomingBillBanner = !!raw.hideUpcomingBillBanner;
     merged.walletViewGrouped = !!raw.walletViewGrouped;
     merged.walletCardStyle = raw.walletCardStyle === 'custom' ? 'custom' : 'physical';
@@ -9902,20 +10131,37 @@
         }
         if (ev && ev.cancelable) ev.preventDefault();
         if (ev) ev.stopPropagation();
+        const THRESH = 68;
         const absDx = Math.abs(dx);
-        const eff = absDx <= 92 ? dx : Math.sign(dx) * (92 + (absDx - 92) * 0.26);
+        // Smooth asymptotic rubber-band resistance curve (max ~112px)
+        const eff = Math.sign(dx) * (112 * (1 - Math.exp(-absDx / 92)));
         curDx = dx;
+        const reached = absDx >= THRESH;
+        if (reached && !card.dataset.threshHit) {
+          card.dataset.threshHit = '1';
+          try { navigator.vibrate?.(10); } catch (_) {}
+        } else if (!reached && card.dataset.threshHit) {
+          delete card.dataset.threshHit;
+        }
         card.style.transform = `translate3d(${eff.toFixed(1)}px, 0, 0)`;
-        const prog = Math.min(1, absDx / 64);
+        const prog = Math.min(1, absDx / THRESH);
         if (slot) {
           slot.classList.toggle('swipe-dir-right', dx > 0);
           slot.classList.toggle('swipe-dir-left', dx < 0);
         }
         if (dx > 0) {
-          if (leftHint) { leftHint.style.opacity = String(prog.toFixed(2)); leftHint.classList.toggle('ready', absDx >= 64); }
+          if (leftHint) {
+            leftHint.style.opacity = String(Math.max(0.18, prog).toFixed(2));
+            leftHint.style.transform = `scale(${(0.84 + 0.22 * prog).toFixed(3)})`;
+            leftHint.classList.toggle('ready', reached);
+          }
           if (rightHint) { rightHint.style.opacity = '0'; rightHint.classList.remove('ready'); }
         } else {
-          if (rightHint) { rightHint.style.opacity = String(prog.toFixed(2)); rightHint.classList.toggle('ready', absDx >= 64); }
+          if (rightHint) {
+            rightHint.style.opacity = String(Math.max(0.18, prog).toFixed(2));
+            rightHint.style.transform = `scale(${(0.84 + 0.22 * prog).toFixed(3)})`;
+            rightHint.classList.toggle('ready', reached);
+          }
           if (leftHint) { leftHint.style.opacity = '0'; leftHint.classList.remove('ready'); }
         }
       };
@@ -9924,33 +10170,31 @@
         if (!active) return;
         active = false;
         mode = '';
+        delete card.dataset.threshHit;
         if (!horizLocked) return;
         horizLocked = false;
         card.dataset.justSwiped = '1';
         setTimeout(() => { delete card.dataset.justSwiped; }, 280);
 
-        const dt = Math.max(1, Date.now() - startTime);
-        const vx = Math.abs(curDx) / dt;
-        const firedRight = !isCancel && (curDx >= 64 || (curDx > 38 && vx > 0.45));
-        const firedLeft = !isCancel && (curDx <= -64 || (curDx < -38 && vx > 0.45));
+        const THRESH = 68;
+        const firedRight = !isCancel && curDx >= THRESH;
+        const firedLeft = !isCancel && curDx <= -THRESH;
 
         card.classList.remove('swiping');
         card.classList.add('snapping');
         card.style.transform = 'translate3d(0, 0, 0)';
-        if (leftHint) { leftHint.style.opacity = '0'; leftHint.classList.remove('ready'); }
-        if (rightHint) { rightHint.style.opacity = '0'; rightHint.classList.remove('ready'); }
+        if (leftHint) { leftHint.style.opacity = '0'; leftHint.style.transform = ''; leftHint.classList.remove('ready'); }
+        if (rightHint) { rightHint.style.opacity = '0'; rightHint.style.transform = ''; rightHint.classList.remove('ready'); }
         setTimeout(() => {
           card.classList.remove('snapping');
           card.style.transform = '';
           if (slot) slot.classList.remove('is-swiping', 'swipe-dir-right', 'swipe-dir-left');
-        }, 320);
+        }, 360);
 
         if (firedRight) {
-          try { navigator.vibrate?.(12); } catch (_) {}
-          setTimeout(() => openWalletTransactionsSubView(wid), 105);
+          setTimeout(() => openWalletTransactionsSubView(wid), 145);
         } else if (firedLeft) {
-          try { navigator.vibrate?.(12); } catch (_) {}
-          setTimeout(() => openWalletEditorModal(wid), 105);
+          setTimeout(() => openWalletEditorModal(wid), 145);
         }
       };
 
@@ -10011,8 +10255,8 @@
     return `
       <div class="wstack-slot ${isHighlighted ? 'highlighted' : ''}" data-wstack-id="${w.id}" style="z-index:${zIdx}">
         <div class="wstack-swipe-track" aria-hidden="true">
-          <div class="wstack-swipe-hint left"><span>${ICONS.list}</span><span>Transactions</span></div>
-          <div class="wstack-swipe-hint right"><span>Edit</span><span>${ICONS.edit}</span></div>
+          <div class="wstack-swipe-hint left"><span class="wswipe-dot">${ICONS.list}</span><span class="wswipe-txt">History</span></div>
+          <div class="wstack-swipe-hint right"><span class="wswipe-txt">Edit</span><span class="wswipe-dot">${ICONS.edit}</span></div>
         </div>
         <div class="wstack-card ${isPhysical ? (isCash ? 'tex-cash' : 'tex-card') : 'tex-custom'}"
              data-swipe-wid="${w.id}"
@@ -10728,9 +10972,118 @@
     closeSheet(); dirtyTabs.add('budget'); setTab('budget');
   };
 
-  /* ================= TAB 3: PENDING & BORROWED (With Synced Wallet + Edit/Delete Liability) ================= */
+  /* ================= TAB 3: GOALS, BORROWED & INCOMING (Clean Cards + Swipe-Left Action Tray) ================= */
+  let _openSwipeRowCard = null;
+  function closeOpenSwipeActionCard(exceptEl = null) {
+    if (_openSwipeRowCard && _openSwipeRowCard !== exceptEl) {
+      _openSwipeRowCard.classList.remove('sw-open');
+      const f = _openSwipeRowCard.querySelector('.swcard-face');
+      if (f) { f.classList.add('snapping'); f.style.transform = ''; setTimeout(() => f.classList.remove('snapping'), 280); }
+      _openSwipeRowCard = null;
+    }
+  }
+  function bindSwipeActionCards(root) {
+    if (!root) return;
+    root.querySelectorAll('.swcard-wrap').forEach(wrap => {
+      if (wrap.dataset.swBound) return;
+      wrap.dataset.swBound = '1';
+      const face = wrap.querySelector('.swcard-face');
+      if (!face) return;
+      const trayW = Number(wrap.dataset.trayW) || 124;
+      let sx = 0, sy = 0, baseOffset = 0, curX = 0, active = false, horiz = false, mode = '';
+
+      const setOpenState = (open) => {
+        if (open) {
+          closeOpenSwipeActionCard(wrap);
+          wrap.classList.add('sw-open');
+          face.classList.remove('swiping');
+          face.classList.add('snapping');
+          face.style.transform = `translate3d(${-trayW}px, 0, 0)`;
+          setTimeout(() => face.classList.remove('snapping'), 300);
+          _openSwipeRowCard = wrap;
+        } else {
+          wrap.classList.remove('sw-open');
+          face.classList.remove('swiping');
+          face.classList.add('snapping');
+          face.style.transform = 'translate3d(0, 0, 0)';
+          setTimeout(() => { face.classList.remove('snapping'); face.style.transform = ''; }, 300);
+          if (_openSwipeRowCard === wrap) _openSwipeRowCard = null;
+        }
+      };
+
+      const start = (x, y, m) => {
+        sx = x; sy = y;
+        baseOffset = wrap.classList.contains('sw-open') ? -trayW : 0;
+        curX = baseOffset;
+        active = true; horiz = false; mode = m;
+        face.classList.remove('snapping');
+      };
+      const move = (x, y, ev) => {
+        if (!active) return;
+        const dx = x - sx, dy = y - sy;
+        if (!horiz) {
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          if (Math.abs(dy) >= Math.abs(dx) * 0.9) { active = false; return; }
+          if (baseOffset === 0 && dx > 0) { active = false; return; }
+          horiz = true;
+          closeOpenSwipeActionCard(wrap);
+          face.classList.add('swiping');
+        }
+        if (ev && ev.cancelable) ev.preventDefault();
+        if (ev) ev.stopPropagation();
+        let next = baseOffset + dx;
+        if (next > 0) next = next * 0.2;
+        if (next < -trayW) next = -trayW + (next + trayW) * 0.25;
+        curX = next;
+        face.style.transform = `translate3d(${next.toFixed(1)}px, 0, 0)`;
+      };
+      const end = (isCancel) => {
+        if (!active) return;
+        active = false; mode = '';
+        if (!horiz) return;
+        horiz = false;
+        face.dataset.justSwiped = '1';
+        setTimeout(() => { delete face.dataset.justSwiped; }, 220);
+        if (isCancel) { setOpenState(baseOffset !== 0); return; }
+        const shouldOpen = baseOffset === 0 ? curX <= -(trayW * 0.36) : curX <= -(trayW * 0.65);
+        setOpenState(shouldOpen);
+      };
+
+      face.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1 || e.target.closest('button')) return;
+        start(e.touches[0].clientX, e.touches[0].clientY, 'touch');
+      }, { passive: true });
+      face.addEventListener('touchmove', (e) => {
+        if (mode !== 'touch' || e.touches.length !== 1) return;
+        move(e.touches[0].clientX, e.touches[0].clientY, e);
+      }, { passive: false });
+      face.addEventListener('touchend', () => { if (mode === 'touch') end(false); }, { passive: true });
+      face.addEventListener('touchcancel', () => { if (mode === 'touch') end(true); }, { passive: true });
+
+      face.addEventListener('mousedown', (e) => {
+        if (e.button !== 0 || e.target.closest('button')) return;
+        start(e.clientX, e.clientY, 'mouse');
+        const mm = (ev) => { if (mode === 'mouse') move(ev.clientX, ev.clientY, ev); };
+        const mu = () => {
+          window.removeEventListener('mousemove', mm);
+          window.removeEventListener('mouseup', mu);
+          if (mode === 'mouse') end(false);
+        };
+        window.addEventListener('mousemove', mm);
+        window.addEventListener('mouseup', mu);
+      });
+      face.addEventListener('click', (e) => {
+        if (face.dataset.justSwiped === '1') { e.preventDefault(); e.stopPropagation(); return; }
+        if (wrap.classList.contains('sw-open') && !e.target.closest('button')) {
+          setOpenState(false);
+        }
+      });
+    });
+  }
+
   function renderPendingTab(container) {
     if (!['goals', 'borrowed', 'pending'].includes(pendingSubTab)) pendingSubTab = 'goals';
+    _openSwipeRowCard = null;
     const totalOwed = getTotalBorrowedOwed();
     const totalBorrowedAvail = getTotalBorrowedUnspent();
 
@@ -10768,63 +11121,43 @@
             const extra = Math.max(0, saved - target);
             const barColor = isDone ? 'var(--accent)' : (g.color || 'var(--cyan)');
 
-            let paceHtml = '';
+            let footMeta = isDone ? (extra > 0 ? `+${fmt(extra, true)} above target` : 'Goal reached') : `${fmt(rem, true)} left`;
             if (g.deadline && !isDone && rem > 0) {
               const daysLeft = diffDays(state.todayDate, g.deadline);
               if (daysLeft > 0) {
-                const perDay = Math.ceil(rem / daysLeft);
-                const perWeek = Math.ceil(rem / Math.max(1, daysLeft / 7));
-                paceHtml = `
-                  <div class="goal-pace-row">
-                    <span>Target ${fmtDateShort(g.deadline)} · <strong>${daysLeft}d left</strong></span>
-                    <span style="color:var(--accent-text);font-weight:700">${daysLeft > 14 ? `${fmt(perWeek, true)}/wk` : `${fmt(perDay, true)}/day`}</span>
-                  </div>
-                `;
-              } else if (daysLeft === 0) {
-                paceHtml = `<div class="goal-pace-row"><span>Target date is <strong>Today</strong></span><span style="color:var(--warn);font-weight:700">${fmt(rem, true)} left</span></div>`;
-              } else {
-                paceHtml = `<div class="goal-pace-row"><span>Target ${fmtDateShort(g.deadline)}</span><span style="color:var(--danger);font-weight:700">${Math.abs(daysLeft)}d overdue</span></div>`;
-              }
-            } else if (g.deadline && isDone) {
-              paceHtml = `<div class="goal-pace-row"><span>Target ${fmtDateShort(g.deadline)}</span><span style="color:var(--accent-text);font-weight:700">Completed!</span></div>`;
+                const perRate = daysLeft > 14 ? `${fmt(Math.ceil(rem / Math.max(1, daysLeft / 7)), true)}/wk` : `${fmt(Math.ceil(rem / daysLeft), true)}/day`;
+                footMeta = `${daysLeft}d left · ${perRate}`;
+              } else if (daysLeft === 0) footMeta = `Due today · ${fmt(rem, true)} left`;
+              else footMeta = `${Math.abs(daysLeft)}d overdue`;
             }
 
             return `
-              <div class="goal-card ${isDone ? 'completed' : ''}">
-                <div class="goal-card-top">
-                  <div class="goal-card-id">
-                    <div class="goal-ico-box" style="color:${barColor}">${ICONS[g.icon] || ICONS.target}</div>
-                    <div style="min-width:0;flex:1">
-                      <div class="goal-name">${escHtml(g.name)}</div>
-                      <div class="goal-sub">${w ? escHtml(w.name) : 'Unassigned wallet'}${g.note ? ' · ' + escHtml(g.note) : ''}</div>
+              <div class="swcard-wrap" data-tray-w="126">
+                <div class="swcard-actions">
+                  <button type="button" class="swact-btn neutral" onclick="closeOpenSwipeActionCard();openSavingsAdjustModal('${g.id}', 'withdraw')">${ICONS.arrowUp}<span>Take</span></button>
+                  <button type="button" class="swact-btn edit" onclick="closeOpenSwipeActionCard();openGoalModal({ id: '${g.id}' })">${ICONS.edit}<span>Edit</span></button>
+                </div>
+                <div class="swcard-face goal-card ${isDone ? 'completed' : ''}">
+                  <div class="goal-card-top" style="margin-bottom:8px">
+                    <div class="goal-card-id">
+                      <div class="goal-ico-box" style="color:${barColor}">${ICONS[g.icon] || ICONS.target}</div>
+                      <div style="min-width:0;flex:1">
+                        <div class="goal-name">${escHtml(g.name)}</div>
+                        <div class="goal-sub">${w ? escHtml(w.name) : 'Unassigned'}${g.note ? ' · ' + escHtml(g.note) : ''}</div>
+                      </div>
                     </div>
+                    <span class="goal-pct-badge ${isDone ? 'done' : ''}">${isDone ? 'Done' : `${pctRaw}%`}</span>
                   </div>
-                  <span class="goal-pct-badge ${isDone ? 'done' : ''}">${isDone ? 'Done' : `${pctRaw}%`}</span>
-                </div>
-
-                <div class="goal-meter-wrap">
-                  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px">
-                    <span style="font-size:17px;font-weight:800;letter-spacing:-0.02em;color:${isDone ? 'var(--accent-text)' : 'var(--text-primary)'}">${fmt(saved)}</span>
-                    <span style="font-size:11.5px;font-weight:600;color:var(--text-muted)">of ${fmt(target)}</span>
-                  </div>
-                  <div class="goal-meter-track">
+                  <div class="goal-meter-track" style="height:7px;margin-bottom:8px">
                     <div class="goal-meter-fill" style="width:${pctBar}%;background:${barColor}"></div>
-                    <div class="goal-meter-tick" style="left:25%"></div>
-                    <div class="goal-meter-tick" style="left:50%"></div>
-                    <div class="goal-meter-tick" style="left:75%"></div>
                   </div>
-                  <div class="goal-meter-meta">
-                    <span>${isDone ? (extra > 0 ? `+${fmt(extra)} above target` : 'Goal reached!') : `${fmt(rem)} remaining`}</span>
-                    <span>${pctRaw}%</span>
+                  <div class="gp-card-foot">
+                    <div style="min-width:0">
+                      <div style="font-size:15.5px;font-weight:800;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;color:${isDone ? 'var(--accent-text)' : 'var(--text-primary)'}">${fmt(saved)} <span style="font-size:11px;font-weight:600;color:var(--text-muted)">/ ${fmt(target, true)}</span></div>
+                      <div style="font-size:10.5px;color:var(--text-muted);margin-top:1px">${escHtml(footMeta)}</div>
+                    </div>
+                    <button type="button" class="gp-action-chip" onclick="openSavingsAdjustModal('${g.id}', 'add')">${ICONS.plusSm} Add</button>
                   </div>
-                </div>
-
-                ${paceHtml}
-
-                <div style="display:flex;gap:6px">
-                  <button class="btn btn-primary btn-sm" style="flex:1" onclick="openSavingsAdjustModal('${g.id}', 'add')">+ Add Funds</button>
-                  <button class="btn btn-secondary btn-sm" style="flex:1" onclick="openSavingsAdjustModal('${g.id}', 'withdraw')">Withdraw</button>
-                  <button class="btn btn-secondary btn-sm" onclick="openGoalModal({ id: '${g.id}' })" title="Edit Goal">${ICONS.edit}</button>
                 </div>
               </div>
             `;
@@ -10835,21 +11168,25 @@
         : generalSav.map(s => {
             const w = state.wallets.find(x => x.id === s.walletId);
             return `
-              <div class="goal-card">
-                <div class="goal-card-top" style="margin-bottom:8px">
-                  <div class="goal-card-id">
-                    <div class="goal-ico-box" style="color:${s.color || 'var(--cyan)'}">${ICONS[s.icon] || ICONS.piggy}</div>
-                    <div style="min-width:0;flex:1">
-                      <div class="goal-name">${escHtml(s.name)}</div>
-                      <div class="goal-sub">${w ? escHtml(w.name) : 'Unassigned wallet'}${s.note ? ' · ' + escHtml(s.note) : ''}</div>
+              <div class="swcard-wrap" data-tray-w="126">
+                <div class="swcard-actions">
+                  <button type="button" class="swact-btn neutral" onclick="closeOpenSwipeActionCard();openSavingsAdjustModal('${s.id}', 'withdraw')">${ICONS.arrowUp}<span>Take</span></button>
+                  <button type="button" class="swact-btn edit" onclick="closeOpenSwipeActionCard();openGoalModal({ id: '${s.id}' })">${ICONS.edit}<span>Edit</span></button>
+                </div>
+                <div class="swcard-face goal-card" style="padding:12px 13px">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                    <div class="goal-card-id">
+                      <div class="goal-ico-box" style="color:${s.color || 'var(--cyan)'}">${ICONS[s.icon] || ICONS.piggy}</div>
+                      <div style="min-width:0;flex:1">
+                        <div class="goal-name">${escHtml(s.name)}</div>
+                        <div class="goal-sub">${w ? escHtml(w.name) : 'Unassigned'}${s.note ? ' · ' + escHtml(s.note) : ''}</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+                      <div style="font-size:15.5px;font-weight:800;color:var(--cyan);font-variant-numeric:tabular-nums">${fmt(s.amount)}</div>
+                      <button type="button" class="gp-action-chip icon-only" onclick="openSavingsAdjustModal('${s.id}', 'add')" aria-label="Deposit to ${escHtml(s.name)}">${ICONS.plusSm}</button>
                     </div>
                   </div>
-                  <div style="font-size:16px;font-weight:800;color:var(--cyan);white-space:nowrap">${fmt(s.amount)}</div>
-                </div>
-                <div style="display:flex;gap:6px">
-                  <button class="btn btn-primary btn-sm" style="flex:1" onclick="openSavingsAdjustModal('${s.id}', 'add')">+ Deposit</button>
-                  <button class="btn btn-secondary btn-sm" style="flex:1" onclick="openSavingsAdjustModal('${s.id}', 'withdraw')">Withdraw</button>
-                  <button class="btn btn-secondary btn-sm" onclick="openGoalModal({ id: '${s.id}' })" title="Edit Savings">${ICONS.edit}</button>
                 </div>
               </div>
             `;
@@ -10893,6 +11230,7 @@
 
         <div class="budget-sec-header" style="margin-top:4px">
           <span class="sec-label">Savings Goals (${goals.length})</span>
+          ${goals.length > 0 ? `<span class="gp-swipe-hint">← Swipe for options</span>` : ''}
         </div>
         ${goalsListHtml}
 
@@ -10903,7 +11241,7 @@
 
         ${recentSavTxs.length > 0 ? `
           <div class="budget-sec-header" style="margin-top:14px">
-            <span class="sec-label">Recent Savings Activity</span>
+            <span class="sec-label">Recent Activity</span>
           </div>
           <div class="tx-list">${recentSavTxs.map(tx => renderTxRow(tx, true)).join('')}</div>
         ` : ''}
@@ -10949,6 +11287,7 @@
           <button class="btn btn-secondary btn-full" onclick="openAddPendingModal('receivable')">${ICONS.plusSm} Future Payout</button>
         </div>
 
+        ${active.length > 0 ? `<div class="budget-sec-header" style="margin-top:2px"><span class="sec-label">Active (${active.length})</span><span class="gp-swipe-hint">← Swipe to edit or delete</span></div>` : ''}
         ${active.length === 0 ? `<div class="empty-box">No incoming receivables or lent money right now.</div>` : active.map(p => {
           const overdue = !!(p.dueDate && p.dueDate < state.todayDate);
           const srcWal = p.walletId === 'borrowed' ? { name: 'Borrowed Wallet' } : (p.walletId ? state.wallets.find(w => w.id === p.walletId) : null);
@@ -10959,57 +11298,54 @@
             .filter(t => t.pendingId === p.id && (t.type === 'lent_repay' || t.type === 'income'))
             .slice()
             .sort((a, b) => (b.date.localeCompare(a.date) || b.id.localeCompare(a.id)));
+          const metaLine = [
+            p.type === 'lent' ? (srcWal ? `From ${srcWal.name}` : 'Loan') : 'Receivable',
+            p.dueDate ? `Due ${fmtDateShort(p.dueDate)}` : ''
+          ].filter(Boolean).join(' · ');
+
           return `
-            <div class="pend-card ${overdue ? 'overdue' : (isPartial ? 'partial' : '')}">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px">
-                <div style="min-width:0;flex:1">
-                  <div style="font-size:14px;font-weight:700;color:var(--text-primary)">${escHtml(p.counterparty)}</div>
-                  <div class="pend-badges">
-                    <span class="pend-badge ${p.type === 'lent' ? 'lent' : 'recv'}">${p.type === 'lent' ? 'Lent Out' : 'Receivable'}</span>
-                    ${isPartial ? `<span class="pend-badge partial">Partial · ${pct}%</span>` : ''}
-                    ${overdue ? `<span class="pend-badge overdue">Overdue</span>` : ''}
-                  </div>
-                  <div style="font-size:11px;color:var(--text-muted);margin-top:4px">
-                    ${p.type === 'lent' && srcWal ? `From ${escHtml(srcWal.name)}` : (p.type === 'lent' ? 'Loan' : 'Expected income')}
-                    ${p.dueDate ? ` · Due ${fmtDateShort(p.dueDate)}` : ''}
-                  </div>
-                  ${p.note ? `<div style="font-size:11px;color:var(--text-secondary);margin-top:3px">${escHtml(p.note)}</div>` : ''}
-                </div>
-                <div style="text-align:right;flex-shrink:0">
-                  <div style="font-size:16px;font-weight:800;color:var(--accent-text)">${fmt(p.remaining)}</div>
-                  <div style="font-size:10px;color:var(--text-muted)">${isPartial ? `left of ${fmt(p.amount)}` : 'remaining'}</div>
-                </div>
+            <div class="swcard-wrap" data-tray-w="126">
+              <div class="swcard-actions">
+                <button type="button" class="swact-btn edit" onclick="closeOpenSwipeActionCard();openEditPendingModal('${p.id}')">${ICONS.edit}<span>Edit</span></button>
+                <button type="button" class="swact-btn del" onclick="closeOpenSwipeActionCard();openDeletePendingModal('${p.id}')">${ICONS.trash}<span>Delete</span></button>
               </div>
-              ${isPartial ? `
-                <div style="margin-bottom:8px">
-                  <div class="goal-meter-track" style="height:7px">
+              <div class="swcard-face pend-card ${overdue ? 'overdue' : (isPartial ? 'partial' : '')}">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px">
+                  <div style="min-width:0;flex:1">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                      <span style="font-size:14px;font-weight:800;color:var(--text-primary)">${escHtml(p.counterparty)}</span>
+                      <span class="pend-badge ${overdue ? 'overdue' : (p.type === 'lent' ? 'lent' : 'recv')}">${overdue ? 'Overdue' : (p.type === 'lent' ? 'Lent' : 'Incoming')}</span>
+                    </div>
+                    ${p.note ? `<div style="font-size:11px;color:var(--text-secondary);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(p.note)}</div>` : ''}
+                  </div>
+                  <div style="text-align:right;flex-shrink:0">
+                    <div style="font-size:16.5px;font-weight:800;color:var(--accent-text);font-variant-numeric:tabular-nums">${fmt(p.remaining)}</div>
+                    ${isPartial ? `<div style="font-size:10px;color:var(--text-muted);font-variant-numeric:tabular-nums">of ${fmt(p.amount, true)} (${pct}%)</div>` : ''}
+                  </div>
+                </div>
+                ${isPartial ? `
+                  <div class="goal-meter-track" style="height:6px;margin-bottom:8px">
                     <div class="goal-meter-fill" style="width:${pct}%;background:var(--accent)"></div>
                   </div>
-                  <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted);margin-top:4px">
-                    <span>Paid <strong style="color:var(--accent-text)">${fmt(paidAmt)}</strong></span>
-                    <span>Left <strong style="color:var(--text-primary)">${fmt(p.remaining)}</strong></span>
+                ` : ''}
+                ${receipts.length > 0 ? `
+                  <div class="pend-receipts-box" style="margin:0 0 8px 0">
+                    ${receipts.map(rtx => {
+                      const rw = state.wallets.find(w => w.id === rtx.walletId);
+                      const gross = rtx.grossAmount || (rtx.amount + (rtx.fee || 0));
+                      return `
+                        <button type="button" class="pend-receipt-row" onclick="openTxDetailModal('${rtx.id}')">
+                          <span style="color:var(--text-secondary);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${fmtDateShort(rtx.date)}${rw ? ' · ' + escHtml(rw.name) : ''}${rtx.fee > 0 ? ` · Fee ${fmt(rtx.fee, true)}` : ''}</span>
+                          <strong style="color:var(--accent-text);flex-shrink:0">+${fmt(gross)}</strong>
+                        </button>
+                      `;
+                    }).join('')}
                   </div>
+                ` : ''}
+                <div class="gp-card-foot">
+                  <span style="font-size:11px;color:var(--text-muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(metaLine)}</span>
+                  <button type="button" class="gp-action-chip" onclick="openSettlePendingModal('${p.id}')">${isPartial ? 'Collect' : 'Receive'}</button>
                 </div>
-              ` : ''}
-              ${receipts.length > 0 ? `
-                <div class="pend-receipts-box">
-                  <div class="pend-receipts-hdr">Payment History (${receipts.length}) · Tap to edit or undo</div>
-                  ${receipts.map(rtx => {
-                    const rw = state.wallets.find(w => w.id === rtx.walletId);
-                    const gross = rtx.grossAmount || (rtx.amount + (rtx.fee || 0));
-                    return `
-                      <button type="button" class="pend-receipt-row" onclick="openTxDetailModal('${rtx.id}')">
-                        <span style="color:var(--text-secondary);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${fmtDateShort(rtx.date)}${rw ? ' · ' + escHtml(rw.name) : ''}${rtx.fee > 0 ? ` · Fee ${fmt(rtx.fee, true)}` : ''}</span>
-                        <strong style="color:var(--accent-text);flex-shrink:0">+${fmt(gross)}</strong>
-                      </button>
-                    `;
-                  }).join('')}
-                </div>
-              ` : ''}
-              <div style="display:flex;gap:6px">
-                <button class="btn btn-primary btn-sm" style="flex:1" onclick="openSettlePendingModal('${p.id}')">${isPartial ? 'Receive More / Settle' : 'Receive / Partial'}</button>
-                <button class="btn btn-secondary btn-sm" onclick="openEditPendingModal('${p.id}')" title="Edit">${ICONS.edit}</button>
-                <button class="btn btn-danger btn-sm" onclick="openDeletePendingModal('${p.id}')" title="Delete">${ICONS.trash}</button>
               </div>
             </div>
           `;
@@ -11024,10 +11360,10 @@
                 <div style="font-size:12.5px;font-weight:600;color:var(--text-secondary)">${escHtml(p.counterparty)}</div>
                 <div style="font-size:10.5px;color:var(--text-muted)">${p.type === 'lent' ? 'Repaid' : 'Received'} · ${fmt(p.amount)}${rcCount > 1 ? ` · ${rcCount} payments` : ''}</div>
               </div>
-              <div style="display:flex;gap:5px;flex-shrink:0">
-                <button class="btn btn-secondary btn-sm" onclick="unsettlePendingItem('${p.id}')" title="Reopen / Reverse Receipt">${ICONS.refresh}</button>
-                <button class="btn btn-secondary btn-sm" onclick="openEditPendingModal('${p.id}')" title="Edit">${ICONS.edit}</button>
-                <button class="btn btn-secondary btn-sm" onclick="openDeletePendingModal('${p.id}')" title="Delete">${ICONS.trash}</button>
+              <div style="display:flex;gap:4px;flex-shrink:0">
+                <button type="button" class="gp-ghost-ico" onclick="unsettlePendingItem('${p.id}')" title="Reopen">${ICONS.refresh}</button>
+                <button type="button" class="gp-ghost-ico" onclick="openEditPendingModal('${p.id}')" title="Edit">${ICONS.edit}</button>
+                <button type="button" class="gp-ghost-ico danger" onclick="openDeletePendingModal('${p.id}')" title="Delete">${ICONS.trash}</button>
               </div>
             </div>
           `;
@@ -11058,44 +11394,54 @@
         <div class="btn-row">
           <button class="btn btn-primary btn-full" onclick="openBorrowModal()">${ICONS.plusSm} Record Borrowed Money</button>
         </div>
+        ${active.length > 0 ? `<div class="budget-sec-header" style="margin-top:2px"><span class="sec-label">Active (${active.length})</span><span class="gp-swipe-hint">← Swipe to edit or delete</span></div>` : ''}
         ${active.length === 0 ? `<div class="empty-box">Zero active liabilities.</div>` : active.map(b => {
           const overdue = b.dueDate && b.dueDate < state.todayDate;
           const hostWal = b.synced && b.walletId ? state.wallets.find(w => w.id === b.walletId) : null;
+          const metaLine = [
+            hostWal ? hostWal.name : 'Standalone',
+            b.dueDate ? `Due ${fmtDateShort(b.dueDate)}` : ''
+          ].filter(Boolean).join(' · ');
           return `
-            <div class="pend-card ${overdue ? 'overdue' : ''}">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px">
-                <div style="min-width:0;flex:1">
-                  <div style="font-size:13.5px;font-weight:700">${escHtml(b.lender)}</div>
-                  <div style="font-size:11px;color:var(--text-muted);margin-top:2px">
-                    ${hostWal ? `Via ${escHtml(hostWal.name)}` : 'Standalone Borrowed'}
-                    ${b.dueDate ? ` · Due ${fmtDateShort(b.dueDate)}` : ''}
-                    ${overdue ? ` <span style="color:var(--danger);font-weight:700">(Overdue)</span>` : ''}
-                  </div>
-                  ${hostWal ? `<button type="button" style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--warn);margin-top:3px;padding:2px 6px;border-radius:6px;background:var(--warn-dim);font-weight:600" onclick="openEditBorrowedUnspentModal('${b.id}')">Unspent left: ${fmt(b.unspent || 0)} ${ICONS.edit}</button>` : ''}
-                  ${b.note ? `<div style="font-size:11px;color:var(--text-secondary);margin-top:3px">${escHtml(b.note)}</div>` : ''}
-                </div>
-                <div style="text-align:right">
-                  <div style="font-size:15px;font-weight:800;color:var(--danger)">${fmt(b.remaining)}</div>
-                  ${b.remaining < b.amount ? `<div style="font-size:10px;color:var(--text-muted)">of ${fmt(b.amount)}</div>` : ''}
-                </div>
+            <div class="swcard-wrap" data-tray-w="126">
+              <div class="swcard-actions">
+                <button type="button" class="swact-btn edit" onclick="closeOpenSwipeActionCard();openEditLiabilityModal('${b.id}')">${ICONS.edit}<span>Edit</span></button>
+                <button type="button" class="swact-btn del" onclick="closeOpenSwipeActionCard();openDeleteLiabilityModal('${b.id}')">${ICONS.trash}<span>Delete</span></button>
               </div>
-              <div style="display:flex;gap:6px">
-                <button class="btn btn-primary btn-sm" style="flex:1" onclick="openRepayModal('${b.id}')">Repay</button>
-                <button class="btn btn-secondary btn-sm" onclick="openEditLiabilityModal('${b.id}')" title="Edit">${ICONS.edit}</button>
-                <button class="btn btn-danger btn-sm" onclick="openDeleteLiabilityModal('${b.id}')" title="Delete">${ICONS.trash}</button>
+              <div class="swcard-face pend-card ${overdue ? 'overdue' : ''}">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px">
+                  <div style="min-width:0;flex:1">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                      <span style="font-size:14px;font-weight:800;color:var(--text-primary)">${escHtml(b.lender)}</span>
+                      ${overdue ? `<span class="pend-badge overdue">Overdue</span>` : ''}
+                    </div>
+                    ${b.note ? `<div style="font-size:11px;color:var(--text-secondary);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(b.note)}</div>` : ''}
+                  </div>
+                  <div style="text-align:right;flex-shrink:0">
+                    <div style="font-size:16px;font-weight:800;color:var(--danger);font-variant-numeric:tabular-nums">${fmt(b.remaining)}</div>
+                    ${b.remaining < b.amount ? `<div style="font-size:10px;color:var(--text-muted)">of ${fmt(b.amount, true)}</div>` : ''}
+                  </div>
+                </div>
+                <div class="gp-card-foot">
+                  <div style="display:flex;align-items:center;gap:6px;min-width:0;flex:1;flex-wrap:wrap">
+                    <span style="font-size:11px;color:var(--text-muted)">${escHtml(metaLine)}</span>
+                    ${hostWal && (b.unspent || 0) > 0 ? `<button type="button" class="gp-unspent-chip" onclick="openEditBorrowedUnspentModal('${b.id}')">Unspent ${fmt(b.unspent, true)}</button>` : ''}
+                  </div>
+                  <button type="button" class="gp-action-chip warn" onclick="openRepayModal('${b.id}')">Repay</button>
+                </div>
               </div>
             </div>
           `;
         }).join('')}
         ${settled.length > 0 ? `
-          <div class="sec-label" style="margin:14px 2px 6px">Settled Liabilities (${settled.length})</div>
+          <div class="sec-label" style="margin:14px 2px 6px">Settled (${settled.length})</div>
           <div class="card">${settled.map(b => `
             <div class="list-row">
               <div>
                 <div style="font-size:12.5px;color:var(--text-secondary);font-weight:600">${escHtml(b.lender)}</div>
                 <div style="font-size:10px;color:var(--text-muted)">${fmt(b.amount)} settled</div>
               </div>
-              <button class="btn btn-secondary btn-sm" onclick="openDeleteLiabilityModal('${b.id}')">${ICONS.trash}</button>
+              <button type="button" class="gp-ghost-ico danger" onclick="openDeleteLiabilityModal('${b.id}')" title="Delete">${ICONS.trash}</button>
             </div>
           `).join('')}</div>
         ` : ''}
@@ -11109,7 +11455,7 @@
                 <div style="font-size:12.5px;color:var(--text-primary);font-weight:700">${escHtml(b.lender)}</div>
                 <div style="font-size:10.5px;color:var(--text-muted)">${fmt(b.remaining || b.amount)} · ${entry.revertedBalance ? 'Balance was reverted' : 'Record only'}</div>
               </div>
-              <button class="btn btn-primary btn-sm" onclick="restoreDeletedLiability('${entry.id}')">Restore</button>
+              <button type="button" class="gp-action-chip" onclick="restoreDeletedLiability('${entry.id}')">Restore</button>
             </div>
           `;
           }).join('')}</div>
@@ -11125,6 +11471,7 @@
       </div>
       ${bodyHtml}
     `;
+    bindSwipeActionCards(container);
   }
 
   window.setPendingSubTab = (t) => { pendingSubTab = t; renderTabInto('pending', document.getElementById('pane-pending')); maybeShowTipForTab('pending'); };
@@ -11478,6 +11825,7 @@
     else if (id === 'reconcile') openWalletReconcileModal();
   };
 
+  let _draftDashboardShortcuts = [];
   window.openMoreInterfacesModal = () => {
     const pinned = new Set(state.dashboardShortcuts || ['budget_grid', 'bills', 'wallets']);
     const others = DASHBOARD_SHORTCUT_CATALOG.filter(item => !pinned.has(item.id));
@@ -11486,7 +11834,7 @@
       <div class="sheet-head">
         <div class="sheet-title">More</div>
         <div style="display:flex;gap:6px">
-          <button type="button" class="icon-btn" onclick="closeSheet();openEditDashboardShortcutsModal()" title="Edit Shortcuts" aria-label="Edit Shortcuts">${ICONS.edit}</button>
+          <button type="button" class="icon-btn" onclick="openEditDashboardShortcutsModal()" title="Edit Shortcuts" aria-label="Edit Shortcuts">${ICONS.edit}</button>
           <button type="button" class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
         </div>
       </div>
@@ -11499,34 +11847,64 @@
         `).join('')}
       </div>
       <div class="btn-row" style="margin-bottom:0">
-        <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="closeSheet();openEditDashboardShortcutsModal()">${ICONS.edit} Edit Shortcuts</button>
+        <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="openEditDashboardShortcutsModal()">${ICONS.edit} Edit Shortcuts</button>
         <button type="button" class="btn btn-secondary btn-sm btn-full" onclick="closeSheet();openSettingsSubView('hub')">Settings</button>
       </div>
     `);
   };
 
+  function renderEditDashboardShortcutsBody() {
+    const cntEl = document.getElementById('dash-sc-count');
+    if (cntEl) cntEl.textContent = `${_draftDashboardShortcuts.length} selected · minimum 3`;
+    document.querySelectorAll('.dash-sc-row[data-sc-id]').forEach(row => {
+      const id = row.dataset.scId;
+      const isOn = _draftDashboardShortcuts.includes(id);
+      row.classList.toggle('active', isOn);
+      const box = row.querySelector('.alloc-check');
+      if (box) {
+        box.classList.toggle('checked', isOn);
+        box.innerHTML = isOn ? ICONS.check : '';
+      }
+    });
+  }
+  window.toggleDraftDashboardShortcut = (id) => {
+    const idx = _draftDashboardShortcuts.indexOf(id);
+    if (idx !== -1) {
+      if (_draftDashboardShortcuts.length <= 3) {
+        showToast('Keep at least 3 shortcuts');
+        return;
+      }
+      _draftDashboardShortcuts.splice(idx, 1);
+    } else {
+      _draftDashboardShortcuts.push(id);
+    }
+    renderEditDashboardShortcutsBody();
+  };
   window.openEditDashboardShortcutsModal = () => {
-    const current = Array.isArray(state.dashboardShortcuts) ? state.dashboardShortcuts.slice(0, 3) : ['budget_grid', 'bills', 'wallets'];
+    const cur = Array.isArray(state.dashboardShortcuts)
+      ? state.dashboardShortcuts.filter(id => DASHBOARD_SHORTCUT_CATALOG.some(c => c.id === id))
+      : [];
+    _draftDashboardShortcuts = cur.length >= 3 ? cur.slice() : ['budget_grid', 'bills', 'wallets'];
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div>
           <div class="sheet-title">Edit Shortcuts</div>
-          <div class="sheet-sub">Pick 3 shortcuts (4th icon is More)</div>
+          <div class="sheet-sub" id="dash-sc-count">${_draftDashboardShortcuts.length} selected · minimum 3</div>
         </div>
         <button type="button" class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
       </div>
-      <div style="max-height:52dvh;overflow-y:auto;margin-bottom:12px">
+      <div style="max-height:54dvh;overflow-y:auto;margin-bottom:12px">
         ${DASHBOARD_SHORTCUT_CATALOG.map(it => {
-          const active = current.includes(it.id);
+          const active = _draftDashboardShortcuts.includes(it.id);
           return `
-            <label class="list-row" style="cursor:pointer">
+            <button type="button" class="list-row dash-sc-row ${active ? 'active' : ''}" data-sc-id="${it.id}" style="width:100%;text-align:left;cursor:pointer" onclick="toggleDraftDashboardShortcut('${it.id}')">
               <span style="display:flex;align-items:center;gap:10px">
                 <span class="dash-circle-btn" style="width:34px;height:34px">${ICONS[it.icon] || ICONS.dots}</span>
-                <span style="font-size:13px;font-weight:700">${escHtml(it.fullLabel)}</span>
+                <span style="font-size:13px;font-weight:700;color:var(--text-primary)">${escHtml(it.fullLabel)}</span>
               </span>
-              <input type="checkbox" class="dash-sc-chk" value="${it.id}" ${active ? 'checked' : ''} />
-            </label>
+              <span class="alloc-check ${active ? 'checked' : ''}" style="width:20px;height:20px;border-radius:999px">${active ? ICONS.check : ''}</span>
+            </button>
           `;
         }).join('')}
       </div>
@@ -11537,14 +11915,14 @@
     `);
   };
   window.saveDashboardShortcuts = () => {
-    const checked = Array.from(document.querySelectorAll('.dash-sc-chk:checked')).map(el => el.value);
-    if (checked.length === 0) { showToast('Select at least 1 shortcut'); return; }
-    state.dashboardShortcuts = checked.slice(0, 3);
+    const valid = _draftDashboardShortcuts.filter(id => DASHBOARD_SHORTCUT_CATALOG.some(c => c.id === id));
+    if (valid.length < 3) { showToast('Select at least 3 shortcuts'); return; }
+    state.dashboardShortcuts = valid.slice();
     persistStateDeferred();
     closeSheet();
     dirtyTabs.add('wallets');
     renderActiveTab();
-    showToast('Shortcuts updated');
+    showToast(`Saved ${valid.length} shortcuts`);
   };
   window.resetDashboardShortcuts = () => {
     state.dashboardShortcuts = ['budget_grid', 'bills', 'wallets'];
@@ -11605,9 +11983,9 @@
     const ownerNm = (state?.ownerName || '').trim();
 
     const rawSc = Array.isArray(state.dashboardShortcuts)
-      ? state.dashboardShortcuts.filter(id => id !== 'pay_bills' && id !== 'today_budget' && DASHBOARD_SHORTCUT_CATALOG.some(c => c.id === id)).slice(0, 3)
+      ? Array.from(new Set(state.dashboardShortcuts.filter(id => id !== 'pay_bills' && id !== 'today_budget' && DASHBOARD_SHORTCUT_CATALOG.some(c => c.id === id))))
       : [];
-    const activeShortcutIds = rawSc.length > 0 ? rawSc : ['budget_grid', 'bills', 'wallets'];
+    const activeShortcutIds = rawSc.length >= 3 ? rawSc : ['budget_grid', 'bills', 'wallets'];
 
     const circlesHtml = activeShortcutIds.map(sid => {
       const def = DASHBOARD_SHORTCUT_CATALOG.find(x => x.id === sid);
@@ -16366,6 +16744,7 @@
   let txfCloseTimer = null;
   window.closeFullscreenTx = () => {
     if (__mcDryRun) return;
+    document.getElementById('app')?.classList.remove('tx-modal-open');
     const el = document.getElementById('tx-fullscreen');
     txForm = null;
     if (!el || !el.classList.contains('open')) return;
@@ -16938,7 +17317,15 @@
       el.classList.toggle('instant-open', !!(txForm && txForm.instantOpen));
       el.classList.toggle('sb-rise', !!(txForm && txForm.fromSidebar));
       if (txForm) { txForm.fromSidebar = false; txForm.instantOpen = false; }
-      el.onanimationend = () => { if (el.classList.contains('open') && !el.classList.contains('closing')) el.classList.add('no-container-anim'); };
+      el.onanimationend = () => {
+        if (el.classList.contains('open') && !el.classList.contains('closing')) {
+          el.classList.add('no-container-anim');
+          document.getElementById('app')?.classList.add('tx-modal-open');
+        }
+      };
+      if (state?.reduceAnimations || el.classList.contains('instant-open')) {
+        document.getElementById('app')?.classList.add('tx-modal-open');
+      }
     }
     el.classList.add('open');
     if (wasOpen && prevTxfScroll > 0) {
@@ -21557,7 +21944,7 @@
         return;
       }
 
-      if (e.target.closest('.date-strip, .chip-strip, .preset-row, .wgc-bars.scroll-bars, .drag-handle, .anchor-popover, .cselect-menu, .wstack-card, .wstack-slot, input, textarea, select')) {
+      if (e.target.closest('.date-strip, .chip-strip, .preset-row, .wgc-bars.scroll-bars, .drag-handle, .anchor-popover, .cselect-menu, .wstack-card, .wstack-slot, .swcard-wrap, .swcard-face, input, textarea, select')) {
         gesture = null;
         return;
       }
@@ -21829,12 +22216,14 @@
     bindNumericCalculators();
     bindHigTopbarAndShortcuts();
     document.addEventListener('focusin', (e) => {
+      if (document.getElementById('tx-fullscreen')?.classList.contains('open')) return;
       const tag = e.target?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
         document.body.classList.add('kbd-open');
       }
     });
     document.addEventListener('focusout', () => {
+      if (!document.body.classList.contains('kbd-open')) return;
       setTimeout(() => {
         const ae = document.activeElement;
         if (!ae || !/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) {
