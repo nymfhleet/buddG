@@ -1,25 +1,13 @@
 # Changelog
 
-## v3.0.5-exp
-
-### Fixed
-- Refined **Wallets** center-on-highlight math (`usableCenterY = (pane.clientHeight - 74 + 46) / 2`) so tapped cards center between the overlay topbar and floating bottom dock, with extra bottom scroll runway (`195px`).
-- Split `pointercancel` from `pointerup` in wallet card swipe gestures so cancelled diagonal scrolls snap back without accidentally opening Transactions or Edit Wallet.
-- Fixed Wise lime card button contrast inside the wallet-filtered **All Transactions** hero banner.
-- Locked pure matte-black / crisp-white typography and donut ring tracks inside **Left to Spend** and **Budgets** Integrated Meter cards across all 6 themes (keeping popovers themed cleanly and respecting Simple Interface).
+## v3.0.6-exp
 
 ### Added
-- Added subtle directional emerald (swipe right → Transactions) and amber (swipe left → Edit) reveal track washes during wallet card drags.
-- Extended borderless elevated shadow styling to transaction rows and tuned hero stat contrast on **Goals** & **Incoming** cards.
-
-## v3.0.4-exp
-
-### Added
-- **Wallets Tab Center-Screen Highlight & Swipe Gestures:** Tapping an unhighlighted card smoothly scrolls to center its peeked face vertically in the viewport (keeping the 3/4 peek physics intact). Tapping an already-highlighted card opens the **Transactions** screen filtered to that wallet (with wallet hero card, balance, quick actions, and search/date/type filters). Swiping a card **right** opens that wallet's transactions, and swiping **left** opens **Edit Wallet** — with reveal badges, elastic resistance, smooth snap-back animation, and isolation from tab/sidebar swiping.
-- **12 Additional Bank & E-Wallet Card Designs + Custom SVG Logos:** Added **Security Bank**, **RCBC**, **Chinabank**, **EastWest**, **PNB**, **PSBank**, **CIMB Bank**, **Tonik**, **OwnBank**, **Wise** (lime `#9fe870` with dark ink), **GrabPay**, and **Coins.ph** with auto-detection and custom SVG brand marks (zero purple).
-- **Separate Savings & Borrowed Cards Section:** Replaced the small side-by-side summary tiles below the wallet stack with a separated **Savings & Borrowed** section featuring distinct full-width gradient cards with progress/unspent details.
-- **Flagship Matte Black / Crisp White Left to Spend Card:** Moved `Left to Spend` to the top-left corner at a larger weight (`15px`), switched Filter to a clean top-right icon-only pill, and styled the card surface to match the active theme (matte obsidian black on dark themes, crisp white on light themes).
-- **Budgets & Goals Design Philosophy Rollout:** Applied cohesive borderless elevated cards, matte-black/white Integrated Meter card, squared Summary Graph bars, borderless gradient hero cards across **Goals**, **Incoming**, and **Borrowed** (replacing the plain 2-col Borrowed card), pill controls, and Simple Interface fallbacks.
+- **Wallets Tab Center-Screen Highlight & 3 Distinct Card Gestures:** Tapping an unhighlighted card keeps the `3/4` peek physics and smoothly scrolls to center it vertically in the usable viewport between the topbar and bottom dock (with a post-transition settle pass). Tapping an already-highlighted card opens **New Transaction** pre-selected with that card; swiping **right** opens that card's filtered **Transactions** screen (with card hero banner & quick actions); swiping **left** opens **Edit Wallet**. Uses native touch (`touchmove` `{ passive: false }`) + desktop mouse drag with spring snap-back (`cubic-bezier(0.34, 1.4, 0.64, 1)`), directional emerald/amber reveal tracks aligned to the exposed card band, `touchcancel` safety, and full isolation from tab/sidebar swiping.
+- **26 Bank & E-Wallet Designs + Custom SVG Logos:** Added **Security Bank**, **RCBC**, **Chinabank**, **EastWest**, **PNB**, **PSBank**, **CIMB Bank**, **Tonik**, **OwnBank**, **Wise** (lime with dark ink), **GrabPay**, and **Coins.ph** with auto-detection and visual card picker support (zero purple).
+- **Separate Savings & Borrowed Cards Section:** Placed dedicated full-width **Savings & Goals** (progress meter) and **Borrowed Money** (total owed + unspent pill) gradient cards in a separated section below the wallet stack.
+- **Pure Black / Pure White Left to Spend Card:** Moved `Left to Spend` to the top-left corner at `17px` bold, switched Filter to a compact `32px` top-right icon-only pill, and styled the card in pure matte black (`#08080a`) on dark themes and pure white (`#ffffff`) on light themes with locked ink contrast across all 6 themes.
+- **Budgets & Goals Full Design Philosophy Rollout:** Rebuilt **Goals**, **Incoming**, and **Borrowed** hero cards using the borderless gradient + translucent pill badge anatomy from Dashboard's Net Worth card; applied the pure black/white treatment to Budgets' **Integrated Meter + Summary** card; styled category, bill, goal, pending, and transaction cards as borderless elevated surfaces with squared summary graph bars and full **Simple Interface** neutral fallbacks.
 
 ### Fixed
 - Replaced remaining default purple accents (`PALETTE`, setup presets, demo/tutorial seeds, goal templates, and Quick Add category icon) with sky-blue, teal, and amber tones.

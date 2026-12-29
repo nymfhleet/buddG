@@ -5303,20 +5303,21 @@
   .hero-wallet-card .lts-filter-top-right .anchor-popover { z-index: 50; }
 
   /* ==========================================================================
-     BuddG v3.0.4-exp — Matte Black/White Left-to-Spend, Wallet Swipe Snap-Back,
-     Separate Savings/Borrowed Cards & Cohesive Budgets/Goals Design Philosophy
+     BuddG v3.0.6-exp — Pure Black/White Left-to-Spend, Spring Wallet Swipes,
+     Separate Savings/Borrowed Cards & Cohesive Budgets/Goals Design System
      ========================================================================== */
+  /* Left to Spend: Sleek Pure Black (Dark) / Pure White (Light) Signature Card */
   .hero-wallet-card {
-    background: linear-gradient(165deg, #15161a 0%, #070709 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.11) !important;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    background: #08080a !important;
+    border: 1px solid rgba(255, 255, 255, 0.13) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
     color: #ffffff !important;
     border-radius: 22px !important;
   }
   [data-theme="light"] .hero-wallet-card {
     background: #ffffff !important;
-    border: 1px solid rgba(15, 23, 42, 0.06) !important;
-    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08) !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
     color: #09090b !important;
   }
   .lts-top-bar {
@@ -5324,83 +5325,151 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     position: relative;
     z-index: 25;
   }
   .lts-top-title {
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--hero-card-text, var(--text-primary));
+    letter-spacing: -0.025em;
+    color: #ffffff;
   }
-  .lts-filter-top-right {
-    margin: 0 !important;
-    align-self: center !important;
-  }
+  [data-theme="light"] .lts-top-title { color: #09090b; }
+  .lts-main-amt { font-size: 32px !important; margin: 0 0 10px 0 !important; }
+  .lts-filter-top-right { margin: 0 !important; align-self: center !important; }
   .lts-filter-ico-btn {
     width: 32px !important;
     height: 32px !important;
     border-radius: 999px !important;
-    background: rgba(255, 255, 255, 0.09) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    color: #e4e4e7 !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #f4f4f5 !important;
     display: grid;
     place-items: center;
     transition: transform 0.12s ease, background 0.14s ease;
   }
   [data-theme="light"] .lts-filter-ico-btn {
     background: rgba(15, 23, 42, 0.06) !important;
-    border: 1px solid rgba(15, 23, 42, 0.08) !important;
-    color: #27272a !important;
+    border: 1px solid rgba(15, 23, 42, 0.09) !important;
+    color: #18181b !important;
   }
   .lts-filter-ico-btn:active { transform: scale(0.92); }
   .lts-filter-ico-btn.open { border-color: var(--accent) !important; color: var(--accent-text) !important; }
   .lts-filter-ico-btn svg { width: 15px !important; height: 15px !important; }
 
-  /* Wallet Card Horizontal Swipe Tracks (Right -> Transactions, Left -> Edit) */
+  /* Locked pure-black / pure-white ink tokens inside Left-to-Spend & Integrated Meter */
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card {
+    --hero-card-text: #ffffff;
+    --hero-card-sub: #d4d4d8;
+    --hero-card-muted: #9ca3af;
+    --hero-card-track: rgba(255, 255, 255, 0.13);
+    --hero-card-border: rgba(255, 255, 255, 0.13);
+  }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-metric-name,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .int-spent,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .side-card-sub,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .sum-name { color: #d4d4d8; }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-metric-val,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-ring-pct,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .int-date,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .donut-val:not(.over),
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .int-spent strong,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .sum-val { color: #ffffff; }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-ring-sub,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .donut-lbl,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .int-sum-hdr { color: #9ca3af; }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-ring-box svg circle:first-child,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .donut-svg circle:first-child { stroke: rgba(255, 255, 255, 0.13); }
+
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card {
+    --hero-card-text: #09090b;
+    --hero-card-sub: #3f3f46;
+    --hero-card-muted: #71717a;
+    --hero-card-track: rgba(0, 0, 0, 0.08);
+    --hero-card-border: rgba(15, 23, 42, 0.08);
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-metric-name,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-spent,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .side-card-sub,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .sum-name { color: #3f3f46; }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-metric-val,
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-ring-pct,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-date,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .donut-val:not(.over),
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-spent strong,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .sum-val { color: #09090b; }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-ring-sub,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .donut-lbl,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-sum-hdr { color: #71717a; }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-ring-box svg circle:first-child,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .donut-svg circle:first-child { stroke: rgba(0, 0, 0, 0.08); }
+
+  /* Wallets Stack Swipe Tracks (Full 200px Card Silhouette + Visible-Band Hint Alignment + Spring Snap-Back) */
+  .wtab-wrap { padding: 0 12px 210px 12px !important; }
+  @media (min-width: 768px) {
+    .wtab-wrap { max-width: 520px; margin: 0 auto; }
+  }
   .wstack-slot .wstack-swipe-track {
     position: absolute;
-    inset: 0 0 auto 0;
-    height: 60px;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 200px;
     border-radius: 22px;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    padding: 0 16px;
+    padding: 20px 16px 0 16px;
     background: var(--bg-elevated);
     pointer-events: none;
     z-index: 0;
     opacity: 0;
-    transition: height 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease;
+    transition: padding-top 0.24s ease, opacity 0.14s ease, background 0.14s ease;
   }
-  .wstack-slot.highlighted .wstack-swipe-track { height: 150px; }
-  .wstack-slot:last-child .wstack-swipe-track { height: 200px; }
+  .wstack-slot.highlighted .wstack-swipe-track { padding-top: 62px; }
+  .wstack-slot:last-child .wstack-swipe-track { padding-top: 86px; }
   .wstack-slot.is-swiping .wstack-swipe-track { opacity: 1; }
+  .wstack-slot.swipe-dir-right .wstack-swipe-track { background: color-mix(in srgb, var(--accent) 20%, var(--bg-elevated)); }
+  .wstack-slot.swipe-dir-left .wstack-swipe-track { background: color-mix(in srgb, var(--warn) 20%, var(--bg-elevated)); }
   .wstack-swipe-hint {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 800;
     opacity: 0;
-    transition: opacity 0.12s ease, transform 0.12s ease;
+    transition: opacity 0.12s ease, transform 0.14s ease;
   }
   .wstack-swipe-hint.left { color: var(--accent-text); }
   .wstack-swipe-hint.right { color: var(--warn); }
-  .wstack-swipe-hint.ready { transform: scale(1.06); }
+  .wstack-swipe-hint.ready { transform: scale(1.08); }
   .wstack-slot .wstack-card {
     position: relative;
     z-index: 2;
     touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
   }
   .wstack-slot .wstack-card.swiping {
     transition: none !important;
     will-change: transform;
   }
   .wstack-slot .wstack-card.snapping {
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transition: transform 0.32s cubic-bezier(0.34, 1.4, 0.64, 1) !important;
   }
+  .wstack-tap-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .wstack-tap-badge svg { width: 12px; height: 12px; }
 
   /* Separate Savings & Borrowed Cards Section Below Wallet Stack */
   .wtab-other-sec {
@@ -5408,53 +5477,33 @@
     padding-top: 16px;
     border-top: 1.5px dashed var(--border-strong);
   }
-  .wtab-other-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+  .wtab-other-stack { display: flex; flex-direction: column; gap: 10px; }
   .wother-card {
-    width: 100%;
-    text-align: left;
-    border-radius: 20px;
-    padding: 15px 16px;
-    border: none;
-    transition: transform 0.12s ease;
+    width: 100%; text-align: left; border-radius: 20px; padding: 15px 16px;
+    border: none; transition: transform 0.12s ease;
   }
   .wother-card:active { transform: scale(0.985); }
   .wother-card.savings {
     background: linear-gradient(135deg, #0b3a42 0%, #07222b 62%, #0a1b22 100%);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.30);
-    color: #f0fdff;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.30); color: #f0fdff;
   }
   .wother-card.borrowed {
     background: linear-gradient(135deg, #3f1d18 0%, #2a1210 62%, #1c0f0e 100%);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.30);
-    color: #fff5f5;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.30); color: #fff5f5;
   }
   [data-theme="light"] .wother-card.savings {
     background: linear-gradient(135deg, #e0f7fa 0%, #ecfeff 65%, #f4ffff 100%);
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
-    color: #083344;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07); color: #083344;
   }
   [data-theme="light"] .wother-card.borrowed {
     background: linear-gradient(135deg, #fee2e2 0%, #fef2f2 65%, #fff8f0 100%);
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
-    color: #450a0a;
-  }
-  html[data-ui-style="simple"] .wother-card.savings,
-  html[data-ui-style="simple"] .wother-card.borrowed {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    box-shadow: none;
-    color: var(--text-primary);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07); color: #450a0a;
   }
   .wother-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
   .wother-id { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .wother-ico {
     width: 36px; height: 36px; border-radius: 12px;
-    background: rgba(255, 255, 255, 0.12);
-    display: grid; place-items: center; flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.12); display: grid; place-items: center; flex-shrink: 0;
   }
   [data-theme="light"] .wother-ico { background: rgba(15, 23, 42, 0.06); }
   .wother-card.savings .wother-ico { color: #22d3ee; }
@@ -5476,9 +5525,7 @@
 
   /* Wallet-Filtered All Transactions Hero Banner */
   .alltx-wal-hero {
-    border-radius: 20px;
-    padding: 15px 15px 14px 15px;
-    margin-bottom: 12px;
+    border-radius: 20px; padding: 15px 15px 14px 15px; margin-bottom: 12px;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
   }
 
@@ -5489,15 +5536,15 @@
   .date-pill { border-radius: 14px !important; border: none !important; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
   [data-theme="light"] .date-pill { box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
   .integrated-card {
-    background: linear-gradient(165deg, #15161a 0%, #070709 100%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    background: #08080a !important;
+    border: 1px solid rgba(255, 255, 255, 0.13) !important;
     border-radius: 20px !important;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.09);
     padding: 13px 12px 13px 12px !important;
   }
   [data-theme="light"] .integrated-card {
     background: #ffffff !important;
-    border: 1px solid rgba(15, 23, 42, 0.06) !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
     box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
   }
   .int-swap-btn { border-radius: 999px !important; }
@@ -5507,8 +5554,8 @@
   .cat-card .bar-fill { border-radius: 999px; }
   .flex-separate-card {
     background: linear-gradient(135deg,
-      color-mix(in srgb, var(--accent) 20%, #0c1714) 0%,
-      color-mix(in srgb, var(--accent) 10%, var(--bg-card)) 100%) !important;
+      color-mix(in srgb, var(--accent) 22%, #0a1814) 0%,
+      color-mix(in srgb, var(--accent) 11%, var(--bg-card)) 100%) !important;
     border: none !important;
     border-radius: 18px !important;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
@@ -5564,7 +5611,16 @@
   [data-theme="light"] .pend-card { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06); }
   .goal-meter-track, .goal-meter-fill, .goal-pct-badge, .pend-badge { border-radius: 999px !important; }
 
-  /* Simple Interface Fallback — restores crisp neutral card surfaces across Budgets & Goals */
+  html:not([data-ui-style="simple"]) .tx-item {
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .tx-item {
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+  }
+
+  /* Simple Interface Fallback — restores crisp neutral card surfaces across every tab */
   html[data-ui-style="simple"] .goals-hero-card,
   html[data-ui-style="simple"] .pending-hero-card,
   html[data-ui-style="simple"] .borrowed-hero-card,
@@ -5574,10 +5630,13 @@
   html[data-ui-style="simple"] .pend-card,
   html[data-ui-style="simple"] .bill-item-card,
   html[data-ui-style="simple"] .weekly-graph-card,
-  html[data-ui-style="simple"] .integrated-card {
+  html[data-ui-style="simple"] .integrated-card,
+  html[data-ui-style="simple"] .wother-card.savings,
+  html[data-ui-style="simple"] .wother-card.borrowed {
     background: var(--bg-card) !important;
     border: 1px solid var(--border) !important;
     box-shadow: none !important;
+    color: var(--text-primary) !important;
   }
   html[data-ui-style="simple"] .hero-wallet-card {
     background: var(--bg-card) !important;
@@ -5585,81 +5644,7 @@
     box-shadow: none !important;
     color: var(--text-primary) !important;
   }
-
-  /* ==========================================================================
-     BuddG v3.0.5-exp — Monochrome Contrast Polish, Directional Swipe Tint & Cohesion
-     ========================================================================== */
-  .wtab-wrap { padding-bottom: 195px !important; }
-  .wstack-slot.swipe-dir-right .wstack-swipe-track {
-    background: color-mix(in srgb, var(--accent) 18%, var(--bg-elevated)) !important;
-  }
-  .wstack-slot.swipe-dir-left .wstack-swipe-track {
-    background: color-mix(in srgb, var(--warn) 18%, var(--bg-elevated)) !important;
-  }
-
-  /* True matte-black / crisp-white contrast across ALL 6 themes (excluding .anchor-popover) */
-  .lts-top-title { font-size: 15.5px !important; }
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card,
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card {
-    --hero-card-text: #ffffff;
-    --hero-card-sub: #d4d4d8;
-    --hero-card-muted: #9ca3af;
-    --hero-card-track: rgba(255, 255, 255, 0.12);
-    --hero-card-border: rgba(255, 255, 255, 0.11);
-  }
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-metric-name,
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .int-spent,
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .side-card-sub,
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .sum-name { color: #d4d4d8; }
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-metric-val,
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-ring-pct,
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .int-date,
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .donut-val:not(.over),
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .int-spent strong,
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .sum-val { color: #ffffff; }
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-ring-sub,
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .donut-lbl,
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .int-sum-hdr { color: #9ca3af; }
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-ring-box svg circle:first-child,
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .donut-svg circle:first-child { stroke: rgba(255, 255, 255, 0.12); }
-
-  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card,
-  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card {
-    --hero-card-text: #09090b;
-    --hero-card-sub: #3f3f46;
-    --hero-card-muted: #71717a;
-    --hero-card-track: rgba(0, 0, 0, 0.08);
-    --hero-card-border: rgba(15, 23, 42, 0.08);
-  }
-  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-metric-name,
-  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-spent,
-  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .side-card-sub,
-  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .sum-name { color: #3f3f46; }
-  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-metric-val,
-  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-ring-pct,
-  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-date,
-  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .donut-val:not(.over),
-  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-spent strong,
-  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .sum-val { color: #09090b; }
-  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-ring-sub,
-  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .donut-lbl,
-  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-sum-hdr { color: #71717a; }
-  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-ring-box svg circle:first-child,
-  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .donut-svg circle:first-child { stroke: rgba(0, 0, 0, 0.08); }
-
-  /* Cohesive Borderless Transaction Rows & Hero Stat Contrast */
-  html:not([data-ui-style="simple"]) .tx-item {
-    border: none !important;
-    border-radius: 16px !important;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
-  }
-  html:not([data-ui-style="simple"])[data-theme="light"] .tx-item {
-    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
-  }
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .goals-hero-card .goals-hero-stats,
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .pending-hero-card .goals-hero-stats { color: rgba(255, 255, 255, 0.78); }
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .goals-hero-card .goals-hero-stats strong,
-  html:not([data-ui-style="simple"]):not([data-theme="light"]) .pending-hero-card .goals-hero-stats strong { color: #ffffff; }
+  html[data-ui-style="simple"] .lts-top-title { color: var(--text-primary) !important; }
 
 </style>
 </head>
@@ -5740,8 +5725,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '3.0.5-exp';
-  const APP_VERSION_CODE = 48;
+  const APP_VERSION = '3.0.6-exp';
+  const APP_VERSION_CODE = 49;
   const BRAND_ICON_URI = 'data:image/png;base64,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';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -9783,6 +9768,7 @@
   }
 
   let highlightedWalletId = null;
+  let _wCenterTimer = null;
 
   function getWalletMonthFlow(walletId) {
     const curYm = String(state?.todayDate || '').slice(0, 7);
@@ -9823,31 +9809,34 @@
   function centerWalletSlotInPane(slotEl, prevSlotEl) {
     const pane = document.getElementById('pane-grid');
     if (!pane || !slotEl) return;
-    const paneRect = pane.getBoundingClientRect();
-    const slotRect = slotEl.getBoundingClientRect();
-    let shiftAbove = 0;
-    if (prevSlotEl && prevSlotEl !== slotEl) {
-      const prevRect = prevSlotEl.getBoundingClientRect();
-      const prevIsLast = prevSlotEl === prevSlotEl.parentElement?.lastElementChild;
-      if (!prevIsLast && prevRect.top < slotRect.top) {
-        shiftAbove = 150 - 60;
+    clearTimeout(_wCenterTimer);
+    const computeAndScroll = (predictShift) => {
+      const paneRect = pane.getBoundingClientRect();
+      const slotRect = slotEl.getBoundingClientRect();
+      let shiftAbove = 0;
+      if (predictShift && prevSlotEl && prevSlotEl !== slotEl) {
+        const prevRect = prevSlotEl.getBoundingClientRect();
+        const prevIsLast = prevSlotEl === prevSlotEl.parentElement?.lastElementChild;
+        if (!prevIsLast && prevRect.top < slotRect.top) shiftAbove = 150 - 60;
       }
-    }
-    const isLast = slotEl === slotEl.parentElement?.lastElementChild;
-    const targetVisH = isLast ? 200 : 150;
-    const futureTopInPane = (slotRect.top - paneRect.top) + pane.scrollTop - shiftAbove;
-    // Usable center between overlay topbar (46px) and bottom dock (74px)
-    const usableCenterY = (pane.clientHeight - 74 + 46) / 2;
-    const desiredTop = futureTopInPane - (usableCenterY - targetVisH / 2);
-    const maxScroll = Math.max(0, pane.scrollHeight - pane.clientHeight);
-    const clamped = Math.max(0, Math.min(maxScroll + 90, desiredTop));
-    requestAnimationFrame(() => {
+      const isLast = slotEl === slotEl.parentElement?.lastElementChild;
+      const targetVisH = isLast ? 200 : 150;
+      // Usable middle between 46px overlay topbar and 74px floating bottom dock
+      const usableMidY = (pane.clientHeight - 74 + 46) / 2;
+      const futureTopInPane = (slotRect.top - paneRect.top) + pane.scrollTop - shiftAbove;
+      const desiredTop = futureTopInPane - (usableMidY - targetVisH / 2);
+      const maxScroll = Math.max(0, pane.scrollHeight - pane.clientHeight + (predictShift && !isLast ? 90 : 0));
+      const clamped = Math.max(0, Math.min(maxScroll, desiredTop));
       try {
         pane.scrollTo({ top: clamped, behavior: state?.reduceAnimations ? 'auto' : 'smooth' });
       } catch (_) {
         pane.scrollTop = clamped;
       }
-    });
+    };
+    requestAnimationFrame(() => computeAndScroll(true));
+    _wCenterTimer = setTimeout(() => {
+      if (activeTab === 'grid' && slotEl.classList.contains('highlighted')) computeAndScroll(false);
+    }, 280);
   }
 
   window.onWalletStackCardClick = (walletId, ev) => {
@@ -9858,7 +9847,7 @@
       return;
     }
     if (highlightedWalletId === walletId) {
-      openWalletTransactionsSubView(walletId);
+      openTxModal({ mode: 'global', walletId });
       return;
     }
     const pane = document.getElementById('pane-grid');
@@ -9884,68 +9873,66 @@
       const slot = card.closest('.wstack-slot');
       const leftHint = slot?.querySelector('.wstack-swipe-hint.left');
       const rightHint = slot?.querySelector('.wstack-swipe-hint.right');
-      let startX = 0, startY = 0, curDx = 0, active = false, horizLocked = false, startTime = 0, pId = null;
+      let startX = 0, startY = 0, curDx = 0, active = false, horizLocked = false, startTime = 0, mode = '';
 
-      const onDown = (e) => {
-        if (e.target.closest('button')) return;
-        if (e.pointerType === 'mouse' && e.button !== 0) return;
-        pId = e.pointerId;
-        startX = e.clientX;
-        startY = e.clientY;
+      const begin = (x, y, m) => {
+        startX = x;
+        startY = y;
         curDx = 0;
         startTime = Date.now();
         active = true;
         horizLocked = false;
+        mode = m;
         card.classList.remove('snapping');
       };
 
-      const onMove = (e) => {
-        if (!active || (pId !== null && e.pointerId !== pId)) return;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
+      const move = (x, y, ev) => {
+        if (!active) return;
+        const dx = x - startX;
+        const dy = y - startY;
         if (!horizLocked) {
           if (Math.abs(dx) < 9 && Math.abs(dy) < 9) return;
-          if (Math.abs(dy) >= Math.abs(dx) * 0.9) {
+          if (Math.abs(dy) >= Math.abs(dx) * 0.88) {
             active = false;
             return;
           }
           horizLocked = true;
           card.classList.add('swiping');
           if (slot) slot.classList.add('is-swiping');
-          try { card.setPointerCapture?.(e.pointerId); } catch (_) {}
         }
-        if (e.cancelable) e.preventDefault();
+        if (ev && ev.cancelable) ev.preventDefault();
+        if (ev) ev.stopPropagation();
         const absDx = Math.abs(dx);
-        const eff = absDx <= 92 ? dx : Math.sign(dx) * (92 + (absDx - 92) * 0.28);
+        const eff = absDx <= 92 ? dx : Math.sign(dx) * (92 + (absDx - 92) * 0.26);
         curDx = dx;
         card.style.transform = `translate3d(${eff.toFixed(1)}px, 0, 0)`;
-        const prog = Math.min(1, absDx / 68);
+        const prog = Math.min(1, absDx / 64);
         if (slot) {
           slot.classList.toggle('swipe-dir-right', dx > 0);
           slot.classList.toggle('swipe-dir-left', dx < 0);
         }
         if (dx > 0) {
-          if (leftHint) { leftHint.style.opacity = String(prog.toFixed(2)); leftHint.classList.toggle('ready', absDx >= 68); }
+          if (leftHint) { leftHint.style.opacity = String(prog.toFixed(2)); leftHint.classList.toggle('ready', absDx >= 64); }
           if (rightHint) { rightHint.style.opacity = '0'; rightHint.classList.remove('ready'); }
         } else {
-          if (rightHint) { rightHint.style.opacity = String(prog.toFixed(2)); rightHint.classList.toggle('ready', absDx >= 68); }
+          if (rightHint) { rightHint.style.opacity = String(prog.toFixed(2)); rightHint.classList.toggle('ready', absDx >= 64); }
           if (leftHint) { leftHint.style.opacity = '0'; leftHint.classList.remove('ready'); }
         }
       };
 
-      const finishSwipe = (e, isCancel) => {
-        if (!active || (pId !== null && e.pointerId !== pId)) return;
+      const finish = (isCancel) => {
+        if (!active) return;
         active = false;
-        pId = null;
+        mode = '';
         if (!horizLocked) return;
         horizLocked = false;
         card.dataset.justSwiped = '1';
-        setTimeout(() => { delete card.dataset.justSwiped; }, 260);
+        setTimeout(() => { delete card.dataset.justSwiped; }, 280);
 
         const dt = Math.max(1, Date.now() - startTime);
         const vx = Math.abs(curDx) / dt;
-        const firedRight = !isCancel && (curDx >= 68 || (curDx > 40 && vx > 0.48));
-        const firedLeft = !isCancel && (curDx <= -68 || (curDx < -40 && vx > 0.48));
+        const firedRight = !isCancel && (curDx >= 64 || (curDx > 38 && vx > 0.45));
+        const firedLeft = !isCancel && (curDx <= -64 || (curDx < -38 && vx > 0.45));
 
         card.classList.remove('swiping');
         card.classList.add('snapping');
@@ -9956,21 +9943,42 @@
           card.classList.remove('snapping');
           card.style.transform = '';
           if (slot) slot.classList.remove('is-swiping', 'swipe-dir-right', 'swipe-dir-left');
-        }, 280);
+        }, 320);
 
         if (firedRight) {
           try { navigator.vibrate?.(12); } catch (_) {}
-          setTimeout(() => openWalletTransactionsSubView(wid), 95);
+          setTimeout(() => openWalletTransactionsSubView(wid), 105);
         } else if (firedLeft) {
           try { navigator.vibrate?.(12); } catch (_) {}
-          setTimeout(() => openWalletEditorModal(wid), 95);
+          setTimeout(() => openWalletEditorModal(wid), 105);
         }
       };
 
-      card.addEventListener('pointerdown', onDown);
-      card.addEventListener('pointermove', onMove);
-      card.addEventListener('pointerup', (e) => finishSwipe(e, false));
-      card.addEventListener('pointercancel', (e) => finishSwipe(e, true));
+      // Native touch events (cancelable touchmove on Android WebView so horizontal drag never fights scroll/tab swipe!)
+      card.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1 || e.target.closest('button')) return;
+        begin(e.touches[0].clientX, e.touches[0].clientY, 'touch');
+      }, { passive: true });
+      card.addEventListener('touchmove', (e) => {
+        if (mode !== 'touch' || e.touches.length !== 1) return;
+        move(e.touches[0].clientX, e.touches[0].clientY, e);
+      }, { passive: false });
+      card.addEventListener('touchend', () => { if (mode === 'touch') finish(false); }, { passive: true });
+      card.addEventListener('touchcancel', () => { if (mode === 'touch') finish(true); }, { passive: true });
+
+      // Desktop mouse drag support
+      card.addEventListener('mousedown', (e) => {
+        if (e.button !== 0 || e.target.closest('button')) return;
+        begin(e.clientX, e.clientY, 'mouse');
+        const onMM = (ev) => { if (mode === 'mouse') move(ev.clientX, ev.clientY, ev); };
+        const onMU = () => {
+          window.removeEventListener('mousemove', onMM);
+          window.removeEventListener('mouseup', onMU);
+          if (mode === 'mouse') finish(false);
+        };
+        window.addEventListener('mousemove', onMM);
+        window.addEventListener('mouseup', onMU);
+      });
     });
   }
 
@@ -9997,7 +10005,6 @@
     const pillBg = isWiseLime ? 'rgba(22,51,0,0.12)' : (isLightCard ? 'var(--bg-elevated)' : 'rgba(0,0,0,0.24)');
     const incCol = isWiseLime ? '#14532d' : (isLightCard ? 'var(--accent-text)' : '#a7f3d0');
     const expCol = isWiseLime ? '#991b1b' : (isLightCard ? 'var(--danger)' : '#fecaca');
-    const editBorder = isWiseLime ? 'rgba(22,51,0,0.22)' : (isLightCard ? 'var(--border-strong)' : 'rgba(255,255,255,0.18)');
     const last4 = w.cardLast4 ? `•••• ${escHtml(w.cardLast4)}` : (isCash ? 'Physical Cash' : brand.sub);
     const mainValStr = isCC ? (cc.owed > 0 ? `-${fmt(cc.owed)}` : fmt(0)) : fmt(w.balance);
 
@@ -10033,17 +10040,17 @@
                 <span class="wstack-flow-pill" style="color:${incCol};background:${pillBg}">${ICONS.trendUp} ${fmt(flow.inc, true)}</span>
                 <span class="wstack-flow-pill" style="color:${expCol};background:${pillBg}">${ICONS.trendDown} ${fmt(flow.exp, true)}</span>
               </div>
-              <button type="button" class="wstack-edit-btn" style="color:${fgCol};background:${pillBg};border-color:${editBorder}" onclick="event.stopPropagation();openWalletEditorModal('${w.id}')" aria-label="Edit ${escHtml(w.name)}">${ICONS.edit} Edit</button>
+              <span class="wstack-tap-badge" style="color:${mutedCol}">${ICONS.plusSm} Transact</span>
             </div>
             ${isCC ? `
               <div class="wstack-meta-line" style="color:${mutedCol}">
                 <span>${cc.limit > 0 ? `Avail ${fmt(cc.available, true)} · ${cc.utilPct}% used` : `Cutoff ${cc.statementDay} · Due ${cc.dueDay}`}</span>
-                <span>Tap for transactions ${ICONS.chevRight}</span>
+                <span>${ICONS.chevRight}</span>
               </div>
               ${cc.limit > 0 ? `<div class="cc-util-track" style="background:rgba(255,255,255,0.22);margin-top:5px"><div class="cc-util-fill" style="width:${cc.utilPct}%;background:${cc.utilPct >= 80 ? '#ff6b6b' : '#ffffff'}"></div></div>` : ''}
             ` : `
               <div class="wstack-meta-line" style="color:${mutedCol}">
-                <span>${(wSav > 0 || wBor > 0) ? `Own ${fmt(ownAmt, true)}${wSav > 0 ? ` · Sav ${fmt(wSav, true)}` : ''}${wBor > 0 ? ` · Bor ${fmt(wBor, true)}` : ''}` : `Swipe ← Edit · Tap or → History`}</span>
+                <span>${(wSav > 0 || wBor > 0) ? `Own ${fmt(ownAmt, true)}${wSav > 0 ? ` · Sav ${fmt(wSav, true)}` : ''}${wBor > 0 ? ` · Bor ${fmt(wBor, true)}` : ''}` : `← Edit · → History`}</span>
                 <span>${ICONS.chevRight}</span>
               </div>
             `}
@@ -10856,22 +10863,21 @@
 
       bodyHtml = `
         <div class="goals-hero-card">
-          <div class="hero-card-bg-art" aria-hidden="true"></div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-            <div class="hero-lbl" style="color:var(--cyan)">Total Savings</div>
-            <span style="color:var(--cyan);display:flex">${ICONS.piggy}</span>
+          <div class="nw-hero-top">
+            <span class="nw-hero-lbl">Total Savings</span>
+            <span class="nw-hero-chev" style="color:var(--cyan)">${ICONS.piggy}</span>
           </div>
-          <div class="hero-amount" style="color:var(--cyan);margin:4px 0 2px 0">${fmt(totalSavings)}</div>
-          <div class="goals-hero-stats">
-            <span>Goals: <strong>${fmt(goalsSaved, true)}</strong></span>
-            <span>General: <strong>${fmt(generalSaved, true)}</strong></span>
-            ${completedCount > 0 ? `<span style="color:var(--accent-text);font-weight:700">${completedCount} completed</span>` : ''}
+          <div class="nw-hero-amt" style="font-size:35px;margin:5px 0 11px 0">${fmt(totalSavings)}</div>
+          <div class="nw-flow-row">
+            <span class="nw-flow-pill"><span class="nw-flow-dot" style="background:var(--cyan)"></span>Goals ${fmt(goalsSaved, true)}</span>
+            <span class="nw-flow-pill"><span class="nw-flow-dot" style="background:var(--accent)"></span>General ${fmt(generalSaved, true)}</span>
+            ${completedCount > 0 ? `<span class="nw-flow-pill" style="color:var(--accent-text)">${completedCount} done</span>` : ''}
           </div>
           ${goalsTarget > 0 ? `
-            <div style="margin-top:11px;padding-top:10px;border-top:1px solid var(--border)">
-              <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted);margin-bottom:5px">
+            <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(128,128,128,0.22)">
+              <div style="display:flex;justify-content:space-between;font-size:10.5px;opacity:0.82;margin-bottom:5px">
                 <span>Overall Goal Progress</span>
-                <strong style="color:var(--text-primary)">${overallPct}% (${fmt(goalsSaved, true)} / ${fmt(goalsTarget, true)})</strong>
+                <strong>${overallPct}% · ${fmt(goalsSaved, true)} / ${fmt(goalsTarget, true)}</strong>
               </div>
               <div class="goal-meter-track" style="height:7px">
                 <div class="goal-meter-fill" style="width:${overallPct}%;background:var(--cyan)"></div>
@@ -10915,23 +10921,21 @@
 
       bodyHtml = `
         <div class="pending-hero-card">
-          <div class="hero-card-bg-art" aria-hidden="true"></div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-            <div class="hero-lbl" style="color:var(--accent-text)">Total Pending / Incoming</div>
-            <span style="color:var(--accent-text);display:flex">${ICONS.users}</span>
+          <div class="nw-hero-top">
+            <span class="nw-hero-lbl">Incoming &amp; Lent</span>
+            <span class="nw-hero-chev" style="color:var(--accent-text)">${ICONS.users}</span>
           </div>
-          <div class="hero-amount" style="color:var(--accent-text);margin:4px 0 2px 0">${fmt(totalPendingRem)}</div>
-          <div class="goals-hero-stats">
-            <span>Lent Out: <strong>${fmt(totalLentRem, true)}</strong></span>
-            <span>Receivables: <strong>${fmt(totalRecvRem, true)}</strong></span>
-            ${activeCollected > 0 ? `<span style="color:var(--cyan);font-weight:700">Paid: ${fmt(activeCollected, true)}</span>` : ''}
-            ${overdueCount > 0 ? `<span style="color:var(--danger);font-weight:700">${overdueCount} overdue</span>` : ''}
+          <div class="nw-hero-amt" style="font-size:35px;margin:5px 0 11px 0">${fmt(totalPendingRem)}</div>
+          <div class="nw-flow-row">
+            <span class="nw-flow-pill"><span class="nw-flow-dot" style="background:var(--warn)"></span>Lent ${fmt(totalLentRem, true)}</span>
+            <span class="nw-flow-pill"><span class="nw-flow-ico inc">${ICONS.trendUp}</span>Recv ${fmt(totalRecvRem, true)}</span>
+            ${overdueCount > 0 ? `<span class="nw-flow-pill" style="color:var(--danger)">${overdueCount} overdue</span>` : ''}
           </div>
           ${activeOrigTotal > 0 && activeCollected > 0 ? `
-            <div style="margin-top:11px;padding-top:10px;border-top:1px solid var(--border)">
-              <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted);margin-bottom:5px">
-                <span>Active Collection Progress</span>
-                <strong style="color:var(--text-primary)">${activePct}% (${fmt(activeCollected, true)} / ${fmt(activeOrigTotal, true)})</strong>
+            <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(128,128,128,0.22)">
+              <div style="display:flex;justify-content:space-between;font-size:10.5px;opacity:0.82;margin-bottom:5px">
+                <span>Collection Progress</span>
+                <strong>${activePct}% · ${fmt(activeCollected, true)} / ${fmt(activeOrigTotal, true)}</strong>
               </div>
               <div class="goal-meter-track" style="height:7px">
                 <div class="goal-meter-fill" style="width:${activePct}%;background:var(--accent)"></div>
@@ -11035,15 +11039,15 @@
       const settled = state.borrowedItems.filter(b => b.settled);
       bodyHtml = `
         <div class="borrowed-hero-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-            <div class="nw-hero-lbl" style="color:var(--danger)">Total Owed</div>
+          <div class="nw-hero-top">
+            <span class="nw-hero-lbl">Total Owed</span>
             <span class="nw-hero-chev" style="color:var(--danger)">${ICONS.loan}</span>
           </div>
-          <div class="nw-hero-amt" style="font-size:34px;margin:5px 0 11px 0;color:var(--text-primary)">${fmt(totalOwed)}</div>
+          <div class="nw-hero-amt" style="font-size:35px;margin:5px 0 11px 0">${fmt(totalOwed)}</div>
           <div class="nw-flow-row">
             <button type="button" class="nw-flow-pill" onclick="openBorrowedUnspentAdjustHub()" style="cursor:pointer">
               <span style="color:var(--warn);display:inline-flex">${ICONS.edit}</span>
-              <span>Unspent: <strong>${fmt(totalBorrowedAvail, true)}</strong></span>
+              <span>Unspent ${fmt(totalBorrowedAvail, true)}</span>
             </button>
             <span class="nw-flow-pill">
               <span class="nw-flow-ico exp">${ICONS.trendDown}</span>
