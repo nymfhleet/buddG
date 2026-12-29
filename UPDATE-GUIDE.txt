@@ -1,13 +1,15 @@
-BuddG v3.0.3-exp — Hybrid 3/4 Wallet Peek Stack, Left-to-Spend Revert & Bigger Dashboard Metrics (versionCode 46)
+BuddG v3.0.5-exp — Centered Wallet Stack, Swipe Safeguards, Contrast & Budgets/Goals Cohesion (versionCode 48)
+
+Includes all changes from v3.0.4-exp plus polish fixes (safe to apply directly over v3.0.3-exp OR v3.0.4-exp).
 
 Included (affected files only):
 - www/index.html
 - desktop/app/pesopulse.html
-- package.json (3.0.3-exp / build 46)
+- package.json (3.0.5-exp / build 48)
 - www/sw.js
 - CHANGELOG.md
 - UPDATE-GUIDE.txt
 
 Deploy:
-1. Extract buddg-update-v3.0.3-exp.zip into your BuddG repo root (choose Replace).
+1. Extract buddg-update-v3.0.5-exp.zip into your BuddG repo root (choose Replace).
 2. Commit & push to main (or your experimental branch).

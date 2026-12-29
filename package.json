@@ -1,7 +1,7 @@
 {
   "name": "pesopulse-android",
-  "version": "3.0.3-exp",
-  "versionCode": 46,
+  "version": "3.0.5-exp",
+  "versionCode": 48,
   "description": "BuddG \u2014 Your Budget Buddie (Android APK builder)",
   "private": true,
   "scripts": {

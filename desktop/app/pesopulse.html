@@ -5302,6 +5302,365 @@
   .hero-wallet-card .lts-filter-top-right { z-index: 25; }
   .hero-wallet-card .lts-filter-top-right .anchor-popover { z-index: 50; }
 
+  /* ==========================================================================
+     BuddG v3.0.4-exp — Matte Black/White Left-to-Spend, Wallet Swipe Snap-Back,
+     Separate Savings/Borrowed Cards & Cohesive Budgets/Goals Design Philosophy
+     ========================================================================== */
+  .hero-wallet-card {
+    background: linear-gradient(165deg, #15161a 0%, #070709 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.11) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+    border-radius: 22px !important;
+  }
+  [data-theme="light"] .hero-wallet-card {
+    background: #ffffff !important;
+    border: 1px solid rgba(15, 23, 42, 0.06) !important;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08) !important;
+    color: #09090b !important;
+  }
+  .lts-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 25;
+  }
+  .lts-top-title {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--hero-card-text, var(--text-primary));
+  }
+  .lts-filter-top-right {
+    margin: 0 !important;
+    align-self: center !important;
+  }
+  .lts-filter-ico-btn {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.09) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #e4e4e7 !important;
+    display: grid;
+    place-items: center;
+    transition: transform 0.12s ease, background 0.14s ease;
+  }
+  [data-theme="light"] .lts-filter-ico-btn {
+    background: rgba(15, 23, 42, 0.06) !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    color: #27272a !important;
+  }
+  .lts-filter-ico-btn:active { transform: scale(0.92); }
+  .lts-filter-ico-btn.open { border-color: var(--accent) !important; color: var(--accent-text) !important; }
+  .lts-filter-ico-btn svg { width: 15px !important; height: 15px !important; }
+
+  /* Wallet Card Horizontal Swipe Tracks (Right -> Transactions, Left -> Edit) */
+  .wstack-slot .wstack-swipe-track {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 60px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    background: var(--bg-elevated);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition: height 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease;
+  }
+  .wstack-slot.highlighted .wstack-swipe-track { height: 150px; }
+  .wstack-slot:last-child .wstack-swipe-track { height: 200px; }
+  .wstack-slot.is-swiping .wstack-swipe-track { opacity: 1; }
+  .wstack-swipe-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    opacity: 0;
+    transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+  .wstack-swipe-hint.left { color: var(--accent-text); }
+  .wstack-swipe-hint.right { color: var(--warn); }
+  .wstack-swipe-hint.ready { transform: scale(1.06); }
+  .wstack-slot .wstack-card {
+    position: relative;
+    z-index: 2;
+    touch-action: pan-y;
+  }
+  .wstack-slot .wstack-card.swiping {
+    transition: none !important;
+    will-change: transform;
+  }
+  .wstack-slot .wstack-card.snapping {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  /* Separate Savings & Borrowed Cards Section Below Wallet Stack */
+  .wtab-other-sec {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1.5px dashed var(--border-strong);
+  }
+  .wtab-other-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wother-card {
+    width: 100%;
+    text-align: left;
+    border-radius: 20px;
+    padding: 15px 16px;
+    border: none;
+    transition: transform 0.12s ease;
+  }
+  .wother-card:active { transform: scale(0.985); }
+  .wother-card.savings {
+    background: linear-gradient(135deg, #0b3a42 0%, #07222b 62%, #0a1b22 100%);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.30);
+    color: #f0fdff;
+  }
+  .wother-card.borrowed {
+    background: linear-gradient(135deg, #3f1d18 0%, #2a1210 62%, #1c0f0e 100%);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.30);
+    color: #fff5f5;
+  }
+  [data-theme="light"] .wother-card.savings {
+    background: linear-gradient(135deg, #e0f7fa 0%, #ecfeff 65%, #f4ffff 100%);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+    color: #083344;
+  }
+  [data-theme="light"] .wother-card.borrowed {
+    background: linear-gradient(135deg, #fee2e2 0%, #fef2f2 65%, #fff8f0 100%);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+    color: #450a0a;
+  }
+  html[data-ui-style="simple"] .wother-card.savings,
+  html[data-ui-style="simple"] .wother-card.borrowed {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    box-shadow: none;
+    color: var(--text-primary);
+  }
+  .wother-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .wother-id { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .wother-ico {
+    width: 36px; height: 36px; border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  [data-theme="light"] .wother-ico { background: rgba(15, 23, 42, 0.06); }
+  .wother-card.savings .wother-ico { color: #22d3ee; }
+  .wother-card.borrowed .wother-ico { color: #fb923c; }
+  [data-theme="light"] .wother-card.savings .wother-ico { color: #0891b2; }
+  [data-theme="light"] .wother-card.borrowed .wother-ico { color: #dc2626; }
+  .wother-title { font-size: 14px; font-weight: 800; letter-spacing: -0.015em; }
+  .wother-sub { font-size: 11px; opacity: 0.72; margin-top: 1px; }
+  .wother-chev { width: 26px; height: 26px; border-radius: 999px; background: rgba(255, 255, 255, 0.10); display: grid; place-items: center; flex-shrink: 0; }
+  [data-theme="light"] .wother-chev { background: rgba(15, 23, 42, 0.06); }
+  .wother-val-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .wother-val { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+  .wother-pill { font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.24); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  [data-theme="light"] .wother-pill { background: rgba(255, 255, 255, 0.75); }
+  .wother-prog { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; margin-bottom: 5px; }
+  [data-theme="light"] .wother-prog { background: rgba(15, 23, 42, 0.10); }
+  .wother-prog-fill { height: 100%; border-radius: 999px; background: #22d3ee; }
+  .wother-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 10.5px; font-weight: 600; opacity: 0.76; font-variant-numeric: tabular-nums; }
+
+  /* Wallet-Filtered All Transactions Hero Banner */
+  .alltx-wal-hero {
+    border-radius: 20px;
+    padding: 15px 15px 14px 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  /* ==========================================================================
+     Design Philosophy Rollout — Budgets Tab & Goals / Borrowed / Incoming Tab
+     ========================================================================== */
+  .date-center-btn { border-radius: 999px !important; padding: 5px 14px !important; }
+  .date-pill { border-radius: 14px !important; border: none !important; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+  [data-theme="light"] .date-pill { box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
+  .integrated-card {
+    background: linear-gradient(165deg, #15161a 0%, #070709 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    padding: 13px 12px 13px 12px !important;
+  }
+  [data-theme="light"] .integrated-card {
+    background: #ffffff !important;
+    border: 1px solid rgba(15, 23, 42, 0.06) !important;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+  }
+  .int-swap-btn { border-radius: 999px !important; }
+  .cat-card { border-radius: 18px !important; border: none !important; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
+  [data-theme="light"] .cat-card { box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); }
+  .cat-card .bar-track { height: 6px; border-radius: 999px; }
+  .cat-card .bar-fill { border-radius: 999px; }
+  .flex-separate-card {
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--accent) 20%, #0c1714) 0%,
+      color-mix(in srgb, var(--accent) 10%, var(--bg-card)) 100%) !important;
+    border: none !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+  }
+  [data-theme="light"] .flex-separate-card {
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--accent) 16%, #eafff2) 0%,
+      #ffffff 100%) !important;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  }
+  .bill-item-card { border: none !important; border-radius: 18px !important; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16); }
+  [data-theme="light"] .bill-item-card { box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); }
+  .weekly-graph-card { border: none !important; border-radius: 20px !important; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.20); }
+  [data-theme="light"] .weekly-graph-card { box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); }
+  .wgc-bar-stack, .wgc-fill-rem, .wgc-fill-spent, .wgc-fill-over { border-radius: 0 !important; }
+
+  .goals-hero-card,
+  .pending-hero-card,
+  .borrowed-hero-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px !important;
+    padding: 18px 18px 16px 18px !important;
+    margin-bottom: 12px !important;
+    border: none !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  }
+  .goals-hero-card { background: linear-gradient(135deg, #0b3d46 0%, #07242e 58%, #0a1920 100%) !important; }
+  .pending-hero-card {
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--accent) 26%, #071915) 0%,
+      color-mix(in srgb, #0a84ff 18%, #091522) 60%,
+      #0b141a 100%) !important;
+  }
+  .borrowed-hero-card { background: linear-gradient(135deg, #431814 0%, #2a1010 58%, #180c0d 100%) !important; }
+  [data-theme="light"] .goals-hero-card {
+    background: linear-gradient(135deg, #d8f3f8 0%, #ecfeff 62%, #f7feff 100%) !important;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="light"] .pending-hero-card {
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--accent) 20%, #e8faf2) 0%,
+      #eaf5ff 62%,
+      #f8fcff 100%) !important;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+  }
+  [data-theme="light"] .borrowed-hero-card {
+    background: linear-gradient(135deg, #fee2e2 0%, #fff1f2 60%, #fff8eb 100%) !important;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+  }
+  .goal-card, .pend-card { border: none !important; border-radius: 20px !important; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.20); }
+  [data-theme="light"] .goal-card,
+  [data-theme="light"] .pend-card { box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06); }
+  .goal-meter-track, .goal-meter-fill, .goal-pct-badge, .pend-badge { border-radius: 999px !important; }
+
+  /* Simple Interface Fallback — restores crisp neutral card surfaces across Budgets & Goals */
+  html[data-ui-style="simple"] .goals-hero-card,
+  html[data-ui-style="simple"] .pending-hero-card,
+  html[data-ui-style="simple"] .borrowed-hero-card,
+  html[data-ui-style="simple"] .flex-separate-card,
+  html[data-ui-style="simple"] .cat-card,
+  html[data-ui-style="simple"] .goal-card,
+  html[data-ui-style="simple"] .pend-card,
+  html[data-ui-style="simple"] .bill-item-card,
+  html[data-ui-style="simple"] .weekly-graph-card,
+  html[data-ui-style="simple"] .integrated-card {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: none !important;
+  }
+  html[data-ui-style="simple"] .hero-wallet-card {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: none !important;
+    color: var(--text-primary) !important;
+  }
+
+  /* ==========================================================================
+     BuddG v3.0.5-exp — Monochrome Contrast Polish, Directional Swipe Tint & Cohesion
+     ========================================================================== */
+  .wtab-wrap { padding-bottom: 195px !important; }
+  .wstack-slot.swipe-dir-right .wstack-swipe-track {
+    background: color-mix(in srgb, var(--accent) 18%, var(--bg-elevated)) !important;
+  }
+  .wstack-slot.swipe-dir-left .wstack-swipe-track {
+    background: color-mix(in srgb, var(--warn) 18%, var(--bg-elevated)) !important;
+  }
+
+  /* True matte-black / crisp-white contrast across ALL 6 themes (excluding .anchor-popover) */
+  .lts-top-title { font-size: 15.5px !important; }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card {
+    --hero-card-text: #ffffff;
+    --hero-card-sub: #d4d4d8;
+    --hero-card-muted: #9ca3af;
+    --hero-card-track: rgba(255, 255, 255, 0.12);
+    --hero-card-border: rgba(255, 255, 255, 0.11);
+  }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-metric-name,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .int-spent,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .side-card-sub,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .sum-name { color: #d4d4d8; }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-metric-val,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-ring-pct,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .int-date,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .donut-val:not(.over),
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .int-spent strong,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .sum-val { color: #ffffff; }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-ring-sub,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .donut-lbl,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .int-sum-hdr { color: #9ca3af; }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-ring-box svg circle:first-child,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .donut-svg circle:first-child { stroke: rgba(255, 255, 255, 0.12); }
+
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card {
+    --hero-card-text: #09090b;
+    --hero-card-sub: #3f3f46;
+    --hero-card-muted: #71717a;
+    --hero-card-track: rgba(0, 0, 0, 0.08);
+    --hero-card-border: rgba(15, 23, 42, 0.08);
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-metric-name,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-spent,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .side-card-sub,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .sum-name { color: #3f3f46; }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-metric-val,
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-ring-pct,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-date,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .donut-val:not(.over),
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-spent strong,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .sum-val { color: #09090b; }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-ring-sub,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .donut-lbl,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-sum-hdr { color: #71717a; }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-ring-box svg circle:first-child,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .donut-svg circle:first-child { stroke: rgba(0, 0, 0, 0.08); }
+
+  /* Cohesive Borderless Transaction Rows & Hero Stat Contrast */
+  html:not([data-ui-style="simple"]) .tx-item {
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .tx-item {
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+  }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .goals-hero-card .goals-hero-stats,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .pending-hero-card .goals-hero-stats { color: rgba(255, 255, 255, 0.78); }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .goals-hero-card .goals-hero-stats strong,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .pending-hero-card .goals-hero-stats strong { color: #ffffff; }
+
 </style>
 </head>
 <body>
@@ -5381,8 +5740,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '3.0.3-exp';
-  const APP_VERSION_CODE = 46;
+  const APP_VERSION = '3.0.5-exp';
+  const APP_VERSION_CODE = 48;
   const BRAND_ICON_URI = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAANhklEQVR42u1cbawc51k953ln9uPuvdefN3Va0qSx3cSJnSYOkAhSWkFCGkQLipoqKbQSIAQqUkGUj1AqEEJQUSEEiagKJUIg0iARVIuIlAJS3dJGLXESEqX5KLVdmzRp7Dh27Ot7d2fmfQ8/Znd29suOk7lhU3Y0utrduzu775nnPc95zvPOMEkSzLbJm80gmAE0A2gG0AygGUAzgGYAzQCabTOAZgDNAJoBNANoBtAMoP9XW7RGxw0KQTIaCQkCARhEnuOBBECQAIEGEuDrG6AgAajX6r3nATQwQMrkMg0HLXMQJsFDsvyBLIPPQIL2ugTIh9Co1wF8bf/T9z2276HDB46vnK5F8dZa5z1zx2+svTCnTqLIDcOi7h8OvwZzrLXC/BYtvRVv3K0tO1lvQkDS7gXU2m6s0JPO0Xn62Wd+/d6/vu/px5B2ENgdAwniMr70B+sP/eTCiZDRIEAQACKfh0VEAd05VSAlD0DxXNi4NVzyLr3t/VzaCh+QJTD3+gAoR2fvN77+3k/90bGXXmRrwdEkdeNCAuCDg/EPNx7+reb+zNOxh1xvNnahFAbiq8s7hDzSVWTt0DrPv+02XfcrXFhCp72mGFUDUFCoxbXH/+fgdX/yOyd9Eke1NM0GZ0tO0iDhM/fn65780OK3vWI3TMhnZCQANNDgU7RP+E3b/U2f4KU3IumsHXlXQ3VG897//N1/cXL5ZBTFg+j0p02AJJllv7a8dX9YZwyhN4VKuLD0d4SSFBAy0NBacqeeje65TV+6Q7X6wJScNoB8CHEc//PjD3/t4NNRayEbRqcMlAJk1Crrf7p6AYkcoWEgNBJH4iBigs/gmlZrxf96O/794+hiNMVC8TP7vtxNKZoU6oQMQCCJsGd58XQWRzY0LOU4vjyJ5AFxbnO89/fxwKdQqyP4qQNIQORcp9N55PBBuSggTKACFbpGgBS+ncb/ndXBkRgai87oi13OERTY3OD+7WM68BXUG5Vj9KojSHK0U53VE0kbMEkTAGJ3nJQgYxDtCGugJkfcyz5HdAa5z/2G2stwrloyqmKKEUEKEGyUYQe5U4bA7v+NHlbNWORRW3DPPcL/vAtRPI7YpqhYZU/+DaWwMhP1GFfj89UrEhoZ6vP20F1aPoYorpCw16Ki4WR0CkbpaT+YYF11U+wDrziYm4iiSo+ipnvxAJ+6H85BlQVRVDE0IpgX3zwbcQA+QXoaioqBqiece8RM+AwQaougdaX2pFJXAiN76v5w9QcqrNEqr+Y1UnROEMTt1fDO38b2t2RJKuYDUpGuWATfyjE8eb89scdcDHMDBRoHs5sCooZ959Fw8ggWlpCllcAUVTeteMZpNTIJfcbzr8SFO/OhatLUAbTrZv/ke6N/+pBLV8EeRhx3bqIYp4/g2Dew7jwgAG6qOEj9wvJshZHyCj5dgTw6K0jaE/dOm+0V2/Eu/86PqXPqLDYQiZDgxKFhjKeGpDU+Bsa+zQgz0J1lNweLkGXYdUvYuA1Z+8wThxBPH0V1CFm18VOcybGjKAoqQudQf5MIHs0FLF0Kn0ysZnsvWroyhY6iBk6axp8+MZTeq3PjOAEhGZSg43+GWGXmqSyCWORajQhoFBlHoGAQiKCXi1HwcA4nnsFzjyJq9j+lUW4nYGFuY3UCtHId1D+RHFNqssh36pYIIUPIznKeXE3O8YE7bPkomutz+3VCWStZhMU3TeEUK/1YDvmIgwlO3ZoeRjbXwSI2ozOQigC0T9jeO91jf4O5xQnFenFiMsXz2LgVQlVaMao4eHL7nT03XiV27v5oQYCEWn35wbvbB1un0jSijeMkguSp79i3vuhOHHCt9REV9ZoAA5Or+6WGdFVbLtHGi5ilVfWFKiNpTYwAlpAqcp1gUfLg3R0920bXNeMg1efamjTETUXreSqQMKIWoRmjEWOQ75mLoLD9RxnXKnTyK+SgMkTsUvJQPamCbYggNhcs2gTFzAsFWqnQAHPUKIRAeJJBSMW0g5VENadWnXMxUSiGkIX6Blx2M6TprcVYrjvLzjLH1BIKQT5Avgdk6H2mh1BfLrBXwokmiEnKToqVGtY3EUUQI5w+7nfegi2XIOlU2HetNM33euhQfmQO6yQOCIBcTapnxfaJByMP+w4rgxhAGJ0hyXR0GasJoCSrL+rtH0Go2Lpfg1KDhWbWwOxjyRIZEnskIRKkBIl5+EwSSuwJQpDywJEVpsun4+s/qjdejrRTbdu+0lJDmFBql7UPxmjIgT4qJtbrLKWt3oEycDPTe9tv+LPO9jpQeVsjqpiB+l129QW0ekInlNUjy6lLIBBK+qV3HI7BiHmUASlsk+nxMP/LftcL9/zl9oXFH9t9bbvTcTZ9HDSsngdGFSD10SFGHOkcDuvVuIWmLLAuMO7XFym4if4JLrzP735BDTP9zP1/99zJ41EUhSn1pKWBjC4CoEjZ+Fayus5QN3BYkkmShv3JPjQZaMAS08+lG969sutwaETI3OaNR8Lqb35hT+ScppWki2H31G5gGbRxJbj6bfXuZ3vcXBj4IgSBAchAARuYwbnfy7bf2rniaBpFIck2zGetmqs17n7kK/sOfbMex1UFUXVpnoMzrf9UKksjqt/zocEiuIgugjmao0Vdh6z3gDQzI82gOWqzZQDuSd5ww+ruT2RbYXQN8xvmUY8VAoWQdu7ct5ekKgJoDYrVgp8Hiqa8rVh6lxHJsjpHA2p5hKiAsk9WyidfVGtk0fxjvrHXNt+bLH293YQxqvuw2ArNmqC8WegRMDd336Ennz95Yqm1mPmMr1pSV1issmdIC2X6oMY1CImQ1a+5rbbUaqYh4nCpUsKVR9Pwj986/OknDh62BTQWEcOtEyLn6zVFlvNdV6ZSLoqPn3rxC4eevnXXNSGTmx6AupOrv5aOJU3H4VLDiPZq6/t+qnnpDnfG5oOA9cCHPd6878sf/vxnVhAUucy6i40QPAo5XrQLMv/FA0/duusaTdMU05gsX0wYYmTpGAGE1ZMIWeh0eDbZ0qR98Jrrljatf/ff3ynlK2dLiqlc8inI3ONHn0WQVVGyWmUzbLi5pT475fuIE0tX8PHZdtpKu33Ttp03XrgjJKtdHaiSjMqtkPykOPdc+/Rq0nFmmhqAMLgodYJr37f+ztmRICnohm2Xw0QCQRObjc6d8slKlrjy4tn/a4BGfmw3nXNAH+UBpYKfeK5f0ojryFcQg2M/nZe8XvJSJb59hSTNvhrkWLu+K37IIoPrXEhOJB96Zj+8xxmqGkhSg1Y3J+jVQ1Rhb15n+N0jziMhhSCv4BXOCpQPodVoHnzhyD88sY9x3Q+vOh+YiQh+U6M1X2v4EIhpSfMjOrFvcWiCbcRWre5orXrz5Yzi0ItH37fn0y9lHYtroSj0xy1dhM+2rt/s4ihNOu5Ve0NV2x3DMaWJcEbxV58/pLl6p5OYG0nYvZXAJFez9KuH99/18JeOdpat3gjdzg/HRFCe+334/vMvLLz8qQGIQ9CEMRHWe0+QGMUf3bsH/+HgA6xnRat8rQZ6Jr+QecQ1F9e994Vb1uuYlLSp4H2wWuP6t+wAYJwqktZQqh9dmqiS9ywFORniuuJuH415+mahmfqSnDWG4H2+sG7ISCslciND0t79pq1Xnf/mJE2nDCD2FFC3OXGmkj8ffgCgIPlhc61vDKnIhMOLhUev65BopjT9hSt+0EVR0ulEVfiKFUcQSZ1hpX2ZLZhbPSW9162qNKLFxzHZyJeYmU86l5x/0fuvuDbLsqpc16qOQleYopOb7OOUpCZEWanfSIx/5yBMBshnf/zDN881Gpn3VXUOXzVApA9hsTm3qdWCAieNZCxkNjhJuiRVXsfH0m6DT/vtHwCxi7LTJ3/uqnf8+I6r2sk0mfYEUu9rtdr3XrSNPrMzW44FGoEwB3J4YW+/IuGYvuNQ4PRIPDaXrp76gYsvv+Om25IstUovHLNK2BnAbVdeqxA0ubehcociiI0azDhaDOhss3PQFYjNpcsvXXXehXtu+aVGXFMQOWUAObMkTW+87Mrrtu3MVpZjF/fS2VA1XjrzzjDfHFq3NxmP8Xg7mpmlKyd/5OJdn//ARza3FtKKUnv1JC0Fmv3VT//ixvUb06Qdu3jkyFLBtyFwcU6R5V1m8Wz5aeTfzszM/MppdTq3/9BP/MsHf3VTaz7JErPqr6yo+KLeB/Y/dfMnP/788WNcWHRmyo3RYoWZBygutjTf7LqCAza9BhbCDkYTwe5lRT5DlsK567/nrb/7jvdcd/GlaZoGydbmEvHqLwvf//yzt3/2bz/7xH/51RUgJ+PQHWoUYd08GnX4rOQWjas4NfQv9fpltrm5eP3FO35299tv2Ho5iHanY2Zrd/k8q72Xqw+hUauBfPjQN+979MGHDh881l6Rkc5UjxHHIvJLcQRMCpUh44RkI463tNZdunnL1eddcPWWC7as3wggSZIAuTW+BQMrv9ltkAD1b03RvXSegF7h4p1C+HS/ILSzFIB7Te5OwTW6G3CQggLJAVXySmeC1O3WM1/hwNfu/iZrdfcXI42V3RCBBPia3vSl4jT/XbzNAJoBNANoBtAMoBlAM4BmAM0Amm0zgGYAzQCaATQDaAbQd9n2v+gqdkuzROGcAAAAAElFTkSuQmCC';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -5398,20 +5757,20 @@
   const AUTO_BACKUP_LAST_KEY = 'budd_last_auto_backup_ms';
   const AUTO_BACKUP_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
-  const PALETTE = ['#f97316', '#06b6d4', '#a855f7', '#10b981', '#ec4899', '#eab308', '#3b82f6', '#71717a'];
+  const PALETTE = ['#f97316', '#06b6d4', '#0ea5e9', '#10b981', '#ec4899', '#eab308', '#3b82f6', '#71717a'];
   const CURRENCIES = { PHP: '₱', USD: '$', EUR: '€', JPY: '¥' };
 
   // Expanded preset categories for First-Time Setup Wizard
   const SETUP_CATEGORY_PRESETS = [
     { key: 'food', name: 'Food & Dining', color: '#f97316', icon: 'food', mode: 'daily', cycleBudget: 0, selected: true },
     { key: 'trans', name: 'Transport', color: '#06b6d4', icon: 'car', mode: 'daily', cycleBudget: 0, selected: true },
-    { key: 'coffee', name: 'Coffee & Treats', color: '#a855f7', icon: 'coffee', mode: 'daily', cycleBudget: 0, selected: false },
+    { key: 'coffee', name: 'Coffee & Treats', color: '#d97706', icon: 'coffee', mode: 'daily', cycleBudget: 0, selected: false },
     { key: 'groceries', name: 'Groceries', color: '#10b981', icon: 'bag', mode: 'weekly', showInDaily: false, cycleBudget: 0, selected: false },
     { key: 'bills', name: 'Bills & Utilities', color: '#ec4899', icon: 'home', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
     { key: 'internet', name: 'Internet & Load', color: '#3b82f6', icon: 'phone', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
     { key: 'rent', name: 'Rent / Housing', color: '#71717a', icon: 'home', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
     { key: 'school', name: 'School & Supplies', color: '#eab308', icon: 'book', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
-    { key: 'subs', name: 'Subscriptions', color: '#a855f7', icon: 'bolt', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
+    { key: 'subs', name: 'Subscriptions', color: '#0ea5e9', icon: 'bolt', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
     { key: 'shopping', name: 'Shopping', color: '#f97316', icon: 'bag', mode: 'weekly', showInDaily: false, cycleBudget: 0, selected: false },
     { key: 'fun', name: 'Entertainment', color: '#ec4899', icon: 'film', mode: 'weekly', showInDaily: false, cycleBudget: 0, selected: false },
     { key: 'health', name: 'Health & Meds', color: '#10b981', icon: 'heart', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
@@ -5419,7 +5778,7 @@
     { key: 'pets', name: 'Pets', color: '#eab308', icon: 'paw', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
     { key: 'gifts', name: 'Gifts & Dates', color: '#ec4899', icon: 'heart', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
     { key: 'other', name: 'Other Spendings', color: '#71717a', icon: 'dots', mode: 'daily', isOther: true, cycleBudget: 0, selected: true },
-    { key: 'unplanned', name: 'Unplanned / One-Off', color: '#a855f7', icon: 'tag', mode: 'unbudgeted', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
+    { key: 'unplanned', name: 'Unplanned / One-Off', color: '#14b8a6', icon: 'tag', mode: 'unbudgeted', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false },
     { key: 'emergency', name: 'Emergency Spend', color: '#ef4444', icon: 'alert', mode: 'unbudgeted', showInWeekly: false, showInDaily: false, cycleBudget: 0, selected: false }
   ];
 
@@ -5932,13 +6291,13 @@
       ],
       savingsItems: [
         { id: 'sv_1', name: 'Emergency Fund', walletId: 'w_bank', amount: 500000, target: 1000000, isGoal: true, icon: 'shield', color: '#06b6d4', deadline: addDays(today, 90), note: '6-month safety cushion', createdAt: d3 },
-        { id: 'sv_2', name: 'PC Upgrade', walletId: 'w_gcash', amount: 150000, target: 400000, isGoal: true, icon: 'bolt', color: '#a855f7', deadline: addDays(today, 45), note: 'New GPU & RAM', createdAt: d2 },
+        { id: 'sv_2', name: 'PC Upgrade', walletId: 'w_gcash', amount: 150000, target: 400000, isGoal: true, icon: 'bolt', color: '#0ea5e9', deadline: addDays(today, 45), note: 'New GPU & RAM', createdAt: d2 },
         { id: 'sv_3', name: 'Rainy Day Stash', walletId: 'w_bank', amount: 120000, target: 0, isGoal: false, icon: 'piggy', color: '#10b981', deadline: '', note: 'General unallocated savings', createdAt: d3 }
       ],
       categories: [
         { id: 'c_food', name: 'Food & Dining', color: '#f97316', icon: 'food', mode: 'daily', showInWeekly: true, showInDaily: true, cycleBudget: 510000, order: 0, dayOverrides: {}, lockedDays: { [addDays(today, 2)]: true }, siphons: {}, bankedDays: {}, replenishedDays: {} },
         { id: 'c_trans', name: 'Transport', color: '#06b6d4', icon: 'car', mode: 'daily', showInWeekly: true, showInDaily: true, cycleBudget: 204000, order: 1, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
-        { id: 'c_coffee', name: 'Coffee & Treats', color: '#a855f7', icon: 'coffee', mode: 'daily', showInWeekly: true, showInDaily: true, cycleBudget: 136000, order: 2, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
+        { id: 'c_coffee', name: 'Coffee & Treats', color: '#d97706', icon: 'coffee', mode: 'daily', showInWeekly: true, showInDaily: true, cycleBudget: 136000, order: 2, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
         { id: 'c_groc', name: 'Groceries', color: '#10b981', icon: 'bag', mode: 'weekly', showInWeekly: true, showInDaily: false, cycleBudget: 400000, order: 3, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
         { id: 'c_other', name: 'Other Spendings', color: '#71717a', icon: 'dots', mode: 'daily', showInWeekly: true, showInDaily: true, isOther: true, cycleBudget: 170000, order: 4, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
         { id: 'c_bills', name: 'Bills & Subs', color: '#ec4899', icon: 'home', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 350000, order: 5, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
@@ -9284,20 +9643,32 @@
      TAB 3: STACKED PHYSICAL WALLETS ENGINE (True Card Size + Real Logos + Scroll Reveal)
      ========================================================================== */
   const WALLET_BRAND_CATALOG = {
-    gcash:     { name: 'GCash',     bg: 'linear-gradient(135deg, #007dfe 0%, #0057d9 58%, #003b9c 100%)', accent: '#60b6ff', fg: '#ffffff', text: 'GCash', sub: 'E-Wallet' },
-    maya:      { name: 'Maya',      bg: 'linear-gradient(135deg, #0b1f16 0%, #07150f 58%, #040d09 100%)', accent: '#2ee59d', fg: '#ffffff', text: 'maya', sub: 'Maya Wallet' },
-    bdo:       { name: 'BDO',       bg: 'linear-gradient(135deg, #003da5 0%, #002a75 62%, #001a4d 100%)', accent: '#f5b700', fg: '#ffffff', text: 'BDO', sub: 'BDO Unibank' },
-    bpi:       { name: 'BPI',       bg: 'linear-gradient(135deg, #a61c33 0%, #7c1123 62%, #520916 100%)', accent: '#f5c26b', fg: '#ffffff', text: 'BPI', sub: 'Bank of the PI' },
-    unionbank: { name: 'UnionBank', bg: 'linear-gradient(135deg, #f97316 0%, #c2410c 60%, #7c2d12 100%)', accent: '#fdba74', fg: '#ffffff', text: 'UB', sub: 'UnionBank' },
-    seabank:   { name: 'SeaBank',   bg: 'linear-gradient(135deg, #ff5f1f 0%, #d9410b 62%, #9a2906 100%)', accent: '#fed7aa', fg: '#ffffff', text: 'SeaBank', sub: 'SeaBank PH' },
-    gotyme:    { name: 'GoTyme',    bg: 'linear-gradient(135deg, #0d9488 0%, #0f766e 58%, #134e4a 100%)', accent: '#5eead4', fg: '#ffffff', text: 'GoTyme', sub: 'GoTyme Bank' },
-    landbank:  { name: 'Landbank',  bg: 'linear-gradient(135deg, #16a34a 0%, #15803d 62%, #14532d 100%)', accent: '#86efac', fg: '#ffffff', text: 'LBP', sub: 'Landbank' },
-    metrobank: { name: 'Metrobank', bg: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 64%, #172554 100%)', accent: '#93c5fd', fg: '#ffffff', text: 'MBTC', sub: 'Metrobank' },
-    paypal:    { name: 'PayPal',    bg: 'linear-gradient(135deg, #003087 0%, #00205b 62%, #001233 100%)', accent: '#38bdf8', fg: '#ffffff', text: 'PayPal', sub: 'PayPal' },
-    spaylater: { name: 'SPayLater', bg: 'linear-gradient(135deg, #ee4d2d 0%, #c93418 62%, #8f1d09 100%)', accent: '#fed7aa', fg: '#ffffff', text: 'SPay', sub: 'BNPL Credit' },
-    cash:      { name: 'Cash',      bg: 'linear-gradient(135deg, #15803d 0%, #14532d 62%, #0a361d 100%)', accent: '#86efac', fg: '#ffffff', text: 'Cash', sub: 'Physical Cash' },
-    bank:      { name: 'Bank Card', bg: 'linear-gradient(135deg, #0f3d6e 0%, #0b294a 62%, #07192e 100%)', accent: '#7dd3fc', fg: '#ffffff', text: 'Bank', sub: 'Debit / Bank' },
-    credit:    { name: 'Black Card',bg: 'linear-gradient(135deg, #27272a 0%, #18181b 60%, #09090b 100%)', accent: '#fbbf24', fg: '#ffffff', text: 'Credit', sub: 'Credit Card' }
+    gcash:        { name: 'GCash',         bg: 'linear-gradient(135deg, #007dfe 0%, #0057d9 58%, #003b9c 100%)', accent: '#60b6ff', fg: '#ffffff', text: 'GCash', sub: 'E-Wallet' },
+    maya:         { name: 'Maya',          bg: 'linear-gradient(135deg, #0b1f16 0%, #07150f 58%, #040d09 100%)', accent: '#2ee59d', fg: '#ffffff', text: 'maya', sub: 'Maya Wallet' },
+    bdo:          { name: 'BDO',           bg: 'linear-gradient(135deg, #003da5 0%, #002a75 62%, #001a4d 100%)', accent: '#f5b700', fg: '#ffffff', text: 'BDO', sub: 'BDO Unibank' },
+    bpi:          { name: 'BPI',           bg: 'linear-gradient(135deg, #a61c33 0%, #7c1123 62%, #520916 100%)', accent: '#f5c26b', fg: '#ffffff', text: 'BPI', sub: 'Bank of the PI' },
+    securitybank: { name: 'Security Bank', bg: 'linear-gradient(135deg, #00529b 0%, #003366 60%, #001f42 100%)', accent: '#a3e635', fg: '#ffffff', text: 'SB', sub: 'Security Bank' },
+    unionbank:    { name: 'UnionBank',     bg: 'linear-gradient(135deg, #f97316 0%, #c2410c 60%, #7c2d12 100%)', accent: '#fdba74', fg: '#ffffff', text: 'UB', sub: 'UnionBank' },
+    rcbc:         { name: 'RCBC',          bg: 'linear-gradient(135deg, #0047ba 0%, #002d7a 60%, #001a4d 100%)', accent: '#38bdf8', fg: '#ffffff', text: 'RCBC', sub: 'RCBC Bank' },
+    chinabank:    { name: 'Chinabank',     bg: 'linear-gradient(135deg, #b91c1c 0%, #881317 62%, #5c0a0d 100%)', accent: '#fbbf24', fg: '#ffffff', text: 'CBC', sub: 'China Bank' },
+    eastwest:     { name: 'EastWest',      bg: 'linear-gradient(135deg, #0f766e 0%, #115e59 58%, #0c3d3b 100%)', accent: '#f59e0b', fg: '#ffffff', text: 'EW', sub: 'EastWest Bank' },
+    pnb:          { name: 'PNB',           bg: 'linear-gradient(135deg, #0c3b6e 0%, #072647 62%, #041529 100%)', accent: '#facc15', fg: '#ffffff', text: 'PNB', sub: 'Philippine NB' },
+    psbank:       { name: 'PSBank',        bg: 'linear-gradient(135deg, #0284c7 0%, #0369a1 60%, #075985 100%)', accent: '#fde047', fg: '#ffffff', text: 'PSB', sub: 'PSBank' },
+    metrobank:    { name: 'Metrobank',     bg: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 64%, #172554 100%)', accent: '#93c5fd', fg: '#ffffff', text: 'MBTC', sub: 'Metrobank' },
+    landbank:     { name: 'Landbank',      bg: 'linear-gradient(135deg, #16a34a 0%, #15803d 62%, #14532d 100%)', accent: '#86efac', fg: '#ffffff', text: 'LBP', sub: 'Landbank' },
+    seabank:      { name: 'SeaBank',       bg: 'linear-gradient(135deg, #ff5f1f 0%, #d9410b 62%, #9a2906 100%)', accent: '#fed7aa', fg: '#ffffff', text: 'SeaBank', sub: 'SeaBank PH' },
+    gotyme:       { name: 'GoTyme',        bg: 'linear-gradient(135deg, #0d9488 0%, #0f766e 58%, #134e4a 100%)', accent: '#5eead4', fg: '#ffffff', text: 'GoTyme', sub: 'GoTyme Bank' },
+    cimb:         { name: 'CIMB Bank',     bg: 'linear-gradient(135deg, #dc2626 0%, #991b1b 60%, #650d0d 100%)', accent: '#fca5a5', fg: '#ffffff', text: 'CIMB', sub: 'CIMB PH' },
+    tonik:        { name: 'Tonik',         bg: 'linear-gradient(135deg, #0891b2 0%, #0e7490 60%, #155e75 100%)', accent: '#fb7185', fg: '#ffffff', text: 'tonik', sub: 'Tonik Bank' },
+    ownbank:      { name: 'OwnBank',       bg: 'linear-gradient(135deg, #1e4b5f 0%, #133443 60%, #0b202a 100%)', accent: '#34d399', fg: '#ffffff', text: 'OWN', sub: 'OwnBank' },
+    wise:         { name: 'Wise',          bg: 'linear-gradient(135deg, #a7ec7a 0%, #9fe870 55%, #84d651 100%)', accent: '#163300', fg: '#163300', text: 'Wise', sub: 'Multi-Currency', isLightBg: true },
+    grabpay:      { name: 'GrabPay',       bg: 'linear-gradient(135deg, #00b14f 0%, #008a3d 60%, #00632b 100%)', accent: '#bbf7d0', fg: '#ffffff', text: 'Grab', sub: 'GrabPay' },
+    coinsph:      { name: 'Coins.ph',      bg: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 60%, #1e40af 100%)', accent: '#fcd34d', fg: '#ffffff', text: 'Coins', sub: 'Coins.ph' },
+    paypal:       { name: 'PayPal',        bg: 'linear-gradient(135deg, #003087 0%, #00205b 62%, #001233 100%)', accent: '#38bdf8', fg: '#ffffff', text: 'PayPal', sub: 'PayPal' },
+    spaylater:    { name: 'SPayLater',     bg: 'linear-gradient(135deg, #ee4d2d 0%, #c93418 62%, #8f1d09 100%)', accent: '#fed7aa', fg: '#ffffff', text: 'SPay', sub: 'BNPL Credit' },
+    cash:         { name: 'Cash',          bg: 'linear-gradient(135deg, #15803d 0%, #14532d 62%, #0a361d 100%)', accent: '#86efac', fg: '#ffffff', text: 'Cash', sub: 'Physical Cash' },
+    bank:         { name: 'Bank Card',     bg: 'linear-gradient(135deg, #0f3d6e 0%, #0b294a 62%, #07192e 100%)', accent: '#7dd3fc', fg: '#ffffff', text: 'Bank', sub: 'Debit / Bank' },
+    credit:       { name: 'Black Card',    bg: 'linear-gradient(135deg, #27272a 0%, #18181b 60%, #09090b 100%)', accent: '#fbbf24', fg: '#ffffff', text: 'Credit', sub: 'Credit Card' }
   };
 
   function detectWalletBrandKey(w) {
@@ -9305,13 +9676,25 @@
     const nm = String(w?.name || '').toLowerCase();
     if (nm.includes('gcash') || nm.includes('gcredit') || nm.includes('ggives')) return 'gcash';
     if (nm.includes('maya') || nm.includes('paymaya')) return 'maya';
+    if (nm.includes('security bank') || nm.includes('secbank') || /\bsbc\b/.test(nm)) return 'securitybank';
     if (nm.includes('bdo')) return 'bdo';
-    if (nm.includes('bpi')) return 'bpi';
+    if (nm.includes('bpi') || nm.includes('vybe')) return 'bpi';
     if (nm.includes('unionbank') || nm.includes('ubp')) return 'unionbank';
-    if (nm.includes('seabank')) return 'seabank';
-    if (nm.includes('gotyme')) return 'gotyme';
-    if (nm.includes('landbank') || nm.includes('lbp')) return 'landbank';
+    if (nm.includes('rcbc') || nm.includes('diskartech')) return 'rcbc';
+    if (nm.includes('chinabank') || nm.includes('china bank') || /\bcbc\b/.test(nm)) return 'chinabank';
+    if (nm.includes('eastwest') || nm.includes('east west')) return 'eastwest';
+    if (nm.includes('pnb')) return 'pnb';
+    if (nm.includes('psbank') || nm.includes('ps bank')) return 'psbank';
     if (nm.includes('metrobank')) return 'metrobank';
+    if (nm.includes('landbank') || nm.includes('lbp')) return 'landbank';
+    if (nm.includes('seabank') || nm.includes('maribank')) return 'seabank';
+    if (nm.includes('gotyme')) return 'gotyme';
+    if (nm.includes('cimb')) return 'cimb';
+    if (nm.includes('tonik')) return 'tonik';
+    if (nm.includes('ownbank') || nm.includes('own bank')) return 'ownbank';
+    if (nm.includes('wise')) return 'wise';
+    if (nm.includes('grabpay') || nm.includes('grab pay')) return 'grabpay';
+    if (nm.includes('coins.ph') || nm.includes('coinsph')) return 'coinsph';
     if (nm.includes('paypal')) return 'paypal';
     if (nm.includes('spay') || nm.includes('shopee')) return 'spaylater';
     if (w?.type === 'cash' || nm.includes('cash') || nm.includes('wallet')) return 'cash';
@@ -9327,6 +9710,9 @@
     if (brandKey === 'maya') {
       return `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="8" fill="#000"/><text x="16" y="20" text-anchor="middle" fill="#2ee59d" font-size="10" font-weight="900" letter-spacing="-0.4" font-family="system-ui,sans-serif">maya</text></svg>`;
     }
+    if (brandKey === 'securitybank') {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="#003d79"/><path d="M8 10.5c3-2.6 8.5-2.6 11.5.5-2.2 0-4.2.7-5.8 2.2 2.4.2 4.6 1.4 6.1 3.6C16.8 19.6 11.8 21 8 18.6c2.2-.2 4.1-1.1 5.4-2.8-2.3-.5-4.3-2.3-5.4-5.3z" fill="#84cc16"/><path d="M13 18.5c3.5 2.5 8 1.9 11-1-1.7.1-3.3-.4-4.7-1.5 2-.7 3.6-2.2 4.5-4.3-3.1-.5-6.6 1-9.2 4.2" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/><text x="16" y="26" text-anchor="middle" fill="#fff" font-size="6.4" font-weight="900" letter-spacing="0.4" font-family="system-ui,sans-serif">SEC BANK</text></svg>`;
+    }
     if (brandKey === 'bdo') {
       return `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="2" y="4" width="28" height="24" rx="6" fill="#003da5"/><rect x="2" y="22.5" width="28" height="5.5" rx="2.5" fill="#f5b700"/><text x="16" y="18.2" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="900" font-family="system-ui,sans-serif">BDO</text></svg>`;
     }
@@ -9335,6 +9721,39 @@
     }
     if (brandKey === 'unionbank') {
       return `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="#ff6a00"/><path d="M9 10v7.5a5 5 0 0 0 10 0V10h-3v7.2a2 2 0 0 1-4 0V10H9z" fill="#fff"/><path d="M21.5 13h2.8v9h-2.8z" fill="#ffe0c2"/></svg>`;
+    }
+    if (brandKey === 'rcbc') {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="#0038a8" stroke="#38bdf8" stroke-width="1.6"/><path d="M9 19l5-8h4l5 8h-3.6l-3.4-5.4L12.6 19H9z" fill="#facc15"/><rect x="11" y="20.5" width="10" height="2.4" rx="1.2" fill="#fff"/></svg>`;
+    }
+    if (brandKey === 'chinabank') {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="#991b1b"/><circle cx="16" cy="16" r="10.2" fill="none" stroke="#fbbf24" stroke-width="2"/><path d="M16 9l7 7-7 7-7-7 7-7z" fill="#fbbf24" opacity="0.28"/><text x="16" y="19" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="900" font-family="system-ui,sans-serif">CBC</text></svg>`;
+    }
+    if (brandKey === 'eastwest') {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="#0f766e"/><path d="M6 12c3.5-2.5 6.5 2.5 10 0s6.5-2.5 10 0" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/><text x="16" y="22.5" text-anchor="middle" fill="#fff" font-size="10" font-weight="900" font-family="system-ui,sans-serif">EW</text></svg>`;
+    }
+    if (brandKey === 'pnb') {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="#0c3b6e"/><circle cx="16" cy="11.5" r="4" fill="#facc15"/><path d="M8 11.5h2M22 11.5h2M16 4.5v1.6M10.8 6.8l1.2 1.2M21.2 6.8L20 8" stroke="#facc15" stroke-width="1.6" stroke-linecap="round"/><text x="16" y="24" text-anchor="middle" fill="#fff" font-size="8.6" font-weight="900" font-family="system-ui,sans-serif">PNB</text></svg>`;
+    }
+    if (brandKey === 'psbank') {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><path d="M6 6h20v12c0 5-4 8.5-10 10.5C10 26.5 6 23 6 18V6z" fill="#0284c7" stroke="#fde047" stroke-width="1.8"/><text x="16" y="19.5" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="900" font-family="system-ui,sans-serif">PS</text></svg>`;
+    }
+    if (brandKey === 'cimb') {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="#dc2626"/><path d="M9 9h6.5l7.5 7-7.5 7H9l7.5-7L9 9z" fill="#fff"/></svg>`;
+    }
+    if (brandKey === 'tonik') {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" fill="#0891b2"/><text x="16" y="19.5" text-anchor="middle" fill="#fff" font-size="9.2" font-weight="900" font-family="system-ui,sans-serif">tonik</text><circle cx="24" cy="9" r="3" fill="#fb7185"/></svg>`;
+    }
+    if (brandKey === 'ownbank') {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="8" fill="#133443"/><circle cx="13" cy="16" r="5" fill="none" stroke="#34d399" stroke-width="2.4"/><path d="M19.5 11v10M19.5 11h2.4a2.4 2.4 0 0 1 0 4.8h-2.4M19.5 15.8h2.8a2.6 2.6 0 0 1 0 5.2h-2.8" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    }
+    if (brandKey === 'wise') {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="7" fill="#9fe870"/><path d="M9 9h14l-3.6 15h-3.1l2.8-12h-4.6l-3.1 4.2L9 13.5 12.2 9H9z" fill="#163300"/></svg>`;
+    }
+    if (brandKey === 'grabpay') {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><rect x="2" y="2" width="28" height="28" rx="8" fill="#00b14f"/><path d="M22.5 15.8H16v2.7h3.5c-.5 1.8-1.9 2.9-3.9 2.9-2.4 0-4.3-2-4.3-4.6 0-2.6 1.9-4.6 4.3-4.6 1.2 0 2.3.5 3.1 1.3l2-2A7.2 7.2 0 0 0 15.6 9C11.4 9 8.2 12.3 8.2 16.8s3.2 7.7 7.4 7.7c4.3 0 7.1-3.1 7.1-7.4 0-.4 0-.9-.2-1.3z" fill="#fff"/></svg>`;
+    }
+    if (brandKey === 'coinsph') {
+      return `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" fill="#1d4ed8"/><circle cx="16" cy="16" r="8.2" fill="none" stroke="#fcd34d" stroke-width="2.8"/><circle cx="16" cy="16" r="3" fill="#fcd34d"/></svg>`;
     }
     if (brandKey === 'seabank') {
       return `<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" fill="#ff5722"/><path d="M7.5 16.5c2.2-2.4 4.8-2.4 7 0s4.8 2.4 7 0 2.5-1.5 3-1.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M8.5 21c2-1.8 4.4-1.8 6.4 0s4.4 1.8 6.4 0" stroke="#ffd4c2" stroke-width="2" stroke-linecap="round"/></svg>`;
@@ -9377,6 +9796,14 @@
     return { inc, exp };
   }
 
+  window.openWalletTransactionsSubView = (walletId) => {
+    allTxWalletFilter = walletId || '';
+    allTxTypeFilter = 'all';
+    allTxSearchQuery = '';
+    walletTxFilterDate = '';
+    openSettingsSubView('all_tx');
+  };
+
   window.toggleWalletViewGrouped = () => {
     state.walletViewGrouped = !state.walletViewGrouped;
     persistStateDeferred();
@@ -9392,20 +9819,160 @@
     if (activeSettingsSubView === 'preferences') renderSettingsSubViewContent('preferences');
     showToast(state.walletCardStyle === 'physical' ? 'Physical card style active' : 'Custom card style active');
   };
-  window.onWalletStackCardClick = (walletId) => {
+
+  function centerWalletSlotInPane(slotEl, prevSlotEl) {
+    const pane = document.getElementById('pane-grid');
+    if (!pane || !slotEl) return;
+    const paneRect = pane.getBoundingClientRect();
+    const slotRect = slotEl.getBoundingClientRect();
+    let shiftAbove = 0;
+    if (prevSlotEl && prevSlotEl !== slotEl) {
+      const prevRect = prevSlotEl.getBoundingClientRect();
+      const prevIsLast = prevSlotEl === prevSlotEl.parentElement?.lastElementChild;
+      if (!prevIsLast && prevRect.top < slotRect.top) {
+        shiftAbove = 150 - 60;
+      }
+    }
+    const isLast = slotEl === slotEl.parentElement?.lastElementChild;
+    const targetVisH = isLast ? 200 : 150;
+    const futureTopInPane = (slotRect.top - paneRect.top) + pane.scrollTop - shiftAbove;
+    // Usable center between overlay topbar (46px) and bottom dock (74px)
+    const usableCenterY = (pane.clientHeight - 74 + 46) / 2;
+    const desiredTop = futureTopInPane - (usableCenterY - targetVisH / 2);
+    const maxScroll = Math.max(0, pane.scrollHeight - pane.clientHeight);
+    const clamped = Math.max(0, Math.min(maxScroll + 90, desiredTop));
+    requestAnimationFrame(() => {
+      try {
+        pane.scrollTo({ top: clamped, behavior: state?.reduceAnimations ? 'auto' : 'smooth' });
+      } catch (_) {
+        pane.scrollTop = clamped;
+      }
+    });
+  }
+
+  window.onWalletStackCardClick = (walletId, ev) => {
     if (!walletId) return;
-    if (highlightedWalletId === walletId) {
-      openWalletDetailSheet(walletId);
+    const cardEl = ev?.currentTarget || document.querySelector(`.wstack-slot[data-wstack-id="${walletId}"] .wstack-card`);
+    if (cardEl && cardEl.dataset.justSwiped === '1') {
+      delete cardEl.dataset.justSwiped;
       return;
     }
-    highlightedWalletId = walletId;
+    if (highlightedWalletId === walletId) {
+      openWalletTransactionsSubView(walletId);
+      return;
+    }
     const pane = document.getElementById('pane-grid');
+    const prevSlot = (pane && highlightedWalletId) ? pane.querySelector(`.wstack-slot[data-wstack-id="${highlightedWalletId}"]`) : null;
+    highlightedWalletId = walletId;
+    let targetSlot = null;
     if (pane) {
       pane.querySelectorAll('.wstack-slot[data-wstack-id]').forEach(el => {
-        el.classList.toggle('highlighted', el.dataset.wstackId === walletId);
+        const isHit = el.dataset.wstackId === walletId;
+        el.classList.toggle('highlighted', isHit);
+        if (isHit) targetSlot = el;
       });
     }
+    if (targetSlot) centerWalletSlotInPane(targetSlot, prevSlot);
   };
+
+  function bindWalletCardSwipeGestures(root) {
+    if (!root) return;
+    root.querySelectorAll('.wstack-card[data-swipe-wid]').forEach(card => {
+      if (card.dataset.swipeBound) return;
+      card.dataset.swipeBound = '1';
+      const wid = card.dataset.swipeWid;
+      const slot = card.closest('.wstack-slot');
+      const leftHint = slot?.querySelector('.wstack-swipe-hint.left');
+      const rightHint = slot?.querySelector('.wstack-swipe-hint.right');
+      let startX = 0, startY = 0, curDx = 0, active = false, horizLocked = false, startTime = 0, pId = null;
+
+      const onDown = (e) => {
+        if (e.target.closest('button')) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        pId = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        curDx = 0;
+        startTime = Date.now();
+        active = true;
+        horizLocked = false;
+        card.classList.remove('snapping');
+      };
+
+      const onMove = (e) => {
+        if (!active || (pId !== null && e.pointerId !== pId)) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (!horizLocked) {
+          if (Math.abs(dx) < 9 && Math.abs(dy) < 9) return;
+          if (Math.abs(dy) >= Math.abs(dx) * 0.9) {
+            active = false;
+            return;
+          }
+          horizLocked = true;
+          card.classList.add('swiping');
+          if (slot) slot.classList.add('is-swiping');
+          try { card.setPointerCapture?.(e.pointerId); } catch (_) {}
+        }
+        if (e.cancelable) e.preventDefault();
+        const absDx = Math.abs(dx);
+        const eff = absDx <= 92 ? dx : Math.sign(dx) * (92 + (absDx - 92) * 0.28);
+        curDx = dx;
+        card.style.transform = `translate3d(${eff.toFixed(1)}px, 0, 0)`;
+        const prog = Math.min(1, absDx / 68);
+        if (slot) {
+          slot.classList.toggle('swipe-dir-right', dx > 0);
+          slot.classList.toggle('swipe-dir-left', dx < 0);
+        }
+        if (dx > 0) {
+          if (leftHint) { leftHint.style.opacity = String(prog.toFixed(2)); leftHint.classList.toggle('ready', absDx >= 68); }
+          if (rightHint) { rightHint.style.opacity = '0'; rightHint.classList.remove('ready'); }
+        } else {
+          if (rightHint) { rightHint.style.opacity = String(prog.toFixed(2)); rightHint.classList.toggle('ready', absDx >= 68); }
+          if (leftHint) { leftHint.style.opacity = '0'; leftHint.classList.remove('ready'); }
+        }
+      };
+
+      const finishSwipe = (e, isCancel) => {
+        if (!active || (pId !== null && e.pointerId !== pId)) return;
+        active = false;
+        pId = null;
+        if (!horizLocked) return;
+        horizLocked = false;
+        card.dataset.justSwiped = '1';
+        setTimeout(() => { delete card.dataset.justSwiped; }, 260);
+
+        const dt = Math.max(1, Date.now() - startTime);
+        const vx = Math.abs(curDx) / dt;
+        const firedRight = !isCancel && (curDx >= 68 || (curDx > 40 && vx > 0.48));
+        const firedLeft = !isCancel && (curDx <= -68 || (curDx < -40 && vx > 0.48));
+
+        card.classList.remove('swiping');
+        card.classList.add('snapping');
+        card.style.transform = 'translate3d(0, 0, 0)';
+        if (leftHint) { leftHint.style.opacity = '0'; leftHint.classList.remove('ready'); }
+        if (rightHint) { rightHint.style.opacity = '0'; rightHint.classList.remove('ready'); }
+        setTimeout(() => {
+          card.classList.remove('snapping');
+          card.style.transform = '';
+          if (slot) slot.classList.remove('is-swiping', 'swipe-dir-right', 'swipe-dir-left');
+        }, 280);
+
+        if (firedRight) {
+          try { navigator.vibrate?.(12); } catch (_) {}
+          setTimeout(() => openWalletTransactionsSubView(wid), 95);
+        } else if (firedLeft) {
+          try { navigator.vibrate?.(12); } catch (_) {}
+          setTimeout(() => openWalletEditorModal(wid), 95);
+        }
+      };
+
+      card.addEventListener('pointerdown', onDown);
+      card.addEventListener('pointermove', onMove);
+      card.addEventListener('pointerup', (e) => finishSwipe(e, false));
+      card.addEventListener('pointercancel', (e) => finishSwipe(e, true));
+    });
+  }
 
   function renderWalletPhysicalCardHTML(w, isHighlighted, zIdx = 1) {
     const brandKey = detectWalletBrandKey(w);
@@ -9423,21 +9990,31 @@
       ? `linear-gradient(135deg, ${w.cardColor} 0%, color-mix(in srgb, ${w.cardColor} 58%, #09090b) 100%)`
       : brand.bg;
     const cardBg = isPhysical ? (w.cardColor ? customBg : brand.bg) : (w.cardColor ? customBg : 'var(--bg-card)');
-    const isLightCustom = !isPhysical && !w.cardColor;
-    const fgCol = isLightCustom ? 'var(--text-primary)' : '#ffffff';
-    const mutedCol = isLightCustom ? 'var(--text-muted)' : 'rgba(255,255,255,0.78)';
+    const isLightCard = (!isPhysical && !w.cardColor) || (isPhysical && !w.cardColor && !!brand.isLightBg);
+    const isWiseLime = isPhysical && !w.cardColor && !!brand.isLightBg;
+    const fgCol = isWiseLime ? brand.fg : (isLightCard ? 'var(--text-primary)' : '#ffffff');
+    const mutedCol = isWiseLime ? 'rgba(22,51,0,0.72)' : (isLightCard ? 'var(--text-muted)' : 'rgba(255,255,255,0.78)');
+    const pillBg = isWiseLime ? 'rgba(22,51,0,0.12)' : (isLightCard ? 'var(--bg-elevated)' : 'rgba(0,0,0,0.24)');
+    const incCol = isWiseLime ? '#14532d' : (isLightCard ? 'var(--accent-text)' : '#a7f3d0');
+    const expCol = isWiseLime ? '#991b1b' : (isLightCard ? 'var(--danger)' : '#fecaca');
+    const editBorder = isWiseLime ? 'rgba(22,51,0,0.22)' : (isLightCard ? 'var(--border-strong)' : 'rgba(255,255,255,0.18)');
     const last4 = w.cardLast4 ? `•••• ${escHtml(w.cardLast4)}` : (isCash ? 'Physical Cash' : brand.sub);
     const mainValStr = isCC ? (cc.owed > 0 ? `-${fmt(cc.owed)}` : fmt(0)) : fmt(w.balance);
 
     return `
       <div class="wstack-slot ${isHighlighted ? 'highlighted' : ''}" data-wstack-id="${w.id}" style="z-index:${zIdx}">
+        <div class="wstack-swipe-track" aria-hidden="true">
+          <div class="wstack-swipe-hint left"><span>${ICONS.list}</span><span>Transactions</span></div>
+          <div class="wstack-swipe-hint right"><span>Edit</span><span>${ICONS.edit}</span></div>
+        </div>
         <div class="wstack-card ${isPhysical ? (isCash ? 'tex-cash' : 'tex-card') : 'tex-custom'}"
+             data-swipe-wid="${w.id}"
              style="background:${cardBg};color:${fgCol}"
-             onclick="onWalletStackCardClick('${w.id}')">
+             onclick="onWalletStackCardClick('${w.id}', event)">
           <div class="wstack-sheen" aria-hidden="true"></div>
           <div class="wstack-top">
             <div class="wstack-brand-left">
-              <div class="wstack-logo">${isPhysical ? renderWalletBrandLogoSVG(brandKey) : getWalletTypeIcon(w.type)}</div>
+              <div class="wstack-logo" style="${isWiseLime ? 'background:rgba(22,51,0,0.10);border-color:rgba(22,51,0,0.16);' : ''}">${isPhysical ? renderWalletBrandLogoSVG(brandKey) : getWalletTypeIcon(w.type)}</div>
               <div style="min-width:0">
                 <div class="wstack-name">${escHtml(w.name)}</div>
                 <div class="wstack-sub" style="color:${mutedCol}">${last4}</div>
@@ -9445,7 +10022,7 @@
             </div>
             <div class="wstack-top-right">
               <span class="wstack-compact-bal">${mainValStr}</span>
-              ${isPhysical && !isCash ? `<span class="wstack-chip" aria-hidden="true"></span>` : `<span class="wstack-type-pill" style="color:${mutedCol}">${isCC ? 'Credit' : (isCash ? 'Cash' : (w.type === 'bank' ? 'Bank' : 'E-Wallet'))}</span>`}
+              ${isPhysical && !isCash ? `<span class="wstack-chip" aria-hidden="true"></span>` : `<span class="wstack-type-pill" style="color:${mutedCol};background:${pillBg}">${isCC ? 'Credit' : (isCash ? 'Cash' : (w.type === 'bank' ? 'Bank' : 'E-Wallet'))}</span>`}
             </div>
           </div>
 
@@ -9453,20 +10030,20 @@
             <div class="wstack-big-bal">${mainValStr}</div>
             <div class="wstack-hl-band">
               <div class="wstack-hl-flows">
-                <span class="wstack-flow-pill" style="color:${isLightCustom ? 'var(--accent-text)' : '#a7f3d0'};${isLightCustom ? 'background:var(--bg-elevated);' : ''}">${ICONS.trendUp} ${fmt(flow.inc, true)}</span>
-                <span class="wstack-flow-pill" style="color:${isLightCustom ? 'var(--danger)' : '#fecaca'};${isLightCustom ? 'background:var(--bg-elevated);' : ''}">${ICONS.trendDown} ${fmt(flow.exp, true)}</span>
+                <span class="wstack-flow-pill" style="color:${incCol};background:${pillBg}">${ICONS.trendUp} ${fmt(flow.inc, true)}</span>
+                <span class="wstack-flow-pill" style="color:${expCol};background:${pillBg}">${ICONS.trendDown} ${fmt(flow.exp, true)}</span>
               </div>
-              <button type="button" class="wstack-edit-btn" style="color:${fgCol};${isLightCustom ? 'background:var(--bg-elevated);border-color:var(--border-strong);' : ''}" onclick="event.stopPropagation();openWalletEditorModal('${w.id}')" aria-label="Edit ${escHtml(w.name)}">${ICONS.edit} Edit</button>
+              <button type="button" class="wstack-edit-btn" style="color:${fgCol};background:${pillBg};border-color:${editBorder}" onclick="event.stopPropagation();openWalletEditorModal('${w.id}')" aria-label="Edit ${escHtml(w.name)}">${ICONS.edit} Edit</button>
             </div>
             ${isCC ? `
               <div class="wstack-meta-line" style="color:${mutedCol}">
                 <span>${cc.limit > 0 ? `Avail ${fmt(cc.available, true)} · ${cc.utilPct}% used` : `Cutoff ${cc.statementDay} · Due ${cc.dueDay}`}</span>
-                <span>Tap again for transactions ${ICONS.chevRight}</span>
+                <span>Tap for transactions ${ICONS.chevRight}</span>
               </div>
               ${cc.limit > 0 ? `<div class="cc-util-track" style="background:rgba(255,255,255,0.22);margin-top:5px"><div class="cc-util-fill" style="width:${cc.utilPct}%;background:${cc.utilPct >= 80 ? '#ff6b6b' : '#ffffff'}"></div></div>` : ''}
             ` : `
               <div class="wstack-meta-line" style="color:${mutedCol}">
-                <span>${(wSav > 0 || wBor > 0) ? `Own ${fmt(ownAmt, true)}${wSav > 0 ? ` · Sav ${fmt(wSav, true)}` : ''}${wBor > 0 ? ` · Bor ${fmt(wBor, true)}` : ''}` : `Tap again for transactions & actions`}</span>
+                <span>${(wSav > 0 || wBor > 0) ? `Own ${fmt(ownAmt, true)}${wSav > 0 ? ` · Sav ${fmt(wSav, true)}` : ''}${wBor > 0 ? ` · Bor ${fmt(wBor, true)}` : ''}` : `Swipe ← Edit · Tap or → History`}</span>
                 <span>${ICONS.chevRight}</span>
               </div>
             `}
@@ -9484,7 +10061,13 @@
     const totalLiquid = wallets.filter(w => w.type !== 'credit').reduce((s, w) => s + w.balance, 0);
     const totalCreditOwed = getTotalCreditOwed();
     const totalSavings = getTotalSavings();
+    const savGoals = (state.savingsItems || []).filter(s => s.isGoal);
+    const savGoalsTarget = savGoals.reduce((s, g) => s + Math.max(0, g.target || 0), 0);
+    const savGoalsSaved = savGoals.reduce((s, g) => s + Math.max(0, g.amount || 0), 0);
+    const savPct = savGoalsTarget > 0 ? Math.min(100, Math.round((savGoalsSaved / savGoalsTarget) * 100)) : 0;
     const totalBorrowedOwed = getTotalBorrowedOwed();
+    const totalBorrowedUnspent = getTotalBorrowedUnspent();
+    const activeBorrowedCnt = (state.borrowedItems || []).filter(b => !b.settled).length;
     const isGrouped = !!state.walletViewGrouped;
 
     let cardsBodyHtml = '';
@@ -9537,20 +10120,53 @@
 
         ${cardsBodyHtml}
 
-        <div class="wtab-extra-grid">
-          <button type="button" class="card" style="margin:0;text-align:left;cursor:pointer" onclick="setPendingSubTab('goals');setTab('pending')">
-            <div style="font-size:10.5px;font-weight:700;color:var(--cyan);text-transform:uppercase">Savings</div>
-            <div style="font-size:17px;font-weight:800;margin-top:3px;color:var(--text-primary)">${fmt(totalSavings)}</div>
-            <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px">${(state.savingsItems || []).length} buckets</div>
-          </button>
-          <button type="button" class="card" style="margin:0;text-align:left;cursor:pointer" onclick="setPendingSubTab('borrowed');setTab('pending')">
-            <div style="font-size:10.5px;font-weight:700;color:var(--warn);text-transform:uppercase">Borrowed</div>
-            <div style="font-size:17px;font-weight:800;margin-top:3px;color:${totalBorrowedOwed > 0 ? 'var(--danger)' : 'var(--text-primary)'}">${fmt(totalBorrowedOwed)}</div>
-            <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px">Total owed</div>
-          </button>
+        <div class="wtab-other-sec">
+          <div class="budget-sec-header" style="margin:0 2px 10px 2px">
+            <span class="sec-label" style="margin:0">Savings &amp; Borrowed</span>
+          </div>
+          <div class="wtab-other-stack">
+            <button type="button" class="wother-card savings" onclick="setPendingSubTab('goals');setTab('pending')">
+              <div class="wother-top">
+                <div class="wother-id">
+                  <span class="wother-ico">${ICONS.piggy}</span>
+                  <div>
+                    <div class="wother-title">Savings &amp; Goals</div>
+                    <div class="wother-sub">${(state.savingsItems || []).length} ${(state.savingsItems || []).length === 1 ? 'bucket' : 'buckets'}${savGoals.length > 0 ? ` · ${savGoals.length} ${savGoals.length === 1 ? 'goal' : 'goals'}` : ''}</div>
+                  </div>
+                </div>
+                <span class="wother-chev">${ICONS.chevRight}</span>
+              </div>
+              <div class="wother-val">${fmt(totalSavings)}</div>
+              ${savGoalsTarget > 0 ? `
+                <div class="wother-prog">
+                  <div class="wother-prog-fill" style="width:${savPct}%"></div>
+                </div>
+                <div class="wother-meta"><span>Goal progress</span><span>${savPct}% of ${fmt(savGoalsTarget, true)}</span></div>
+              ` : `<div class="wother-meta"><span>Earmarked savings reserves</span><span>Tap to manage</span></div>`}
+            </button>
+
+            <button type="button" class="wother-card borrowed" onclick="setPendingSubTab('borrowed');setTab('pending')">
+              <div class="wother-top">
+                <div class="wother-id">
+                  <span class="wother-ico">${ICONS.loan}</span>
+                  <div>
+                    <div class="wother-title">Borrowed Money</div>
+                    <div class="wother-sub">${activeBorrowedCnt > 0 ? `${activeBorrowedCnt} active ${activeBorrowedCnt === 1 ? 'liability' : 'liabilities'}` : 'No active liabilities'}</div>
+                  </div>
+                </div>
+                <span class="wother-chev">${ICONS.chevRight}</span>
+              </div>
+              <div class="wother-val-row">
+                <div class="wother-val">${fmt(totalBorrowedOwed)}</div>
+                <span class="wother-pill">Unspent ${fmt(totalBorrowedUnspent, true)}</span>
+              </div>
+              <div class="wother-meta"><span>Total owed</span><span>Tap to repay or edit</span></div>
+            </button>
+          </div>
         </div>
       </div>
     `;
+    bindWalletCardSwipeGestures(container);
   }
 
   function refreshBudgetGridSurface() {
@@ -10418,16 +11034,21 @@
       const active = state.borrowedItems.filter(b => !b.settled);
       const settled = state.borrowedItems.filter(b => b.settled);
       bodyHtml = `
-        <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
-          <div style="cursor:pointer" onclick="openBorrowedUnspentAdjustHub()">
-            <div style="font-size:10px;color:var(--text-muted);font-weight:600;display:flex;align-items:center;gap:4px">Borrowed Unspent <span style="color:var(--text-primary)">${ICONS.edit}</span></div>
-            <div style="font-size:17px;font-weight:800;margin-top:2px;color:var(--warn)">${fmt(totalBorrowedAvail)}</div>
-            <div style="font-size:10px;color:var(--text-muted)">Tap to adjust value</div>
+        <div class="borrowed-hero-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <div class="nw-hero-lbl" style="color:var(--danger)">Total Owed</div>
+            <span class="nw-hero-chev" style="color:var(--danger)">${ICONS.loan}</span>
           </div>
-          <div>
-            <div style="font-size:10px;color:var(--text-muted);font-weight:600">Total Owed</div>
-            <div style="font-size:17px;font-weight:800;color:var(--danger);margin-top:2px">${fmt(totalOwed)}</div>
-            <div style="font-size:10px;color:var(--text-muted)">Active liabilities</div>
+          <div class="nw-hero-amt" style="font-size:34px;margin:5px 0 11px 0;color:var(--text-primary)">${fmt(totalOwed)}</div>
+          <div class="nw-flow-row">
+            <button type="button" class="nw-flow-pill" onclick="openBorrowedUnspentAdjustHub()" style="cursor:pointer">
+              <span style="color:var(--warn);display:inline-flex">${ICONS.edit}</span>
+              <span>Unspent: <strong>${fmt(totalBorrowedAvail, true)}</strong></span>
+            </button>
+            <span class="nw-flow-pill">
+              <span class="nw-flow-ico exp">${ICONS.trendDown}</span>
+              <span>${active.length} active</span>
+            </span>
           </div>
         </div>
         <div class="btn-row">
@@ -10437,7 +11058,7 @@
           const overdue = b.dueDate && b.dueDate < state.todayDate;
           const hostWal = b.synced && b.walletId ? state.wallets.find(w => w.id === b.walletId) : null;
           return `
-            <div class="card">
+            <div class="pend-card ${overdue ? 'overdue' : ''}">
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px">
                 <div style="min-width:0;flex:1">
                   <div style="font-size:13.5px;font-weight:700">${escHtml(b.lender)}</div>
@@ -10640,19 +11261,12 @@
     }).join('');
 
     return `
-      <div class="lts-circle-layout">
-        <div class="lts-left-col">
-          <div style="margin-bottom:3px">
-            <span class="hero-lbl" style="margin:0">Left to Spend</span>
-          </div>
-          <div class="hero-amount lts-main-amt ${unallocated < 0 ? 'neg' : ''}">${fmt(unallocated)}</div>
-          <div class="lts-metrics-list">${legendRowsHtml}</div>
-        </div>
-        <div class="lts-ring-col">
-          <div class="hero-filter-anchor lts-filter-top-right">
-            <button type="button" class="v-drop-btn ${unallocMenuOpen ? 'open' : ''}" style="border-radius:999px;padding:3px 9px;font-size:10.5px" onclick="event.stopPropagation();toggleUnallocMenu()">
-              <span>Filter</span>${ICONS.chevDown}
-            </button>
+      <div class="lts-top-bar">
+        <span class="lts-top-title">Left to Spend</span>
+        <div class="hero-filter-anchor lts-filter-top-right">
+          <button type="button" class="lts-filter-ico-btn ${unallocMenuOpen ? 'open' : ''}" onclick="event.stopPropagation();toggleUnallocMenu()" aria-label="Filter Left to Spend" title="Filter">
+            ${ICONS.filter}
+          </button>
             ${unallocMenuOpen ? `
               <div class="anchor-popover wide ${unallocJustOpened ? 'just-opened' : ''}" style="right:0;left:auto;transform-origin:top right" onclick="event.stopPropagation()">
                 <div class="alloc-opt-row" onclick="toggleUnallocOption('none')">
@@ -10729,7 +11343,14 @@
                 </div>
               </div>
             ` : ''}
-          </div>
+        </div>
+      </div>
+      <div class="lts-circle-layout">
+        <div class="lts-left-col">
+          <div class="hero-amount lts-main-amt ${unallocated < 0 ? 'neg' : ''}">${fmt(unallocated)}</div>
+          <div class="lts-metrics-list">${legendRowsHtml}</div>
+        </div>
+        <div class="lts-ring-col">
           <div class="lts-ring-box">
             <svg viewBox="0 0 112 112" aria-hidden="true">
               <circle cx="56" cy="56" r="${R}" fill="none" stroke="var(--track)" stroke-width="11" />
@@ -10849,7 +11470,7 @@
     else if (id === 'borrowed') { setPendingSubTab('borrowed'); setTab('pending'); }
     else if (id === 'incoming') { setPendingSubTab('pending'); setTab('pending'); }
     else if (id === 'flex') openFlexBufferModal();
-    else if (id === 'all_tx') openSettingsSubView('all_tx');
+    else if (id === 'all_tx') { allTxWalletFilter = ''; openSettingsSubView('all_tx'); }
     else if (id === 'reconcile') openWalletReconcileModal();
   };
 
@@ -10947,14 +11568,14 @@
     const txHistoryHtml = renderDateGroupedTxList(recent3Days, 'No transactions in the past 3 days.');
     return `
       <div class="budget-sec-header">
-        <button type="button" class="sec-label" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;padding:2px 0" onclick="openSettingsSubView('all_tx')">
+        <button type="button" class="sec-label" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;padding:2px 0" onclick="allTxWalletFilter='';openSettingsSubView('all_tx')">
           <span>Transactions</span>
           <span style="color:var(--text-muted);display:inline-flex">${ICONS.chevRight}</span>
         </button>
         <span style="font-size:10.5px;color:var(--text-muted);font-weight:600">Past 3 days</span>
       </div>
       ${txHistoryHtml}
-      <button type="button" class="dash-tx-all-link" onclick="openSettingsSubView('all_tx')">
+      <button type="button" class="dash-tx-all-link" onclick="allTxWalletFilter='';openSettingsSubView('all_tx')">
         <span>All transactions</span>${ICONS.chevRight}
       </button>
     `;
@@ -11338,7 +11959,7 @@
   const GOAL_PRESETS = [
     { name: 'Emergency Fund', icon: 'shield', color: '#06b6d4' },
     { name: 'Travel Fund', icon: 'plane', color: '#3b82f6' },
-    { name: 'New Gadget', icon: 'bolt', color: '#a855f7' },
+    { name: 'New Gadget', icon: 'bolt', color: '#0ea5e9' },
     { name: 'Education', icon: 'book', color: '#eab308' },
     { name: 'Home & Living', icon: 'home', color: '#10b981' },
     { name: 'Special Gift', icon: 'heart', color: '#ec4899' }
@@ -12400,6 +13021,7 @@
       openSettingsSubView('hub', 'back-to-hub');
       return;
     }
+    if (activeSettingsSubView === 'all_tx') allTxWalletFilter = '';
     activeSettingsSubView = null;
     settingsReturnToHub = false;
     if (!sub || !sub.classList.contains('open')) return;
@@ -13383,7 +14005,7 @@
         ${item('goal', ICONS.target, 'var(--cyan)', 'Savings Goal', 'Target')}
         ${item('savings', ICONS.piggy, 'var(--cyan)', 'General Savings', 'Stash')}
         ${item('wallet', ICONS.wallet, 'var(--text-primary)', 'Wallet / Credit Card', 'Account')}
-        ${item('category', ICONS.pie, 'var(--purple)', 'Budget Category', 'Limit')}
+        ${item('category', ICONS.pie, '#0ea5e9', 'Budget Category', 'Limit')}
       </div>
     `;
   }
@@ -19132,13 +19754,13 @@
       ],
       savingsItems: [
         { id: 'tsv_1', name: 'Emergency Fund', walletId: 'tw_bank', amount: 500000, target: 1000000, isGoal: true, icon: 'shield', color: '#06b6d4', deadline: addDays(today, 90), note: 'Safety cushion', createdAt: d3 },
-        { id: 'tsv_2', name: 'Laptop Upgrade', walletId: 'tw_gcash', amount: 220000, target: 450000, isGoal: true, icon: 'bolt', color: '#a855f7', deadline: addDays(today, 45), note: 'Work setup', createdAt: d2 },
+        { id: 'tsv_2', name: 'Laptop Upgrade', walletId: 'tw_gcash', amount: 220000, target: 450000, isGoal: true, icon: 'bolt', color: '#0ea5e9', deadline: addDays(today, 45), note: 'Work setup', createdAt: d2 },
         { id: 'tsv_3', name: 'Rainy Day Stash', walletId: 'tw_bank', amount: 150000, target: 0, isGoal: false, icon: 'piggy', color: '#10b981', deadline: '', note: 'General reserve', createdAt: d3 }
       ],
       categories: [
         { id: 'tc_food', name: 'Food & Dining', color: '#f97316', icon: 'food', mode: 'daily', showInWeekly: true, showInDaily: true, cycleBudget: 480000, order: 0, dayOverrides: {}, lockedDays: { [addDays(today, 2)]: true }, siphons: {}, bankedDays: {}, replenishedDays: {} },
         { id: 'tc_trans', name: 'Transport', color: '#06b6d4', icon: 'car', mode: 'daily', showInWeekly: true, showInDaily: true, cycleBudget: 180000, order: 1, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
-        { id: 'tc_coffee', name: 'Coffee & Treats', color: '#a855f7', icon: 'coffee', mode: 'daily', showInWeekly: true, showInDaily: true, cycleBudget: 120000, order: 2, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
+        { id: 'tc_coffee', name: 'Coffee & Treats', color: '#d97706', icon: 'coffee', mode: 'daily', showInWeekly: true, showInDaily: true, cycleBudget: 120000, order: 2, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
         { id: 'tc_groc', name: 'Groceries', color: '#10b981', icon: 'bag', mode: 'weekly', showInWeekly: true, showInDaily: false, cycleBudget: 360000, order: 3, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
         { id: 'tc_bills', name: 'Bills & Subs', color: '#ec4899', icon: 'home', mode: 'cycle', showInWeekly: false, showInDaily: false, cycleBudget: 320000, order: 4, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} },
         { id: 'tc_misc', name: 'One-Off / Misc', color: '#3b82f6', icon: 'tag', mode: 'unbudgeted', showInWeekly: false, showInDaily: false, cycleBudget: 0, order: 5, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} }
@@ -20441,6 +21063,7 @@
         else openCategoryCycleSheet(targetCat.id);
       }
     } else if (action === 'settings-sub') {
+      if (arg === 'all_tx') allTxWalletFilter = '';
       openSettingsSubView(arg, 'from-sidebar');
     }
     if (state?.reduceAnimations) closeSidebar(true, false);
@@ -20930,7 +21553,7 @@
         return;
       }
 
-      if (e.target.closest('.date-strip, .chip-strip, .preset-row, .wgc-bars.scroll-bars, .drag-handle, .anchor-popover, .cselect-menu, input, textarea, select')) {
+      if (e.target.closest('.date-strip, .chip-strip, .preset-row, .wgc-bars.scroll-bars, .drag-handle, .anchor-popover, .cselect-menu, .wstack-card, .wstack-slot, input, textarea, select')) {
         gesture = null;
         return;
       }
@@ -22520,13 +23143,18 @@
      ========================================================================== */
   let allTxSearchQuery = '';
   let allTxTypeFilter = 'all';
+  let allTxWalletFilter = '';
   window.setAllTxSearch = (v) => { allTxSearchQuery = String(v || ''); refreshSettingsSubViewIfOpen(); };
   window.setAllTxTypeFilter = (t) => { allTxTypeFilter = t || 'all'; refreshSettingsSubViewIfOpen(); };
   window.setAllTxDateFilter = (d) => { walletTxFilterDate = d || ''; refreshSettingsSubViewIfOpen(); };
+  window.setAllTxWalletFilter = (wid) => { allTxWalletFilter = wid || ''; refreshSettingsSubViewIfOpen(); };
 
   function renderAllTransactionsSubView(sub) {
     const q = allTxSearchQuery.trim().toLowerCase();
+    const activeWallet = allTxWalletFilter ? state.wallets.find(w => w.id === allTxWalletFilter) : null;
+    if (allTxWalletFilter && !activeWallet) allTxWalletFilter = '';
     const filtered = (state.transactions || []).filter(tx => {
+      if (activeWallet && tx.walletId !== activeWallet.id && tx.toWalletId !== activeWallet.id && tx.overflowWalletId !== activeWallet.id) return false;
       if (walletTxFilterDate && tx.date !== walletTxFilterDate) return false;
       if (allTxTypeFilter === 'expense' && tx.type !== 'expense') return false;
       if (allTxTypeFilter === 'income' && tx.type !== 'income') return false;
@@ -22548,13 +23176,55 @@
       { id: 'transfer', lbl: 'Transfer' },
       { id: 'bill_payment', lbl: 'Bills' }
     ];
+    const walletBannerHtml = activeWallet ? (() => {
+      const bk = detectWalletBrandKey(activeWallet);
+      const bd = WALLET_BRAND_CATALOG[bk] || WALLET_BRAND_CATALOG.bank;
+      const isCC = activeWallet.type === 'credit';
+      const cc = isCC ? getCreditCardMetrics(activeWallet) : null;
+      const flow = getWalletMonthFlow(activeWallet.id);
+      const isWiseLime = !activeWallet.cardColor && !!bd.isLightBg;
+      const bg = activeWallet.cardColor
+        ? `linear-gradient(135deg, ${activeWallet.cardColor} 0%, color-mix(in srgb, ${activeWallet.cardColor} 58%, #09090b) 100%)`
+        : bd.bg;
+      const fg = isWiseLime ? bd.fg : '#ffffff';
+      const mut = isWiseLime ? 'rgba(22,51,0,0.72)' : 'rgba(255,255,255,0.78)';
+      return `
+        <div class="alltx-wal-hero" style="background:${bg};color:${fg}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0">
+              <div class="wstack-logo" style="width:36px;height:36px;flex-shrink:0">${renderWalletBrandLogoSVG(bk)}</div>
+              <div style="min-width:0">
+                <div style="font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escHtml(activeWallet.name)}</div>
+                <div style="font-size:11px;color:${mut}">${isCC ? (cc.limit > 0 ? `Avail ${fmt(cc.available, true)} · Due ${cc.dueDay}` : `Cutoff ${cc.statementDay} · Due ${cc.dueDay}`) : escHtml(bd.sub)}</div>
+              </div>
+            </div>
+            <button type="button" class="wstack-edit-btn" style="color:${fg};${isWiseLime ? 'background:rgba(22,51,0,0.12);border-color:rgba(22,51,0,0.22);' : ''}" onclick="setAllTxWalletFilter('')">All Wallets</button>
+          </div>
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-bottom:10px">
+            <div style="font-size:26px;font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;line-height:1.1">${isCC ? (cc.owed > 0 ? `-${fmt(cc.owed)}` : fmt(0)) : fmt(activeWallet.balance)}</div>
+            <div style="display:flex;gap:6px">
+              <span class="wstack-flow-pill" style="color:${isWiseLime ? '#14532d' : '#a7f3d0'};${isWiseLime ? 'background:rgba(22,51,0,0.12);' : ''}">${ICONS.trendUp} ${fmt(flow.inc, true)}</span>
+              <span class="wstack-flow-pill" style="color:${isWiseLime ? '#991b1b' : '#fecaca'};${isWiseLime ? 'background:rgba(22,51,0,0.12);' : ''}">${ICONS.trendDown} ${fmt(flow.exp, true)}</span>
+            </div>
+          </div>
+          <div class="wdetail-actions-row" style="margin-bottom:0">
+            <button type="button" class="btn btn-sm" style="background:${isWiseLime ? 'rgba(22,51,0,0.12)' : 'rgba(255,255,255,0.18)'};color:${fg};border:1px solid ${isWiseLime ? 'rgba(22,51,0,0.22)' : 'rgba(255,255,255,0.22)'}" onclick="openTxModal({ mode: 'global', walletId: '${activeWallet.id}' })">Expense</button>
+            <button type="button" class="btn btn-sm" style="background:${isWiseLime ? 'rgba(22,51,0,0.12)' : 'rgba(255,255,255,0.18)'};color:${fg};border:1px solid ${isWiseLime ? 'rgba(22,51,0,0.22)' : 'rgba(255,255,255,0.22)'}" onclick="openTxModal({ mode: 'income', walletId: '${activeWallet.id}' })">Income</button>
+            <button type="button" class="btn btn-sm" style="background:${isWiseLime ? 'rgba(22,51,0,0.12)' : 'rgba(255,255,255,0.18)'};color:${fg};border:1px solid ${isWiseLime ? 'rgba(22,51,0,0.22)' : 'rgba(255,255,255,0.22)'}" onclick="openTxModal({ mode: 'transfer', walletId: '${activeWallet.id}' })">Transfer</button>
+            <button type="button" class="btn btn-sm" style="background:${isWiseLime ? '#163300' : 'rgba(255,255,255,0.92)'};color:${isWiseLime ? '#9fe870' : '#09090b'}" onclick="${isCC ? `openPayCreditCardModal('${activeWallet.id}')` : `openWalletEditorModal('${activeWallet.id}')`}">${isCC ? 'Pay Card' : 'Edit'}</button>
+          </div>
+        </div>
+      `;
+    })() : '';
+
     sub.innerHTML = `
       <div class="txf-top">
-        <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
-        <div class="txf-title">All Transactions</div>
-        <button type="button" class="icon-btn" onclick="openTxModal({ mode: 'global' })" aria-label="Add Transaction">${ICONS.plusSm}</button>
+        <button type="button" class="icon-btn" onclick="allTxWalletFilter='';closeSettingsSubView()">${ICONS.back}</button>
+        <div class="txf-title">${activeWallet ? escHtml(activeWallet.name) : 'All Transactions'}</div>
+        <button type="button" class="icon-btn" onclick="openTxModal({ mode: 'global'${activeWallet ? `, walletId: '${activeWallet.id}'` : ''} })" aria-label="Add Transaction">${ICONS.plusSm}</button>
       </div>
       <div class="settings-sub-body">
+        ${walletBannerHtml}
         <div class="date-filter-bar" style="margin-bottom:8px">
           <input class="input" type="date" style="padding:7px 10px;font-size:12px" value="${escHtml(walletTxFilterDate)}" onchange="setAllTxDateFilter(this.value)" />
           ${walletTxFilterDate ? `<button type="button" class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="setAllTxDateFilter('')">All Dates</button>` : `<button type="button" class="btn btn-secondary btn-sm" style="white-space:nowrap" onclick="setAllTxDateFilter('${state.todayDate}')">Today</button>`}
