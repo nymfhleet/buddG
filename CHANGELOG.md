@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.0.9-exp
+
+### Fixed
+- **Zero-Overlap Wallets Header & Deterministic Stack Centering:** Removed the `position: sticky` bandage from `.wtab-head` so `"Wallets"` never covers or clips wallet cards. Replaced mid-transition `getBoundingClientRect()` scroll reads with exact index-based layout math: upper cards gently open top spacing while keeping `scrollTop = 0`, lower cards that fit on screen (like cards 3–5) collapse the top gap to `8px` and stay at `scrollTop = 0` so both `"Wallets"` and the top cards remain 100% visible, and only deep cards in long stacks (6+ wallets) scroll smoothly to center.
+- **Dimensional Gray Gradient & Full Text Contrast (Left to Spend + Budgets Meter):** Upgraded `.hero-wallet-card` and `.integrated-card` to clearly visible diagonal gray gradients (lighter silver-charcoal `#626875 → #3d424d → #242730` on dark themes; deeper slate-graphite `#4f5563 → #2e323c → #181a21` on light themes). Overrode `--text-primary`, `--text-secondary`, `--text-muted`, `--border`, `--track`, `--danger`, and `--accent-text` directly on both cards (while isolating `.anchor-popover` with native popup ink tokens) and removed hardcoded inline color styles so every label, percentage, empty state, and negative amount is clearly readable across all themes.
+
 ## v3.0.8-exp
 
 ### Fixed
