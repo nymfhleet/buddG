@@ -1,5 +1,16 @@
 # Changelog
 
+## v3.1.0-exp
+
+### Added
+- **Universal Gliding Segmented Pills:** Added a pure-GPU sliding pill indicator (`.seg-thumb`) across all multi-selection pill bars in the app (Goals/Borrowed/Incoming, Expense/Income/Transfer, Budget Grid Daily/Weekly/Cycle/Monthly, Savings Goal/General Savings, Borrowed Existing/New, Budget Transfer Pull/Send, and Preset Type), preserving previous tab index across re-renders so the pill smoothly glides without forced reflows.
+- **Goals / Borrowed / Incoming Directional Slide:** Switching between **Goals**, **Borrowed**, and **Incoming** now slides content smoothly from the left or right matching the tab direction.
+- **Harmonious Left to Spend Redesign:** Replaced the unbalanced donut layout with a compact **Segmented Allocation Bar + Wrapping Breakdown Chips** composition featuring a `LEFT TO SPEND` header, `% free` pill + Filter icon button, inline `of ₱...` baseline context, and a sharp squared bar matching the Weekly graph above it.
+- **Brighter Borderless Dark-Theme Hero Cards (Zero Glow):** Lifted the dark-theme gradients on **Net Worth**, **Total Savings (Goals)**, **Incoming & Lent**, **Total Owed (Borrowed)**, and the Wallets **Savings / Borrowed** cards with zero border and zero glow shadow.
+
+### Fixed
+- **60fps Pure-GPU Wallet Stack (Fixed Lag, Freezes & Card Tearing/Flicker):** Converted `.wstack-slot` vertical stacking from layout-thrashing CSS `height` + `margin-top` transitions to absolute positioning with GPU-only `transform: translate3d(0, Ypx, 0)`, removed `contain: layout paint` and expensive diagonal stripe gradients, and simplified card shadows to eliminate Android WebView tile tearing and disappearing lower cards during transitions.
+
 ## v3.0.9-exp
 
 ### Fixed
