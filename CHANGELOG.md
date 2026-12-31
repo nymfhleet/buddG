@@ -1,5 +1,15 @@
 # Changelog
 
+## v3.1.2-exp (Chunks 2 & 3 — Complete)
+
+### Added
+- **Daily Category Per-Day Budget Option:** Added a gliding **`Per Day` | `Whole Cycle`** switcher inside both **Add / Edit Category** (`openCategoryEditorModal`) and the **Category Cycle Sheet** (`openCategoryCycleSheet`) with live cycle-total math (`₱X / day × N active days = ₱Y cycle budget`), automatic unit conversion when toggling, and remembered per-category preference (`dailyInputPref`).
+- **Budget Grid Multi-Day Edit Restored:** Added an explicit **`Select`** toggle button in the **Budget Grid** header (alongside tile long-press), fixed `renderGridSelectBar()` and `exitGridSelectMode()` to check `activeSettingsSubView === 'budget_grid'`, elevated `#grid-select-bar` (`z-index: 72`) above `#settings-sub`, wired Android hardware Back to exit selection mode before closing the grid, fixed `seeMoreInGrid()` routing, and ensured `jumpToBudgetScope()` / `jumpToBudgetDate()` close the grid overlay cleanly.
+- **Borrowed Money — Already Spent Mode:** Added a gliding 3-way **`To Wallet` | `Standalone` | `Already Spent`** selector in **Record Borrowed Money**. Choosing **Already Spent** records debt (`directExpense: true, unspent: 0`) without adding to any wallet balance or `borrowedAvailable`, while still updating Total Owed, Net Worth, and Left to Spend.
+
+### Fixed
+- Guarded **Edit Liability**, **Delete Liability**, **Restore Liability**, **Transaction Rows/Details**, and `reverseTxEffect()` for Already-Spent liabilities so deleting or reversing never deducts from wallets or `borrowedAvailable`.
+
 ## v3.1.1-exp (Chunk 1)
 
 ### Added

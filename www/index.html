@@ -6598,6 +6598,14 @@
     animation: tapBtnNudge 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  /* ==========================================================================
+     BuddG v3.1.2-exp (Chunks 2 & 3) — Budget Grid Multi-Select Bar Elevation
+     ========================================================================== */
+  .grid-select-bar {
+    z-index: 72 !important;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
 </style>
 </head>
 <body>
@@ -6677,8 +6685,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '3.1.1-exp';
-  const APP_VERSION_CODE = 54;
+  const APP_VERSION = '3.1.2-exp';
+  const APP_VERSION_CODE = 55;
   const BRAND_ICON_URI = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAANhklEQVR42u1cbawc51k953ln9uPuvdefN3Va0qSx3cSJnSYOkAhSWkFCGkQLipoqKbQSIAQqUkGUj1AqEEJQUSEEiagKJUIg0iARVIuIlAJS3dJGLXESEqX5KLVdmzRp7Dh27Ot7d2fmfQ8/Znd29suOk7lhU3Y0utrduzu775nnPc95zvPOMEkSzLbJm80gmAE0A2gG0AygGUAzgGYAzQCabTOAZgDNAJoBNANoBtAMoP9XW7RGxw0KQTIaCQkCARhEnuOBBECQAIEGEuDrG6AgAajX6r3nATQwQMrkMg0HLXMQJsFDsvyBLIPPQIL2ugTIh9Co1wF8bf/T9z2276HDB46vnK5F8dZa5z1zx2+svTCnTqLIDcOi7h8OvwZzrLXC/BYtvRVv3K0tO1lvQkDS7gXU2m6s0JPO0Xn62Wd+/d6/vu/px5B2ENgdAwniMr70B+sP/eTCiZDRIEAQACKfh0VEAd05VSAlD0DxXNi4NVzyLr3t/VzaCh+QJTD3+gAoR2fvN77+3k/90bGXXmRrwdEkdeNCAuCDg/EPNx7+reb+zNOxh1xvNnahFAbiq8s7hDzSVWTt0DrPv+02XfcrXFhCp72mGFUDUFCoxbXH/+fgdX/yOyd9Eke1NM0GZ0tO0iDhM/fn65780OK3vWI3TMhnZCQANNDgU7RP+E3b/U2f4KU3IumsHXlXQ3VG897//N1/cXL5ZBTFg+j0p02AJJllv7a8dX9YZwyhN4VKuLD0d4SSFBAy0NBacqeeje65TV+6Q7X6wJScNoB8CHEc//PjD3/t4NNRayEbRqcMlAJk1Crrf7p6AYkcoWEgNBJH4iBigs/gmlZrxf96O/794+hiNMVC8TP7vtxNKZoU6oQMQCCJsGd58XQWRzY0LOU4vjyJ5AFxbnO89/fxwKdQqyP4qQNIQORcp9N55PBBuSggTKACFbpGgBS+ncb/ndXBkRgai87oi13OERTY3OD+7WM68BXUG5Vj9KojSHK0U53VE0kbMEkTAGJ3nJQgYxDtCGugJkfcyz5HdAa5z/2G2stwrloyqmKKEUEKEGyUYQe5U4bA7v+NHlbNWORRW3DPPcL/vAtRPI7YpqhYZU/+DaWwMhP1GFfj89UrEhoZ6vP20F1aPoYorpCw16Ki4WR0CkbpaT+YYF11U+wDrziYm4iiSo+ipnvxAJ+6H85BlQVRVDE0IpgX3zwbcQA+QXoaioqBqiece8RM+AwQaougdaX2pFJXAiN76v5w9QcqrNEqr+Y1UnROEMTt1fDO38b2t2RJKuYDUpGuWATfyjE8eb89scdcDHMDBRoHs5sCooZ959Fw8ggWlpCllcAUVTeteMZpNTIJfcbzr8SFO/OhatLUAbTrZv/ke6N/+pBLV8EeRhx3bqIYp4/g2Dew7jwgAG6qOEj9wvJshZHyCj5dgTw6K0jaE/dOm+0V2/Eu/86PqXPqLDYQiZDgxKFhjKeGpDU+Bsa+zQgz0J1lNweLkGXYdUvYuA1Z+8wThxBPH0V1CFm18VOcybGjKAoqQudQf5MIHs0FLF0Kn0ysZnsvWroyhY6iBk6axp8+MZTeq3PjOAEhGZSg43+GWGXmqSyCWORajQhoFBlHoGAQiKCXi1HwcA4nnsFzjyJq9j+lUW4nYGFuY3UCtHId1D+RHFNqssh36pYIIUPIznKeXE3O8YE7bPkomutz+3VCWStZhMU3TeEUK/1YDvmIgwlO3ZoeRjbXwSI2ozOQigC0T9jeO91jf4O5xQnFenFiMsXz2LgVQlVaMao4eHL7nT03XiV27v5oQYCEWn35wbvbB1un0jSijeMkguSp79i3vuhOHHCt9REV9ZoAA5Or+6WGdFVbLtHGi5ilVfWFKiNpTYwAlpAqcp1gUfLg3R0920bXNeMg1efamjTETUXreSqQMKIWoRmjEWOQ75mLoLD9RxnXKnTyK+SgMkTsUvJQPamCbYggNhcs2gTFzAsFWqnQAHPUKIRAeJJBSMW0g5VENadWnXMxUSiGkIX6Blx2M6TprcVYrjvLzjLH1BIKQT5Avgdk6H2mh1BfLrBXwokmiEnKToqVGtY3EUUQI5w+7nfegi2XIOlU2HetNM33euhQfmQO6yQOCIBcTapnxfaJByMP+w4rgxhAGJ0hyXR0GasJoCSrL+rtH0Go2Lpfg1KDhWbWwOxjyRIZEnskIRKkBIl5+EwSSuwJQpDywJEVpsun4+s/qjdejrRTbdu+0lJDmFBql7UPxmjIgT4qJtbrLKWt3oEycDPTe9tv+LPO9jpQeVsjqpiB+l129QW0ekInlNUjy6lLIBBK+qV3HI7BiHmUASlsk+nxMP/LftcL9/zl9oXFH9t9bbvTcTZ9HDSsngdGFSD10SFGHOkcDuvVuIWmLLAuMO7XFym4if4JLrzP735BDTP9zP1/99zJ41EUhSn1pKWBjC4CoEjZ+Fayus5QN3BYkkmShv3JPjQZaMAS08+lG969sutwaETI3OaNR8Lqb35hT+ScppWki2H31G5gGbRxJbj6bfXuZ3vcXBj4IgSBAchAARuYwbnfy7bf2rniaBpFIck2zGetmqs17n7kK/sOfbMex1UFUXVpnoMzrf9UKksjqt/zocEiuIgugjmao0Vdh6z3gDQzI82gOWqzZQDuSd5ww+ruT2RbYXQN8xvmUY8VAoWQdu7ct5ekKgJoDYrVgp8Hiqa8rVh6lxHJsjpHA2p5hKiAsk9WyidfVGtk0fxjvrHXNt+bLH293YQxqvuw2ArNmqC8WegRMDd336Ennz95Yqm1mPmMr1pSV1issmdIC2X6oMY1CImQ1a+5rbbUaqYh4nCpUsKVR9Pwj986/OknDh62BTQWEcOtEyLn6zVFlvNdV6ZSLoqPn3rxC4eevnXXNSGTmx6AupOrv5aOJU3H4VLDiPZq6/t+qnnpDnfG5oOA9cCHPd6878sf/vxnVhAUucy6i40QPAo5XrQLMv/FA0/duusaTdMU05gsX0wYYmTpGAGE1ZMIWeh0eDbZ0qR98Jrrljatf/ff3ynlK2dLiqlc8inI3ONHn0WQVVGyWmUzbLi5pT475fuIE0tX8PHZdtpKu33Ttp03XrgjJKtdHaiSjMqtkPykOPdc+/Rq0nFmmhqAMLgodYJr37f+ztmRICnohm2Xw0QCQRObjc6d8slKlrjy4tn/a4BGfmw3nXNAH+UBpYKfeK5f0ojryFcQg2M/nZe8XvJSJb59hSTNvhrkWLu+K37IIoPrXEhOJB96Zj+8xxmqGkhSg1Y3J+jVQ1Rhb15n+N0jziMhhSCv4BXOCpQPodVoHnzhyD88sY9x3Q+vOh+YiQh+U6M1X2v4EIhpSfMjOrFvcWiCbcRWre5orXrz5Yzi0ItH37fn0y9lHYtroSj0xy1dhM+2rt/s4ihNOu5Ve0NV2x3DMaWJcEbxV58/pLl6p5OYG0nYvZXAJFez9KuH99/18JeOdpat3gjdzg/HRFCe+334/vMvLLz8qQGIQ9CEMRHWe0+QGMUf3bsH/+HgA6xnRat8rQZ6Jr+QecQ1F9e994Vb1uuYlLSp4H2wWuP6t+wAYJwqktZQqh9dmqiS9ywFORniuuJuH415+mahmfqSnDWG4H2+sG7ISCslciND0t79pq1Xnf/mJE2nDCD2FFC3OXGmkj8ffgCgIPlhc61vDKnIhMOLhUev65BopjT9hSt+0EVR0ulEVfiKFUcQSZ1hpX2ZLZhbPSW9162qNKLFxzHZyJeYmU86l5x/0fuvuDbLsqpc16qOQleYopOb7OOUpCZEWanfSIx/5yBMBshnf/zDN881Gpn3VXUOXzVApA9hsTm3qdWCAieNZCxkNjhJuiRVXsfH0m6DT/vtHwCxi7LTJ3/uqnf8+I6r2sk0mfYEUu9rtdr3XrSNPrMzW44FGoEwB3J4YW+/IuGYvuNQ4PRIPDaXrp76gYsvv+Om25IstUovHLNK2BnAbVdeqxA0ubehcociiI0azDhaDOhss3PQFYjNpcsvXXXehXtu+aVGXFMQOWUAObMkTW+87Mrrtu3MVpZjF/fS2VA1XjrzzjDfHFq3NxmP8Xg7mpmlKyd/5OJdn//ARza3FtKKUnv1JC0Fmv3VT//ixvUb06Qdu3jkyFLBtyFwcU6R5V1m8Wz5aeTfzszM/MppdTq3/9BP/MsHf3VTaz7JErPqr6yo+KLeB/Y/dfMnP/788WNcWHRmyo3RYoWZBygutjTf7LqCAza9BhbCDkYTwe5lRT5DlsK567/nrb/7jvdcd/GlaZoGydbmEvHqLwvf//yzt3/2bz/7xH/51RUgJ+PQHWoUYd08GnX4rOQWjas4NfQv9fpltrm5eP3FO35299tv2Ho5iHanY2Zrd/k8q72Xqw+hUauBfPjQN+979MGHDh881l6Rkc5UjxHHIvJLcQRMCpUh44RkI463tNZdunnL1eddcPWWC7as3wggSZIAuTW+BQMrv9ltkAD1b03RvXSegF7h4p1C+HS/ILSzFIB7Te5OwTW6G3CQggLJAVXySmeC1O3WM1/hwNfu/iZrdfcXI42V3RCBBPia3vSl4jT/XbzNAJoBNANoBtAMoBlAM4BmAM0Amm0zgGYAzQCaATQDaAbQd9n2v+gqdkuzROGcAAAAAElFTkSuQmCC';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -9258,7 +9266,7 @@
   function renderTxRow(tx, showDate = true) {
     const idx = getStateIndex();
     const cat = tx.categoryId ? idx.catById.get(tx.categoryId) : null;
-    const wallet = tx.walletId === 'borrowed' ? { name: 'Borrowed Wallet' } : (tx.walletId ? idx.walById.get(tx.walletId) : null);
+    const wallet = tx.walletId === 'direct_spent' ? { name: 'Already Spent' } : (tx.walletId === 'borrowed' ? { name: 'Borrowed Wallet' } : (tx.walletId ? idx.walById.get(tx.walletId) : null));
     const toWallet = tx.toWalletId ? idx.walById.get(tx.toWalletId) : null;
 
     const defaultTitles = { income: 'Income', bill_payment: 'Bill Payment', savings: 'Savings Allocation', borrowed: 'Borrowed Inflow', repay: 'Loan Repayment', lent: 'Lent Money', lent_repay: 'Loan Repaid', transfer: 'Transfer', adjustment: 'Wallet Balance Adjustment', bank: 'Banked to Flex Buffer', waive: 'Waived Daily Budget', flex_adj: 'Flex Buffer Adjustment', flex_use: 'Flex Buffer Replenish', siphon: 'Budget Transfer' };
@@ -10480,7 +10488,8 @@
   function renderGridSelectBar() {
     const bar = document.getElementById('grid-select-bar');
     if (!bar) return;
-    if (!gridSelectMode || activeTab !== 'grid' || gridViewMode !== 'daily') {
+    const isGridVisible = activeSettingsSubView === 'budget_grid';
+    if (!gridSelectMode || !isGridVisible || gridViewMode !== 'daily') {
       bar.classList.remove('show');
       bar.innerHTML = '';
       updateFabVisibility();
@@ -10501,12 +10510,22 @@
     updateFabVisibility();
   }
 
+  window.toggleGridSelectMode = () => {
+    if (gridViewMode !== 'daily') { gridViewMode = 'daily'; }
+    if (gridSelectMode) {
+      exitGridSelectMode(true);
+    } else {
+      gridSelectMode = true;
+      gridSelectedDates = new Set();
+      refreshBudgetGridSurface();
+    }
+  };
   window.exitGridSelectMode = (rerender = true) => {
     if (__mcDryRun) return;
     gridSelectMode = false;
     gridSelectedDates.clear();
     renderGridSelectBar();
-    if (rerender && activeTab === 'grid') refreshBudgetGridSurface();
+    if (rerender && activeSettingsSubView === 'budget_grid') refreshBudgetGridSurface();
   };
 
   let multiDayMode = 'cycle';
@@ -10610,6 +10629,7 @@
     animateMetersNext = true;
     closeSheet();
     exitGridSelectMode(false);
+    refreshBudgetGridSurface();
     renderActiveTab();
     maybePromptReManagePastDay();
   };
@@ -11262,7 +11282,7 @@
 
   function refreshBudgetGridSurface() {
     const subBody = document.getElementById('budget-grid-sub-body');
-    if (subBody && activeSettingsSubView === 'budget_grid') { renderBudgetGridContent(subBody); initSlidingSegTabs(subBody); }
+    if (subBody && activeSettingsSubView === 'budget_grid') { renderBudgetGridContent(subBody); initSlidingSegTabs(subBody); syncGridSelectHeaderBtn(); }
     else if (activeTab === 'grid') renderTabInto('grid', document.getElementById('pane-grid'));
   }
   function renderBudgetGridContent(container) {
@@ -11696,6 +11716,7 @@
     shouldScrollDateStrip = true;
     animateMetersNext = true;
     if (document.getElementById('sheet-overlay')?.classList.contains('open')) closeSheet();
+    if (activeSettingsSubView) closeSettingsSubView(true);
     dirtyTabs.add('budget');
     setTab('budget');
   };
@@ -11809,7 +11830,9 @@
   window.jumpToCategoryGrid = (catId) => { gridCatFilter = catId; closeSheet(); refreshBudgetGridSurface(); };
   window.jumpToBudgetDate = (dateIso) => {
     selectedDate = dateIso; budgetViewMode = 'daily'; shouldScrollDateStrip = true;
-    closeSheet(); dirtyTabs.add('budget'); setTab('budget');
+    closeSheet();
+    if (activeSettingsSubView) closeSettingsSubView(true);
+    dirtyTabs.add('budget'); setTab('budget');
   };
 
   /* ================= TAB 3: GOALS, BORROWED & INCOMING (Clean Cards + Swipe-Left Action Tray) ================= */
@@ -12266,7 +12289,7 @@
           const overdue = b.dueDate && b.dueDate < state.todayDate;
           const hostWal = b.synced && b.walletId ? state.wallets.find(w => w.id === b.walletId) : null;
           const metaLine = [
-            hostWal ? hostWal.name : 'Standalone',
+            b.directExpense ? 'Already spent' : (hostWal ? hostWal.name : 'Standalone'),
             b.dueDate ? `Due ${fmtDateShort(b.dueDate)}` : ''
           ].filter(Boolean).join(' · ');
           return `
@@ -14274,6 +14297,7 @@
       return;
     }
     if (activeSettingsSubView === 'all_tx') allTxWalletFilter = '';
+    if (activeSettingsSubView === 'budget_grid' && gridSelectMode) exitGridSelectMode(false);
     activeSettingsSubView = null;
     settingsReturnToHub = false;
     if (!sub || !sub.classList.contains('open')) return;
@@ -15776,11 +15800,46 @@
     `);
   };
 
+  let cycAdjBasis = 'cycle';
+  window.setCycAdjBasis = (basis, activeDays) => {
+    const next = basis === 'day' ? 'day' : 'cycle';
+    if (cycAdjBasis === next) return;
+    const inp = document.getElementById('cycle-budget-adj');
+    const lbl = document.getElementById('cycle-budget-adj-lbl');
+    const curVal = toCentsNonNeg(inp?.value);
+    const days = Math.max(1, Number(activeDays) || 1);
+    cycAdjBasis = next;
+    if (inp && Number.isFinite(curVal) && curVal > 0) {
+      inp.value = centsToInput(next === 'day' ? Math.round(curVal / days) : curVal * days);
+    }
+    if (lbl) lbl.textContent = next === 'day' ? `Adjust Daily Budget (${curSym()} / day)` : `Adjust Cycle Budget (${curSym()})`;
+    const bar = document.querySelector('#sheet-body .seg-tabs[data-seg-key="cyc-adj-basis"]');
+    if (bar) {
+      bar.querySelectorAll('.seg-tab').forEach((b, i) => b.classList.toggle('active', (i === 0 && next === 'day') || (i === 1 && next === 'cycle')));
+      initSlidingSegTabs(bar.parentElement);
+    }
+    updateCycAdjHint(days);
+  };
+  window.updateCycAdjHint = (activeDays) => {
+    const hint = document.getElementById('cycle-budget-adj-hint');
+    if (!hint) return;
+    const days = Math.max(1, Number(activeDays) || 1);
+    const raw = toCentsNonNeg(document.getElementById('cycle-budget-adj')?.value);
+    const val = Number.isFinite(raw) ? raw : 0;
+    hint.innerHTML = cycAdjBasis === 'day'
+      ? `${fmt(val)} / day × ${days} active days = <strong style="color:var(--accent-text)">${fmt(val * days)}</strong> cycle budget`
+      : `${fmt(val)} ÷ ${days} active days ≈ <strong style="color:var(--accent-text)">${fmt(Math.round(val / days))} / day</strong>`;
+  };
   window.openCategoryCycleSheet = (catId) => {
     const cat = state.categories.find(c => c.id === catId); if (!cat) return;
     const win = getCycleWindowForDate(selectedDate, state.cycleType, state.cycleStartDate);
     const sc = computeAllCategoryCycleSpent(cat, win);
     const cycTxs = state.transactions.filter(t => t.type === 'expense' && t.categoryId === catId && t.date >= win.start && t.date <= win.end);
+    const dailyEligible = isCatInDaily(cat);
+    const activeDays = Math.max(1, win.dates.filter(d => isDateBudgetActive(d, win)).length || win.dates.length);
+    const curBud = getCatBudgetForWin(cat, win);
+    cycAdjBasis = dailyEligible ? (cat.dailyInputPref === 'cycle' ? 'cycle' : 'day') : 'cycle';
+    const initAdj = (dailyEligible && cycAdjBasis === 'day') ? Math.round(curBud / activeDays) : curBud;
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head">
@@ -15790,12 +15849,19 @@
         </div>
         <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
       </div>
-      <div class="field">
-        <label>Adjust Cycle Budget (${curSym()})</label>
-        <div style="display:flex;gap:8px">
-          <input class="input" id="cycle-budget-adj" type="number" step="0.01" value="${centsToInput(getCatBudgetForWin(cat, win))}" />
-          <button class="btn btn-primary btn-sm" onclick="saveCycleBudgetAdj('${cat.id}', '${win.start}')">Save</button>
+      ${dailyEligible ? `
+        <div class="seg-tabs" data-seg-key="cyc-adj-basis" style="margin-bottom:8px">
+          <button type="button" class="seg-tab ${cycAdjBasis === 'day' ? 'active' : ''}" onclick="setCycAdjBasis('day', ${activeDays})">Per Day</button>
+          <button type="button" class="seg-tab ${cycAdjBasis === 'cycle' ? 'active' : ''}" onclick="setCycAdjBasis('cycle', ${activeDays})">Whole Cycle</button>
         </div>
+      ` : ''}
+      <div class="field">
+        <label id="cycle-budget-adj-lbl">${dailyEligible && cycAdjBasis === 'day' ? `Adjust Daily Budget (${curSym()} / day)` : `Adjust Cycle Budget (${curSym()})`}</label>
+        <div style="display:flex;gap:8px">
+          <input class="input" id="cycle-budget-adj" type="number" step="0.01" value="${centsToInput(initAdj)}" oninput="${dailyEligible ? `updateCycAdjHint(${activeDays})` : ''}" />
+          <button class="btn btn-primary btn-sm" onclick="saveCycleBudgetAdj('${cat.id}', '${win.start}', ${activeDays})">Save</button>
+        </div>
+        ${dailyEligible ? `<div id="cycle-budget-adj-hint" style="font-size:11px;color:var(--text-muted);margin-top:5px">${cycAdjBasis === 'day' ? `${fmt(initAdj)} / day × ${activeDays} active days = <strong style="color:var(--accent-text)">${fmt(initAdj * activeDays)}</strong> cycle budget` : `${fmt(initAdj)} ÷ ${activeDays} active days ≈ <strong style="color:var(--accent-text)">${fmt(Math.round(initAdj / activeDays))} / day</strong>`}</div>` : ''}
       </div>
       <div class="btn-row">
         <button class="btn btn-primary btn-full btn-sm" onclick="openTxModal({ mode: 'category-spend', categoryId: '${cat.id}' })">${ICONS.plusSm} Spend</button>
@@ -15829,11 +15895,14 @@
     return true;
   }
 
-  window.saveCycleBudgetAdj = (catId, winStart = '') => {
+  window.saveCycleBudgetAdj = (catId, winStart = '', activeDaysParam = 0) => {
     const cat = state.categories.find(c => c.id === catId);
-    const newCents = toCentsNonNeg(document.getElementById('cycle-budget-adj')?.value);
-    if (!cat || !Number.isFinite(newCents)) return;
+    const rawCents = toCentsNonNeg(document.getElementById('cycle-budget-adj')?.value);
+    if (!cat || !Number.isFinite(rawCents)) return;
     const win = getCycleWindowForDate(winStart || selectedDate || state.todayDate, state.cycleType, state.cycleStartDate);
+    const days = Math.max(1, Number(activeDaysParam) || win.dates.filter(d => isDateBudgetActive(d, win)).length || win.dates.length);
+    const newCents = (isCatInDaily(cat) && cycAdjBasis === 'day') ? (rawCents * days) : rawCents;
+    if (isCatInDaily(cat)) cat.dailyInputPref = cycAdjBasis;
     pushUndo(`Updated ${cat.name} budget to ${fmt(newCents)}`, 'Budgets');
     setCatBudgetForWin(cat, win, newCents);
     const scaledOvs = reconcileCategoryOverridesToBudget(cat, win, newCents);
@@ -15841,7 +15910,7 @@
     showToast(scaledOvs ? `Updated ${cat.name} to ${fmt(newCents)} (scaled custom daily limits)` : `Updated ${cat.name} budget to ${fmt(newCents)}`);
     closeSheet(); renderActiveTab();
   };
-  window.seeMoreInGrid = (catId, winStart) => { gridCatFilter = catId; gridCycleAnchorDate = winStart; closeSheet(); dirtyTabs.add('grid'); setTab('grid'); };
+  window.seeMoreInGrid = (catId, winStart) => { gridCatFilter = catId; gridCycleAnchorDate = winStart; gridViewMode = 'daily'; closeSheet(); openSettingsSubView('budget_grid'); };
 
   window.toggleLockDay = (catId, dateIso) => {
     const cat = state.categories.find(c => c.id === catId); if (!cat) return;
@@ -16305,6 +16374,7 @@
     animateMetersNext = true;
     closeSheet();
     if (isMulti) exitGridSelectMode(false);
+    refreshBudgetGridSurface();
     renderActiveTab();
     maybePromptReManagePastDay();
   };
@@ -17196,12 +17266,14 @@
     } else if (tx.type === 'borrowed') {
       const b = tx.borrowedId ? state.borrowedItems.find(x => x.id === tx.borrowedId) : null;
       if (b) cascadeReverseRepaymentsForLiability(b.id);
-      const targetWalId = tx.walletId || (b && b.walletId) || (b && !b.synced ? 'borrowed' : null);
-      if (targetWalId === 'borrowed') {
-        state.borrowedAvailable = Math.max(0, (state.borrowedAvailable || 0) - tx.amount);
-      } else if (targetWalId) {
-        const w = state.wallets.find(x => x.id === targetWalId);
-        if (w) w.balance -= tx.amount;
+      if (tx.walletId !== 'direct_spent' && !(b && b.directExpense)) {
+        const targetWalId = tx.walletId || (b && b.walletId) || (b && !b.synced ? 'borrowed' : null);
+        if (targetWalId === 'borrowed') {
+          state.borrowedAvailable = Math.max(0, (state.borrowedAvailable || 0) - tx.amount);
+        } else if (targetWalId) {
+          const w = state.wallets.find(x => x.id === targetWalId);
+          if (w) w.balance -= tx.amount;
+        }
       }
       if (b) state.borrowedItems = state.borrowedItems.filter(x => x.id !== b.id);
     } else if (tx.type === 'repay') {
@@ -17484,7 +17556,7 @@
   window.openTxDetailModal = (txId) => {
     const tx = state.transactions.find(t => t.id === txId); if (!tx) return;
     const cat = state.categories.find(c => c.id === tx.categoryId);
-    const wal = tx.walletId === 'borrowed' ? { name: 'Borrowed Wallet' } : state.wallets.find(w => w.id === tx.walletId);
+    const wal = tx.walletId === 'direct_spent' ? { name: 'Already Spent' } : (tx.walletId === 'borrowed' ? { name: 'Borrowed Wallet' } : state.wallets.find(w => w.id === tx.walletId));
     const toWal = state.wallets.find(w => w.id === tx.toWalletId);
     const fee = getTransferFee(tx);
     const savInfo = resolveSavingsLink(tx);
@@ -19365,23 +19437,47 @@
   };
   window.deletePendingItem = (id) => openDeletePendingModal(id);
 
+  let borrowModalMode = 'wallet'; // 'wallet' | 'standalone' | 'spent'
+  window.setBorrowModalMode = (m) => {
+    borrowModalMode = ['wallet', 'standalone', 'spent'].includes(m) ? m : 'wallet';
+    const walWrap = document.getElementById('b-wal-wrap');
+    const hint = document.getElementById('b-mode-hint');
+    if (walWrap) walWrap.style.display = borrowModalMode === 'wallet' ? '' : 'none';
+    if (hint) {
+      hint.textContent = borrowModalMode === 'spent'
+        ? 'Tracks debt owed only — does not add to any wallet or unspent pool.'
+        : (borrowModalMode === 'standalone'
+            ? 'Adds cash to Standalone Borrowed pool without touching wallets.'
+            : 'Adds borrowed cash into the selected wallet and tracks unspent balance.');
+    }
+    const bar = document.querySelector('#sheet-body .seg-tabs[data-seg-key="borrow-mode"]');
+    if (bar) {
+      const order = ['wallet', 'standalone', 'spent'];
+      bar.querySelectorAll('.seg-tab').forEach((b, i) => b.classList.toggle('active', order[i] === borrowModalMode));
+      initSlidingSegTabs(bar.parentElement);
+    }
+  };
   window.openBorrowModal = () => {
-    const walOpts = [
-      ...state.wallets.map(w => ({ value: w.id, label: `Sync to ${w.name} (adds balance)` })),
-      { value: 'standalone', label: 'Standalone Borrowed Wallet (unsynced)' }
-    ];
+    borrowModalMode = state.wallets.length > 0 ? 'wallet' : 'standalone';
+    const walOpts = state.wallets.map(w => ({ value: w.id, label: `${w.name} (adds balance)` }));
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div>
           <div class="sheet-title">Record Borrowed Money</div>
-          <div class="sheet-sub">Sync to a wallet or track standalone</div>
+          <div class="sheet-sub">Add to wallet, standalone cash, or already spent</div>
         </div>
         <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
       </div>
+      <div class="seg-tabs three" data-seg-key="borrow-mode" style="margin-bottom:10px">
+        <button type="button" class="seg-tab ${borrowModalMode === 'wallet' ? 'active' : ''}" onclick="setBorrowModalMode('wallet')">To Wallet</button>
+        <button type="button" class="seg-tab ${borrowModalMode === 'standalone' ? 'active' : ''}" onclick="setBorrowModalMode('standalone')">Standalone</button>
+        <button type="button" class="seg-tab ${borrowModalMode === 'spent' ? 'active' : ''}" onclick="setBorrowModalMode('spent')">Already Spent</button>
+      </div>
+      <div id="b-mode-hint" style="font-size:11px;color:var(--text-muted);margin:-4px 2px 10px 2px;line-height:1.35">${borrowModalMode === 'wallet' ? 'Adds borrowed cash into the selected wallet and tracks unspent balance.' : 'Adds cash to Standalone Borrowed pool without touching wallets.'}</div>
       <div class="field"><label>Lender Name</label><input class="input" id="b-lender" placeholder="Person or institution" /></div>
       <div class="field-grid"><div class="field"><label>Amount (${curSym()})</label><input class="input" id="b-amt" type="number" step="0.01" placeholder="0.00" /></div><div class="field"><label>Due Date</label><input class="input" id="b-due" type="date" value="${addDays(state.todayDate, 14)}" /></div></div>
-      <div class="field"><label>Received Via</label>${renderInlineSelect('b-sync-wallet', walOpts, state.wallets[0]?.id || 'standalone')}</div>
+      <div class="field" id="b-wal-wrap" style="display:${borrowModalMode === 'wallet' ? '' : 'none'}"><label>Add Cash To Wallet</label>${renderInlineSelect('b-sync-wallet', walOpts.length ? walOpts : [{ value: 'standalone', label: 'No wallets available' }], state.wallets[0]?.id || 'standalone')}</div>
       <div class="field"><label>Note</label><input class="input" id="b-note" placeholder="Optional note" /></div>
       <button class="btn btn-primary btn-full" onclick="saveBorrowItem()">Save Borrowed Record</button>
     `);
@@ -19393,13 +19489,26 @@
     const note = (document.getElementById('b-note')?.value || '').trim();
     const syncVal = document.getElementById('b-sync-wallet')?.value || 'standalone';
     if (!lender || amount <= 0) { showToast('Enter lender and amount'); return; }
-    pushUndo(`Recorded ${fmt(amount)} borrowed from ${lender}`);
+    const isAlreadySpent = borrowModalMode === 'spent';
+    const isSynced = borrowModalMode === 'wallet' && syncVal !== 'standalone' && state.wallets.some(x => x.id === syncVal);
+    pushUndo(`Recorded ${fmt(amount)} borrowed from ${lender}${isAlreadySpent ? ' (already spent)' : ''}`, 'Borrowed');
     const newId = uid('b');
-    const isSynced = syncVal !== 'standalone';
-    state.borrowedItems.push({ id: newId, lender, amount, remaining: amount, unspent: amount, synced: isSynced, walletId: isSynced ? syncVal : null, dueDate, note, settled: false });
+    state.borrowedItems.push({
+      id: newId,
+      lender,
+      amount,
+      remaining: amount,
+      unspent: isAlreadySpent ? 0 : amount,
+      synced: isSynced,
+      walletId: isSynced ? syncVal : null,
+      directExpense: isAlreadySpent,
+      dueDate,
+      note,
+      settled: false
+    });
     if (isSynced) {
       const w = state.wallets.find(x => x.id === syncVal); if (w) w.balance += amount;
-    } else {
+    } else if (!isAlreadySpent) {
       state.borrowedAvailable += amount;
     }
     state.transactions.push({
@@ -19407,10 +19516,10 @@
       type: 'borrowed',
       amount,
       categoryId: null,
-      walletId: isSynced ? syncVal : 'borrowed',
+      walletId: isSynced ? syncVal : (isAlreadySpent ? 'direct_spent' : 'borrowed'),
       borrowedId: newId,
       date: state.todayDate,
-      note: note || `Borrowed from ${lender}`
+      note: note || (isAlreadySpent ? `Borrowed (already spent) from ${lender}` : `Borrowed from ${lender}`)
     });
     saveState(); closeSheet(); renderActiveTab();
   };
@@ -19526,11 +19635,16 @@
       <div class="sheet-head"><div class="sheet-title">Edit Liability</div><button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button></div>
       <div class="field"><label>Lender Name</label><input class="input" id="eb-lender" value="${escHtml(b.lender)}" /></div>
       <div class="field-grid"><div class="field"><label>Original Amount (${curSym()})</label><input class="input" id="eb-amt" type="number" step="0.01" value="${centsToInput(b.amount)}" oninput="onEditLiabAmtInput(${b.amount}, ${b.remaining}, ${b.unspent || 0}, ${b.directExpense ? 'true' : 'false'})" /></div><div class="field"><label>Due Date</label><input class="input" id="eb-due" type="date" value="${escHtml(b.dueDate || '')}" /></div></div>
-      <div class="field-grid">
+      ${b.directExpense ? `
         <div class="field"><label>Remaining Owed (${curSym()})</label><input class="input" id="eb-rem" type="number" step="0.01" value="${centsToInput(b.remaining)}" oninput="this.dataset.userTouched='1'" /></div>
-        <div class="field"><label>Unspent Left (${curSym()})</label><input class="input" id="eb-unspent" type="number" step="0.01" value="${centsToInput(b.unspent || 0)}" oninput="this.dataset.userTouched='1'" /></div>
-      </div>
-      <div class="field"><label>Synced Wallet</label>${renderInlineSelect('eb-wal', walOpts, b.synced && b.walletId ? b.walletId : 'standalone')}</div>
+        <div class="desc-box" style="margin-bottom:10px">Already spent debt · Wallet balances &amp; unspent pool are unaffected.</div>
+      ` : `
+        <div class="field-grid">
+          <div class="field"><label>Remaining Owed (${curSym()})</label><input class="input" id="eb-rem" type="number" step="0.01" value="${centsToInput(b.remaining)}" oninput="this.dataset.userTouched='1'" /></div>
+          <div class="field"><label>Unspent Left (${curSym()})</label><input class="input" id="eb-unspent" type="number" step="0.01" value="${centsToInput(b.unspent || 0)}" oninput="this.dataset.userTouched='1'" /></div>
+        </div>
+        <div class="field"><label>Synced Wallet</label>${renderInlineSelect('eb-wal', walOpts, b.synced && b.walletId ? b.walletId : 'standalone')}</div>
+      `}
       ${!b.directExpense ? `
         <div class="list-row" style="padding:8px 10px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border);margin-bottom:10px">
           <div>
@@ -19608,33 +19722,40 @@
     b.remaining = customRem;
     b.settled = b.remaining <= 0;
     b.unspent = b.settled ? 0 : (b.directExpense ? 0 : customUnsp);
-    b.synced = nextSynced;
-    b.walletId = nextWalId;
+    if (b.directExpense) {
+      b.synced = false;
+      b.walletId = null;
+      const inflowTx = state.transactions.find(t => t.type === 'borrowed' && t.borrowedId === b.id);
+      if (inflowTx) { inflowTx.amount = newAmt; inflowTx.note = note || `Borrowed (already spent) from ${lender}`; }
+    } else {
+      b.synced = nextSynced;
+      b.walletId = nextWalId;
+    }
 
     saveState(); closeSheet(); renderActiveTab();
   };
 
   window.openDeleteLiabilityModal = (id) => {
     const b = state.borrowedItems.find(x => x.id === id); if (!b) return;
-    const unspent = b.synced ? Math.max(0, b.unspent || 0) : Math.min(state.borrowedAvailable, b.remaining);
+    const unspent = b.directExpense ? 0 : (b.synced ? Math.max(0, b.unspent || 0) : Math.min(state.borrowedAvailable, b.remaining));
     const hw = b.synced && b.walletId ? state.wallets.find(w => w.id === b.walletId) : null;
     openSheet(`
       <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div>
           <div class="sheet-title">Delete "${escHtml(b.lender)}"?</div>
-          <div class="sheet-sub">Unspent: ${fmt(unspent)}${hw ? ` · ${escHtml(hw.name)}` : ''}</div>
+          <div class="sheet-sub">${b.directExpense ? 'Already spent · No wallet cash to revert' : `Unspent: ${fmt(unspent)}${hw ? ` · ${escHtml(hw.name)}` : ''}`}</div>
         </div>
         <button class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
       </div>
-      <button class="btn btn-danger btn-full" style="margin-bottom:8px" onclick="executeDeleteLiability('${b.id}', true)">Delete & Revert ${fmt(unspent)}</button>
-      <button class="btn btn-secondary btn-full" onclick="executeDeleteLiability('${b.id}', false)">Delete Record Only</button>
+      ${(!b.directExpense && unspent > 0) ? `<button class="btn btn-danger btn-full" style="margin-bottom:8px" onclick="executeDeleteLiability('${b.id}', true)">Delete & Revert ${fmt(unspent)}</button>` : ''}
+      <button class="btn ${(!b.directExpense && unspent > 0) ? 'btn-secondary' : 'btn-danger'} btn-full" onclick="executeDeleteLiability('${b.id}', false)">Delete Record${(!b.directExpense && unspent > 0) ? ' Only' : ''}</button>
     `);
   };
   window.executeDeleteLiability = (id, revertBalance) => {
     const b = state.borrowedItems.find(x => x.id === id); if (!b) return;
     pushUndo(`Deleted liability ${b.lender}`);
-    if (revertBalance && !b.settled) {
+    if (revertBalance && !b.settled && !b.directExpense) {
       const revAmt = b.synced ? Math.max(0, b.unspent || 0) : Math.min(state.borrowedAvailable, b.remaining);
       if (b.synced && b.walletId) {
         const hw = state.wallets.find(w => w.id === b.walletId);
@@ -19673,7 +19794,7 @@
     const b = entry.record;
     if (!b) return;
     pushUndo(`Restored liability ${b.lender}`, 'Borrowed');
-    if (entry.revertedBalance && !b.settled) {
+    if (entry.revertedBalance && !b.settled && !b.directExpense) {
       const addAmt = Math.max(0, b.synced ? (b.unspent || 0) : (b.remaining || b.amount || 0));
       if (b.synced && b.walletId) {
         const hw = state.wallets.find(w => w.id === b.walletId);
@@ -20294,15 +20415,75 @@
     saveState(); closeSheet(); renderActiveTab();
   };
 
-  let editCatColor = PALETTE[0], editCatMode = 'daily', editShowDaily = false, editShowWeekly = true;
-  window.toggleEditShowDaily = (btn) => { editShowDaily = !editShowDaily; btn.classList.toggle('on', editShowDaily); };
+  let editCatColor = PALETTE[0], editCatMode = 'daily', editShowDaily = false, editShowWeekly = true, editCatInputBasis = 'day';
+  function getCurrentCycleActiveDaysCount(anchorIso = '') {
+    const win = getCycleWindowForDate(anchorIso || state?.todayDate, state.cycleType, state.cycleStartDate);
+    const active = win.dates.filter(d => isDateBudgetActive(d, win));
+    return Math.max(1, active.length || win.dates.length || 1);
+  }
+  window.toggleEditShowDaily = (btn) => { editShowDaily = !editShowDaily; btn.classList.toggle('on', editShowDaily); updateCatBudgetBasisUI(true); };
   window.toggleEditShowWeekly = (btn) => { editShowWeekly = !editShowWeekly; btn.classList.toggle('on', editShowWeekly); };
+  window.setEditCatInputBasis = (basis) => {
+    const next = basis === 'day' ? 'day' : 'cycle';
+    if (editCatInputBasis === next) return;
+    const inp = document.getElementById('ce-budget');
+    const days = getCurrentCycleActiveDaysCount();
+    const curVal = toCentsNonNeg(inp?.value);
+    editCatInputBasis = next;
+    if (inp && Number.isFinite(curVal) && curVal > 0) {
+      const converted = next === 'day' ? Math.round(curVal / days) : (curVal * days);
+      inp.value = centsToInput(converted);
+    }
+    updateCatBudgetBasisUI(true);
+  };
+  window.updateCatBudgetPreview = () => {
+    const hint = document.getElementById('ce-budget-hint');
+    if (!hint) return;
+    const isDailyCapable = editCatMode === 'daily' || (editCatMode !== 'unbudgeted' && editShowDaily);
+    if (!isDailyCapable) { hint.style.display = 'none'; hint.textContent = ''; return; }
+    const days = getCurrentCycleActiveDaysCount();
+    const raw = toCentsNonNeg(document.getElementById('ce-budget')?.value);
+    const val = Number.isFinite(raw) ? raw : 0;
+    hint.style.display = 'block';
+    if (editCatInputBasis === 'day') {
+      hint.innerHTML = `${fmt(val)} / day × <strong>${days} active ${days === 1 ? 'day' : 'days'}</strong> = <strong style="color:var(--accent-text)">${fmt(val * days)}</strong> cycle budget`;
+    } else {
+      const perDay = Math.round(val / days);
+      hint.innerHTML = `${fmt(val)} ÷ <strong>${days} active ${days === 1 ? 'day' : 'days'}</strong> ≈ <strong style="color:var(--accent-text)">${fmt(perDay)} / day</strong>`;
+    }
+  };
+  function updateCatBudgetBasisUI(reinitSeg = true) {
+    const lbl = document.getElementById('ce-budget-lbl');
+    const slot = document.getElementById('ce-basis-slot');
+    const isUnb = editCatMode === 'unbudgeted';
+    const isDailyCapable = !isUnb && (editCatMode === 'daily' || !!editShowDaily);
+    if (!isDailyCapable) editCatInputBasis = 'cycle';
+    if (slot) {
+      slot.innerHTML = isDailyCapable ? `
+        <div class="seg-tabs" data-seg-key="ce-budget-basis" style="margin-bottom:8px">
+          <button type="button" class="seg-tab ${editCatInputBasis === 'day' ? 'active' : ''}" onclick="setEditCatInputBasis('day')">Per Day</button>
+          <button type="button" class="seg-tab ${editCatInputBasis === 'cycle' ? 'active' : ''}" onclick="setEditCatInputBasis('cycle')">Whole ${editCatMode === 'monthly' ? 'Month' : 'Cycle'}</button>
+        </div>
+      ` : '';
+      if (isDailyCapable && reinitSeg) initSlidingSegTabs(slot);
+    }
+    if (lbl && !isUnb) {
+      lbl.textContent = (isDailyCapable && editCatInputBasis === 'day')
+        ? `Daily Budget (${curSym()} / day)`
+        : `${editCatMode === 'monthly' ? 'Monthly' : 'Cycle'} Budget (${curSym()})`;
+    }
+    updateCatBudgetPreview();
+  }
   window.openCategoryEditorModal = (catId = null) => {
     const c = catId ? state.categories.find(x => x.id === catId) : null;
     editCatColor = c ? c.color : PALETTE[state.categories.length % PALETTE.length];
     editCatMode = c ? c.mode : 'daily';
     editShowDaily = c ? !!c.showInDaily : false;
     editShowWeekly = c ? !!c.showInWeekly : true;
+    const isDailyStart = editCatMode === 'daily' || (editCatMode !== 'unbudgeted' && editShowDaily);
+    editCatInputBasis = isDailyStart ? (c?.dailyInputPref === 'cycle' ? 'cycle' : 'day') : 'cycle';
+    const days = getCurrentCycleActiveDaysCount();
+    const initValCents = c ? (isDailyStart && editCatInputBasis === 'day' ? Math.round((c.cycleBudget || 0) / days) : (c.cycleBudget || 0)) : null;
     const iconOpts = ['food','car','coffee','bag','home','phone','book','bolt','film','heart','tag','droplet','plane','paw','dots'].map(ic => ({ value: ic, label: ic[0].toUpperCase() + ic.slice(1) }));
     const modeOpts = [
       { value: 'daily', label: 'Daily Budget (also appears in Weekly)' },
@@ -20320,11 +20501,13 @@
           <button type="button" class="preset-chip" onclick="document.getElementById('ce-name').value='${sug}'">${sug}</button>
         `).join('')}
       </div>
+      <div id="ce-basis-slot"></div>
       <div class="field-grid">
-        <div class="field" id="ce-budget-wrap"><label id="ce-budget-lbl">${editCatMode === 'monthly' ? 'Monthly' : 'Cycle'} Budget (${curSym()})</label><input class="input" id="ce-budget" type="number" step="0.01" value="${c ? centsToInput(c.cycleBudget) : ''}" placeholder="0" /></div>
+        <div class="field" id="ce-budget-wrap"><label id="ce-budget-lbl">${isDailyStart && editCatInputBasis === 'day' ? `Daily Budget (${curSym()} / day)` : `${editCatMode === 'monthly' ? 'Monthly' : 'Cycle'} Budget (${curSym()})`}</label><input class="input" id="ce-budget" type="number" step="0.01" value="${initValCents != null ? centsToInput(initValCents) : ''}" placeholder="0" oninput="updateCatBudgetPreview()" /></div>
         <div class="field"><label>Icon</label>${renderInlineSelect('ce-icon', iconOpts, c ? c.icon : 'dots')}</div>
       </div>
-      <div class="field"><label>Category Type / Cadence</label>${renderInlineSelect('ce-mode', modeOpts, editCatMode, (v) => { editCatMode = v; updateCatSplitTogglesUI(); })}</div>
+      <div id="ce-budget-hint" style="display:none;font-size:11px;color:var(--text-muted);margin:-6px 2px 10px 2px;line-height:1.35"></div>
+      <div class="field"><label>Category Type / Cadence</label>${renderInlineSelect('ce-mode', modeOpts, editCatMode, (v) => { const prevDaily = editCatMode === 'daily' || editShowDaily; editCatMode = v; if (v === 'daily' && !prevDaily) editCatInputBasis = 'day'; updateCatSplitTogglesUI(); })}</div>
       <div id="ce-cross-toggles"></div>
       <div class="field"><label>Accent Color</label><div class="color-dot-row" id="ce-colors">${PALETTE.map(col => `<button type="button" class="color-swatch ${col === editCatColor ? 'active' : ''}" style="background:${col}" onclick="pickEditCatColor('${col}')"></button>`).join('')}</div></div>
       <div class="btn-row"><button class="btn btn-primary btn-full" onclick="saveCategory('${catId || ''}')">Save Category</button>${c ? `<button class="btn btn-danger" onclick="deleteCategory('${c.id}')">${ICONS.trash}</button>` : ''}</div>
@@ -20332,11 +20515,10 @@
     updateCatSplitTogglesUI();
   };
   function updateCatSplitTogglesUI() {
-    const lbl = document.getElementById('ce-budget-lbl');
     const bWrap = document.getElementById('ce-budget-wrap');
     const isUnb = editCatMode === 'unbudgeted';
     if (bWrap) bWrap.style.display = isUnb ? 'none' : '';
-    if (lbl && !isUnb) lbl.textContent = `${editCatMode === 'monthly' ? 'Monthly' : 'Cycle'} Budget (${curSym()})`;
+    updateCatBudgetBasisUI(true);
     const box = document.getElementById('ce-cross-toggles'); if (!box) return;
     if (isUnb) {
       box.innerHTML = `<div class="desc-box" style="margin-bottom:10px">Wallet-only · Excluded from cycle &amp; daily budgets.</div>`;
@@ -20358,7 +20540,11 @@
     const mode = editCatMode || 'daily';
     const isUnb = mode === 'unbudgeted';
     const parsedBud = toCentsNonNeg(document.getElementById('ce-budget')?.value);
-    const cycleBudget = isUnb ? 0 : (Number.isFinite(parsedBud) ? parsedBud : 0);
+    const isDailyBasis = !isUnb && (mode === 'daily' || !!editShowDaily) && editCatInputBasis === 'day';
+    const activeDays = getCurrentCycleActiveDaysCount();
+    const rawCents = Number.isFinite(parsedBud) ? parsedBud : 0;
+    const cycleBudget = isUnb ? 0 : (isDailyBasis ? rawCents * activeDays : rawCents);
+    const dailyInputPref = (!isUnb && (mode === 'daily' || !!editShowDaily)) ? editCatInputBasis : 'cycle';
     const icon = document.getElementById('ce-icon')?.value || 'dots';
     if (!name) { showToast('Enter category name'); return; }
     const showInDaily = isUnb ? false : (mode === 'daily' ? true : !!editShowDaily);
@@ -20367,14 +20553,14 @@
     if (catId) {
       const c = state.categories.find(x => x.id === catId);
       if (c) {
-        Object.assign(c, { name, cycleBudget, icon, color: editCatColor, mode, showInDaily, showInWeekly });
+        Object.assign(c, { name, cycleBudget, dailyInputPref, icon, color: editCatColor, mode, showInDaily, showInWeekly });
         if (!isUnb) {
           const curWin = getCycleWindowForDate(state.todayDate, state.cycleType, state.cycleStartDate);
           reconcileCategoryOverridesToBudget(c, curWin, cycleBudget);
         }
       }
     } else {
-      state.categories.push({ id: uid('c'), name, color: editCatColor, icon, mode, showInDaily, showInWeekly, cycleBudget, order: state.categories.length, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} });
+      state.categories.push({ id: uid('c'), name, color: editCatColor, icon, mode, showInDaily, showInWeekly, cycleBudget, dailyInputPref, order: state.categories.length, dayOverrides: {}, lockedDays: {}, siphons: {}, bankedDays: {}, replenishedDays: {} });
     }
     saveState(); animateMetersNext = true; closeSheet(); renderActiveTab();
   };
@@ -23136,6 +23322,7 @@
         if (document.getElementById('sheet-overlay')?.classList.contains('open')) { closeSheet(); return; }
         if (document.getElementById('goal-fullscreen')?.classList.contains('open')) { closeFullscreenGoal(); return; }
         if (document.getElementById('tx-fullscreen')?.classList.contains('open')) { closeFullscreenTx(); return; }
+        if (gridSelectMode && activeSettingsSubView === 'budget_grid') { exitGridSelectMode(true); return; }
         if (document.getElementById('settings-sub')?.classList.contains('open')) { closeSettingsSubView(); return; }
         if (gridSelectMode) { exitGridSelectMode(true); return; }
         const homeTab = TAB_ORDER.includes(state?.defaultTab) ? state.defaultTab : 'wallets';
@@ -24515,17 +24702,26 @@
     `;
   }
 
+  function syncGridSelectHeaderBtn() {
+    const btn = document.getElementById('grid-multi-toggle-btn');
+    if (!btn) return;
+    const show = gridViewMode === 'daily';
+    btn.style.display = show ? 'inline-flex' : 'none';
+    btn.classList.toggle('btn-primary', !!gridSelectMode);
+    btn.classList.toggle('btn-secondary', !gridSelectMode);
+    btn.textContent = gridSelectMode ? 'Done' : 'Select';
+  }
   function renderBudgetGridSubView(sub) {
     sub.innerHTML = `
       <div class="txf-top">
         <button type="button" class="icon-btn" onclick="closeSettingsSubView()">${ICONS.back}</button>
         <div class="txf-title">Budget Grid</div>
-        <div style="width:32px"></div>
+        <button type="button" id="grid-multi-toggle-btn" class="btn ${gridSelectMode ? 'btn-primary' : 'btn-secondary'} btn-sm" style="padding:0 11px;display:${gridViewMode === 'daily' ? 'inline-flex' : 'none'}" onclick="toggleGridSelectMode()">${gridSelectMode ? 'Done' : 'Select'}</button>
       </div>
       <div class="settings-sub-body" id="budget-grid-sub-body"></div>
     `;
     const body = sub.querySelector('#budget-grid-sub-body');
-    if (body) { renderBudgetGridContent(body); initSlidingSegTabs(body); }
+    if (body) { renderBudgetGridContent(body); initSlidingSegTabs(body); syncGridSelectHeaderBtn(); }
   }
 
   function renderInsightsSettingsSubView(sub) {
