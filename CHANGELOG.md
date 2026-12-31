@@ -1,5 +1,18 @@
 # Changelog
 
+## v3.1.3-exp
+
+### Added
+- **Wallets Tab Card Settings Icon:** Added a compact sliders icon button next to **Audit** on the Wallets header opening a dedicated **Card Settings** sheet to switch **Card Style** (`Physical` | `Custom`), toggle **Group Wallets by Type**, and toggle **Card Surface Texture** on the spot.
+- **Optimized Lightweight Card Texture:** Restored tactile diagonal card lines and banknote micro-weave textures via cached inline SVG tiles painted once onto the GPU layer (zero per-frame gradient rasterization; toggleable in Card Settings).
+- **Updated Wallet Tap Interactions:** Single-tapping an already-highlighted wallet card now **un-highlights** and collapses it back into the stack; **double-tapping** any wallet card opens the **New Transaction** screen pre-selected with that card (not transaction history).
+- **Dynamic Budget Meter & Flex Buffer Gradients:** Styled Budgets' **Integrated Meter** (Cyan-Teal → Accent/Emerald) and **Flex Buffer** (inverse Accent/Emerald → Cyan-Teal) with the same borderless, zero-glow complementary dynamic as Dashboard's Net Worth & Left to Spend across both Dark and Light themes (with Simple Interface neutral fallback).
+- **Default Shown Budget Setting:** Added **Default Shown Budget** (`Daily`, `Weekly`, `This Cycle`, `Monthly`) under Settings → Preferences, applied automatically on startup and live on change (also updated Default Opening Tab labels to match current tab names).
+
+### Fixed
+- **Eliminated Grouped & Ungrouped Wallet Flickering:** Replaced `display: none` toggling inside `.wstack-card` with pure GPU `opacity` crossfades, synced `.wstack-list` height transitions with `.wstack-slot` `translate3d`, and guarded grouped-mode scrolling to only fire when a tapped card would actually clip off-screen.
+- **Optimized Tab-Sliding Performance for Low-End Devices:** Updated `setTab()` to start the GPU slide (`0.22s`) immediately and defer dirty pane re-renders until after the slide completes, switched live swipe dragging from CSS `calc()` to cached pixel transforms without mid-drag `innerHTML` rebuilds, isolated off-screen panes with `contain: layout style paint`, and temporarily paused bottom-nav `backdrop-filter` blur & SVG wave animations during active slides/swipes.
+
 ## v3.1.2-exp (Chunks 2 & 3 — Complete)
 
 ### Added

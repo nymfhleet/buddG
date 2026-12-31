@@ -1,15 +1,13 @@
-BuddG v3.1.2-exp (Chunks 1 + 2 + 3 Complete) — Per-Day Budgets, Grid Multi-Day Edit & Already-Spent Borrowed (versionCode 55)
-
-Safe to extract directly over v3.1.0-exp OR v3.1.1-exp (includes all Chunk 1, 2, and 3 changes).
+BuddG v3.1.3-exp — Zero-Flicker Grouped Wallets, Card Texture & Settings, Double-Tap Transact, Dynamic Budget Cards & Fast Tab Sliding (versionCode 56)
 
 Included (affected files only):
 - www/index.html
 - desktop/app/pesopulse.html
-- package.json (3.1.2-exp / build 55)
+- package.json (3.1.3-exp / build 56)
 - www/sw.js
 - CHANGELOG.md
 - UPDATE-GUIDE.txt
 
 Deploy:
-1. Extract buddg-update-v3.1.2-exp.zip into your BuddG repo root (choose Replace).
+1. Extract buddg-update-v3.1.3-exp.zip into your BuddG repo root (choose Replace).
 2. Commit & push to main (or your experimental branch).

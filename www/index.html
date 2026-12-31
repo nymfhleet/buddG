@@ -6606,6 +6606,204 @@
     bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
+  /* ==========================================================================
+     BuddG v3.1.3-exp — Zero-Flicker Grouped Wallets, Lightweight Card Texture,
+     Dynamic Budget Meter & Flex Buffer Gradients & Low-End Tab-Slide Optimization
+     ========================================================================== */
+  /* 1. Zero-Flicker Wallet Stack: Smooth Synced Group Height + Pure Opacity Crossfade */
+  .wstack-list {
+    transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .wstack-list.no-trans {
+    transition: none !important;
+  }
+  .wstack-slot {
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: transform;
+  }
+  .wstack-top-right {
+    position: relative;
+    min-height: 24px;
+    justify-content: flex-end;
+  }
+  .wstack-slot .wstack-compact-bal {
+    display: inline-block !important;
+    opacity: 1;
+    transition: opacity 0.14s ease;
+  }
+  .wstack-slot.highlighted .wstack-compact-bal,
+  .wstack-slot:last-child .wstack-compact-bal {
+    display: inline-block !important;
+    opacity: 0 !important;
+    pointer-events: none;
+  }
+  .wstack-slot .wstack-chip,
+  .wstack-slot .wstack-type-pill {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.16s ease;
+  }
+  .wstack-slot .wstack-chip { display: inline-block !important; }
+  .wstack-slot .wstack-type-pill { display: inline-flex !important; }
+  .wstack-slot.highlighted .wstack-chip,
+  .wstack-slot:last-child .wstack-chip,
+  .wstack-slot.highlighted .wstack-type-pill,
+  .wstack-slot:last-child .wstack-type-pill {
+    opacity: 1 !important;
+  }
+
+  /* 2. Lightweight GPU-Friendly SVG Micro-Texture on Cards & Cash */
+  .wstack-card.tex-card .wstack-sheen {
+    background-image:
+      radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.19) 0%, rgba(255, 255, 255, 0.03) 38%, transparent 64%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M-2 14L14 -2M2 18L18 2' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1.1'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat, repeat !important;
+    background-size: 100% 100%, 16px 16px !important;
+  }
+  .wstack-card.tex-cash .wstack-sheen {
+    background-image:
+      radial-gradient(circle at 84% 22%, rgba(134, 239, 172, 0.20) 0%, transparent 56%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M0 7L7 0L14 7L7 14Z' fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='0.9'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat, repeat !important;
+    background-size: 100% 100%, 14px 14px !important;
+  }
+  .wstack-card.no-tex .wstack-sheen {
+    background-image: radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.16) 0%, transparent 60%) !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+  }
+
+  /* 3. Budget Tab Dynamic Gradients (Mirroring Dashboard's Net Worth <-> Left to Spend) */
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card {
+    background: linear-gradient(142deg,
+      #126d80 0%,
+      #155473 50%,
+      color-mix(in srgb, var(--accent) 46%, #11433b) 100%) !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.86);
+    --text-muted: rgba(255, 255, 255, 0.74);
+    --border: rgba(255, 255, 255, 0.15);
+    --track: rgba(0, 0, 0, 0.24);
+  }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .int-swap-btn {
+    background: rgba(0, 0, 0, 0.22) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+  }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .integrated-card .donut-svg circle:first-child {
+    stroke: rgba(0, 0, 0, 0.24) !important;
+  }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .flex-separate-card {
+    background: linear-gradient(142deg,
+      color-mix(in srgb, var(--accent) 54%, #124a3b) 0%,
+      #13687a 100%) !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+  }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .flex-separate-card .side-card-title,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .flex-separate-card .flex-val {
+    color: #ffffff !important;
+  }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .flex-separate-card .side-card-title svg {
+    color: #a7f3d0 !important;
+  }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .flex-separate-card .side-card-sub {
+    color: rgba(255, 255, 255, 0.80) !important;
+  }
+
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card {
+    background: linear-gradient(142deg,
+      #d6f0f8 0%,
+      #e5f5fa 48%,
+      color-mix(in srgb, var(--accent) 22%, #e6faf0) 100%) !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #09090b !important;
+    --text-primary: #09090b;
+    --text-secondary: #27272a;
+    --text-muted: #52525b;
+    --border: rgba(15, 23, 42, 0.10);
+    --track: rgba(15, 23, 42, 0.12);
+    --danger: #dc2626;
+    --accent-text: #047857;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-date,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .donut-val:not(.over),
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-spent strong,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .sum-val {
+    color: #09090b !important;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .donut-val.over {
+    color: #dc2626 !important;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-spent,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .side-card-sub,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .sum-name {
+    color: #27272a !important;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .donut-lbl,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-sum-hdr,
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-sum-empty {
+    color: #52525b !important;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .donut-svg circle:first-child {
+    stroke: rgba(15, 23, 42, 0.12) !important;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .integrated-card .int-swap-btn {
+    background: rgba(255, 255, 255, 0.78) !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    color: #18181b !important;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .flex-separate-card {
+    background: linear-gradient(142deg,
+      color-mix(in srgb, var(--accent) 24%, #e4faee) 0%,
+      #d6f0f8 100%) !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #09090b !important;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .flex-separate-card .side-card-title,
+  html:not([data-ui-style="simple"])[data-theme="light"] .flex-separate-card .flex-val {
+    color: #09090b !important;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .flex-separate-card .side-card-sub {
+    color: #3f3f46 !important;
+  }
+
+  /* 4. Low-End Tab-Sliding Performance Optimization */
+  .tab-track {
+    transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1) !important;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .tab-track.swiping {
+    transition: none !important;
+  }
+  .tab-pane {
+    contain: layout style paint !important;
+  }
+  .app-shell.tab-sliding .bottom-nav,
+  .app-shell.tab-sliding .wallets-sticky-fab,
+  body.is-swiping .bottom-nav,
+  body.is-swiping .wallets-sticky-fab {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .app-shell.tab-sliding .liquid-wave-path,
+  body.is-swiping .liquid-wave-path {
+    animation-play-state: paused !important;
+  }
+
 </style>
 </head>
 <body>
@@ -6685,8 +6883,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '3.1.2-exp';
-  const APP_VERSION_CODE = 55;
+  const APP_VERSION = '3.1.3-exp';
+  const APP_VERSION_CODE = 56;
   const BRAND_ICON_URI = 'data:image/png;base64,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';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -7139,6 +7337,8 @@
       confirmMoneyChanges: true,
       recurringItems: [],
       defaultTab: 'wallets',
+      defaultBudgetView: 'daily',
+      walletCardTexture: true,
       sidebarHiddenCats: {},
       unallocSubDeduct: { daily: true, weekly: true, cycle: true, monthly: true },
       flexBuffer: 0,
@@ -7215,6 +7415,8 @@
       confirmMoneyChanges: true,
       recurringItems: [],
       defaultTab: 'wallets',
+      defaultBudgetView: 'daily',
+      walletCardTexture: true,
       sidebarHiddenCats: {},
       unallocSubDeduct: { daily: true, weekly: true, cycle: true, monthly: true },
       flexBuffer: 145000,
@@ -7351,6 +7553,8 @@
     merged.dismissedTips = raw.dismissedTips && typeof raw.dismissedTips === 'object' ? raw.dismissedTips : {};
     merged.seenTips = raw.seenTips && typeof raw.seenTips === 'object' ? raw.seenTips : {};
     merged.defaultTab = ['wallets', 'budget', 'grid', 'pending'].includes(raw.defaultTab) ? raw.defaultTab : 'wallets';
+    merged.defaultBudgetView = ['daily', 'weekly', 'cycle', 'monthly'].includes(raw.defaultBudgetView) ? raw.defaultBudgetView : 'daily';
+    merged.walletCardTexture = typeof raw.walletCardTexture === 'boolean' ? raw.walletCardTexture : true;
     merged.sidebarHiddenCats = raw.sidebarHiddenCats && typeof raw.sidebarHiddenCats === 'object' ? raw.sidebarHiddenCats : {};
     merged.unallocSubDeduct = Object.assign({ daily: true, weekly: true, cycle: true, monthly: true }, raw.unallocSubDeduct || {});
     merged.collapsedWalletGroups = raw.collapsedWalletGroups && typeof raw.collapsedWalletGroups === 'object' ? raw.collapsedWalletGroups : {};
@@ -7709,6 +7913,7 @@
     selectedDate = state.todayDate;
     gridCycleAnchorDate = state.todayDate;
     activeTab = TAB_ORDER.includes(state.defaultTab) ? state.defaultTab : 'wallets';
+    budgetViewMode = ['daily', 'weekly', 'cycle', 'monthly'].includes(state.defaultBudgetView) ? state.defaultBudgetView : 'daily';
     scheduleCache.clear();
     dirtyTabs = new Set(['wallets', 'budget', 'grid', 'pending']);
     applyTheme();
@@ -8995,17 +9200,29 @@
     return map[id] || ICONS.dots;
   }
 
+  let _tabSlideEndTimer = null;
   function updateTabTrackPosition(instant = false) {
     const main = document.getElementById('main-content');
     if (main && main.scrollLeft !== 0) main.scrollLeft = 0;
     const track = document.getElementById('tab-track');
     if (!track) return;
+    const app = document.getElementById('app');
     const idx = Math.max(0, TAB_ORDER.indexOf(activeTab));
-    if (instant || state?.reduceAnimations) track.classList.add('swiping');
-    track.style.transform = `translate3d(${-idx * 100}%, 0, 0)`;
-    if (instant || state?.reduceAnimations) {
+    const noAnim = instant || !!(state && state.reduceAnimations);
+    clearTimeout(_tabSlideEndTimer);
+    if (noAnim) {
+      if (app) app.classList.remove('tab-sliding');
+      track.classList.add('swiping');
+      track.style.transform = `translate3d(${-idx * 100}%, 0, 0)`;
       void track.offsetWidth;
       track.classList.remove('swiping');
+    } else {
+      if (app) app.classList.add('tab-sliding');
+      track.style.transform = `translate3d(${-idx * 100}%, 0, 0)`;
+      _tabSlideEndTimer = setTimeout(() => {
+        if (app) app.classList.remove('tab-sliding');
+        if (dirtyTabs.has(activeTab)) ensurePaneRendered(activeTab);
+      }, 235);
     }
   }
 
@@ -9099,21 +9316,25 @@
 
   window.setTab = (tab, instant = false) => {
     if (!TAB_ORDER.includes(tab)) return;
-    clearControlFocus();
     const changed = activeTab !== tab;
+    if (changed) clearControlFocus();
     if (changed && gridSelectMode) exitGridSelectMode(false);
     activeTab = tab;
     splitMenuOpen = false;
     unallocMenuOpen = false;
     if (quickAddMenuOpen) closeQuickAddMenu();
-    ensurePaneRendered(tab);
+
+    const targetPane = document.getElementById('pane-' + tab);
+    const paneEmpty = !targetPane || targetPane.childElementCount === 0;
+    const noAnim = instant || !!(state && state.reduceAnimations);
+    if (paneEmpty || noAnim) ensurePaneRendered(tab);
+
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + tab));
     renderBottomNav();
     updateFabVisibility();
     updateTabTrackPosition(instant);
     if (changed) {
-      const pane = document.getElementById('pane-' + tab);
-      if (pane) pane.scrollTop = 0;
+      if (targetPane && targetPane.scrollTop > 0) targetPane.scrollTop = 0;
       scheduleIdleWarmup();
     }
     updateTopbarInlineTitle();
@@ -10800,12 +11021,25 @@
     openSettingsSubView('all_tx');
   };
 
+  function syncWalletCardSettingsSheetUI() {
+    const grpSw = document.getElementById('wcs-grp-switch');
+    const texSw = document.getElementById('wcs-tex-switch');
+    if (grpSw) grpSw.classList.toggle('on', !!state.walletViewGrouped);
+    if (texSw) texSw.classList.toggle('on', state.walletCardTexture !== false);
+    const bar = document.querySelector('#sheet-body .seg-tabs[data-seg-key="wcs-style"]');
+    if (bar) {
+      const isPhys = (state.walletCardStyle || 'physical') === 'physical';
+      bar.querySelectorAll('.seg-tab').forEach((b, i) => b.classList.toggle('active', (i === 0 && isPhys) || (i === 1 && !isPhys)));
+      initSlidingSegTabs(bar.parentElement);
+    }
+  }
   window.toggleWalletViewGrouped = () => {
     state.walletViewGrouped = !state.walletViewGrouped;
     persistStateDeferred();
     dirtyTabs.add('grid');
     if (activeTab === 'grid') renderActiveTab();
     if (activeSettingsSubView === 'preferences') renderSettingsSubViewContent('preferences');
+    syncWalletCardSettingsSheetUI();
   };
   window.toggleWalletCardStyle = () => {
     state.walletCardStyle = state.walletCardStyle === 'custom' ? 'physical' : 'custom';
@@ -10813,7 +11047,68 @@
     dirtyTabs.add('grid');
     if (activeTab === 'grid') renderActiveTab();
     if (activeSettingsSubView === 'preferences') renderSettingsSubViewContent('preferences');
+    syncWalletCardSettingsSheetUI();
     showToast(state.walletCardStyle === 'physical' ? 'Physical card style active' : 'Custom card style active');
+  };
+  window.setWalletCardStyle = (style) => {
+    const next = style === 'custom' ? 'custom' : 'physical';
+    if ((state.walletCardStyle || 'physical') === next) return;
+    state.walletCardStyle = next;
+    persistStateDeferred();
+    dirtyTabs.add('grid');
+    if (activeTab === 'grid') renderActiveTab();
+    if (activeSettingsSubView === 'preferences') renderSettingsSubViewContent('preferences');
+    syncWalletCardSettingsSheetUI();
+  };
+  window.toggleWalletCardTexture = () => {
+    state.walletCardTexture = state.walletCardTexture === false;
+    persistStateDeferred();
+    const pane = document.getElementById('pane-grid');
+    if (pane) {
+      pane.querySelectorAll('.wstack-card').forEach(c => c.classList.toggle('no-tex', state.walletCardTexture === false));
+    }
+    syncWalletCardSettingsSheetUI();
+  };
+  window.openWalletCardSettingsSheet = () => {
+    const isPhys = (state.walletCardStyle || 'physical') === 'physical';
+    const isGrp = !!state.walletViewGrouped;
+    const isTex = state.walletCardTexture !== false;
+    openSheet(`
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title">Card Settings</div>
+          <div class="sheet-sub">Customize how wallets display &amp; stack</div>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeSheet()">${ICONS.close}</button>
+      </div>
+      <div class="field" style="margin-bottom:10px">
+        <label>Card Style</label>
+        <div class="seg-tabs" data-seg-key="wcs-style" style="margin-bottom:0">
+          <button type="button" class="seg-tab ${isPhys ? 'active' : ''}" onclick="setWalletCardStyle('physical')">Physical</button>
+          <button type="button" class="seg-tab ${!isPhys ? 'active' : ''}" onclick="setWalletCardStyle('custom')">Custom</button>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:10px">
+        <div class="list-row" style="padding-top:0">
+          <div>
+            <div style="font-size:13px;font-weight:700">Group Wallets by Type</div>
+            <div style="font-size:11px;color:var(--text-muted)">Separate Cash, E-Wallets, Banks &amp; Credit</div>
+          </div>
+          <button type="button" id="wcs-grp-switch" class="switch ${isGrp ? 'on' : ''}" onclick="toggleWalletViewGrouped()" aria-label="Toggle Group Wallets"></button>
+        </div>
+        <div class="list-row" style="padding-bottom:0;border-bottom:none">
+          <div>
+            <div style="font-size:13px;font-weight:700">Card Surface Texture</div>
+            <div style="font-size:11px;color:var(--text-muted)">Subtle woven card &amp; banknote micro-pattern</div>
+          </div>
+          <button type="button" id="wcs-tex-switch" class="switch ${isTex ? 'on' : ''}" onclick="toggleWalletCardTexture()" aria-label="Toggle Card Texture"></button>
+        </div>
+      </div>
+      <div class="desc-box" style="margin-bottom:0;font-size:11px;line-height:1.45">
+        <strong>Gestures:</strong> Tap to peek or collapse · <strong>Double-tap</strong> card or tap <strong>+ Transact</strong> to log a transaction · Swipe <strong>← Edit</strong> or <strong>→ History</strong>.
+      </div>
+    `);
   };
 
   function layoutWalletStackList(listEl, animate = true, topPadOverride = null) {
@@ -10826,8 +11121,10 @@
     listEl.dataset.topPad = String(topPad);
     const hasExpandedNonLast = (hIdx !== -1 && hIdx < n - 1);
     const totalH = topPad + (n - 1) * 60 + (hasExpandedNonLast ? 90 : 0) + 200;
-    listEl.style.height = `${totalH}px`;
     const noAnim = !animate || !!(state && state.reduceAnimations);
+    if (noAnim) listEl.classList.add('no-trans');
+    else listEl.classList.remove('no-trans');
+    listEl.style.height = `${totalH}px`;
     let targetY = topPad, targetVisH = 200;
     for (let i = 0; i < n; i++) {
       const y = topPad + i * 60 + (hasExpandedNonLast && i > hIdx ? 90 : 0);
@@ -10841,7 +11138,10 @@
       }
     }
     if (noAnim) {
-      requestAnimationFrame(() => slots.forEach(sl => sl.classList.remove('no-trans')));
+      requestAnimationFrame(() => {
+        listEl.classList.remove('no-trans');
+        slots.forEach(sl => sl.classList.remove('no-trans'));
+      });
     }
     return { totalH, targetY, targetVisH, hIdx, n };
   }
@@ -10866,6 +11166,17 @@
     const dockClearY = pane.clientHeight - 88;
     const usableMidY = headBottomInPane + Math.max(80, (dockClearY - headBottomInPane)) / 2;
 
+    const scrollSmooth = (topPx) => {
+      if (Math.abs(pane.scrollTop - topPx) < 4) return;
+      window.__wCenterScrolling = true;
+      try {
+        pane.scrollTo({ top: topPx, behavior: state?.reduceAnimations ? 'auto' : 'smooth' });
+      } catch (_) {
+        pane.scrollTop = topPx;
+      }
+      _wCenterTimer = setTimeout(() => { window.__wCenterScrolling = false; }, 320);
+    };
+
     if (isMainUngrouped) {
       const slots = Array.from(listEl.querySelectorAll(':scope > .wstack-slot'));
       const slotIdx = Math.max(0, slots.indexOf(slotEl));
@@ -10882,19 +11193,7 @@
         nextTopPad = Math.min(capByIdx, roomBelow, Math.max(0, Math.round((usableMidY - naturalMid) * 0.5)));
       }
 
-      // Apply pure-GPU translate3d positions to ALL cards in one synchronous frame (zero height/margin reflows!)
       layoutWalletStackList(listEl, true, nextTopPad);
-
-      const scrollSmooth = (topPx) => {
-        if (Math.abs(pane.scrollTop - topPx) < 2) return;
-        window.__wCenterScrolling = true;
-        try {
-          pane.scrollTo({ top: topPx, behavior: state?.reduceAnimations ? 'auto' : 'smooth' });
-        } catch (_) {
-          pane.scrollTop = topPx;
-        }
-        _wCenterTimer = setTimeout(() => { window.__wCenterScrolling = false; }, 320);
-      };
 
       if (naturalBottom <= dockClearY) {
         scrollSmooth(0);
@@ -10905,21 +11204,43 @@
       return;
     }
 
-    // Grouped mode: GPU-reposition ALL group stacks & scroll smoothly only if needed
-    pane.querySelectorAll('.wstack-list').forEach(l => layoutWalletStackList(l, true, 0));
-    const listTopInPane = listEl.offsetTop;
+    // Grouped mode: snapshot prior group heights before layout so we know exact delta above target group!
+    const allLists = Array.from(pane.querySelectorAll('.wstack-list'));
+    let deltaAbove = 0;
+    let passedTarget = false;
+    allLists.forEach(l => {
+      const prevH = parseFloat(l.style.height) || l.offsetHeight || 0;
+      const { totalH } = layoutWalletStackList(l, true, 0);
+      if (l === listEl) passedTarget = true;
+      else if (!passedTarget) deltaAbove += (totalH - prevH);
+    });
+
     const slots = Array.from(listEl.querySelectorAll(':scope > .wstack-slot'));
     const slotIdx = Math.max(0, slots.indexOf(slotEl));
     const targetVisH = (slotIdx === slots.length - 1) ? 200 : 150;
-    const targetTopInPane = listTopInPane + slotIdx * 60;
-    const desiredTop = Math.max(0, Math.round(targetTopInPane - (usableMidY - targetVisH / 2)));
-    window.__wCenterScrolling = true;
-    try {
-      pane.scrollTo({ top: desiredTop, behavior: state?.reduceAnimations ? 'auto' : 'smooth' });
-    } catch (_) {
-      pane.scrollTop = desiredTop;
+    const futureCardTop = listEl.offsetTop + deltaAbove + slotIdx * 60;
+    const futureCardBot = futureCardTop + targetVisH;
+    const visTop = pane.scrollTop + 54;
+    const visBot = pane.scrollTop + dockClearY;
+
+    if (futureCardTop < visTop || futureCardBot > visBot) {
+      const desiredTop = Math.max(0, Math.round(futureCardTop - (usableMidY - targetVisH / 2)));
+      scrollSmooth(desiredTop);
     }
-    _wCenterTimer = setTimeout(() => { window.__wCenterScrolling = false; }, 320);
+  }
+
+  let _wLastTapId = null;
+  let _wLastTapTime = 0;
+  let _wUnhighlightTimer = null;
+
+  function unhighlightWalletStack() {
+    clearTimeout(_wUnhighlightTimer);
+    _wUnhighlightTimer = null;
+    highlightedWalletId = null;
+    const pane = document.getElementById('pane-grid');
+    if (!pane) return;
+    pane.querySelectorAll('.wstack-slot.highlighted').forEach(el => el.classList.remove('highlighted'));
+    layoutAllWalletStacksIn(pane, true);
   }
 
   window.onWalletStackCardClick = (walletId, ev) => {
@@ -10929,16 +11250,40 @@
       delete cardEl.dataset.justSwiped;
       return;
     }
-    if (highlightedWalletId === walletId) {
-      const tBtn = cardEl?.querySelector('.wstack-tap-btn');
-      if (tBtn) {
-        tBtn.classList.remove('nudge');
-        void tBtn.offsetWidth;
-        tBtn.classList.add('nudge');
-        setTimeout(() => tBtn.classList.remove('nudge'), 320);
+
+    const now = Date.now();
+    const isDoubleTap = (_wLastTapId === walletId) && ((now - _wLastTapTime) <= 280);
+    if (isDoubleTap) {
+      clearTimeout(_wUnhighlightTimer);
+      _wUnhighlightTimer = null;
+      _wLastTapId = null;
+      _wLastTapTime = 0;
+      if (highlightedWalletId !== walletId) {
+        const pane = document.getElementById('pane-grid');
+        highlightedWalletId = walletId;
+        if (pane) {
+          pane.querySelectorAll('.wstack-slot[data-wstack-id]').forEach(el => el.classList.toggle('highlighted', el.dataset.wstackId === walletId));
+          layoutAllWalletStacksIn(pane, false);
+        }
       }
+      openTxModal({ mode: 'global', walletId });
       return;
     }
+
+    _wLastTapId = walletId;
+    _wLastTapTime = now;
+
+    if (highlightedWalletId === walletId) {
+      clearTimeout(_wUnhighlightTimer);
+      _wUnhighlightTimer = setTimeout(() => {
+        _wUnhighlightTimer = null;
+        if (highlightedWalletId === walletId) unhighlightWalletStack();
+      }, 245);
+      return;
+    }
+
+    clearTimeout(_wUnhighlightTimer);
+    _wUnhighlightTimer = null;
     const pane = document.getElementById('pane-grid');
     highlightedWalletId = walletId;
     let targetSlot = null;
@@ -11117,7 +11462,7 @@
           <div class="wstack-swipe-hint left"><span class="wswipe-dot">${ICONS.list}</span><span class="wswipe-txt">History</span></div>
           <div class="wstack-swipe-hint right"><span class="wswipe-txt">Edit</span><span class="wswipe-dot">${ICONS.edit}</span></div>
         </div>
-        <div class="wstack-card ${isPhysical ? (isCash ? 'tex-cash' : 'tex-card') : 'tex-custom'}"
+        <div class="wstack-card ${isPhysical ? (isCash ? 'tex-cash' : 'tex-card') : 'tex-custom'} ${state.walletCardTexture === false ? 'no-tex' : ''}"
              data-swipe-wid="${w.id}"
              style="background:${cardBg};color:${fgCol}"
              onclick="onWalletStackCardClick('${w.id}', event)">
@@ -11225,7 +11570,10 @@
               ${wallets.length} ${wallets.length === 1 ? 'account' : 'accounts'} · Total <strong style="color:var(--text-primary)">${fmt(totalLiquid)}</strong>${totalCreditOwed > 0 ? ` · Owed <strong style="color:var(--danger)">${fmt(totalCreditOwed, true)}</strong>` : ''}
             </div>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" style="padding:0 12px" onclick="openWalletReconcileModal()">${ICONS.shield} Audit</button>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+            <button type="button" class="btn btn-secondary btn-sm" style="padding:0 12px" onclick="openWalletReconcileModal()">${ICONS.shield} Audit</button>
+            <button type="button" class="icon-btn" style="border-radius:999px" onclick="openWalletCardSettingsSheet()" title="Card Settings" aria-label="Card Settings">${ICONS.sliders}</button>
+          </div>
         </div>
 
         ${cardsBodyHtml}
@@ -13777,6 +14125,10 @@
 
   window.updateSetting = (key, val) => {
     state[key] = val;
+    if (key === 'defaultBudgetView' && ['daily', 'weekly', 'cycle', 'monthly'].includes(val)) {
+      budgetViewMode = val;
+      dirtyTabs.add('budget');
+    }
     saveState();
     animateMetersNext = true;
     renderActiveTab();
@@ -14481,10 +14833,16 @@
         { value: 'JPY', label: 'JPY (¥)' }
       ];
       const defTabOpts = [
-        { value: 'wallets', label: 'Wallet Allocation (Default)' },
-        { value: 'budget', label: 'Budget Interface' },
-        { value: 'grid', label: 'Budget Grid' },
+        { value: 'wallets', label: 'Dashboard (Default)' },
+        { value: 'budget', label: 'Budgets' },
+        { value: 'grid', label: 'Wallets' },
         { value: 'pending', label: 'Goals, Borrowed & Incoming' }
+      ];
+      const defBudOpts = [
+        { value: 'daily', label: 'Daily (Default)' },
+        { value: 'weekly', label: 'Weekly' },
+        { value: 'cycle', label: 'This Cycle' },
+        { value: 'monthly', label: 'Monthly' }
       ];
       sub.innerHTML = `
         <div class="txf-top">
@@ -14573,6 +14931,10 @@
             <div class="field" style="margin:10px 0 10px 0">
               <label>Default Opening Tab</label>
               ${renderInlineSelect('set-default-tab', defTabOpts, state.defaultTab || 'wallets', (v) => updateSetting('defaultTab', v))}
+            </div>
+            <div class="field" style="margin:0 0 10px 0">
+              <label>Default Shown Budget</label>
+              ${renderInlineSelect('set-default-budget-view', defBudOpts, state.defaultBudgetView || 'daily', (v) => updateSetting('defaultBudgetView', v))}
             </div>
             <div class="field" style="margin:0">
               <label>Currency</label>
@@ -21184,6 +21546,8 @@
       confirmMoneyChanges: true,
       recurringItems: [],
       defaultTab: 'wallets',
+      defaultBudgetView: 'daily',
+      walletCardTexture: true,
       sidebarHiddenCats: {},
       unallocSubDeduct: { daily: true, weekly: true, cycle: true, monthly: true },
       flexBuffer: 125000,
@@ -22948,7 +23312,7 @@
     app.dataset.unifiedSwipeBound = '1';
 
     let gesture = null;
-    let sx = 0, sy = 0, lastDx = 0, startTime = 0, baseIdx = 0, drawerW = 310;
+    let sx = 0, sy = 0, lastDx = 0, startTime = 0, baseIdx = 0, drawerW = 310, mainW = 360;
     let swipeRaf = 0, curDx = 0, curDy = 0;
 
     refreshCachedShellMetrics();
@@ -22979,7 +23343,8 @@
           effDx = dx * 0.22;
         }
         lastDx = effDx;
-        track.style.transform = `translate3d(calc(${-baseIdx * 100}% + ${effDx}px), 0, 0)`;
+        const pxX = (-baseIdx * mainW) + effDx;
+        track.style.transform = `translate3d(${pxX.toFixed(1)}px, 0, 0)`;
       }
     };
 
@@ -23000,6 +23365,7 @@
       const relX = t.clientX - _cachedAppLeft;
       sx = t.clientX; sy = t.clientY; lastDx = 0; curDx = 0; curDy = 0; startTime = Date.now();
       drawerW = _cachedDrawerW || 310;
+      mainW = main.clientWidth || 360;
 
       if (sidebarOpen) {
         if (e.target.closest('#sidebar-drawer') || e.target.closest('#sidebar-backdrop')) {
@@ -23072,16 +23438,14 @@
             gesture = 'tab';
             document.body.classList.add('is-swiping');
             clearControlFocus();
-            if (dx < 0 && baseIdx < TAB_ORDER.length - 1) ensurePaneRendered(TAB_ORDER[baseIdx + 1]);
-            else if (dx > 0 && baseIdx > 0) ensurePaneRendered(TAB_ORDER[baseIdx - 1]);
+            const peekTab = dx < 0 ? TAB_ORDER[baseIdx + 1] : TAB_ORDER[baseIdx - 1];
+            if (peekTab) {
+              const pEl = document.getElementById('pane-' + peekTab);
+              if (pEl && pEl.childElementCount === 0) ensurePaneRendered(peekTab);
+            }
             track.classList.add('swiping');
           }
         }
-      }
-
-      if (gesture === 'tab') {
-        if (dx < 0 && baseIdx < TAB_ORDER.length - 1 && dirtyTabs.has(TAB_ORDER[baseIdx + 1])) ensurePaneRendered(TAB_ORDER[baseIdx + 1]);
-        else if (dx > 0 && baseIdx > 0 && dirtyTabs.has(TAB_ORDER[baseIdx - 1])) ensurePaneRendered(TAB_ORDER[baseIdx - 1]);
       }
 
       if (!swipeRaf) swipeRaf = requestAnimationFrame(applySwipeFrame);
