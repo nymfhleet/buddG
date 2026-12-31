@@ -6315,7 +6315,7 @@
   }
 
   /* 3. Brighter Dark-Theme Hero Cards (Net Worth, Goals, Incoming, Borrowed, Wallets Extras) — ZERO Glow, ZERO Border! */
-  html:not([data-ui-style="simple"]) .nw-hero-card {
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .nw-hero-card {
     background: linear-gradient(135deg,
       color-mix(in srgb, var(--accent) 52%, #134a3c) 0%,
       #1a547a 56%,
@@ -6323,12 +6323,12 @@
     border: none !important;
     box-shadow: none !important;
   }
-  html:not([data-ui-style="simple"]) .goals-hero-card {
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .goals-hero-card {
     background: linear-gradient(135deg, #167a8a 0%, #135a6e 56%, #164458 100%) !important;
     border: none !important;
     box-shadow: none !important;
   }
-  html:not([data-ui-style="simple"]) .pending-hero-card {
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .pending-hero-card {
     background: linear-gradient(135deg,
       color-mix(in srgb, var(--accent) 50%, #134a3c) 0%,
       #19597e 58%,
@@ -6336,17 +6336,17 @@
     border: none !important;
     box-shadow: none !important;
   }
-  html:not([data-ui-style="simple"]) .borrowed-hero-card {
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .borrowed-hero-card {
     background: linear-gradient(135deg, #8e332b 0%, #6b2422 56%, #4e1c1f 100%) !important;
     border: none !important;
     box-shadow: none !important;
   }
-  html:not([data-ui-style="simple"]) .wother-card.savings {
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .wother-card.savings {
     background: linear-gradient(135deg, #157484 0%, #115366 60%, #133e50 100%) !important;
     border: none !important;
     box-shadow: none !important;
   }
-  html:not([data-ui-style="simple"]) .wother-card.borrowed {
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .wother-card.borrowed {
     background: linear-gradient(135deg, #843029 0%, #62211f 60%, #481a1d 100%) !important;
     border: none !important;
     box-shadow: none !important;
@@ -6420,6 +6420,182 @@
   }
   .pending-slide-body.slide-from-left {
     animation: segSlideFromLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* ==========================================================================
+     BuddG v3.1.1-exp (Chunk 1) — Inverse-Net-Worth Left-to-Spend, Zero-Peek Swipe
+     Action Trays, High-Visibility Action Chips & Dedicated Tappable Wallet Transact
+     ========================================================================== */
+  /* 1. Left to Spend = Exact Inverse of Net Worth (Blue -> Accent/Green), No Border, No Glow */
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card {
+    background: linear-gradient(135deg,
+      #183d57 0%,
+      #1a547a 44%,
+      color-mix(in srgb, var(--accent) 52%, #134a3c) 100%) !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.88);
+    --text-muted: rgba(255, 255, 255, 0.76);
+    --hero-card-text: #ffffff;
+    --hero-card-sub: rgba(255, 255, 255, 0.86);
+    --hero-card-muted: rgba(255, 255, 255, 0.76);
+  }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-top-title {
+    color: rgba(255, 255, 255, 0.86) !important;
+  }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-main-amt:not(.neg) {
+    color: #ffffff !important;
+  }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-main-amt.neg {
+    color: #ff8a8a !important;
+  }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-of-inline,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-clean-sub {
+    color: rgba(255, 255, 255, 0.80) !important;
+  }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-pct-badge,
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-chip {
+    background: rgba(0, 0, 0, 0.24) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffffff !important;
+  }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-pct-badge.neg {
+    color: #ff8a8a !important;
+    background: rgba(127, 29, 29, 0.44) !important;
+    border-color: rgba(255, 130, 130, 0.28);
+  }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-bar-track {
+    background: rgba(0, 0, 0, 0.24) !important;
+  }
+  html:not([data-ui-style="simple"]):not([data-theme="light"]) .hero-wallet-card .lts-filter-ico-btn {
+    background: rgba(0, 0, 0, 0.22) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    color: #ffffff !important;
+  }
+
+  /* Light Theme Left to Spend = Exact Inverse of Light Net Worth (Sky Blue -> Mint/Accent) */
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card {
+    background: linear-gradient(135deg,
+      #f2f8ff 0%,
+      color-mix(in srgb, #0a84ff 16%, #eaf4ff) 40%,
+      color-mix(in srgb, var(--accent) 24%, #e6faf0) 100%) !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #09090b !important;
+    --text-primary: #09090b;
+    --text-secondary: #27272a;
+    --text-muted: #52525b;
+    --danger: #dc2626;
+    --accent-text: #047857;
+    --hero-card-text: #09090b;
+    --hero-card-sub: #27272a;
+    --hero-card-muted: #52525b;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-top-title {
+    color: #27272a !important;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-main-amt:not(.neg) {
+    color: #09090b !important;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-main-amt.neg {
+    color: #dc2626 !important;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-of-inline,
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-clean-sub {
+    color: #3f3f46 !important;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-pct-badge,
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-chip {
+    background: rgba(255, 255, 255, 0.78) !important;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    color: #09090b !important;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-pct-badge.neg {
+    color: #dc2626 !important;
+    background: rgba(254, 226, 226, 0.90) !important;
+    border-color: rgba(220, 38, 38, 0.22);
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-bar-track {
+    background: rgba(15, 23, 42, 0.12) !important;
+  }
+  html:not([data-ui-style="simple"])[data-theme="light"] .hero-wallet-card .lts-filter-ico-btn {
+    background: rgba(255, 255, 255, 0.76) !important;
+    border: 1px solid rgba(15, 23, 42, 0.12) !important;
+    color: #18181b !important;
+  }
+
+  /* 2. Zero Blue Edge Peek on Returned Swipe Cards (Hidden + Shifted Outside Clip When Closed) */
+  .swcard-wrap .swcard-actions {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(2px, 0, 0);
+  }
+  .swcard-wrap.sw-open .swcard-actions,
+  .swcard-wrap.sw-dragging .swcard-actions {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* 3. High-Visibility Solid Filled Action Buttons (Collect / Receive / + Add / Repay) */
+  .gp-action-chip {
+    height: 32px !important;
+    padding: 0 15px !important;
+    background: var(--accent) !important;
+    color: var(--btn-primary-fg, #050505) !important;
+    border: none !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  }
+  .gp-action-chip svg { width: 13px; height: 13px; }
+  .gp-action-chip.warn {
+    background: var(--warn) !important;
+    color: #09090b !important;
+    border: none !important;
+  }
+
+  /* 4. Clearly Tappable Wallet "+ Transact" Pill Button */
+  .wstack-tap-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.14s ease;
+  }
+  .wstack-tap-btn svg { width: 12px; height: 12px; }
+  .wstack-tap-btn:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.34); }
+  .wstack-tap-btn.wise-lime {
+    background: #163300;
+    border-color: rgba(22, 51, 0, 0.35);
+    color: #9fe870;
+  }
+  .wstack-tap-btn.light-card {
+    background: var(--accent);
+    border-color: transparent;
+    color: var(--btn-primary-fg, #050505);
+  }
+  @keyframes tapBtnNudge {
+    0%, 100% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+  }
+  .wstack-tap-btn.nudge {
+    animation: tapBtnNudge 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
 </style>
@@ -6501,8 +6677,8 @@
   'use strict';
 
   const SCHEMA_VERSION = 9;
-  const APP_VERSION = '3.1.0-exp';
-  const APP_VERSION_CODE = 53;
+  const APP_VERSION = '3.1.1-exp';
+  const APP_VERSION_CODE = 54;
   const BRAND_ICON_URI = 'data:image/png;base64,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';
   const DEFAULT_UPDATE_REPO = 'nymfhleet/creditvan';
 
@@ -7574,6 +7750,7 @@
     renderActiveTab();
   };
 
+  window.dismissToast = dismissToast;
   function dismissToast(dirX = 0, dirY = -18) {
     const el = document.getElementById('toast');
     if (!el) return;
@@ -10733,7 +10910,13 @@
       return;
     }
     if (highlightedWalletId === walletId) {
-      openTxModal({ mode: 'global', walletId });
+      const tBtn = cardEl?.querySelector('.wstack-tap-btn');
+      if (tBtn) {
+        tBtn.classList.remove('nudge');
+        void tBtn.offsetWidth;
+        tBtn.classList.add('nudge');
+        setTimeout(() => tBtn.classList.remove('nudge'), 320);
+      }
       return;
     }
     const pane = document.getElementById('pane-grid');
@@ -10940,7 +11123,7 @@
                 <span class="wstack-flow-pill" style="color:${incCol};background:${pillBg}">${ICONS.trendUp} ${fmt(flow.inc, true)}</span>
                 <span class="wstack-flow-pill" style="color:${expCol};background:${pillBg}">${ICONS.trendDown} ${fmt(flow.exp, true)}</span>
               </div>
-              <span class="wstack-tap-badge" style="color:${mutedCol}">${ICONS.plusSm} Transact</span>
+              <button type="button" class="wstack-tap-btn ${isWiseLime ? 'wise-lime' : (isLightCard ? 'light-card' : '')}" onclick="event.stopPropagation();openTxModal({ mode: 'global', walletId: '${w.id}' })" aria-label="New transaction with ${escHtml(w.name)}">${ICONS.plusSm}<span>Transact</span></button>
             </div>
             ${isCC ? `
               <div class="wstack-meta-line" style="color:${mutedCol}">
@@ -11633,12 +11816,24 @@
   let _openSwipeRowCard = null;
   function closeOpenSwipeActionCard(exceptEl = null) {
     if (_openSwipeRowCard && _openSwipeRowCard !== exceptEl) {
-      _openSwipeRowCard.classList.remove('sw-open');
-      const tr = _openSwipeRowCard.querySelector('.swcard-track');
-      if (tr) { tr.classList.add('snapping'); tr.style.transform = ''; setTimeout(() => tr.classList.remove('snapping'), 280); }
+      const targetWrap = _openSwipeRowCard;
+      targetWrap.classList.remove('sw-open');
+      const tr = targetWrap.querySelector('.swcard-track');
+      if (tr) {
+        tr.classList.add('snapping');
+        tr.style.transform = 'translate3d(0, 0, 0)';
+        setTimeout(() => {
+          tr.classList.remove('snapping');
+          tr.style.transform = '';
+          if (!targetWrap.classList.contains('sw-open')) targetWrap.classList.remove('sw-dragging');
+        }, 290);
+      } else {
+        targetWrap.classList.remove('sw-dragging');
+      }
       _openSwipeRowCard = null;
     }
   }
+  window.closeOpenSwipeActionCard = closeOpenSwipeActionCard;
   function bindSwipeActionCards(root) {
     if (!root) return;
     root.querySelectorAll('.swcard-wrap').forEach(wrap => {
@@ -11649,11 +11844,13 @@
       if (!track || !face) return;
       const trayW = Number(wrap.dataset.trayW) || 126;
       let sx = 0, sy = 0, baseOffset = 0, curX = 0, active = false, horiz = false, mode = '';
+      let closeHideTimer = null;
 
       const setOpenState = (open) => {
+        clearTimeout(closeHideTimer);
         if (open) {
           closeOpenSwipeActionCard(wrap);
-          wrap.classList.add('sw-open');
+          wrap.classList.add('sw-open', 'sw-dragging');
           track.classList.remove('swiping');
           track.classList.add('snapping');
           track.style.transform = `translate3d(${-trayW}px, 0, 0)`;
@@ -11664,7 +11861,11 @@
           track.classList.remove('swiping');
           track.classList.add('snapping');
           track.style.transform = 'translate3d(0, 0, 0)';
-          setTimeout(() => { track.classList.remove('snapping'); track.style.transform = ''; }, 300);
+          closeHideTimer = setTimeout(() => {
+            track.classList.remove('snapping');
+            track.style.transform = '';
+            if (!wrap.classList.contains('sw-open')) wrap.classList.remove('sw-dragging');
+          }, 295);
           if (_openSwipeRowCard === wrap) _openSwipeRowCard = null;
         }
       };
@@ -11684,7 +11885,9 @@
           if (Math.abs(dy) >= Math.abs(dx) * 0.9) { active = false; return; }
           if (baseOffset === 0 && dx > 0) { active = false; return; }
           horiz = true;
+          clearTimeout(closeHideTimer);
           closeOpenSwipeActionCard(wrap);
+          wrap.classList.add('sw-dragging');
           track.classList.add('swiping');
         }
         if (ev && ev.cancelable) ev.preventDefault();
@@ -11841,7 +12044,7 @@
                     </div>
                     <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
                       <div style="font-size:15.5px;font-weight:800;color:var(--cyan);font-variant-numeric:tabular-nums">${fmt(s.amount)}</div>
-                      <button type="button" class="gp-action-chip icon-only" onclick="openSavingsAdjustModal('${s.id}', 'add')" aria-label="Deposit to ${escHtml(s.name)}">${ICONS.plusSm}</button>
+                      <button type="button" class="gp-action-chip" onclick="openSavingsAdjustModal('${s.id}', 'add')" aria-label="Deposit to ${escHtml(s.name)}">${ICONS.plusSm} Add</button>
                     </div>
                   </div>
                 </div>
@@ -14081,6 +14284,7 @@
     settingsSubCloseTimer = setTimeout(() => { sub.classList.remove('open', 'closing'); }, 160);
   };
 
+  window.renderSettingsSubViewContent = renderSettingsSubViewContent;
   function renderSettingsSubViewContent(view) {
     if (__mcDryRun) return;
     const sub = document.getElementById('settings-sub');

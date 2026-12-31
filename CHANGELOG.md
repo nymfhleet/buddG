@@ -1,5 +1,17 @@
 # Changelog
 
+## v3.1.1-exp (Chunk 1)
+
+### Added
+- **Inverse-Net-Worth Left to Spend Gradient:** Styled `.hero-wallet-card` as the exact inverse of **Net Worth** (ocean-blue → accent/emerald on dark themes; soft sky-blue → mint-emerald on light themes), with zero border, zero glow, and tuned contrast on all inner badges, bars, and text (preserving native popover colors and Simple Interface fallback).
+- **Dedicated Tappable `+ Transact` Button on Wallet Cards:** Upgraded `+ Transact` to a clearly tappable pill button (`.wstack-tap-btn`, themed for colored cards, Wise lime, and light custom cards) and restricted transaction launch strictly to that button (tapping the card body pulses the button instead).
+
+### Fixed
+- **Fixed Goals / Borrowed / Incoming Swipe Edit, Delete & Take Buttons:** Exported `window.closeOpenSwipeActionCard` (plus `window.renderSettingsSubViewContent` and `window.dismissToast`) so all inline swipe actions run without throwing `ReferenceError`.
+- **Eliminated Blue Edge Peek on Returned Swipe Cards:** Hid and offset `.swcard-actions` whenever a card is not actively dragging or open (`visibility: hidden; opacity: 0; transform: translate3d(2px,0,0)`).
+- **Upgraded Primary Action Buttons Visibility:** Converted **Collect**, **Receive**, **+ Add** (including General Savings), and **Repay** chips to solid high-contrast filled pill buttons.
+- **Fixed Light-Theme Hero Scoping:** Scoped dark-theme hero gradients strictly to `:not([data-theme="light"])` so Light Theme **Net Worth** and **Left to Spend** properly mirror each other.
+
 ## v3.1.0-exp
 
 ### Added
